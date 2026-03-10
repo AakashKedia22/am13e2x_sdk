@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup SDK for command line build &mdash; AM13E230X SDK User Guide  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Advanced command line based build and debug" href="sdk_build_cli_advanced.html" />
+    <link rel="prev" title="Regenerate libraries using command line" href="sdk_build_cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="version">
+    26.00.00
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="getting_started.html">Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#terms-and-abbreviations">Terms and Abbreviations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#getting-started-goals">Getting Started Goals</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="getting_started.html#getting-started-steps">Getting Started Steps</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sdk_setup.html">Download, Install and Setup SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ccs_setup.html">Download, Install and Setup CCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iar_setup.html">Download, Install and Setup IAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ccs_build.html">Import, Build and Load Examples in CCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iar_build.html">Import, Build and Load Examples in IAR</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="sdk_build_cli.html">Regenerate libraries using command line</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="sdk_build_cli.html#setup-sdk-for-command-line-build">Setup SDK for command line build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sdk_build_cli.html#enable-toolchains-to-include-in-build">Enable toolchains to include in build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sdk_build_cli.html#build-libraries-only">Build libraries only</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sdk_build_cli.html#clean-all-the-build-files">Clean all the build files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sdk_build_cli_advanced.html">Advanced command line based build and debug</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="getting_started.html">Getting Started</a></li>
+          <li class="breadcrumb-item"><a href="sdk_build_cli.html">Regenerate libraries using command line</a></li>
+      <li class="breadcrumb-item active">Setup SDK for command line build</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="setup-sdk-for-command-line-build">
+<h1>Setup SDK for command line build<a class="headerlink" href="#setup-sdk-for-command-line-build" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#specify-paths-to-ide-and-compiler-tools" id="id1">Specify paths to IDE and compiler tools</a></p></li>
+<li><p><a class="reference internal" href="#install-standalone-sysconfig" id="id2">Install standalone SysConfig</a></p></li>
+<li><p><a class="reference internal" href="#install-gnu-make" id="id3">Install GNU Make</a></p></li>
+<li><p><a class="reference internal" href="#install-command-line-build-tools-using-a-script-file" id="id4">Install command line build tools using a script file</a></p></li>
+<li><p><a class="reference internal" href="#install-command-line-build-tools-manually" id="id5">Install command line build tools manually</a></p>
+<ul>
+<li><p><a class="reference internal" href="#install-cmake" id="id6">Install Cmake</a></p></li>
+<li><p><a class="reference internal" href="#install-ninja-build" id="id7">Install Ninja build</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#confirm-tools-are-installed-correctly" id="id8">Confirm tools are installed correctly</a></p></li>
+</ul>
+</nav>
+<p><a class="reference external" href="https://cmake.org/">CMake</a> with <a class="reference external" href="https://ninja-build.org/">Ninja build tool</a> is
+used to build the SDK libraries and examples from the command line.</p>
+<p><a class="reference external" href="https://www.gnu.org/software/make/">GNU Make</a> is used to trigger <code class="docutils literal notranslate"><span class="pre">cmake</span></code> build</p>
+<section id="specify-paths-to-ide-and-compiler-tools">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Specify paths to IDE and compiler tools</a><a class="headerlink" href="#specify-paths-to-ide-and-compiler-tools" title="Link to this heading"></a></h2>
+<p>Edit the file <strong>imports_am13e230x.mk</strong> file and adjust path values
+to match the CCS, TI and non-TI toolchain, SysConfig installed directories and version</p>
+</section>
+<section id="install-standalone-sysconfig">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Install standalone SysConfig</a><a class="headerlink" href="#install-standalone-sysconfig" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="sdk_setup.html#install-sysconfig"><span class="std std-ref">Install Standalone SysConfig Tool</span></a></p>
+</section>
+<section id="install-gnu-make">
+<span id="install-make"></span><h2><a class="toc-backref" href="#id3" role="doc-backlink">Install GNU Make</a><a class="headerlink" href="#install-gnu-make" title="Link to this heading"></a></h2>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-V2luZG93cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="0">Windows</button><button aria-controls="panel-0-TGludXg=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="-1">Linux</button></div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Option 1,</p>
+<ul>
+<li><p>GNU Make is available as part of CCS installation.</p></li>
+<li><p>Add below path to your
+windows environment <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable to be able to access <code class="docutils literal notranslate"><span class="pre">gmake</span></code> from command line</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>C:<span class="se">\t</span>i<span class="se">\c</span>cs<span class="o">{</span>version<span class="o">}</span><span class="se">\c</span>cs<span class="se">\u</span>tils<span class="se">\b</span>in
+</pre></div>
+</div>
+</li>
+</ul>
+<p>Option 2,</p>
+<ul class="simple">
+<li><p>If you dont want to install CCS, because say you are using say IAR IDE, then download and install GNU Make
+from <a class="reference external" href="https://gnuwin32.sourceforge.net/packages/make.htm">HERE</a>.</p></li>
+<li><p>You may need to add the installation path to your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variables</p></li>
+</ul>
+</div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>GNU Make is typically available by default, however you can install it by doing below on a bash shell</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="install-command-line-build-tools-using-a-script-file">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Install command line build tools using a script file</a><a class="headerlink" href="#install-command-line-build-tools-using-a-script-file" title="Link to this heading"></a></h2>
+<p>A convenient script for Windows powershell and Linux bash shell are provided to install the tools with
+a single command. If you face problems with these scripts then proceed to install manually one by one
+using the steps documented in next section</p>
+<p>After running this script successfully, <a class="reference internal" href="#confirm-cli-tools"><span class="std std-ref">Confirm tools are installed correctly</span></a></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-V2luZG93cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="0">Windows</button><button aria-controls="panel-1-TGludXg=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-TGludXg=" name="TGludXg=" role="tab" tabindex="-1">Linux</button></div><div aria-labelledby="tab-1-V2luZG93cw==" class="sphinx-tabs-panel group-tab" id="panel-1-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Run below script in a Windows powershell command prompt to install required tools.
+Note, this uses <a class="reference external" href="https://learn.microsoft.com/en-us/windows/package-manager/winget/">winget</a>
+to download and install the required tools</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">install_dependancies_win11</span><span class="p">.</span><span class="n">ps1</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-TGludXg=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>Run below script in a Linux bash command prompt to install required tools.
+Note, this uses <a class="reference external" href="https://manpages.ubuntu.com/manpages/focal/man8/apt-get.8.html">aptget</a>
+to download and install the required tools</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>+x<span class="w"> </span>./install_dependancies_linux_x64.sh
+./install_dependancies_linux_x64.sh
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="install-command-line-build-tools-manually">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Install command line build tools manually</a><a class="headerlink" href="#install-command-line-build-tools-manually" title="Link to this heading"></a></h2>
+<section id="install-cmake">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Install Cmake</a><a class="headerlink" href="#install-cmake" title="Link to this heading"></a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-V2luZG93cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="0">Windows</button><button aria-controls="panel-2-TGludXg=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-TGludXg=" name="TGludXg=" role="tab" tabindex="-1">Linux</button></div><div aria-labelledby="tab-2-V2luZG93cw==" class="sphinx-tabs-panel group-tab" id="panel-2-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Download and install cmake from <a class="reference external" href="https://cmake.org/download/">https://cmake.org/download/</a></p>
+</div><div aria-labelledby="tab-2-TGludXg=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>Do below to install <code class="docutils literal notranslate"><span class="pre">cmake</span></code> on Linux</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cmake
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="install-ninja-build">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Install Ninja build</a><a class="headerlink" href="#install-ninja-build" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ninja</span></code> is used as the backend build system by <code class="docutils literal notranslate"><span class="pre">cmake</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-V2luZG93cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="0">Windows</button><button aria-controls="panel-3-TGludXg=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-TGludXg=" name="TGludXg=" role="tab" tabindex="-1">Linux</button></div><div aria-labelledby="tab-3-V2luZG93cw==" class="sphinx-tabs-panel group-tab" id="panel-3-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><ul class="simple">
+<li><p>Download <code class="docutils literal notranslate"><span class="pre">ninja</span></code> from <a class="reference external" href="https://github.com/ninja-build/ninja/releases">https://github.com/ninja-build/ninja/releases</a></p></li>
+<li><p>Download <code class="docutils literal notranslate"><span class="pre">ninja-win.zip</span></code> and extract</p></li>
+<li><p>No need to run the <code class="docutils literal notranslate"><span class="pre">ninja.exe</span></code>. This is not an installer.</p></li>
+<li><p>Use the extracted folder’s path to add to your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable</p></li>
+</ul>
+</div><div aria-labelledby="tab-3-TGludXg=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>Do below to install <code class="docutils literal notranslate"><span class="pre">ninja</span></code> on Linux</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ninja-build
+</pre></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="confirm-tools-are-installed-correctly">
+<span id="confirm-cli-tools"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">Confirm tools are installed correctly</a><a class="headerlink" href="#confirm-tools-are-installed-correctly" title="Link to this heading"></a></h2>
+<p>Confirm tools are installed by doing below on a command prompt</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--version
+ninja<span class="w"> </span>--version
+make<span class="w"> </span>--version<span class="w"> </span><span class="c1"># or gmake if using GNU make from CCS</span>
+</pre></div>
+</div>
+<p>If the system is not able to find these tools, check your environment <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable to make
+sure path to these tools are specified correctly. Sometimes you need to open a new
+command prompt after installation for the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> changes to take effect.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="sdk_build_cli.html" class="btn btn-neutral float-left" title="Regenerate libraries using command line" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sdk_build_cli_advanced.html" class="btn btn-neutral float-right" title="Advanced command line based build and debug" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

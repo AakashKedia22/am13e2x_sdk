@@ -1,0 +1,203 @@
+# Advanced command line based build and debug
+
+This section is useful for developers who want to use command line based build and
+project less debug using CCS. If you are using CCS or other IDE projects you can skip this
+section
+
+This page assumes you have read thru and setup your environment for command line build
+as mentioned in [](./sdk_build_cli.md)
+
+## Clean all libraries and examples
+
+:::{important}
+Make sure to do `make clean` when switching between library only and library+example builds
+:::
+
+:::{tip}
+When in doubt, if files are being generated as expected use this option to clean everything and build from scratch.
+:::
+
+Do below
+
+```bash
+make clean
+```
+
+## Build libraries and examples
+
+Do below to build libraries and examples. If libraries or examples were previously built this does a incremental build
+
+```bash
+make all
+```
+
+## Map SDK directory as a Drive
+
+::::{tabs}
+:::{group-tab} Windows
+
+- You may encounter long path CMake warnings like following:-
+
+  ```bash
+  The maximum full path to an object file is 250 characters (see CMAKE_OBJECT_PATH_MAX).
+  Object file cannot be safely placed under this directory. The build may not work correctly.
+  ```
+
+- In this case map your SDK directory to `T:\mcu_sdk`
+
+  ```bash
+  make map-sdk-drive
+  ```
+
+- Now you can cd to `T:\mcu_sdk` and build the SDK
+
+:::{note}
+This mapping is not persistent across reboot and hence need to be performed again after reboot.
+:::
+
+:::
+
+:::{group-tab} Linux
+Not applicable
+:::
+::::
+
+## Additional build options
+
+Do below to see a brief `help` about all the build options
+
+```bash
+make help
+```
+
+Some build options are described below, Feel free to explore options not listed below.
+
+## Granular builds
+
+`make all` will build all selected toolchains, and all profiles.
+`debug` profile has optimization disabled for easier debug.
+`release` profile has optimization enabled for performance optimized production use,
+
+During development its convenient to be able to build only what one is working on at that moment rather than
+building everything. This section has some tips to do granular builds to save your build time
+
+### Build for only specific toolchains
+
+See [](#enable-toolchain)
+
+### Build specific profile
+
+For debug profile, do
+
+```bash
+make debug
+```
+
+For release profile do
+
+```bash
+make release
+```
+
+### Build specific libaries or examples
+
+- Do below to list all `cmake` example (and library) targets. These can be used to only build
+  specific examples (or libraries). Note, this will also build any dependant libraries as needed.
+
+    ```bash
+    make showtargets
+    ```
+
+- This lists the examples (and library targets) for all toolchains, and all profiles
+
+- Copy paste the line of interest, from above output, and execute it on the command prompt
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+e.g to build hello world for TI tool chain and `debug` profile do
+
+```bash
+cmake --build  build/am13e230x/m33_ti_arm_clang_debug --target ex_hello_world.elf
+```
+````
+
+## Launching SysConfig from GUI from command line for an example
+
+For examples that use sysconfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
+or modify.
+
+Do below for the same
+
+- Identify the example path of interest. Examples are organized as
+  `examples/{example_type}/{example_name}/{board}/{cpu}_{os}`
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+e.g `examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos`
+```
+
+- Open a command prompt at this path. There should be a file named `makefile_syscfg_gui.mk`.
+  If this file is not present, it means this example is not based on SysConfig
+
+- Do below to launch SysConfig GUI for that examples SysConfig file
+
+    ```bash
+    make -f makefile_syscfg_gui.mk
+    ```
+
+- Make any modifications and save the SysConfig file in GUI
+
+- Build the example as shown earlier
+
+- After build SysConfig files are located at
+  `examples/{example_type}/{example_name}/{board}/{cpu}_{os}/cmake_syscfg_generated/`
+
+## Load and run the built examples via debugger like CCS
+
+The build example binary files are located at
+
+```bash
+build/{device}/{cpu}_{toolchain}_{profile}/examples/{example_type}/{example_name}/{board}/{cpu}_{os}/ex_{example_name}.elf
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/hello_world/am13e230x_lp/m33_nortos/ex_hello_world.elf`
+```
+
+You can load and run these binaries using CCS project-less debug.
+For other IDEs, refer to your IDE user guide for help with project less debug.
+
+Brief steps to setup a project less debug session in CCS IDE are mentioned below
+
+### One time CCS setup of target configuration for project less debug
+
+- Goto `Toolbar > View > Open View ...`. Type `target configurations`
+- Locate the `Target Configuration` view in CCS
+- Click on `+` to do a `New Target Configuration`
+- Give it a name, e.g {{TI_SDK_DEVICE_UPPERCASE}}
+- Select your device or board and emulator of interest,
+  e.g {{TI_SDK_DEVICE_UPPERCASE}} as device and `XDS110` as emulator.
+- Save the configuration, `Ctrl-S` or `Toolbar > File > Save`
+- You will see a file named "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml" in your `Target Configurations` view
+
+### Everytime you want to launch a project less debug session in CCS
+
+- Open `Target Configurations` view and `right-click` on "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml"
+  and click `Start Project less debug`
+- Assuming your debug probe and board are connected to the PC, you should see debug session
+  started with CPUs for the selected device {{TI_SDK_DEVICE_UPPERCASE}} listed in `Threads` view.
+- `Right-click` on the CPU of interest, typically the CPU for which the example is built and click `Connect Target`.
+  - This should change the CPU state as `HALTED`
+- Now you can load the example binaries (`.elf` or `.out`) by doing `Toolbar > Run > Load > Load Program`. Select the `.elf`
+  file for the example of interest, using the path mentioned above
+- Once the program is loaded successfully, you will see the program execution is haled at `main()`
+- You can now run or debug using various CCS debug options
+
+### To reload and run again after modifying your example
+
+- Modify and build your example, using steps mentioned above, typically `make all` should do it
+- Do `Toolbar > Run > Reset > System Reset`
+  - Depending on what you are doing, you may need to power-cycle the connected board. In this case
+    - `Right-click` on the CPU of interest and do a `Disconnect Target`
+    - Power-cycle the board
+    - `Right-click` on the CPU of interest and do a `Connect Target`
+- And then `Toolbar > Run > Load > Reload Program`
+- You can now run or debug using various CCS debug options

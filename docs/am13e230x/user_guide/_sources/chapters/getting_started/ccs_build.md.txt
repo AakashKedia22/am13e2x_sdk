@@ -1,0 +1,36 @@
+# Import, Build and Load Examples in CCS
+
+## Import the Example in CCS
+
+- In CCS, select `File → Import Projects` from the menu.
+
+    ```{image} ./images/ccs_import_project1.png
+    :alt: Import Project in CCS - 1
+    :align: center
+    ```
+
+- Navigate to the SDK example of interest at `{SDK PATH}/examples/`.
+  For example, `{SDK PATH}/examples/driverlib/gpio/gpio_toggle_output/`
+
+- Discovered projects are listed. Select a project and click `Finish`
+
+    ```{image} ./images/ccs_import_project2.png
+    :alt: Import Project in CCS - 2
+    :align: center
+    ```
+
+## Build and Load the example
+
+Build and Load together in a single click
+
+- Right click on the project and select 'Debug Project (F5)' option
+
+    ```{image} ./images/ccs_debug_project.png
+    :alt: Debug Project in CCS
+    :align: center
+    ```
+
+- It performs the following sequence
+  - Builds the project
+  - Launches the Target Configuration based on the `.ccxml` present in the targetConfigs folder
+  - Loads the program

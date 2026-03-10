@@ -1,0 +1,3 @@
+include(motor_control_1shunt_drv8329a.cmake)
+include(motor_control_3shunt_drv8323rh.cmake)
+include(motor_control_common.cmake)

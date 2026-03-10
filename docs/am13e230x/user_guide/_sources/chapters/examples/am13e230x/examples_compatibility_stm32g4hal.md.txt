@@ -1,0 +1,7 @@
+# Compatibility - STM32G4 HAL examples
+
+```{toctree}
+:maxdepth: 1
+
+generated_files/stm32g4_hal_GPIO_IOToggle/README.md
+```

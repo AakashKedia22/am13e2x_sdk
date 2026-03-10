@@ -1,0 +1,149 @@
+# Setup SDK for command line build
+
+```{contents}
+:local:
+```
+
+[CMake](https://cmake.org/) with [Ninja build tool](https://ninja-build.org/) is
+used to build the SDK libraries and examples from the command line.
+
+[GNU Make](https://www.gnu.org/software/make/) is used to trigger `cmake` build
+
+## Specify paths to IDE and compiler tools
+
+Edit the file **imports_{{TI_SDK_DEVICE}}.mk** file and adjust path values
+to match the CCS, TI and non-TI toolchain, SysConfig installed directories and version
+
+## Install standalone SysConfig
+
+See [](#install-sysconfig)
+
+(install-make)=
+
+## Install GNU Make
+
+::::{tabs}
+:::{group-tab} Windows
+
+Option 1,
+
+- GNU Make is available as part of CCS installation.
+- Add below path to your
+  windows environment `PATH` variable to be able to access `gmake` from command line
+
+  ```bash
+  C:\ti\ccs{version}\ccs\utils\bin
+  ```
+
+Option 2,
+
+- If you dont want to install CCS, because say you are using say IAR IDE, then download and install GNU Make
+  from [HERE](https://gnuwin32.sourceforge.net/packages/make.htm).
+- You may need to add the installation path to your `PATH` environment variables
+
+:::
+:::{group-tab} Linux
+
+GNU Make is typically available by default, however you can install it by doing below on a bash shell
+
+```bash
+sudo apt-get install build-essential
+```
+
+:::
+::::
+
+## Install command line build tools using a script file
+
+A convenient script for Windows powershell and Linux bash shell are provided to install the tools with
+a single command. If you face problems with these scripts then proceed to install manually one by one
+using the steps documented in next section
+
+After running this script successfully, [](#confirm-cli-tools)
+
+::::{tabs}
+:::{group-tab} Windows
+
+Run below script in a Windows powershell command prompt to install required tools.
+Note, this uses [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+to download and install the required tools
+
+  ```powershell
+  install_dependancies_win11.ps1
+  ```
+
+:::
+:::{group-tab} Linux
+
+Run below script in a Linux bash command prompt to install required tools.
+Note, this uses [aptget](https://manpages.ubuntu.com/manpages/focal/man8/apt-get.8.html)
+to download and install the required tools
+
+  ```bash
+  chmod +x ./install_dependancies_linux_x64.sh
+  ./install_dependancies_linux_x64.sh
+  ```
+
+:::
+::::
+
+## Install command line build tools manually
+
+### Install Cmake
+
+::::{tabs}
+:::{group-tab} Windows
+
+Download and install cmake from <https://cmake.org/download/>
+
+:::
+:::{group-tab} Linux
+
+Do below to install `cmake` on Linux
+
+  ```bash
+  sudo apt install cmake
+  ```
+
+:::
+::::
+
+### Install Ninja build
+
+`ninja` is used as the backend build system by `cmake`
+
+::::{tabs}
+:::{group-tab} Windows
+
+- Download `ninja` from https://github.com/ninja-build/ninja/releases
+- Download `ninja-win.zip` and extract
+- No need to run the `ninja.exe`. This is not an installer.
+- Use the extracted folder's path to add to your `PATH` variable
+
+:::
+:::{group-tab} Linux
+
+Do below to install `ninja` on Linux
+
+  ```bash
+  sudo apt install ninja-build
+  ```
+
+:::
+::::
+
+(confirm-cli-tools)=
+
+## Confirm tools are installed correctly
+
+Confirm tools are installed by doing below on a command prompt
+
+```bash
+cmake --version
+ninja --version
+make --version # or gmake if using GNU make from CCS
+```
+
+If the system is not able to find these tools, check your environment `PATH` variable to make
+sure path to these tools are specified correctly. Sometimes you need to open a new
+command prompt after installation for the `PATH` changes to take effect.

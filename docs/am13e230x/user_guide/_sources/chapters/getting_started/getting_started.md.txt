@@ -1,0 +1,67 @@
+# Getting Started
+
+## Terms and Abbreviations
+
+Term     | Description
+---------|------------
+SDK      | Software Development Kit
+IDE      | Integrated Development Environment
+CCS      | Code Composer Studio
+ELF      | Executable and Linkable Format
+
+## Getting Started Goals
+
+On successful completion of below steps, you would have achieved the following
+
+- All tools needed for development are installed
+- CCS IDE setup needed for development is verified
+- One SDK example has been built and run using CCS
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+- IAR IDE setup needed for development is verified
+- One SDK example has been built and run using IAR
+```
+
+## Getting Started Steps
+
+**Step 1:** Download, install SDK and related tools, see [](sdk_setup.md)
+
+**Step 2:** Download, install and setup the IDE.
+
+- CCS IDE, see [](ccs_setup.md)
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+- IAR IDE, see [](iar_setup.md)
+```
+
+**Step 3:** Build, load and run SDK examples,
+
+- CCS IDE, see [](ccs_build.md)
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+- IAR IDE, see [](iar_build.md)
+```
+
+**Step 4: Regenerate SDK libraries [OPTIONAL]**
+
+- This is needed if you want to regenerate the pre-built libraries after any modifications
+- See [](./sdk_build_cli.md)
+
+**Step 5: Build and debug SDK examples from command line [OPTIONAL]**
+
+- This is needed only if you want to build from command line and use IDE only as a debugger
+- See [](./sdk_build_cli_advanced.md)
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+```{toctree}
+:hidden:
+
+sdk_setup.md
+ccs_setup.md
+iar_setup.md
+ccs_build.md
+iar_build.md
+sdk_build_cli.md
+sdk_build_cli_advanced.md
+```
+````

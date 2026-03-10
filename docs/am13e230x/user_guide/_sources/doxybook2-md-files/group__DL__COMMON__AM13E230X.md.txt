@@ -1,0 +1,165 @@
+# Driverlib common API
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)**
+
+ [More...](#detailed-description)
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| void | **[__error__](group__DL__COMMON__AM13E230X.md#function---error--)**(const char * filename, uint32_t line)<br>RAMFUNC macro is added before a function to execute the function from RAM.  |
+| __STATIC_INLINE void | **[DL_Common_updateReg](group__DL__COMMON__AM13E230X.md#function-dl-common-updatereg)**(volatile uint32_t * reg, uint32_t val, uint32_t mask)<br>Writes value to specified register - retaining bits unaffected by mask.  |
+| void | **[DL_Common_delayCycles](group__DL__COMMON__AM13E230X.md#function-dl-common-delaycycles)**(uint32_t cycles)<br>Consumes the number of CPU cycles specified.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[DL_STATUS_OK](group__DL__COMMON__AM13E230X.md#define-dl-status-ok)** <br>STATUS OK.  |
+|  | **[DL_STATUS_FAIL](group__DL__COMMON__AM13E230X.md#define-dl-status-fail)** <br>STATUS FAIL.  |
+|  | **[HWREG](group__DL__COMMON__AM13E230X.md#define-hwreg)**(x) <br>Reads a register as uint32_t.  |
+|  | **[HWREGH](group__DL__COMMON__AM13E230X.md#define-hwregh)**(x) <br>Reads a register as uint16_t.  |
+|  | **[HWREGB](group__DL__COMMON__AM13E230X.md#define-hwregb)**(x) <br>Reads a register as uint8_t.  |
+|  | **[ASSERT](group__DL__COMMON__AM13E230X.md#define-assert)**(expr) <br>Assertion macro. **error** should be defined by application.  |
+
+## Detailed Description
+
+
+APIs used across multiple DriverLib modules 
+
+
+## Functions Documentation
+
+### function __error__
+
+```
+void __error__(
+    const char * filename,
+    uint32_t line
+)
+```
+
+RAMFUNC macro is added before a function to execute the function from RAM. 
+
+**Parameters**: 
+
+  * **filename** File Name 
+  * **line** Line number 
+
+
+Error function that is called when an invalid argument is passed to an API
+
+It is the application's responsibility to define the **error** function. A weak definition of the function is available in dl_common.c file
+
+
+### function DL_Common_updateReg
+
+```
+__STATIC_INLINE void DL_Common_updateReg(
+    volatile uint32_t * reg,
+    uint32_t val,
+    uint32_t mask
+)
+```
+
+Writes value to specified register - retaining bits unaffected by mask. 
+
+**Parameters**: 
+
+  * **reg** Pointer to the register overlay for the peripheral. 
+  * **val** Value to be written to the register. 
+  * **mask** Mask defines which bits will be altered. 
+
+
+### function DL_Common_delayCycles
+
+```
+void DL_Common_delayCycles(
+    uint32_t cycles
+)
+```
+
+Consumes the number of CPU cycles specified. 
+
+**Parameters**: 
+
+  * **cycles** Floor number of cycles to delay. Specifying zero will result in the maximum possible delay. Note that guarantees at least this number of cycles will be delayed, not that exactly this number of cycles will be delayed. If a more precise number of cycle delay value is needed, GPTimer is recommended.
+
+
+
+Typical variance from this function is 10 cycles or less assuming that the function is located in flash and that caching is enabled. Disabling caching may result in wait-states when fetching from flash. Other variance occurs due:
+
+* Amount of register stacking/unstacking around API entry/exit
+* Value of cycles relative to 4-cycle loop counter
+* Placement of code on a 2- or 4-byte aligned boundary 
+
+
+
+
+## Macros Documentation
+
+### define DL_STATUS_OK
+
+```
+#define DL_STATUS_OK (0)
+```
+
+STATUS OK. 
+
+### define DL_STATUS_FAIL
+
+```
+#define DL_STATUS_FAIL (1)
+```
+
+STATUS FAIL. 
+
+### define HWREG
+
+```
+#define HWREG(
+    x
+)
+(*((volatile uint32_t *)(x)))
+```
+
+Reads a register as uint32_t. 
+
+### define HWREGH
+
+```
+#define HWREGH(
+    x
+)
+(*((volatile uint16_t *)(x)))
+```
+
+Reads a register as uint16_t. 
+
+### define HWREGB
+
+```
+#define HWREGB(
+    x
+)
+(*((volatile uint8_t *)(x)))
+```
+
+Reads a register as uint8_t. 
+
+### define ASSERT
+
+```
+#define ASSERT(
+    expr
+)
+    if (!(expr))                       \
+    {                                  \
+        __error__(__FILE__, __LINE__); \
+    }
+```
+
+Assertion macro. **error** should be defined by application. 
+
+

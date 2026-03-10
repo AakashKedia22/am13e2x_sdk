@@ -1,0 +1,351 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driverlib common API &mdash; AM13E230X SDK User Guide  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Driverlib CORE API" href="group__DL__CORE__AM13E230X.html" />
+    <link rel="prev" title="Driverlib CMPSSLITE API" href="group__DL__CMPSS__LITE__AM13E230X.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="version">
+    26.00.00
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ADC__AM13E230X.html">Driverlib ADC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__AES__AM13E230X.html">Driverlib AES API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CMPSS__LITE__AM13E230X.html">Driverlib CMPSSLITE API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Driverlib common API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CORE__AM13E230X.html">Driverlib CORE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E230X.html">Driverlib FLASHCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E230X.html">Driverlib FRI API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E230X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__PGA__AM13E230X.html">Driverlib PGA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SPGSS__AM13E230X.html">Driverlib SPGSS API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSCTL__AM13E230X.html">Driverlib SYSCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSTICK__AM13E230X.html">Driverlib SYSTICK API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMER__AM13E230X.html">Driverlib TIMER API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMERG__AM13E230X.html">Driverlib TIMERG API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TINIELITE__AM13E230X.html">Driverlib TINIELITE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMM__AM13E230X.html">Driverlib UNICOMM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CC__AM13E230X.html">Driverlib I2CC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CT__AM13E230X.html">Driverlib I2CT API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMSPI__AM13E230X.html">Driverlib SPI API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMUART__AM13E230X.html">Driverlib UART API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__WWDT__AM13E230X.html">Driverlib WWDT API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__XBAR__AM13E230X.html">Driverlib XBAR API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E230X SDK User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a></li>
+      <li class="breadcrumb-item active">Driverlib common API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="driverlib-common-api">
+<h1>Driverlib common API<a class="headerlink" href="#driverlib-common-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__DL__AM13E230X.html"><span class="std std-doc">Driverlib (AM13E230X) APIs</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function---error--"><span class="std std-ref"><strong>error</strong></span></a></strong>(const char * filename, uint32_t line)<br>RAMFUNC macro is added before a function to execute the function from RAM.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-common-updatereg"><span class="std std-ref">DL_Common_updateReg</span></a></strong>(volatile uint32_t * reg, uint32_t val, uint32_t mask)<br>Writes value to specified register - retaining bits unaffected by mask.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-common-delaycycles"><span class="std std-ref">DL_Common_delayCycles</span></a></strong>(uint32_t cycles)<br>Consumes the number of CPU cycles specified.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-status-ok"><span class="std std-ref">DL_STATUS_OK</span></a></strong> <br>STATUS OK.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-status-fail"><span class="std std-ref">DL_STATUS_FAIL</span></a></strong> <br>STATUS FAIL.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hwreg"><span class="std std-ref">HWREG</span></a></strong>(x) <br>Reads a register as uint32_t.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hwregh"><span class="std std-ref">HWREGH</span></a></strong>(x) <br>Reads a register as uint16_t.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hwregb"><span class="std std-ref">HWREGB</span></a></strong>(x) <br>Reads a register as uint8_t.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-assert"><span class="std std-ref">ASSERT</span></a></strong>(expr) <br>Assertion macro. <strong>error</strong> should be defined by application.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>APIs used across multiple DriverLib modules</p>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-error">
+<h3>function <strong>error</strong><a class="headerlink" href="#function-error" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">__error__</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">char</span> <span class="o">*</span> <span class="n">filename</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">line</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>RAMFUNC macro is added before a function to execute the function from RAM.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>filename</strong> File Name</p></li>
+<li><p><strong>line</strong> Line number</p></li>
+</ul>
+<p>Error function that is called when an invalid argument is passed to an API</p>
+<p>It is the application’s responsibility to define the <strong>error</strong> function. A weak definition of the function is available in dl_common.c file</p>
+</section>
+<section id="function-dl-common-updatereg">
+<h3>function DL_Common_updateReg<a class="headerlink" href="#function-dl-common-updatereg" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Common_updateReg</span><span class="p">(</span>
+    <span class="n">volatile</span> <span class="n">uint32_t</span> <span class="o">*</span> <span class="n">reg</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">val</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">mask</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes value to specified register - retaining bits unaffected by mask.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>reg</strong> Pointer to the register overlay for the peripheral.</p></li>
+<li><p><strong>val</strong> Value to be written to the register.</p></li>
+<li><p><strong>mask</strong> Mask defines which bits will be altered.</p></li>
+</ul>
+</section>
+<section id="function-dl-common-delaycycles">
+<h3>function DL_Common_delayCycles<a class="headerlink" href="#function-dl-common-delaycycles" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_Common_delayCycles</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">cycles</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Consumes the number of CPU cycles specified.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>cycles</strong> Floor number of cycles to delay. Specifying zero will result in the maximum possible delay. Note that guarantees at least this number of cycles will be delayed, not that exactly this number of cycles will be delayed. If a more precise number of cycle delay value is needed, GPTimer is recommended.</p></li>
+</ul>
+<p>Typical variance from this function is 10 cycles or less assuming that the function is located in flash and that caching is enabled. Disabling caching may result in wait-states when fetching from flash. Other variance occurs due:</p>
+<ul class="simple">
+<li><p>Amount of register stacking/unstacking around API entry/exit</p></li>
+<li><p>Value of cycles relative to 4-cycle loop counter</p></li>
+<li><p>Placement of code on a 2- or 4-byte aligned boundary</p></li>
+</ul>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-dl-status-ok">
+<h3>define DL_STATUS_OK<a class="headerlink" href="#define-dl-status-ok" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_STATUS_OK (0)</span>
+</pre></div>
+</div>
+<p>STATUS OK.</p>
+</section>
+<section id="define-dl-status-fail">
+<h3>define DL_STATUS_FAIL<a class="headerlink" href="#define-dl-status-fail" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_STATUS_FAIL (1)</span>
+</pre></div>
+</div>
+<p>STATUS FAIL.</p>
+</section>
+<section id="define-hwreg">
+<h3>define HWREG<a class="headerlink" href="#define-hwreg" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HWREG(</span>
+    <span class="n">x</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="o">*</span><span class="p">((</span><span class="n">volatile</span> <span class="n">uint32_t</span> <span class="o">*</span><span class="p">)(</span><span class="n">x</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Reads a register as uint32_t.</p>
+</section>
+<section id="define-hwregh">
+<h3>define HWREGH<a class="headerlink" href="#define-hwregh" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HWREGH(</span>
+    <span class="n">x</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="o">*</span><span class="p">((</span><span class="n">volatile</span> <span class="n">uint16_t</span> <span class="o">*</span><span class="p">)(</span><span class="n">x</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Reads a register as uint16_t.</p>
+</section>
+<section id="define-hwregb">
+<h3>define HWREGB<a class="headerlink" href="#define-hwregb" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HWREGB(</span>
+    <span class="n">x</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="o">*</span><span class="p">((</span><span class="n">volatile</span> <span class="n">uint8_t</span> <span class="o">*</span><span class="p">)(</span><span class="n">x</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Reads a register as uint8_t.</p>
+</section>
+<section id="define-assert">
+<h3>define ASSERT<a class="headerlink" href="#define-assert" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#define ASSERT(
+    expr
+)
+    if (!(expr))                       \
+    {                                  \
+        __error__(__FILE__, __LINE__); \
+    }
+</pre></div>
+</div>
+<p>Assertion macro. <strong>error</strong> should be defined by application.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__DL__CMPSS__LITE__AM13E230X.html" class="btn btn-neutral float-left" title="Driverlib CMPSSLITE API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__DL__CORE__AM13E230X.html" class="btn btn-neutral float-right" title="Driverlib CORE API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

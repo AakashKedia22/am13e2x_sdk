@@ -1,0 +1,59 @@
+# Download, Install and Setup SDK
+
+:::{note}
+The steps on this page need to be done once on a given host machine
+:::
+
+:::{note}
+All file and folder paths specified are relative to root of the installed SDK folder
+:::
+
+## Host PC Requirements
+
+To build applications using this SDK, one needs below host PC machine
+
+::::{tabs}
+:::{group-tab} Windows
+
+Windows 11 is recommended
+
+:::
+:::{group-tab} Linux
+
+Ubuntu 22.04 and above is recommended
+
+:::
+::::
+
+## Download and Install the SDK
+
+Download and install the {{TI_SDK_DEVICE_UPPERCASE}} SDK
+
+::::{tabs}
+:::{group-tab} Windows
+
+SDK is installed by default at `C:\ti\`
+
+:::
+:::{group-tab} Linux
+
+SDK is installed by default at `/home/{user}/ti`
+
+:::
+::::
+
+(install-sysconfig)=
+
+## Install Standalone SysConfig Tool
+
+:::{note}
+This step is needed only if
+
+- you need to build the SDK from command line OR
+- you are using SDK with IDEs other than CCS, e.g. IAR
+
+:::
+
+- Install {{VAR_SYSCFG_VERSION}} from https://www.ti.com/tool/SYSCONFIG
+
+- Edit the "imports_{{TI_SDK_DEVICE}}.mk" file with standalone SysConfig path

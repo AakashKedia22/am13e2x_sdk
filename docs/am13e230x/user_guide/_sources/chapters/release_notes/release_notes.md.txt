@@ -1,0 +1,18 @@
+# Release Notes
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
+```{toctree}
+:maxdepth: 1
+am13e230x/release_notes_01_00_00_EA2.md
+am13e230x/release_notes_01_00_00_EA1.md
+
+```
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+```{toctree}
+:maxdepth: 1
+```
+````

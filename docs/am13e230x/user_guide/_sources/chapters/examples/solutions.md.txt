@@ -1,0 +1,20 @@
+# Solutions
+
+This page lists all the reference design solutions supported in this SDK.
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
+```{toctree}
+:maxdepth: 1
+am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md
+am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md
+```
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+```{toctree}
+:maxdepth: 1
+
+```
+````

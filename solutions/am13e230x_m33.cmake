@@ -1,0 +1,2 @@
+add_subdirectory(motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/am13e230x_lp/m33_nortos)
+add_subdirectory(motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/am13e230x_lp/m33_nortos)

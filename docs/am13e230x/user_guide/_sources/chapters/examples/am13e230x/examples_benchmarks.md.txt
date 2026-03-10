@@ -1,0 +1,8 @@
+# Benchmark examples
+
+```{toctree}
+:maxdepth: 1
+
+generated_files/coremark/README.md
+
+```

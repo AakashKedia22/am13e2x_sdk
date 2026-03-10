@@ -1,0 +1,24 @@
+
+{
+	"name":	"AM13E230X SDK",
+	"displayName":	"AM13E230X SDK SysConfig",
+	"documentationPath":	"../source",
+	"version":	"26.00.00",
+	"includePaths":[
+	"../source",
+	".."
+	],
+	"devices":[
+	"AM13E230x"
+	],
+	"templates":[
+	],
+	"views":[
+	],
+	"references":[
+	],
+	"components":[
+	"/clocktree/clockTreeComponents.js",
+	"/drivers/drivers"
+	]
+}
