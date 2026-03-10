@@ -94,6 +94,15 @@ extern "C" {
 /** @}*/
 
 /**
+ * @name DL_FRI_ZERO_WAIT_STATES
+ * @anchor DL_FRI_ZERO_WAIT_STATES
+ *  @{
+ */
+/*! @brief Set zero Wait State */
+#define DL_FRI_ZERO_WAIT_STATES ((uint32_t)0x0U)
+/** @}*/
+
+/**
  * @brief Configures caching in flash accesses and the data line buffer
  *        on the DMA data read access path
  *
@@ -187,6 +196,14 @@ __STATIC_INLINE void DL_FRI_setECCTestMode(uint32_t mode)
 {
     FRI->FECC_CTRL = ((FRI_FECC_CTRL_ECC_TEST_EN_MASK)&mode);
 }
+
+/**
+ * @brief Set the number of wait states to zero for a flash read/fetch access
+ *
+ *  Changes the number of wait states used by the Flash controller to zero
+ *
+ */
+void DL_FRI_setZeroReadWaitStates(void);
 
 /**
  * @brief Set the number of wait states added to a flash read/fetch access

@@ -40,5 +40,7 @@ generated_files/uart_external_loopback_polling/README.md
 generated_files/uart_internal_loopback/README.md
 generated_files/wwdt_interval_timer_mode/README.md
 generated_files/wwdt_window_mode/README.md
+generated_files/1sh_sensorless_foc_drv8329a/README.md
+generated_files/3sh_sensorless_foc_drv8323rh/README.md
 
 ```

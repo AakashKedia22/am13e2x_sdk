@@ -18,17 +18,11 @@ Only supported in Windows
 
 This step is needed only if you are using EWARM v9.70 or lesser, which does not have {{TI_SDK_DEVICE_UPPERCASE}} Device support inbuilt.
 
-- Download the IAR Device Support Package provided along with this SDK.
-- Make sure the IAR EWARM IDE is closed while doing below.
-- Copy the `arm` folder from the IAR Device Support Package to the installed IAR folder, `ewarm-{version}/arm`.
-- Restart IAR
+- Download the "Texas Instruments AM13x device support" package from this link - https://updates.iar.com/?product=EWARM
+- Follow the steps mentioned in the txt file provided in the zip package
 - Ensure the IAR path mentioned in the "{SDK PATH}\imports_{{TI_SDK_DEVICE}}.mk" is valid and update if not.
 
 ```
-
-## Install the updated TI emulation driver
-
-- Run `ti_emupack_setup_20.4.0.3732_win_64.exe` and specify the Installation Directory: `C:\ti\iar`
 
 ## Install standalone SysConfig
 

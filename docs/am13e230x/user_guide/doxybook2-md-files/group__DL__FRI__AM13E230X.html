@@ -184,9 +184,12 @@
 <td><p><strong><a class="reference internal" href="#function-dl-fri-setecctestmode"><span class="std std-ref">DL_FRI_setECCTestMode</span></a></strong>(uint32_t mode)<br>Set Flash ECC Test Mode.</p></td>
 </tr>
 <tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-fri-setzeroreadwaitstates"><span class="std std-ref">DL_FRI_setZeroReadWaitStates</span></a></strong>(void )<br>Set the number of wait states to zero for a flash read/fetch access.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-fri-setreadwaitstates"><span class="std std-ref">DL_FRI_setReadWaitStates</span></a></strong>(uint32_t states)<br>Set the number of wait states added to a flash read/fetch access.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-fri-getreadwaitstates"><span class="std std-ref">DL_FRI_getReadWaitStates</span></a></strong>(void )<br>Get the number of wait states used by the Flash.</p></td>
 </tr>
 </tbody>
@@ -223,9 +226,12 @@
 <td><p><strong><a class="reference internal" href="#define-dl-fri-ecc-test-mode-enable-2-bit"><span class="std std-ref">DL_FRI_ECC_TEST_MODE_ENABLE_2_BIT</span></a></strong> <br>Enables TEST MODE FOR ECC with 2 bits error.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-fri-ecc-enable"><span class="std std-ref">DL_FRI_ECC_ENABLE</span></a></strong> <br>Enables ECC.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-fri-zero-wait-states"><span class="std std-ref">DL_FRI_ZERO_WAIT_STATES</span></a></strong> <br>Set zero Wait State.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-fri-ecc-enable"><span class="std std-ref">DL_FRI_ECC_ENABLE</span></a></strong> <br>Enables ECC.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-fri-ecc-disable"><span class="std std-ref">DL_FRI_ECC_DISABLE</span></a></strong> <br>Disables ECC.</p></td>
 </tr>
 </tbody>
@@ -329,6 +335,16 @@
 <li><p><strong>mode</strong> One of [DL_FRI_ECC_TEST_MODE]</p></li>
 </ul>
 </section>
+<section id="function-dl-fri-setzeroreadwaitstates">
+<h3>function DL_FRI_setZeroReadWaitStates<a class="headerlink" href="#function-dl-fri-setzeroreadwaitstates" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_FRI_setZeroReadWaitStates</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the number of wait states to zero for a flash read/fetch access.</p>
+<p>Changes the number of wait states used by the Flash controller to zero</p>
+</section>
 <section id="function-dl-fri-setreadwaitstates">
 <h3>function DL_FRI_setReadWaitStates<a class="headerlink" href="#function-dl-fri-setreadwaitstates" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_FRI_setReadWaitStates</span><span class="p">(</span>
@@ -414,6 +430,13 @@
 </pre></div>
 </div>
 <p>Enables TEST MODE FOR ECC with 2 bits error.</p>
+</section>
+<section id="define-dl-fri-zero-wait-states">
+<h3>define DL_FRI_ZERO_WAIT_STATES<a class="headerlink" href="#define-dl-fri-zero-wait-states" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_FRI_ZERO_WAIT_STATES ((uint32_t)0x0U)</span>
+</pre></div>
+</div>
+<p>Set zero Wait State.</p>
 </section>
 <section id="define-dl-fri-ecc-enable">
 <h3>define DL_FRI_ECC_ENABLE<a class="headerlink" href="#define-dl-fri-ecc-enable" title="Link to this heading"></a></h3>

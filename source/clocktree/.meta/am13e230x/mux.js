@@ -1,3 +1,5 @@
+let Clocktree_Common = system.getScript("./clocktree_common.js");
+
 exports = {
 	displayName: "Mux",
 	config: [],
@@ -21,7 +23,5 @@ exports = {
 			getValue: (inst) => inst[inst.inputSelect],
 		})
 		return pinConfig;
-	},
-
-	validate: (inst, { $ipInstance, logInfo }) => {}
+	}
 };

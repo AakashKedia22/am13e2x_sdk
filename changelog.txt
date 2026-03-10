@@ -1,1 +1,20 @@
+commit d7eb47d924ca6bbb9f20b00c5ef272c5fdcad506
+Author: Sivaraj R <sivaraj@ti.com>
+Date:   Tue Mar 10 16:11:09 2026 +0530
+
+    am13e230x: FRI: Updated FRI driverlib
+    
+    Fixed the jira to update zero wait state
+    
+    Fixes:   [MSDK-1542]
+    
+    Signed-off-by: Aswin P <a-p1@ti.com>
+
+ source/driverlib/.project/fri/v0/dl_fri.c.xdt | 22 +++++++++++++++++-----
+ source/driverlib/.project/fri/v0/dl_fri.h.xdt | 17 +++++++++++++++++
+ source/driverlib/am13e230x/dl_fri.c           | 22 +++++++++++++++++-----
+ source/driverlib/am13e230x/dl_fri.h           | 17 +++++++++++++++++
+ test/driverlib/fri/v0/test_fri.c              |  3 +++
+ 5 files changed, 71 insertions(+), 10 deletions(-)
+
 Initial release

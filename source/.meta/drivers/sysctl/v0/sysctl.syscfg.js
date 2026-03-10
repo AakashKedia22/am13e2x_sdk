@@ -74,9 +74,53 @@ const maxFrequencyCLKOUTDir = {
  *  param validation - object to hold detected validation issues
  */
 function validate(inst, validation) {
-    //TODO
+    if(inst.SYSPLLSource == "DL_SYSCTL_SYSPLL_REF_HFCLK" && inst.useHFCLK == false)
+    {
+        validation.logError("HFCLK is disabled! Enable it under HFCLK Settings.", inst, 'SYSPLLSource');
+    }
 }
 
+function onChangeClockTree(inst, ui) {
+    ui.MCLKSource.hidden               = inst.clockTreeEn
+    ui.MCLK_Freq.hidden                = inst.clockTreeEn
+    ui.HSCLKSource.hidden              = inst.clockTreeEn || !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
+    ui.EXTDIVMCLK.hidden               = inst.clockTreeEn || (!((inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (inst.HSCLKSource =="DL_SYSCTL_HSCLK_SOURCE_SYSPLL")))
+    ui.HSCLK_Freq.hidden               = inst.clockTreeEn || !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
+    ui.SemiMCLKDiv.hidden              = inst.clockTreeEn
+    ui.SemiMCLK_Freq.hidden            = inst.clockTreeEn
+    ui.QtrMCLKDiv.hidden               = inst.clockTreeEn
+    ui.QtrMCLK_Freq.hidden             = inst.clockTreeEn
+    ui.useHFCLK.hidden                 = inst.clockTreeEn
+    ui.HFCLKSource.hidden              = inst.clockTreeEn
+    ui.XTALStartup.hidden              = inst.clockTreeEn || inst.HFCLKSource != "XTAL";
+    ui.XTALStartupCalculated.hidden    = inst.clockTreeEn || inst.HFCLKSource != "XTAL";
+    ui.HFCLKMonitor.hidden             = inst.clockTreeEn || inst.HFCLKSource != "XTAL";
+    ui.HFCLK_Freq_input.hidden         = inst.clockTreeEn
+    ui.CANCLKSource.hidden             = inst.clockTreeEn
+    ui.CANCLK_Freq.hidden              = inst.clockTreeEn
+    ui.enableEXCLK.hidden              = inst.clockTreeEn
+    ui.clkOutPinDisplay.hidden         = inst.clockTreeEn || !inst.enableEXCLK
+    ui.clkOutPinIO.hidden              = inst.clockTreeEn || !inst.enableEXCLK
+    ui.EXCLKSource.hidden              = inst.clockTreeEn
+    ui.EXCLKDivider.hidden             = inst.clockTreeEn
+    ui.ClkOut_Freq_unit.hidden         = inst.clockTreeEn
+    ui.ClkOutForceHighDrive.hidden     = inst.clockTreeEn
+    ui.enableSYSOSCFCL.hidden          = inst.clockTreeEn
+    ui.SYSOSC_Freq.hidden              = inst.clockTreeEn
+    ui.LFOSC_Freq.hidden               = inst.clockTreeEn
+    ui.SYSPLLSource.hidden             = inst.clockTreeEn
+    ui.SYSPLLSource_Freq.hidden        = inst.clockTreeEn
+    ui.SYSPLL_Pdiv.hidden              = inst.clockTreeEn
+    ui.SYSPLL_InputCLK_Freq.hidden     = inst.clockTreeEn
+    ui.SYSPLL_Qdiv.hidden              = inst.clockTreeEn
+    ui.SYSPLL_VCOFreq.hidden           = inst.clockTreeEn
+    ui.SYSPLL_CLK0En.hidden            = inst.clockTreeEn
+    ui.SYSPLL_CLK0Div.hidden           = inst.clockTreeEn || !inst.SYSPLL_CLK0En
+    ui.SYSPLL_Freq_CLK0.hidden         = inst.clockTreeEn
+    ui.SYSPLL_CLK1En.hidden            = inst.clockTreeEn
+    ui.SYSPLL_CLK1Div.hidden           = inst.clockTreeEn || !inst.SYSPLL_CLK1En
+    ui.SYSPLL_Freq_CLK1.hidden         = inst.clockTreeEn
+}
 
 function getFlashConfig() {
     let flashConfig = [
@@ -174,13 +218,18 @@ function getMCLKConfig() {
             displayName : "MCLK Frequency",
             default: 0,
             getValue: (inst) => {
-                switch(inst.MCLKSource){
-                    case "DL_SYSCTL_MCLK_SOURCE_HSCLK":
-                        return inst.HSCLK_Freq;
-                    case "DL_SYSCTL_MCLK_SOURCE_SYSOSC":
-                        return inst.SYSOSC_Freq;
-                    default:
-                        return 0;
+                if(inst.clockTreeEn) {
+                    return system.clockTree.MCLK_in.in * 1000000
+                }
+                else {
+                    switch(inst.MCLKSource){
+                        case "DL_SYSCTL_MCLK_SOURCE_HSCLK":
+                            return inst.HSCLK_Freq;
+                        case "DL_SYSCTL_MCLK_SOURCE_SYSOSC":
+                            return inst.SYSOSC_Freq;
+                        default:
+                            return 0;
+                    }
                 }
             }
         },
@@ -216,14 +265,20 @@ function getMCLKConfig() {
                     default         : 0,
                     hidden          : defaults["MCLKSource"] != "DL_SYSCTL_MCLK_SOURCE_HSCLK",
                     getValue        : (inst) => {
-                        switch(inst.HSCLKSource){
-                            case "DL_SYSCTL_HSCLK_SOURCE_HFCLK":
-                                return inst.HFCLK_Freq;
-                            case "DL_SYSCTL_HSCLK_SOURCE_SYSPLL":
-                                return inst.SYSPLL_Freq_CLK0/ Number(inst.EXTDIVMCLK);
-                            default:
-                                return 0;
+                        if(inst.clockTreeEn) {
+                            return system.clockTree.HSCLK.in * 1000000
                         }
+                        else {
+                            switch(inst.HSCLKSource){
+                                case "DL_SYSCTL_HSCLK_SOURCE_HFCLK":
+                                    return inst.HFCLK_Freq;
+                                case "DL_SYSCTL_HSCLK_SOURCE_SYSPLL":
+                                    return inst.SYSPLL_Freq_CLK0/ Number(inst.EXTDIVMCLK);
+                                default:
+                                    return 0;
+                            }
+                        }
+
                     }
                 }
             ]
@@ -248,15 +303,20 @@ function getSemiMCLKConfig() {
                 displayName : "Semi-MCLK Frequency",
                 default: 0,
                 getValue: (inst) => {
-                    switch(inst.SemiMCLKDiv){
-                        case "1":
-                            return inst.MCLK_Freq;
-                        case "2":
-                            return inst.MCLK_Freq / 2;
-                        case "4":
-                            return inst.MCLK_Freq / 4;
-                        default:
-                            return 0;
+                    if (inst.clockTreeEn) {
+                        return system.clockTree.MCLKDIV2.in * 1000000
+                    }
+                    else {
+                        switch(inst.SemiMCLKDiv){
+                            case "1":
+                                return inst.MCLK_Freq;
+                            case "2":
+                                return inst.MCLK_Freq / 2;
+                            case "4":
+                                return inst.MCLK_Freq / 4;
+                            default:
+                                return 0;
+                        }
                     }
                 }
             }
@@ -281,6 +341,9 @@ function getQtrMCLKConfig()
                 displayName : "Quarter-MCLK Frequency",
                 default: 0,
                 getValue: (inst) => {
+                    if (inst.clockTreeEn) {
+                        return system.clockTree.MCLKDIV4.in * 1000000
+                    }
                     switch(inst.QtrMCLKDiv){
                         case "1":
                             return inst.MCLK_Freq;
@@ -342,13 +405,26 @@ function getHFCLKConfig() {
             hidden      : false,
             default     : false
         },
-
         {
-            name: "HFCLK_Freq",
+            name: "HFCLK_Freq_input",
             displayName: "External HF Clock Frequency (Hz)",
             default: 25000000,
             isInteger: true,
             range: [4000000,48000000]
+        },
+        {
+            name: "HFCLK_Freq",
+            displayName: "External HF Clock Frequency (Hz)",
+            default: 0,
+            hidden : true,
+            getValue: (inst) => {
+                if (inst.clockTreeEn) {
+                    return system.clockTree.External_Clock.in * 1000000
+                }
+                else{
+                    return inst.HFCLK_Freq_input
+                }
+            }
         },
     ]
 }
@@ -367,30 +443,36 @@ function getCANCLKConfig() {
             displayName: "CANCLK Frequency",
             default: 0,
             getValue: (inst) => {
-                switch(inst.CANCLKSource){
-                    case "DL_SYSCTL_CANCLK_SOURCE_HFCLK":
-                        return inst.HFCLK_Freq;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL":
-                        return inst.SYSPLL_Freq_CLK0;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2":
-                        return inst.SYSPLL_Freq_CLK0 / 2;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV4":
-                        return inst.SYSPLL_Freq_CLK0 / 4;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV6":
-                        return inst.SYSPLL_Freq_CLK0 / 6;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV8":
-                        return inst.SYSPLL_Freq_CLK0 / 8;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV10":
-                        return inst.SYSPLL_Freq_CLK0 / 10;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV12":
-                        return inst.SYSPLL_Freq_CLK0 / 12;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV14":
-                        return inst.SYSPLL_Freq_CLK0 / 14;
-                    case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV16":
-                        return inst.SYSPLL_Freq_CLK0 / 16;
-                    default:
-                        return 0;
+                if (inst.clockTreeEn) {
+                    return system.clockTree.CANCLK.in * 1000000
                 }
+                else {
+                    switch(inst.CANCLKSource){
+                        case "DL_SYSCTL_CANCLK_SOURCE_HFCLK":
+                            return inst.HFCLK_Freq;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL":
+                            return inst.SYSPLL_Freq_CLK0;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2":
+                            return inst.SYSPLL_Freq_CLK0 / 2;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV4":
+                            return inst.SYSPLL_Freq_CLK0 / 4;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV6":
+                            return inst.SYSPLL_Freq_CLK0 / 6;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV8":
+                            return inst.SYSPLL_Freq_CLK0 / 8;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV10":
+                            return inst.SYSPLL_Freq_CLK0 / 10;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV12":
+                            return inst.SYSPLL_Freq_CLK0 / 12;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV14":
+                            return inst.SYSPLL_Freq_CLK0 / 14;
+                        case "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV16":
+                            return inst.SYSPLL_Freq_CLK0 / 16;
+                        default:
+                            return 0;
+                    }
+                }
+
             }
         }
     ]
@@ -685,6 +767,10 @@ fLOOPIN = 16MHz \n
             ],
             getValue: (inst) => {
                 let floopin = inst.SYSPLL_InputCLK_Freq;
+                if(inst.clockTreeEn)
+                {
+                    floopin = system.clockTree.INTCLK.in * 1000000
+                }
                 if (floopin > 48000000)
                 {
                     return "DL_SYSCTL_SYSPLL_INPUT_FREQ_OUT_OF_RANGE";
@@ -931,13 +1017,44 @@ function moduleInstances(inst)
     return components
 }
 
-let config = [{
-    name: "GROUP_PWR_SYS",
-    displayName: "Power & Systems Configuration",
-    description: "",
-    longDescription: "",
-    collapsed: false,
-    config: [
+let config = [
+    {
+        name: "GRAPHICAL_CLOCK_TREE",
+        displayName: "Graphical Clock Configuration",
+        description: "",
+        longDescription: "",
+        collapsed: false,
+        config: [
+            {
+                name: "clockTreeEn",
+                displayName: "Use Clock Tree",
+                description: "Use the graphical Clock Tree to configure clocking",
+                longDescription: `
+Clock Tree is a feature supported by SysConfig that allows a graphical configuration of all clocks present in the system.
+The Clock Tree window can be accessed by clicking on the following signal icon in the top left:
+
+![Clock Tree Icon](.meta/drivers/sysctl/v0/images/clock_tree.png "Clock Tree Icon")
+
+This view allows the user to configure clocks graphically and easily see signal flows and
+connections rather than using menus. Code generation is supported and validation of clock configurations is also checked.
+
+To get started:
+* Enable Clock Tree using this button
+* Click the signal icon on the top left of the sysconfig window
+* Begin to click blocks of interest in order to manipulate the clock values
+                `,
+                default: false,
+                onChange: onChangeClockTree
+            },
+        ]
+    },
+    {
+        name: "GROUP_PWR_SYS",
+        displayName: "Power & Systems Configuration",
+        description: "",
+        longDescription: "",
+        collapsed: false,
+        config: [
         // DL_SYSCTL_setPowerPolicy[...]
         {
             name: "runPowerPolicy",
@@ -960,15 +1077,15 @@ There is no ULPCLK in RUN mode.
             ],
             getValue: (inst) => {
                 let policy = "RUN";
-                if (inst.clockTreeEn) {
-                    let mod = system.modules["/ti/clockTree/mux.js"];
-                    let mclkSrcInst = _.find(mod.$instances, ['$name', 'SYSCTLMUX']);
-                    mod = system.modules["/ti/clockTree/oscillator.js"];
-                    let sysoscInst = _.find(mod.$instances, ['$name', 'SYSOSC']);
-                    if (_.isUndefined(mclkSrcInst) || _.isUndefined(sysoscInst)) {
-                        throw "runPowerPolicy cannot find appropriate modules";
-                    }
-                }
+                // if (inst.clockTreeEn) {
+                //     let mod = system.modules["/ti/clockTree/mux.js"];
+                //     let mclkSrcInst = _.find(mod.$instances, ['$name', 'SYSCTLMUX']);
+                //     mod = system.modules["/ti/clockTree/oscillator.js"];
+                //     let sysoscInst = _.find(mod.$instances, ['$name', 'SYSOSC']);
+                //     if (_.isUndefined(mclkSrcInst) || _.isUndefined(sysoscInst)) {
+                //         throw "runPowerPolicy cannot find appropriate modules";
+                //     }
+                // }
                 return policy;
             }
 

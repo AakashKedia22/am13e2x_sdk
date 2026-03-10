@@ -17,6 +17,7 @@
 | __STATIC_INLINE void | **[DL_FRI_enableECC](group__DL__FRI__AM13E230X.md#function-dl-fri-enableecc)**(void )<br>Enable Flash ECC.  |
 | __STATIC_INLINE void | **[DL_FRI_disableECC](group__DL__FRI__AM13E230X.md#function-dl-fri-disableecc)**(void )<br>Disable Flash ECC.  |
 | __STATIC_INLINE void | **[DL_FRI_setECCTestMode](group__DL__FRI__AM13E230X.md#function-dl-fri-setecctestmode)**(uint32_t mode)<br>Set Flash ECC Test Mode.  |
+| void | **[DL_FRI_setZeroReadWaitStates](group__DL__FRI__AM13E230X.md#function-dl-fri-setzeroreadwaitstates)**(void )<br>Set the number of wait states to zero for a flash read/fetch access.  |
 | void | **[DL_FRI_setReadWaitStates](group__DL__FRI__AM13E230X.md#function-dl-fri-setreadwaitstates)**(uint32_t states)<br>Set the number of wait states added to a flash read/fetch access.  |
 | __STATIC_INLINE uint32_t | **[DL_FRI_getReadWaitStates](group__DL__FRI__AM13E230X.md#function-dl-fri-getreadwaitstates)**(void )<br>Get the number of wait states used by the Flash.  |
 
@@ -31,6 +32,7 @@
 |  | **[DL_FRI_ECC_TEST_MODE_DISABLE](group__DL__FRI__AM13E230X.md#define-dl-fri-ecc-test-mode-disable)** <br>Disables TEST MODE FOR ECC.  |
 |  | **[DL_FRI_ECC_TEST_MODE_ENABLE_1_BIT](group__DL__FRI__AM13E230X.md#define-dl-fri-ecc-test-mode-enable-1-bit)** <br>Enables TEST MODE FOR ECC with 1 bit error.  |
 |  | **[DL_FRI_ECC_TEST_MODE_ENABLE_2_BIT](group__DL__FRI__AM13E230X.md#define-dl-fri-ecc-test-mode-enable-2-bit)** <br>Enables TEST MODE FOR ECC with 2 bits error.  |
+|  | **[DL_FRI_ZERO_WAIT_STATES](group__DL__FRI__AM13E230X.md#define-dl-fri-zero-wait-states)** <br>Set zero Wait State.  |
 |  | **[DL_FRI_ECC_ENABLE](group__DL__FRI__AM13E230X.md#define-dl-fri-ecc-enable)** <br>Enables ECC.  |
 |  | **[DL_FRI_ECC_DISABLE](group__DL__FRI__AM13E230X.md#define-dl-fri-ecc-disable)** <br>Disables ECC.  |
 
@@ -146,6 +148,19 @@ Set Flash ECC Test Mode.
   * **mode** One of [DL_FRI_ECC_TEST_MODE]
 
 
+### function DL_FRI_setZeroReadWaitStates
+
+```
+void DL_FRI_setZeroReadWaitStates(
+    void 
+)
+```
+
+Set the number of wait states to zero for a flash read/fetch access. 
+
+Changes the number of wait states used by the Flash controller to zero 
+
+
 ### function DL_FRI_setReadWaitStates
 
 ```
@@ -250,6 +265,14 @@ Enables TEST MODE FOR ECC with 1 bit error.
 ```
 
 Enables TEST MODE FOR ECC with 2 bits error. 
+
+### define DL_FRI_ZERO_WAIT_STATES
+
+```
+#define DL_FRI_ZERO_WAIT_STATES ((uint32_t)0x0U)
+```
+
+Set zero Wait State. 
 
 ### define DL_FRI_ECC_ENABLE
 

@@ -33,11 +33,23 @@
 
 #include <dl_fri.h>
 
+RAMFUNC void DL_FRI_setZeroReadWaitStates(void)
+{
+    HWREG(FRI_BASE + FRI_FRDCNTL) = HWREG(FRI_BASE + FRI_FRDCNTL) | FRI_FRDCNTL_WS0_MODE_MASK;
+}
+
 RAMFUNC void DL_FRI_setReadWaitStates(uint32_t states)
 {
-    HWREG(FRI_BASE + FRI_FRDCNTL) = HWREG(FRI_BASE + FRI_FRDCNTL) & (~FRI_FRDCNTL_WS0_MODE_MASK);
-    __DSB();
-    __ISB();
-    HWREG(FRI_BASE + FRI_FRDCNTL) = (HWREG(FRI_BASE + FRI_FRDCNTL) & (~FRI_FRDCNTL_RWAIT_MASK)) |
-                                    ((states << FRI_FRDCNTL_RWAIT_OFS) & FRI_FRDCNTL_RWAIT_MASK);
+    if (states == DL_FRI_ZERO_WAIT_STATES)
+    {
+        DL_FRI_setZeroReadWaitStates();
+    }
+    else
+    {
+        HWREG(FRI_BASE + FRI_FRDCNTL) = HWREG(FRI_BASE + FRI_FRDCNTL) & (~FRI_FRDCNTL_WS0_MODE_MASK);
+        __DSB();
+        __ISB();
+        HWREG(FRI_BASE + FRI_FRDCNTL) = (HWREG(FRI_BASE + FRI_FRDCNTL) & (~FRI_FRDCNTL_RWAIT_MASK)) |
+                                        ((states << FRI_FRDCNTL_RWAIT_OFS) & FRI_FRDCNTL_RWAIT_MASK);
+    }
 }

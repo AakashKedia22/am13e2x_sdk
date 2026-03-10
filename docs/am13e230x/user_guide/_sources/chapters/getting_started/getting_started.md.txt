@@ -63,5 +63,6 @@ ccs_build.md
 iar_build.md
 sdk_build_cli.md
 sdk_build_cli_advanced.md
+ccs_debug_tips.md
 ```
 ````

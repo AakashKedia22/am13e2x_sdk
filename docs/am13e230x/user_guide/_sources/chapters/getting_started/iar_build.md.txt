@@ -37,8 +37,6 @@
 
 ## Build and Load the example
 
-- Disable Flash loader (This step is need only in current SDK
-  and can be skipped once flash loader is supported in future SDKs)
 - To build the example, right click in the project and select `Make`.
   Note that SysConfig projects will automatically generate files in the `SysConfig Generated Files` folder.
 
@@ -47,7 +45,4 @@
     :align: center
     ```
 
-- Click the top level menu item "TI XDS" and disable "Enforce Memory Configuration".
 - Click the `Download and Debug` button to download the code.
-
-  - **TODO Fill remaining**
