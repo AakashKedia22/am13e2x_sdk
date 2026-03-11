@@ -115,7 +115,6 @@ static const DL_ADC_IntNConfig g`instName`_`dmaInt`_IntNConfig = {
 SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
 {
     DL_ADC_setPrescaler(`instName`_INST, `inst.adcClockPrescaler`);
-    DL_ADC_setOffsetTrim(`instName`_INST, `inst.adcOffsetTrim`);
 %   for (let soc of inst.enabledSOCs) {
     DL_ADC_socInit(`instName`_INST, `soc.replace("SOC","DL_ADC_SOC_NUMBER")`, (DL_ADC_SocConfig *)&g`instName`_`soc`_SocConfig);
 %   }

@@ -33,8 +33,14 @@
 
 #include <dl_aes.h>
 
-static void DL_AES_loadData(volatile uint32_t *destPtr, const uint32_t *srcPtr, uint8_t numWords);
-static void DL_AES_readData(uint32_t *destPtr, volatile const uint32_t *srcPtr, uint8_t numWords);
+static void DL_AES_writeKey(AES_Regs *AES, const uint32_t *keyPtr, uint8_t numWords);
+static void DL_AES_writeIV(AES_Regs *AES, const uint32_t *ivPtr);
+static void DL_AES_readIV(AES_Regs *AES, uint32_t *ivPtr);
+static void DL_AES_writeData(AES_Regs *AES, const uint32_t *dataPtr);
+static void DL_AES_readData(AES_Regs *AES, uint32_t *dataPtr);
+static void DL_AES_writeGHASH(AES_Regs *AES, const uint32_t *hashPtr);
+static void DL_AES_writeGCMCCMTag(AES_Regs *AES, const uint32_t *tagPtr);
+static void DL_AES_readTag(AES_Regs *AES, uint32_t *tagPtr);
 
 static const uint32_t *DL_AES_checkAlignmentAndReturnConstPtr(const uint8_t *ptr);
 
@@ -70,14 +76,13 @@ void DL_AES_setKeyAligned(AES_Regs *AES, const uint32_t *keyAligned, DL_AES_KEY_
             numWords = 8U;
             break;
         default:
-            /* invalid key size*/
             numWords = 0U;
             break;
     }
 
     DL_Common_updateReg(&AES->CTRL, (uint32_t)keySize, AES_CTRL_KEYSIZE_MASK);
 
-    DL_AES_loadData(&AES->KEY0, keyAligned, numWords);
+    DL_AES_writeKey(AES, keyAligned, numWords);
 
     return;
 }
@@ -101,9 +106,7 @@ DL_AES_STATUS DL_AES_setGCMHashKey(AES_Regs *AES, const uint8_t *hashKey)
 
 void DL_AES_setGCMHashKeyAligned(AES_Regs *AES, const uint32_t *hashKeyAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->GHASH_H0, hashKeyAligned, numWords);
+    DL_AES_writeGHASH(AES, hashKeyAligned);
 
     return;
 }
@@ -127,9 +130,7 @@ DL_AES_STATUS DL_AES_setSecondKey(AES_Regs *AES, const uint8_t *secondKey)
 
 void DL_AES_setSecondKeyAligned(AES_Regs *AES, const uint32_t *secondKeyAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->GHASH_H0, secondKeyAligned, numWords);
+    DL_AES_writeGHASH(AES, secondKeyAligned);
 
     return;
 }
@@ -153,9 +154,7 @@ DL_AES_STATUS DL_AES_setThirdKey(AES_Regs *AES, const uint8_t *thirdKey)
 
 void DL_AES_setThirdKeyAligned(AES_Regs *AES, const uint32_t *thirdKeyAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->GCMCCM_TAG0, thirdKeyAligned, numWords);
+    DL_AES_writeGCMCCMTag(AES, thirdKeyAligned);
 
     return;
 }
@@ -179,9 +178,7 @@ DL_AES_STATUS DL_AES_loadIntermediateTAG(AES_Regs *AES, const uint8_t *tag)
 
 void DL_AES_loadIntermediateTAGAligned(AES_Regs *AES, const uint32_t *tagAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->GCMCCM_TAG0, tagAligned, numWords);
+    DL_AES_writeGCMCCMTag(AES, tagAligned);
 
     return;
 }
@@ -205,9 +202,7 @@ DL_AES_STATUS DL_AES_loadInitializationVector(AES_Regs *AES, uint8_t *iv)
 
 void DL_AES_loadInitializationVectorAligned(AES_Regs *AES, uint32_t *ivAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->IV0, ivAligned, numWords);
+    DL_AES_writeIV(AES, ivAligned);
 
     return;
 }
@@ -231,12 +226,7 @@ DL_AES_STATUS DL_AES_readInitializationVector(AES_Regs *AES, uint8_t *iv)
 
 void DL_AES_readInitializationVectorAligned(AES_Regs *AES, uint32_t *ivAligned)
 {
-    uint8_t            numWords = 4U;
-    volatile uint32_t *sourcePtr;
-
-    sourcePtr = (volatile uint32_t *)&AES->IV0;
-
-    DL_AES_readData(ivAligned, sourcePtr, numWords);
+    DL_AES_readIV(AES, ivAligned);
 
     return;
 }
@@ -244,7 +234,6 @@ void DL_AES_readInitializationVectorAligned(AES_Regs *AES, uint32_t *ivAligned)
 void DL_AES_loadCCMNonceAndCounter(AES_Regs *AES, uint8_t *nonce, DL_AES_CCM_CTR_WIDTH ctrWidth)
 {
     uint8_t *noncePtr = nonce;
-    uint8_t  numWords = 4U;
     uint32_t ivArray[4];
     uint8_t *ivPtr = (uint8_t *)&ivArray[0];
     uint8_t  i;
@@ -259,18 +248,18 @@ void DL_AES_loadCCMNonceAndCounter(AES_Regs *AES, uint8_t *nonce, DL_AES_CCM_CTR
     *ivPtr++ = ccml;
 
     /* addition of the Nonce */
-    for (i = 0; i < nonceWidthInBytes; i++)
+    for (i = 0U; i < nonceWidthInBytes; i++)
     {
         *ivPtr++ = *noncePtr++;
     }
 
     /* Counter is always initialized to zeros */
-    for (i = 0; i < counterWidthInBytes; i++)
+    for (i = 0U; i < counterWidthInBytes; i++)
     {
-        *ivPtr++ = 0x00;
+        *ivPtr++ = 0x00U;
     }
 
-    DL_AES_loadData(&AES->IV0, ivArray, numWords);
+    DL_AES_writeIV(AES, &ivArray[0]);
 
     return;
 }
@@ -294,9 +283,7 @@ DL_AES_STATUS DL_AES_loadInputData(AES_Regs *AES, uint8_t *data)
 
 void DL_AES_loadInputDataAligned(AES_Regs *AES, uint32_t *dataAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_loadData(&AES->DATA0, dataAligned, numWords);
+    DL_AES_writeData(AES, dataAligned);
 
     return;
 }
@@ -320,9 +307,10 @@ DL_AES_STATUS DL_AES_readOutputData(AES_Regs *AES, uint8_t *data)
 
 void DL_AES_readOutputDataAligned(AES_Regs *AES, uint32_t *dataAligned)
 {
-    uint8_t numWords = 4U;
+    DL_AES_readData(AES, dataAligned);
 
-    DL_AES_readData(dataAligned, &AES->DATA0, numWords);
+    __DSB();
+    __ISB();
 
     return;
 }
@@ -346,9 +334,7 @@ DL_AES_STATUS DL_AES_readTAG(AES_Regs *AES, uint8_t *tag)
 
 void DL_AES_readTAGAligned(AES_Regs *AES, uint32_t *tagAligned)
 {
-    uint8_t numWords = 4U;
-
-    DL_AES_readData(tagAligned, &AES->TAG0, numWords);
+    DL_AES_readTag(AES, tagAligned);
 
     return;
 }
@@ -422,7 +408,7 @@ void DL_AES_initICM(AES_Regs *AES, DL_AES_Config *config)
 
 void DL_AES_initCMAC(AES_Regs *AES, DL_AES_Config *config)
 {
-    uint32_t zeroArray[4] = {0x00000000, 0x00000000, 0x00000000, 0x00000000};
+    uint32_t zeroArray[4] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U};
 
     /* Set the second and third keys, and zero out the initialization vector */
     DL_AES_setSecondKey(AES, config->k1);
@@ -440,7 +426,7 @@ void DL_AES_initCMAC(AES_Regs *AES, DL_AES_Config *config)
 
 void DL_AES_initCBCMAC(AES_Regs *AES, DL_AES_Config *config)
 {
-    uint32_t zeroArray[4] = {0x00000000, 0x00000000, 0x00000000, 0x00000000};
+    uint32_t zeroArray[4] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U};
 
     /* Zero out the second and third keys and the IV for CBC-MAC as per spec */
     DL_AES_setSecondKeyAligned(AES, &zeroArray[0]);
@@ -458,7 +444,7 @@ void DL_AES_initCBCMAC(AES_Regs *AES, DL_AES_Config *config)
 
 void DL_AES_initGCM(AES_Regs *AES, DL_AES_Config *config)
 {
-    uint32_t zeroArray[4] = {0x00000000, 0x00000000, 0x00000000, 0x00000000};
+    uint32_t zeroArray[4] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U};
 
     /* Zero out the intermediate TAG for GCM as per spec */
     DL_AES_loadIntermediateTAGAligned(AES, &zeroArray[0]);
@@ -494,23 +480,106 @@ void DL_AES_initCCM(AES_Regs *AES, DL_AES_Config *config)
     DL_AES_setAADLength(AES, config->aadLength);
 }
 
-static void DL_AES_loadData(volatile uint32_t *destPtr, const uint32_t *srcPtr, uint8_t numWords)
+/* Writes 4 or 8 words to AES KEY registers (KEY0-KEY3 for 128-bit, KEY0-KEY7 for 256-bit) */
+static void DL_AES_writeKey(AES_Regs *AES, const uint32_t *keyPtr, uint8_t numWords)
 {
-    uint8_t i;
-    for (i = 0; i < numWords; i++)
+    AES->KEY0 = keyPtr[0U];
+    AES->KEY1 = keyPtr[1U];
+    AES->KEY2 = keyPtr[2U];
+    AES->KEY3 = keyPtr[3U];
+
+    if (numWords > 4U)
     {
-        *destPtr++ = *srcPtr++;
+        AES->KEY4 = keyPtr[4U];
+        AES->KEY5 = keyPtr[5U];
+        AES->KEY6 = keyPtr[6U];
+        AES->KEY7 = keyPtr[7U];
     }
+    else
+    {
+        /* 128-bit key: only KEY0-KEY3 written */
+    }
+
     return;
 }
 
-static void DL_AES_readData(uint32_t *destPtr, volatile const uint32_t *srcPtr, uint8_t numWords)
+/* Writes 4 words to AES IV registers (IV0-IV3) */
+static void DL_AES_writeIV(AES_Regs *AES, const uint32_t *ivPtr)
 {
-    uint8_t i;
-    for (i = 0; i < numWords; i++)
-    {
-        *destPtr++ = *srcPtr++;
-    }
+    AES->IV0 = ivPtr[0U];
+    AES->IV1 = ivPtr[1U];
+    AES->IV2 = ivPtr[2U];
+    AES->IV3 = ivPtr[3U];
+
+    return;
+}
+
+/* Reads 4 words from AES IV registers (IV0-IV3) */
+static void DL_AES_readIV(AES_Regs *AES, uint32_t *ivPtr)
+{
+    ivPtr[0U] = AES->IV0;
+    ivPtr[1U] = AES->IV1;
+    ivPtr[2U] = AES->IV2;
+    ivPtr[3U] = AES->IV3;
+
+    return;
+}
+
+/* Writes 4 words to AES DATA registers (DATA0-DATA3) */
+static void DL_AES_writeData(AES_Regs *AES, const uint32_t *dataPtr)
+{
+    AES->DATA0 = dataPtr[0U];
+    AES->DATA1 = dataPtr[1U];
+    AES->DATA2 = dataPtr[2U];
+    AES->DATA3 = dataPtr[3U];
+
+    return;
+}
+
+/* Reads 4 words from AES DATA registers (DATA0-DATA3) */
+static void DL_AES_readData(AES_Regs *AES, uint32_t *dataPtr)
+{
+    dataPtr[0U] = AES->DATA0;
+    dataPtr[1U] = AES->DATA1;
+    dataPtr[2U] = AES->DATA2;
+    dataPtr[3U] = AES->DATA3;
+
+    return;
+}
+
+/* Writes 4 words to AES GHASH_H registers (GHASH_H0-H3).
+ * Used for GCM hash key and CBC-MAC second key. */
+static void DL_AES_writeGHASH(AES_Regs *AES, const uint32_t *hashPtr)
+{
+    AES->GHASH_H0 = hashPtr[0U];
+    AES->GHASH_H1 = hashPtr[1U];
+    AES->GHASH_H2 = hashPtr[2U];
+    AES->GHASH_H3 = hashPtr[3U];
+
+    return;
+}
+
+/* Writes 4 words to AES GCMCCM_TAG registers (GCMCCM_TAG0-TAG3).
+ * Used for CBC-MAC third key and GCM/CCM intermediate TAG. */
+static void DL_AES_writeGCMCCMTag(AES_Regs *AES, const uint32_t *tagPtr)
+{
+    AES->GCMCCM_TAG0 = tagPtr[0U];
+    AES->GCMCCM_TAG1 = tagPtr[1U];
+    AES->GCMCCM_TAG2 = tagPtr[2U];
+    AES->GCMCCM_TAG3 = tagPtr[3U];
+
+    return;
+}
+
+/* Reads 4 words from AES output TAG registers (TAG0-TAG3).
+ * Valid after operation completion or intermediate digest request. */
+static void DL_AES_readTag(AES_Regs *AES, uint32_t *tagPtr)
+{
+    tagPtr[0U] = AES->TAG0;
+    tagPtr[1U] = AES->TAG1;
+    tagPtr[2U] = AES->TAG2;
+    tagPtr[3U] = AES->TAG3;
+
     return;
 }
 

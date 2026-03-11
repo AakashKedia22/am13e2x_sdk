@@ -29,7 +29,6 @@
 | enum| **[DL_ADC_CHANNEL](group__DL__ADC__AM13E230X.md#enum-dl-adc-channel)** { DL_ADC_CH_ADCIN0 = 0U, DL_ADC_CH_ADCIN1 = 1U, DL_ADC_CH_ADCIN2 = 2U, DL_ADC_CH_ADCIN3 = 3U, DL_ADC_CH_ADCIN4 = 4U, DL_ADC_CH_ADCIN5 = 5U, DL_ADC_CH_ADCIN6 = 6U, DL_ADC_CH_ADCIN7 = 7U, DL_ADC_CH_ADCIN8 = 8U, DL_ADC_CH_ADCIN9 = 9U, DL_ADC_CH_ADCIN10 = 10U, DL_ADC_CH_ADCIN11 = 11U, DL_ADC_CH_ADCIN12 = 12U, DL_ADC_CH_ADCIN13 = 13U, DL_ADC_CH_ADCIN14 = 14U, DL_ADC_CH_ADCIN15 = 15U, DL_ADC_CH_ADCIN16 = 16U, DL_ADC_CH_ADCIN17 = 17U, DL_ADC_CH_ADCIN18 = 18U, DL_ADC_CH_ADCIN19 = 19U, DL_ADC_CH_ADCIN20 = 20U, DL_ADC_CH_ADCIN21 = 21U, DL_ADC_CH_ADCIN22 = 22U, DL_ADC_CH_ADCIN23 = 23U, DL_ADC_CH_ADCIN24 = 24U, DL_ADC_CH_ADCIN25 = 25U, DL_ADC_CH_ADCIN26 = 26U, DL_ADC_CH_ADCIN27 = 27U, DL_ADC_CH_ADCIN28 = 28U, DL_ADC_CH_ADCIN29 = 29U, DL_ADC_CH_ADCIN30 = 30U, DL_ADC_CH_ADCIN31 = 31U}<br>ADC Channel.  |
 | enum| **[DL_ADC_SEQ_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-seq-number)** { DL_ADC_SEQ_NUMBER1 = 0U, DL_ADC_SEQ_NUMBER2 = 1U, DL_ADC_SEQ_NUMBER3 = 2U, DL_ADC_SEQ_NUMBER4 = 3U}<br>SEQ number.  |
 | enum| **[DL_ADC_PPB_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-number)** { DL_ADC_PPB_NUMBER1 = 0U, DL_ADC_PPB_NUMBER2 = 1U, DL_ADC_PPB_NUMBER3 = 2U, DL_ADC_PPB_NUMBER4 = 3U}<br>PPB number.  |
-| enum| **[DL_ADC_OFFSET_TRIM](group__DL__ADC__AM13E230X.md#enum-dl-adc-offset-trim)** { DL_ADC_OFF_TRIM_MIN_7LSB = DL_ADC_OFFSET_TRIM_VALUE(-7), DL_ADC_OFF_TRIM_MIN_6LSB = DL_ADC_OFFSET_TRIM_VALUE(-6), DL_ADC_OFF_TRIM_MIN_5LSB = DL_ADC_OFFSET_TRIM_VALUE(-5), DL_ADC_OFF_TRIM_MIN_4LSB = DL_ADC_OFFSET_TRIM_VALUE(-4), DL_ADC_OFF_TRIM_MIN_3LSB = DL_ADC_OFFSET_TRIM_VALUE(-3), DL_ADC_OFF_TRIM_MIN_2LSB = DL_ADC_OFFSET_TRIM_VALUE(-2), DL_ADC_OFF_TRIM_MIN_1LSB = DL_ADC_OFFSET_TRIM_VALUE(-1), DL_ADC_OFF_TRIM_0LSB = DL_ADC_OFFSET_TRIM_VALUE(0), DL_ADC_OFF_TRIM_1LSB = DL_ADC_OFFSET_TRIM_VALUE(1), DL_ADC_OFF_TRIM_2LSB = DL_ADC_OFFSET_TRIM_VALUE(2), DL_ADC_OFF_TRIM_3LSB = DL_ADC_OFFSET_TRIM_VALUE(3), DL_ADC_OFF_TRIM_4LSB = DL_ADC_OFFSET_TRIM_VALUE(4), DL_ADC_OFF_TRIM_5LSB = DL_ADC_OFFSET_TRIM_VALUE(5), DL_ADC_OFF_TRIM_6LSB = DL_ADC_OFFSET_TRIM_VALUE(6), DL_ADC_OFF_TRIM_7LSB = DL_ADC_OFFSET_TRIM_VALUE(7)}<br>ADC Offset trim value.  |
 | enum| **[DL_ADC_PPB_LIMIT](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-limit)** { DL_ADC_PPB_LIMIT_NIL = 0U, DL_ADC_PPB_LIMIT_2 = 1U, DL_ADC_PPB_LIMIT_4 = 2U, DL_ADC_PPB_LIMIT_8 = 3U}<br>PPB Oversampling limit.  |
 | enum| **[DL_ADC_PPB_SHIFT](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-shift)** { DL_ADC_PPB_SHIFT_0 = 0U, DL_ADC_PPB_SHIFT_1 = 1U, DL_ADC_PPB_SHIFT_2 = 2U, DL_ADC_PPB_SHIFT_3 = 3U, DL_ADC_PPB_SHIFT_4 = 4U, DL_ADC_PPB_SHIFT_5 = 5U, DL_ADC_PPB_SHIFT_6 = 6U, DL_ADC_PPB_SHIFT_7 = 7U}<br>PPB PSUM shift value.  |
 | enum| **[DL_ADC_PPB_COMPSOURCE](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-compsource)** { DL_ADC_PPB_COMPSOURCE_RESULT = 0U, DL_ADC_PPB_COMPSOURCE_SUM = 1U}<br>PPB Compare source select.  |
@@ -92,7 +91,6 @@
 | __STATIC_INLINE void | **[DL_ADC_disablePPBEventInterrupt](group__DL__ADC__AM13E230X.md#function-dl-adc-disableppbeventinterrupt)**(ADC_Regs * adc, [DL_ADC_PPB_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-number) ppbNumber, uint32_t intFlags)<br>Disables individual ADC PPB event interrupt sources.  |
 | __STATIC_INLINE uint32_t | **[DL_ADC_getADCType](group__DL__ADC__AM13E230X.md#function-dl-adc-getadctype)**(ADC_Regs * adc)<br>Returns ADC Type.  |
 | __STATIC_INLINE uint32_t | **[DL_ADC_getADCRevision](group__DL__ADC__AM13E230X.md#function-dl-adc-getadcrevision)**(ADC_Regs * adc)<br>Returns ADC Revision.  |
-| __STATIC_INLINE void | **[DL_ADC_setOffsetTrim](group__DL__ADC__AM13E230X.md#function-dl-adc-setoffsettrim)**(ADC_Regs * adc, [DL_ADC_OFFSET_TRIM](group__DL__ADC__AM13E230X.md#enum-dl-adc-offset-trim) offsetTrim)<br>Sets ADC Offset Trim.  |
 | __STATIC_INLINE void | **[DL_ADC_enablePPBEventCBCClear](group__DL__ADC__AM13E230X.md#function-dl-adc-enableppbeventcbcclear)**(ADC_Regs * adc, [DL_ADC_PPB_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-number) ppbNumber)<br>Enables cycle-by-cycle clear of ADC PPB event flags.  |
 | __STATIC_INLINE void | **[DL_ADC_disablePPBEventCBCClear](group__DL__ADC__AM13E230X.md#function-dl-adc-disableppbeventcbcclear)**(ADC_Regs * adc, [DL_ADC_PPB_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-number) ppbNumber)<br>Disables cycle-by-cycle clear of ADC PPB event flags.  |
 | __STATIC_INLINE void | **[DL_ADC_setPPBTripHighLimit](group__DL__ADC__AM13E230X.md#function-dl-adc-setppbtriphighlimit)**(ADC_Regs * adc, [DL_ADC_PPB_NUMBER](group__DL__ADC__AM13E230X.md#enum-dl-adc-ppb-number) ppbNumber, uint16_t tripHiLimit)<br>Sets the digital comparator trip high limit.  |
@@ -137,7 +135,6 @@
 |  | **[DL_ADC_EVT_TRIPHI](group__DL__ADC__AM13E230X.md#define-dl-adc-evt-triphi)** <br>ADC PPB Trip High Event.  |
 |  | **[DL_ADC_EVT_TRIPLO](group__DL__ADC__AM13E230X.md#define-dl-adc-evt-triplo)** <br>ADC PPB Trip Low Event.  |
 |  | **[DL_ADC_EVT_NLIMIT](group__DL__ADC__AM13E230X.md#define-dl-adc-evt-nlimit)** <br>ADC PPB Within Trip limit Event.  |
-|  | **[DL_ADC_OFFSET_TRIM_VALUE](group__DL__ADC__AM13E230X.md#define-dl-adc-offset-trim-value)**(offset) <br>Offset trim value.  |
 |  | **[DL_ADCSOCCTL_STEP](group__DL__ADC__AM13E230X.md#define-dl-adcsocctl-step)** <br>Step size between SOCxCTL registers.  |
 |  | **[DL_ADCPPBCONFIG_STEP](group__DL__ADC__AM13E230X.md#define-dl-adcppbconfig-step)** <br>Step size between ADCPPBxCONFIG registers.  |
 |  | **[DL_ADCPPBLIMIT_STEP](group__DL__ADC__AM13E230X.md#define-dl-adcppblimit-step)** <br>Step size between ADCPPBxLIMIT registers.  |
@@ -316,33 +313,6 @@ SEQ number.
 
 
 PPB number. 
-
-### enum DL_ADC_OFFSET_TRIM
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_ADC_OFF_TRIM_MIN_7LSB | DL_ADC_OFFSET_TRIM_VALUE(-7)|  Offset trim of -7 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_6LSB | DL_ADC_OFFSET_TRIM_VALUE(-6)|  Offset trim of -6 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_5LSB | DL_ADC_OFFSET_TRIM_VALUE(-5)|  Offset trim of -5 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_4LSB | DL_ADC_OFFSET_TRIM_VALUE(-4)|  Offset trim of -4 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_3LSB | DL_ADC_OFFSET_TRIM_VALUE(-3)|  Offset trim of -3 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_2LSB | DL_ADC_OFFSET_TRIM_VALUE(-2)|  Offset trim of -2 LSBs  |
-| DL_ADC_OFF_TRIM_MIN_1LSB | DL_ADC_OFFSET_TRIM_VALUE(-1)|  Offset trim of -1 LSBs  |
-| DL_ADC_OFF_TRIM_0LSB | DL_ADC_OFFSET_TRIM_VALUE(0)|  Offset trim of 0 LSBs  |
-| DL_ADC_OFF_TRIM_1LSB | DL_ADC_OFFSET_TRIM_VALUE(1)|  Offset trim of 1 LSBs  |
-| DL_ADC_OFF_TRIM_2LSB | DL_ADC_OFFSET_TRIM_VALUE(2)|  Offset trim of 2 LSBs  |
-| DL_ADC_OFF_TRIM_3LSB | DL_ADC_OFFSET_TRIM_VALUE(3)|  Offset trim of 3 LSBs  |
-| DL_ADC_OFF_TRIM_4LSB | DL_ADC_OFFSET_TRIM_VALUE(4)|  Offset trim of 4 LSBs  |
-| DL_ADC_OFF_TRIM_5LSB | DL_ADC_OFFSET_TRIM_VALUE(5)|  Offset trim of 5 LSBs  |
-| DL_ADC_OFF_TRIM_6LSB | DL_ADC_OFFSET_TRIM_VALUE(6)|  Offset trim of 6 LSBs  |
-| DL_ADC_OFF_TRIM_7LSB | DL_ADC_OFFSET_TRIM_VALUE(7)|  Offset trim of 7 LSBs  |
-
-
-
-ADC Offset trim value. 
-
-Offset can be corrected in the range of +7 to -8 LSBs 
-
 
 ### enum DL_ADC_PPB_LIMIT
 
@@ -1511,23 +1481,6 @@ Returns ADC Revision.
 
 **Return**: ADC Revision number (24 bit value) 
 
-### function DL_ADC_setOffsetTrim
-
-```
-__STATIC_INLINE void DL_ADC_setOffsetTrim(
-    ADC_Regs * adc,
-    DL_ADC_OFFSET_TRIM offsetTrim
-)
-```
-
-Sets ADC Offset Trim. 
-
-**Parameters**: 
-
-  * **adc** Pointer to the register overlay for the peripheral 
-  * **offsetTrim** is the offset trim 
-
-
 ### function DL_ADC_enablePPBEventCBCClear
 
 ```
@@ -2318,17 +2271,6 @@ ADC PPB Trip Low Event.
 ```
 
 ADC PPB Within Trip limit Event. 
-
-### define DL_ADC_OFFSET_TRIM_VALUE
-
-```
-#define DL_ADC_OFFSET_TRIM_VALUE(
-    offset
-)
-((offset) >= 0 ? (offset) * 16 : 256 - (-(offset)) * 16)
-```
-
-Offset trim value. 
 
 ### define DL_ADCSOCCTL_STEP
 

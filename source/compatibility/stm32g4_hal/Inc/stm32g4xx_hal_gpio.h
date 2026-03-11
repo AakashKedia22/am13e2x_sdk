@@ -67,6 +67,171 @@
   3. Pin locking is not supported.
 */
 
+/*
+ * STM32G4 to TI AM13E230x GPIO Pin Mapping
+ * ========================================
+ *
+ * This compatibility layer maps STM32G4 GPIO ports (GPIOA-GPIOG) to TI AM13E230x
+ * GPIO ports (GPIO0-GPIO3). Each TI GPIO port has 32 pins (0-31), while STM32
+ * ports have 16 pins (0-15).
+ *
+ * Mapping Formula:
+ * ----------------
+ *   TI GPIO Port   = stmGpioPortNum / 2
+ *   TI Pin Index   = ((stmGpioPortNum % 2) << 4) | stmGpioPinNum
+ *   PINCM Index    = ((stmGpioPortNum / 2) << 5) | TI Pin Index
+ *
+ * Complete Pin Mapping List:
+ * ==========================
+ *
+ * GPIOA (Port 0) -> TI GPIO0, Pins 0-15
+ * -------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOA_PIN_0 | GPIO0   | 0      | PA0     | 0
+ *   GPIOA_PIN_1 | GPIO0   | 1      | PA1     | 1
+ *   GPIOA_PIN_2 | GPIO0   | 2      | PA2     | 2
+ *   GPIOA_PIN_3 | GPIO0   | 3      | PA3     | 3
+ *   GPIOA_PIN_4 | GPIO0   | 4      | PA4     | 4
+ *   GPIOA_PIN_5 | GPIO0   | 5      | PA5     | 5
+ *   GPIOA_PIN_6 | GPIO0   | 6      | PA6     | 6
+ *   GPIOA_PIN_7 | GPIO0   | 7      | PA7     | 7
+ *   GPIOA_PIN_8 | GPIO0   | 8      | PA8     | 8
+ *   GPIOA_PIN_9 | GPIO0   | 9      | PA9     | 9
+ *   GPIOA_PIN_10| GPIO0   | 10     | PA10    | 10
+ *   GPIOA_PIN_11| GPIO0   | 11     | PA11    | 11
+ *   GPIOA_PIN_12| GPIO0   | 12     | PA12    | 12
+ *   GPIOA_PIN_13| GPIO0   | 13     | PA13    | 13  *** JTAG: DEBUG_TMS_SWDIO ***
+ *   GPIOA_PIN_14| GPIO0   | 14     | PA14    | 14  *** JTAG: DEBUG_JTCK_SWCLK ***
+ *   GPIOA_PIN_15| GPIO0   | 15     | PA15    | 15  *** JTAG: DEBUG_JTDI ***
+ *
+ * GPIOB (Port 1) -> TI GPIO0, Pins 16-31
+ * --------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOB_PIN_0 | GPIO0   | 16     | PA16    | 16
+ *   GPIOB_PIN_1 | GPIO0   | 17     | PA17    | 17
+ *   GPIOB_PIN_2 | GPIO0   | 18     | PA18    | 18
+ *   GPIOB_PIN_3 | GPIO0   | 19     | PA19    | 19  *** JTAG: DEBUG_JTDO_SWO ***
+ *   GPIOB_PIN_4 | GPIO0   | 20     | PA20    | 20
+ *   GPIOB_PIN_5 | GPIO0   | 21     | PA21    | 21
+ *   GPIOB_PIN_6 | GPIO0   | 22     | PA22    | 22
+ *   GPIOB_PIN_7 | GPIO0   | 23     | PA23    | 23
+ *   GPIOB_PIN_8 | GPIO0   | 24     | PA24    | 24
+ *   GPIOB_PIN_9 | GPIO0   | 25     | PA25    | 25
+ *   GPIOB_PIN_10| GPIO0   | 26     | PA26    | 26
+ *   GPIOB_PIN_11| GPIO0   | 27     | PA27    | 27
+ *   GPIOB_PIN_12| GPIO0   | 28     | PA28    | 28
+ *   GPIOB_PIN_13| GPIO0   | 29     | PA29    | 29
+ *   GPIOB_PIN_14| GPIO0   | 30     | PA30    | 30
+ *   GPIOB_PIN_15| GPIO0   | 31     | PA31    | 31
+ *
+ * GPIOC (Port 2) -> TI GPIO1, Pins 0-15
+ * -------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOC_PIN_0 | GPIO1   | 0      | PB0     | 32
+ *   GPIOC_PIN_1 | GPIO1   | 1      | PB1     | 33
+ *   GPIOC_PIN_2 | GPIO1   | 2      | PB2     | 34
+ *   GPIOC_PIN_3 | GPIO1   | 3      | PB3     | 35
+ *   GPIOC_PIN_4 | GPIO1   | 4      | PB4     | 36
+ *   GPIOC_PIN_5 | GPIO1   | 5      | PB5     | 37
+ *   GPIOC_PIN_6 | GPIO1   | 6      | PB6     | 38
+ *   GPIOC_PIN_7 | GPIO1   | 7      | PB7     | 39
+ *   GPIOC_PIN_8 | GPIO1   | 8      | PB8     | 40
+ *   GPIOC_PIN_9 | GPIO1   | 9      | PB9     | 41
+ *   GPIOC_PIN_10| GPIO1   | 10     | PB10    | 42
+ *   GPIOC_PIN_11| GPIO1   | 11     | PB11    | 43
+ *   GPIOC_PIN_12| GPIO1   | 12     | PB12    | 44
+ *   GPIOC_PIN_13| GPIO1   | 13     | PB13    | 45
+ *   GPIOC_PIN_14| GPIO1   | 14     | PB14    | 46
+ *   GPIOC_PIN_15| GPIO1   | 15     | PB15    | 47
+ *
+ * GPIOD (Port 3) -> TI GPIO1, Pins 16-31
+ * --------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOD_PIN_0 | GPIO1   | 16     | PB16    | 48
+ *   GPIOD_PIN_1 | GPIO1   | 17     | PB17    | 49
+ *   GPIOD_PIN_2 | GPIO1   | 18     | PB18    | 50
+ *   GPIOD_PIN_3 | GPIO1   | 19     | PB19    | 51
+ *   GPIOD_PIN_4 | GPIO1   | 20     | PB20    | 52
+ *   GPIOD_PIN_5 | GPIO1   | 21     | PB21    | 53
+ *   GPIOD_PIN_6 | GPIO1   | 22     | PB22    | 54
+ *   GPIOD_PIN_7 | GPIO1   | 23     | PB23    | 55
+ *   GPIOD_PIN_8 | GPIO1   | 24     | PB24    | 56
+ *   GPIOD_PIN_9 | GPIO1   | 25     | PB25    | 57
+ *   GPIOD_PIN_10| GPIO1   | 26     | PB26    | 58
+ *   GPIOD_PIN_11| GPIO1   | 27     | PB27    | 59
+ *   GPIOD_PIN_12| GPIO1   | 28     | PB28    | 60
+ *   GPIOD_PIN_13| GPIO1   | 29     | PB29    | 61
+ *   GPIOD_PIN_14| GPIO1   | 30     | PB30    | 62
+ *   GPIOD_PIN_15| GPIO1   | 31     | PB31    | 63
+ *
+ * GPIOE (Port 4) -> TI GPIO2, Pins 0-15
+ * -------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOE_PIN_0 | GPIO2   | 0      | PC0     | 64
+ *   GPIOE_PIN_1 | GPIO2   | 1      | PC1     | 65
+ *   GPIOE_PIN_2 | GPIO2   | 2      | PC2     | 66
+ *   GPIOE_PIN_3 | GPIO2   | 3      | PC3     | 67
+ *   GPIOE_PIN_4 | GPIO2   | 4      | PC4     | 68
+ *   GPIOE_PIN_5 | GPIO2   | 5      | PC5     | 69
+ *   GPIOE_PIN_6 | GPIO2   | 6      | PC6     | 70
+ *   GPIOE_PIN_7 | GPIO2   | 7      | PC7     | 71
+ *   GPIOE_PIN_8 | GPIO2   | 8      | PC8     | 72
+ *   GPIOE_PIN_9 | GPIO2   | 9      | PC9     | 73
+ *   GPIOE_PIN_10| GPIO2   | 10     | PC10    | 74
+ *   GPIOE_PIN_11| GPIO2   | 11     | PC11    | 75
+ *   GPIOE_PIN_12| GPIO2   | 12     | PC12    | 76
+ *   GPIOE_PIN_13| GPIO2   | 13     | PC13    | 77
+ *   GPIOE_PIN_14| GPIO2   | 14     | PC14    | 78
+ *   GPIOE_PIN_15| GPIO2   | 15     | PC15    | 79
+ *
+ * GPIOF (Port 5) -> TI GPIO2, Pins 16-31
+ * --------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOF_PIN_0 | GPIO2   | 16     | PC16    | 80
+ *   GPIOF_PIN_1 | GPIO2   | 17     | PC17    | 81
+ *   GPIOF_PIN_2 | GPIO2   | 18     | PC18    | 82
+ *   GPIOF_PIN_3 | GPIO2   | 19     | PC19    | 83
+ *   GPIOF_PIN_4 | GPIO2   | 20     | PC20    | 84
+ *   GPIOF_PIN_5 | GPIO2   | 21     | PC21    | 85
+ *   GPIOF_PIN_6 | GPIO2   | 22     | PC22    | 86
+ *   GPIOF_PIN_7 | GPIO2   | 23     | PC23    | 87
+ *   GPIOF_PIN_8 | GPIO2   | 24     | PC24    | 88
+ *   GPIOF_PIN_9 | GPIO2   | 25     | PC25    | 89
+ *   GPIOF_PIN_10| GPIO2   | 26     | PC26    | 90
+ *   GPIOF_PIN_11| GPIO2   | 27     | PC27    | 91
+ *   GPIOF_PIN_12| GPIO2   | 28     | PC28    | 92
+ *   GPIOF_PIN_13| GPIO2   | 29     | PC29    | 93
+ *   GPIOF_PIN_14| GPIO2   | 30     | PC30    | 94
+ *   GPIOF_PIN_15| GPIO2   | 31     | PC31    | 95
+ *
+ * GPIOG (Port 6) -> TI GPIO3, Pins 0-11 (only 12 pins available)
+ * --------------------------------------------------------------
+ *   STM32 Pin   | TI Port | TI Pin | TI Name | PINCM
+ *   ------------|---------|--------|---------|------
+ *   GPIOG_PIN_0 | GPIO3   | 0      | PD0     | 96
+ *   GPIOG_PIN_1 | GPIO3   | 1      | PD1     | 97
+ *   GPIOG_PIN_2 | GPIO3   | 2      | PD2     | 98
+ *   GPIOG_PIN_3 | GPIO3   | 3      | PD3     | 99
+ *   GPIOG_PIN_4 | GPIO3   | 4      | PD4     | 100
+ *   GPIOG_PIN_5 | GPIO3   | 5      | PD5     | 101
+ *   GPIOG_PIN_6 | GPIO3   | 6      | PD6     | 102
+ *   GPIOG_PIN_7 | GPIO3   | 7      | PD7     | 103
+ *   GPIOG_PIN_8 | GPIO3   | 8      | PD8     | 104
+ *   GPIOG_PIN_9 | GPIO3   | 9      | PD9     | 105
+ *   GPIOG_PIN_10| GPIO3   | 10     | PD10    | 106
+ *   GPIOG_PIN_11| GPIO3   | 11     | PD11    | 107
+ *   GPIOG_PIN_12| N/A     | N/A    | N/A     | N/A (not available)
+ *   GPIOG_PIN_13| N/A     | N/A    | N/A     | N/A (not available)
+ *   GPIOG_PIN_14| N/A     | N/A    | N/A     | N/A (not available)
+ *   GPIOG_PIN_15| N/A     | N/A    | N/A     | N/A (not available)
+ */
+
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef STM32G4xx_HAL_GPIO_H
 #define STM32G4xx_HAL_GPIO_H

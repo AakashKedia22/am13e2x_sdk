@@ -144,7 +144,8 @@ function(ti_sdk_add_syscfg_file TARGET SYSCONFIG_INPUT_FILE)
 
     # Create a custom command to run sysconfig
     add_custom_command(OUTPUT ${SYSCONFIG_OUTPUT_C_FILES} ${SYSCONFIG_OUTPUT_H_FILES}
-                       COMMAND ${SYSCFG_NODE} ${SYSCFG_PATH}/dist/cli.js --product ${CMAKE_SOURCE_DIR}/.metadata/product.json --output ${SYSCONFIG_OUTPUT_DIR} ${SYSCONFIG_INPUT_FILE}
+                       COMMAND ${SYSCFG_NODE} ${SYSCFG_PATH}/dist/cli.js --product ${CMAKE_SOURCE_DIR}/.metadata/product.json --quiet --treatWarningsAsErrors --output ${SYSCONFIG_OUTPUT_DIR}
+                               ${SYSCONFIG_INPUT_FILE}
                        DEPENDS ${SYSCONFIG_INPUT_FILE})
 
     # Make sure the generated folder is removed when cmake target is clean is called

@@ -39,5 +39,6 @@ sysctl.SYSPLL_Qdiv  = 32;
  */
 uart1.peripheral.rxPin.$suggestSolution  = "PA1";
 uart1.peripheral.txPin.$suggestSolution  = "PA0";
+sysctl.peripheral.$suggestSolution       = "SYSCTL";
 sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
 sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

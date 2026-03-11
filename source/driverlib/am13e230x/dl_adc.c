@@ -45,7 +45,6 @@ void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
         // Initialize global configuration
         config->coreConfig.enablePowerAdcCore = true;
         config->coreConfig.clkPrescale        = DL_ADC_CLOCK_DIVIDE_1_0;
-        config->coreConfig.offsetTrim         = DL_ADC_OFF_TRIM_0LSB;
 
         // Initialize SOC configuration
         for (uint8_t i = 0; i < 16; i++)
@@ -109,7 +108,6 @@ void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
     {
         // Global configuration
         DL_ADC_setPrescaler(adc, config->coreConfig.clkPrescale);
-        DL_ADC_setOffsetTrim(adc, config->coreConfig.offsetTrim);
 
         // SOC configuration
         DL_ADC_SOC_NUMBER soc_map[] = {

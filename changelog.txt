@@ -1,3 +1,87 @@
+commit 85d847fb22f08d1f664998c90b40b2d6728885b4
+Author: Sanmveg Saini <a0500224@ti.com>
+Date:   Wed Mar 11 15:19:49 2026 +0530
+
+    am13e230x: HAL_GPIO: add JTAG pin protection for STM32G4 compat
+    
+    Add protection to prevent accidental reconfiguration of JTAG/SWD
+    debug pins (PA13-PA15, PA19) as GPIO. Update pin mapping docs
+    and fix test cases to use safe pins only.
+    
+    Fixes: MSDK-1541
+    
+    Signed-off-by: Sanmveg Saini <sanmveg@ti.com>
+
+ .../stm32g4_hal/Inc/stm32g4xx_hal_gpio.h           | 165 +++++++++++++++++++++
+ test/compatibility/stm32g4_hal/gpio/test_gpio.c    |  81 +++++++---
+ 2 files changed, 227 insertions(+), 19 deletions(-)
+
+commit 4522c19dc113b62779b4941786d462cc11136a48
+Author: Aditya Byju <a-byju@ti.com>
+Date:   Wed Mar 11 14:30:36 2026 +0530
+
+    am13e230x: adc: fix adc test bug
+    
+    - fixed incorrect test for DL_ADC_reset API
+    
+    Signed-off-by: Aditya Byju <a-byju@ti.com>
+
+ examples/driverlib/mcpwm/mcpwm_adcsoc_trigger_gen/main.c |  4 ++--
+ test/driverlib/adc/v0/test_adc.c                         | 14 ++++++++++----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+commit 35cd7b94b5de8c583bfb634a4bf3af3d6090346a
+Author: a1257440 <s-yadav3@ti.com>
+Date:   Tue Mar 10 18:29:20 2026 +0530
+
+    am13e230x: driverlib/aes: Fix Klocwork ABV.GENERAL violations
+    
+    Refactor AES register access helpers to eliminate MISRA-C array
+    bounds violations (ABV.GENERAL) flagged by Klocwork static analysis.
+    
+    Replace the generic DL_AES_loadData and DL_AES_readData functions
+    that used unsafe pointer arithmetic on single hardware register
+    fields with eight purpose-named static helpers:
+    - DL_AES_writeKey: write KEY0-KEY3 or KEY0-KEY7 by name
+    - DL_AES_writeIV / DL_AES_readIV: write/read IV0-IV3 by name
+    - DL_AES_writeData / DL_AES_readData: write/read DATA0-DATA3
+    - DL_AES_writeGHASH: write GHASH_H0-H3 by name
+    - DL_AES_writeGCMCCMTag: write GCMCCM_TAG0-TAG3 by name
+    - DL_AES_readTag: read TAG0-TAG3 by name
+    
+    Each helper accesses only its specific named register fields,
+    removing all pointer arithmetic on hardware struct members and
+    resolving all 11 reported ABV.GENERAL Klocwork findings.
+    
+    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
+
+ source/driverlib/.project/aes/v0/dl_aes.c.xdt | 201 +++++++++++++++++---------
+ source/driverlib/am13e230x/dl_aes.c           | 171 +++++++++++++++-------
+ 2 files changed, 255 insertions(+), 117 deletions(-)
+
+commit 42f9fe8dd5e5b3384088e8f2fcb7c770c2367463
+Author: Aditya Byju <a-byju@ti.com>
+Date:   Tue Mar 10 14:38:22 2026 +0530
+
+    am13e230x: adc: remove offset trim functionality
+    
+    - removed DL_ADC_setOffsetTrim function and related macros
+    - modified syscfg to reflect the changes
+    
+    Fixes: MSDK-595
+    
+    Signed-off-by: Aditya Byju <a-byju@ti.com>
+
+ source/.meta/drivers/adc/v0/adc.syscfg.js          | 10 ----
+ source/.meta/drivers/adc/v0/dl_adc_config.c.xdt    |  1 -
+ .../am13e230x/dl_adc.js                            | 18 -------
+ source/driverlib/.project/adc/v0/dl_adc.c.xdt      |  2 -
+ source/driverlib/.project/adc/v0/dl_adc.h.xdt      | 55 ---------------------
+ source/driverlib/am13e230x/dl_adc.c                |  2 -
+ source/driverlib/am13e230x/dl_adc.h                | 56 ----------------------
+ test/driverlib/adc/v0/test_adc.c                   | 22 ---------
+ 8 files changed, 166 deletions(-)
+
 commit d7eb47d924ca6bbb9f20b00c5ef272c5fdcad506
 Author: Sivaraj R <sivaraj@ti.com>
 Date:   Tue Mar 10 16:11:09 2026 +0530

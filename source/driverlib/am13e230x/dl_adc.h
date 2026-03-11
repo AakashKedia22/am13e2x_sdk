@@ -274,47 +274,6 @@ typedef enum
     DL_ADC_PPB_NUMBER4 = 3U,
 } DL_ADC_PPB_NUMBER;
 
-/**
- * @brief Offset trim value
- */
-#define DL_ADC_OFFSET_TRIM_VALUE(offset) ((offset) >= 0 ? (offset) * 16 : 256 - (-(offset)) * 16)
-
-/*! @brief ADC Offset trim value */
-/*! Offset can be corrected in the range of +7 to -8 LSBs */
-typedef enum
-{
-    /*! Offset trim of -7 LSBs */
-    DL_ADC_OFF_TRIM_MIN_7LSB = DL_ADC_OFFSET_TRIM_VALUE(-7),
-    /*! Offset trim of -6 LSBs */
-    DL_ADC_OFF_TRIM_MIN_6LSB = DL_ADC_OFFSET_TRIM_VALUE(-6),
-    /*! Offset trim of -5 LSBs */
-    DL_ADC_OFF_TRIM_MIN_5LSB = DL_ADC_OFFSET_TRIM_VALUE(-5),
-    /*! Offset trim of -4 LSBs */
-    DL_ADC_OFF_TRIM_MIN_4LSB = DL_ADC_OFFSET_TRIM_VALUE(-4),
-    /*! Offset trim of -3 LSBs */
-    DL_ADC_OFF_TRIM_MIN_3LSB = DL_ADC_OFFSET_TRIM_VALUE(-3),
-    /*! Offset trim of -2 LSBs */
-    DL_ADC_OFF_TRIM_MIN_2LSB = DL_ADC_OFFSET_TRIM_VALUE(-2),
-    /*! Offset trim of -1 LSBs */
-    DL_ADC_OFF_TRIM_MIN_1LSB = DL_ADC_OFFSET_TRIM_VALUE(-1),
-    /*! Offset trim of 0 LSBs */
-    DL_ADC_OFF_TRIM_0LSB     = DL_ADC_OFFSET_TRIM_VALUE(0),
-    /*! Offset trim of 1 LSBs */
-    DL_ADC_OFF_TRIM_1LSB     = DL_ADC_OFFSET_TRIM_VALUE(1),
-    /*! Offset trim of 2 LSBs */
-    DL_ADC_OFF_TRIM_2LSB     = DL_ADC_OFFSET_TRIM_VALUE(2),
-    /*! Offset trim of 3 LSBs */
-    DL_ADC_OFF_TRIM_3LSB     = DL_ADC_OFFSET_TRIM_VALUE(3),
-    /*! Offset trim of 4 LSBs */
-    DL_ADC_OFF_TRIM_4LSB     = DL_ADC_OFFSET_TRIM_VALUE(4),
-    /*! Offset trim of 5 LSBs */
-    DL_ADC_OFF_TRIM_5LSB     = DL_ADC_OFFSET_TRIM_VALUE(5),
-    /*! Offset trim of 6 LSBs */
-    DL_ADC_OFF_TRIM_6LSB     = DL_ADC_OFFSET_TRIM_VALUE(6),
-    /*! Offset trim of 7 LSBs */
-    DL_ADC_OFF_TRIM_7LSB     = DL_ADC_OFFSET_TRIM_VALUE(7)
-} DL_ADC_OFFSET_TRIM;
-
 /*! @brief PPB Oversampling limit */
 typedef enum
 {
@@ -546,10 +505,6 @@ typedef struct
         - Valid values: @ref DL_ADC_CLK_PRESCALE
     */
     DL_ADC_CLK_PRESCALE clkPrescale;
-    /*! Offset trim value
-        - Valid values: @ref DL_ADC_OFFSET_TRIM
-    */
-    DL_ADC_OFFSET_TRIM  offsetTrim;
 } DL_ADC_CoreConfig;
 
 /**
@@ -1435,17 +1390,6 @@ __STATIC_INLINE uint32_t DL_ADC_getADCType(ADC_Regs *adc)
 __STATIC_INLINE uint32_t DL_ADC_getADCRevision(ADC_Regs *adc)
 {
     return (uint32_t)((adc->ADCREV & ADC_ADCREV_REV_MASK) >> ADC_ADCREV_REV_OFS);
-}
-
-/**
- * @brief Sets ADC Offset Trim
- *
- * @param[in]  adc Pointer to the register overlay for the peripheral
- * @param[in]  offsetTrim is the offset trim
- */
-__STATIC_INLINE void DL_ADC_setOffsetTrim(ADC_Regs *adc, DL_ADC_OFFSET_TRIM offsetTrim)
-{
-    adc->ADCOFFTRIM = (adc->ADCOFFTRIM & ~(ADC_ADCOFFTRIM_OFFTRIM_MASK)) | offsetTrim;
 }
 
 /**

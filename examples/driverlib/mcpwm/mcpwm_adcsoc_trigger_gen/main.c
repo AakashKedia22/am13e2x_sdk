@@ -47,8 +47,8 @@
 /* ========================================================================== */
 
 #define APP_TEST_DURATION_MS      (100U)
-#define APP_COUNTER_TOLERANCE     (100U)
-#define APP_EXPECTED_RATIO        (4U) /* ADC0/ADC1 ratio = 4:1    */
+#define APP_COUNTER_TOLERANCE     (120U)
+#define APP_EXPECTED_RATIO        (4U) /* ADC0/ADC1 ratio = 4:1 */
 #define APP_MAX_COUNTER_SAMPLES   (100U)
 #define APP_NUM_COUNTER_READBACKS (5U)
 

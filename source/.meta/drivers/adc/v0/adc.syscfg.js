@@ -59,9 +59,6 @@ let maxFreq = {
 let defaultPrescaler = {
     "am13e230x" : "DL_ADC_CLOCK_DIVIDE_4_0"
 }
-let defaultTrim = {
-    "am13e230x" : "DL_ADC_OFF_TRIM_0LSB"
-}
 
 let config = [
     {
@@ -102,13 +99,6 @@ let config = [
         getValue    : (inst) => {
             return Common.getUnitPrefix(inst.adcClock).str + "Hz"
         }
-    },
-    {
-        name        : "adcOffsetTrim",
-        displayName : "ADC Offset Trim",
-        description : 'Offset Trim for ADC.',
-        default     : defaultTrim[device],
-        options     : adc_options.DL_ADC_OFFSET_TRIM,
     },
     {
         name            : "GROUP_SOC",

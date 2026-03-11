@@ -98,23 +98,6 @@ let DL_ADC_PPB_NUMBER = [
     {name: "DL_ADC_PPB_NUMBER3", displayName: "Post-processing block 3"},
     {name: "DL_ADC_PPB_NUMBER4", displayName: "Post-processing block 4"},
 ]
-let DL_ADC_OFFSET_TRIM = [
-    {name: "DL_ADC_OFF_TRIM_MIN_7LSB", displayName: "Offset trim of -7 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_6LSB", displayName: "Offset trim of -6 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_5LSB", displayName: "Offset trim of -5 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_4LSB", displayName: "Offset trim of -4 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_3LSB", displayName: "Offset trim of -3 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_2LSB", displayName: "Offset trim of -2 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_MIN_1LSB", displayName: "Offset trim of -1 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_0LSB", displayName: "Offset trim of 0 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_1LSB", displayName: "Offset trim of 1 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_2LSB", displayName: "Offset trim of 2 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_3LSB", displayName: "Offset trim of 3 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_4LSB", displayName: "Offset trim of 4 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_5LSB", displayName: "Offset trim of 5 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_6LSB", displayName: "Offset trim of 6 LSBs"},
-    {name: "DL_ADC_OFF_TRIM_7LSB", displayName: "Offset trim of 7 LSBs"},
-]
 let DL_ADC_PPB_LIMIT = [
     {name: "DL_ADC_PPB_LIMIT_NIL", displayName: "No conversion is accumulated"},
     {name: "DL_ADC_PPB_LIMIT_2", displayName: "2 conversions are accumulated"},
@@ -199,7 +182,6 @@ module.exports = {
     DL_ADC_CHANNEL,
     DL_ADC_SEQ_NUMBER,
     DL_ADC_PPB_NUMBER,
-    DL_ADC_OFFSET_TRIM,
     DL_ADC_PPB_LIMIT,
     DL_ADC_PPB_SHIFT,
     DL_ADC_PPB_COMPSOURCE,

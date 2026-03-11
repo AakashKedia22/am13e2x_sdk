@@ -15,7 +15,6 @@ Analog Core configuration structure.
 | -------------- | -------------- |
 | bool | **[enablePowerAdcCore](structDL__ADC__CoreConfig.md#variable-enablepoweradccore)**  |
 | [DL_ADC_CLK_PRESCALE](group__DL__ADC__AM13E230X.md#enum-dl-adc-clk-prescale) | **[clkPrescale](structDL__ADC__CoreConfig.md#variable-clkprescale)**  |
-| [DL_ADC_OFFSET_TRIM](group__DL__ADC__AM13E230X.md#enum-dl-adc-offset-trim) | **[offsetTrim](structDL__ADC__CoreConfig.md#variable-offsettrim)**  |
 
 ## Public Attributes Documentation
 
@@ -39,17 +38,5 @@ DL_ADC_CLK_PRESCALE clkPrescale;
 ADC clock prescaler
 
 * Valid values: [DL_ADC_CLK_PRESCALE](group__DL__ADC__AM13E230X.md#enum-dl-adc-clk-prescale)
-
-
-### variable offsetTrim
-
-```cpp
-DL_ADC_OFFSET_TRIM offsetTrim;
-```
-
-
-Offset trim value
-
-* Valid values: [DL_ADC_OFFSET_TRIM](group__DL__ADC__AM13E230X.md#enum-dl-adc-offset-trim)
 
 
