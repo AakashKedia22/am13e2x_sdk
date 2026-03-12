@@ -1,0 +1,18 @@
+# Solutions - Motor Control
+
+This page lists information related to motor control solutions in this SDK.
+
+```{toctree}
+:maxdepth: 1
+motor_control_solution_faq.md
+control_algorithms.md
+motor_control_architecture.md
+```
+
+## Examples
+
+```{toctree}
+:maxdepth: 1
+../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md
+../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md
+````

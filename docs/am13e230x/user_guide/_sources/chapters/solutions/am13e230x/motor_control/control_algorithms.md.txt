@@ -1,0 +1,9 @@
+# Control Algorithms
+
+```{toctree}
+:maxdepth: 2
+
+control_start_sequence
+control_advance_features
+control_motor_tuning
+```

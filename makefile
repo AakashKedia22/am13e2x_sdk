@@ -20,8 +20,8 @@ help:
 	@$(ECHO) "cmake-clean     Clean CMake build files"
 	@$(ECHO) "syscfg-gui      Launch SysConfig GUI"
 ifeq ($(OS_NAME),WINDOWS)
-	@$(ECHO) "map-sdk-drive     Map $(TI_SDK_PATH) to T:\mcu_sdk"
-	@$(ECHO) "unmap-sdk-drive   UnMap $(TI_SDK_PATH) from T:\mcu_sdk"
+	@$(ECHO) "map-sdk-drive     Map $(TI_SDK_PATH) to T:\"
+	@$(ECHO) "unmap-sdk-drive   UnMap $(TI_SDK_PATH) from T:\"
 endif
 
 -include make/makefile_$(TI_SDK_DEVICE).mk
@@ -55,19 +55,19 @@ showtargets: showtargets-debug showtargets-release
 
 ifeq ($(OS_NAME),WINDOWS)
 map-sdk-drive:
-	@if not exist T:\mcu_sdk ( \
-		subst T: $(TI_SDK_PATH)\.. >nul 2>&1 && $(ECHO) Drive T:\mcu_sdk mapped to $(TI_SDK_PATH) \
+	@if not exist T:\ ( \
+		subst T: $(TI_SDK_PATH) >nul 2>&1 && $(ECHO) Drive T:\ mapped to $(TI_SDK_PATH) \
 	) else ( \
-		$(ECHO) WARNING: Drive T:\mcu_sdk already mapped to your folder\
+		$(ECHO) WARNING: Drive T:\ already mapped\
 	)
 endif
 
 ifeq ($(OS_NAME),WINDOWS)
 unmap-sdk-drive:
-	@if exist T:\mcu_sdk ( \
-			subst T: /D >nul 2>&1 && $(ECHO) Drive T:\mcu_sdk unmapped \
+	@if exist T:\ ( \
+			subst T: /D >nul 2>&1 && $(ECHO) Drive T:\ unmapped \
 	) else ( \
-			$(ECHO) Drive T:\mcu_sdk is not currently mapped \
+			$(ECHO) Drive T:\ is not currently mapped \
 	)
 endif
 

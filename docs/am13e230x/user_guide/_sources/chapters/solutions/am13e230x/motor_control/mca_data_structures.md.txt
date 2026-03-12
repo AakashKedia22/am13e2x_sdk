@@ -1,0 +1,298 @@
+# Motor Data Structures
+
+The motor control software uses a layered set of data structures. Understanding how data
+flows from static motor nameplate parameters through to live runtime control variables is
+essential for tuning, debugging, and extending the application.
+
+---
+
+## Data Flow Overview
+
+```{graphviz}
+digraph data_flow {
+    rankdir=LR;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, margin="0.2,0.1"];
+    edge [color="#555555", fontname="Helvetica", fontsize=8];
+
+    A [label="Motor_ParamsType\nmotor_params.c\nNameplate constants\n(Rs, Ld, Lq, flux, poles)", fillcolor="#d4e6f1", color="#2980b9"];
+    B [label="USER_Params\nuserParams_M1\nAlgorithm config\n(PWM freq, ISR ticks,\nsense gains, PI gains)", fillcolor="#d5f5e3", color="#27ae60"];
+    C [label="PI Controllers\npi_Id, pi_Iq, pi_spd\nInside MOTOR_Vars_t", fillcolor="#d5f5e3", color="#27ae60"];
+    D [label="MOTOR_SetVars_t\nmotorSetVars_M1\nRuntime setpoints\n(startCurrent, alignCurrent,\nfault thresholds, PI gains)", fillcolor="#fdebd0", color="#e67e22"];
+    E [label="MOTOR_Vars_t\nmotorVars_M1\nMaster motor object\n(all handles + live state)", fillcolor="#f9ebea", color="#e74c3c"];
+    F [label="MOTOR_InputCtrl_t\nUser commands\n(speedRef_Hz, flagEnableRun,\nestimatorMode, flagEnableFWC)", fillcolor="#e8daef", color="#8e44ad"];
+    G [label="MOTOR_OutVars_t\nFOC outputs\n(motorState, angleFOC_rad,\nVdq_out_V, speed_Hz)", fillcolor="#f2f3f4", color="#7f8c8d"];
+    H [label="MOTOR_StatusVars_t\nInternal status\n(angleEST_rad, speedPLL_Hz,\nenableSpeedCtrl, faultMtrNow)", fillcolor="#f2f3f4", color="#7f8c8d"];
+
+    A -> B [label="initMotor1CtrlParameters()"];
+    B -> C [label="setupControllers()"];
+    B -> D [label="initMotor1CtrlParameters()"];
+    D -> E [label="read by"];
+    C -> E [label="inside"];
+    F -> E [label="written by user\nread by ISR"];
+    E -> G;
+    E -> H;
+}
+```
+
+---
+
+## Primary Structures
+
+### `Motor_ParamsType` — Motor Nameplate Data
+
+**File**: [`motor_params.h`](../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h),
+[`motor_params.c`](../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+
+This is the **source of truth** for motor electrical and mechanical parameters. It is a
+`const` table — one entry per supported motor. The active motor is selected by the
+`motorParams_M1` pointer in `motor_params.c`.
+
+| Field | Unit | Description |
+|-------|------|-------------|
+| `NumPolePairs` | — | Number of pole pairs |
+| `Rs_Ohm` | Ω | Phase resistance |
+| `Ls_d_H` | H | D-axis inductance |
+| `Ls_q_H` | H | Q-axis inductance |
+| `RatedFlux_VpHz` | V/Hz | Rated flux linkage |
+| `RatedCurrent_A` | A | Rated phase current |
+| `Inertia_Kgm2` | kg·m² | Rotor inertia |
+| `RatedSpeed_Hz` | Hz | Rated electrical speed |
+| `OlSpeedThr_Hz` | Hz | Open-loop → closed-loop transition speed |
+| `OlTorqueCurrent_A` | A | Open-loop torque current |
+| `AlignCurrent_A` | A | Rotor alignment current |
+| `EsmoKslideMax/Min` | — | ESMO sliding mode gain range |
+| `EsmoPllKpMax/Min` | — | ESMO PLL proportional gain range |
+| `EsmoPllKi` | — | ESMO PLL integral gain |
+
+To add a new motor, add a new `Motor_ParamsType` constant in `motor_params.c` and update
+the `motorParams_M1` pointer:
+
+```c
+/* motor_params.c */
+const Motor_ParamsType Motor_myNewMotor = {
+    .NumPolePairs    = 4,
+    .Rs_Ohm          = 0.85f,
+    .Ls_d_H          = 0.00135f,
+    .Ls_q_H          = 0.00135f,
+    .RatedFlux_VpHz  = 0.0415f,
+    /* ... */
+};
+
+/* Set active motor */
+const Motor_ParamsType *motorParams_M1 = &Motor_myNewMotor;
+```
+
+---
+
+### `USER_Params` — Algorithm Configuration
+
+**File**: `userParams.h` (SDK), populated from [`user_mtr1.h`](../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+
+`USER_Params` holds the algorithm-level configuration derived from board constants in
+`user_mtr1.h`. It is computed once at init by `initMotor1CtrlParameters()` and is
+**read-only during operation**.
+
+Key fields populated from `user_mtr1.h` macros:
+
+| `USER_Params` Field | Source Macro | Description |
+|--------------------|-------------|-------------|
+| `ctrlFreq_Hz` | `USER_M1_ISR_FREQ_Hz` | ISR / control loop frequency |
+| `numCtrlTicksPerSpeedTick` | `USER_M1_NUM_ISR_TICKS_PER_SPEED_TICK` | Speed controller decimation |
+| `motor_numPolePairs` | `Motor_ParamsType.NumPolePairs` | Pole pairs |
+| `motor_Rs_Ohm` | `Motor_ParamsType.Rs_Ohm` | Stator resistance |
+| `motor_Ls_d_H` | `Motor_ParamsType.Ls_d_H` | D-axis inductance |
+| `motor_Ls_q_H` | `Motor_ParamsType.Ls_q_H` | Q-axis inductance |
+| `motor_ratedFlux_Wb` | Computed from `RatedFlux_VpHz` | Rated flux in Webers |
+| `maxFrequency_Hz` | `USER_M1_MOTOR_MAX_SPEED_Hz` | Maximum electrical speed |
+| `Kctrl_Wb_p_kgm2` | Computed from `Inertia_Kgm2` | Speed loop gain factor |
+
+---
+
+### `MOTOR_SetVars_t` — Runtime Setpoints
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(global: `motorSetVars_M1`)
+
+`MOTOR_SetVars_t` holds the **runtime-adjustable setpoints and thresholds**. These are
+initialized from `Motor_ParamsType` and `user_mtr1.h` at startup, but can be modified
+at runtime via the watch window for tuning.
+
+Key field groups:
+
+| Group | Key Fields | Description |
+|-------|-----------|-------------|
+| **Motor parameters** | `Rs_Ohm`, `Ls_d_H`, `Ls_q_H`, `flux_Wb` | Electrical params (updated by TiTune) |
+| **PI gains** | `Kp_Id`, `Ki_Id`, `Kp_Iq`, `Ki_Iq`, `Kp_spd`, `Ki_spd` | Controller gains (updated by TiTune) |
+| **Current limits** | `startCurrent_A`, `alignCurrent_A`, `maxCurrent_A` | Operating current limits |
+| **Speed limits** | `olSpeedThr`, `accelerationMax_Hzps`, `accelerationStart_Hzps` | Speed ramp parameters |
+| **Fault thresholds** | `overVoltageFault_V`, `underVoltageFault_V`, `overCurrent_A` | Protection limits |
+| **Timing counts** | `alignTimeDelay_cnt`, `offsetCalibTimeSet_cnt` | State timing in ISR ticks |
+
+```{note}
+After TiTune completes, `TiTune_applyFOCControllers()` writes the identified motor
+parameters and recomputed PI gains back into `MOTOR_SetVars_t` so they are visible
+in the watch window.
+```
+
+---
+
+### `MOTOR_InputCtrl_t` — User Commands
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(field inside `MOTOR_Vars_t`: `motorVars_M1.inputCtrl`)
+
+`MOTOR_InputCtrl_t` is the **user-facing command interface**. These fields are written
+by the user (via watch window, UART command, or host interface) and read by the ISR
+state machine and speed controller.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `flagEnableRunAndIdentify` | `bool` | Set `true` to start motor (or start identification) |
+| `flagClearFaults` | `bool` | Pulse `true` to clear active faults |
+| `speedRef_Hz` | `float32_t` | Speed setpoint in electrical Hz |
+| `direction` | `float32_t` | `1.0f` = forward, `-1.0f` = reverse |
+| `estimatorMode` | `ESTIMATOR_Mode_e` | `ESTIMATOR_MODE_FAST` or `ESTIMATOR_MODE_ESMO` |
+| `motorParamIdentifyMethod` | `MotorParamIdentify_Method_e` | `INSTASPIN` or `TITUNE` |
+| `flagEnableFWC` | `bool` | Enable field weakening control |
+| `flagEnableMTPA` | `bool` | Enable maximum torque per ampere |
+| `flagEnableDTC` | `bool` | Enable dead-time compensation |
+| `startupMode` | `STARTUP_Mode_e` | `STARTUP_ALIGN`, `STARTUP_IPD`, `STARTUP_FREE` |
+| `operateMode` | `OPERATE_Mode_e` | Speed control or torque control |
+
+### Typical Motor Start Sequence (Watch Window)
+
+```c
+/* 1. Set speed reference */
+motorVars_M1.inputCtrl.speedRef_Hz = 50.0f;
+motorVars_M1.inputCtrl.direction   = 1.0f;
+
+/* 2. Select estimator */
+motorVars_M1.inputCtrl.estimatorMode = ESTIMATOR_MODE_ESMO;
+
+/* 3. Enable run */
+motorVars_M1.inputCtrl.flagEnableRunAndIdentify = true;
+```
+
+---
+
+### `MOTOR_OutVars_t` — FOC Outputs
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(field inside `MOTOR_Vars_t`: `motorVars_M1.outVars`)
+
+`MOTOR_OutVars_t` contains the **primary outputs of the FOC algorithm** — the values
+that are written by the ISR and read by the background loop for monitoring.
+
+| Field | Unit | Description |
+|-------|------|-------------|
+| `motorState` | `MOTOR_State_e` | Current state machine state |
+| `angleFOC_rad` | rad | FOC angle used for Park/iPark transforms |
+| `Idq_in_A` | A | Measured d-q currents (after Park transform) |
+| `Idq_out_A` | A | Current references (d-axis: FWC/MTPA, q-axis: speed PI) |
+| `Vdq_out_V` | V | Voltage commands from current PI controllers |
+| `Vab_out_V` | V | Alpha-beta voltage commands (after iPark) |
+| `speed_Hz` | Hz | Estimated electrical speed |
+| `faultMtrNow` | `FAULT_MTR_REG_t` | Active fault flags (bit field) |
+
+---
+
+### `MOTOR_StatusVars_t` — Internal Status
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(field inside `MOTOR_Vars_t`: `motorVars_M1.statusVars`)
+
+`MOTOR_StatusVars_t` holds **internal algorithm state** — intermediate values used by
+the FOC algorithm that are useful for debugging but not directly commanded by the user.
+
+| Field | Unit | Description |
+|-------|------|-------------|
+| `angleEST_rad` | rad | FAST estimator angle (with delay compensation) |
+| `anglePLL_rad` | rad | ESMO PLL angle (with delay compensation) |
+| `angleObs_rad` | rad | Active observer angle (FAST or ESMO, selected by `estimatorMode`) |
+| `speedEST_Hz` | Hz | FAST estimator speed |
+| `speedPLL_Hz` | Hz | ESMO PLL speed |
+| `speedAbs_Hz` | Hz | Absolute speed (used for fault detection) |
+| `speed_int_Hz` | Hz | Speed trajectory integrator output |
+| `enableSpeedCtrl` | `bool` | Speed controller enable (managed by state machine) |
+| `enableCurrentCtrl` | `bool` | Current controller enable |
+| `offsetCalibTimeCnt` | — | ADC offset calibration tick counter |
+| `stateRunTimeCnt` | — | Time-in-state counter (used for state transitions) |
+
+---
+
+### `MOTOR_Vars_t` — Master Motor Object
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(global: `motorVars_M1`)
+
+`MOTOR_Vars_t` is the **top-level motor control object**. It contains all sub-structures
+and handles as fields. The ISR receives a `MOTOR_Handle` (pointer to `MOTOR_Vars_t`) and
+accesses everything through it.
+
+```{graphviz}
+digraph motor_vars_t {
+    rankdir=LR;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, margin="0.15,0.08"];
+    edge [color="#555555"];
+
+    MV [label="MOTOR_Vars_t\nmotorVars_M1", fillcolor="#f9ebea", color="#e74c3c", penwidth=2];
+
+    IC [label="inputCtrl\n(MOTOR_InputCtrl_t)", fillcolor="#e8daef", color="#8e44ad"];
+    OV [label="outVars\n(MOTOR_OutVars_t)", fillcolor="#d5f5e3", color="#27ae60"];
+    SV [label="statusVars\n(MOTOR_StatusVars_t)", fillcolor="#d5f5e3", color="#27ae60"];
+    MS [label="motorSetsHandle\n→ MOTOR_SetVars_t", fillcolor="#fdebd0", color="#e67e22"];
+    UP [label="userParamsHandle\n→ USER_Params", fillcolor="#d4e6f1", color="#2980b9"];
+    HI [label="halInterface\n→ HAL_FOC_Interface_t", fillcolor="#fdebd0", color="#e67e22"];
+    PI [label="pi_Id, pi_Iq, pi_spd\n(PI_Obj)", fillcolor="#d5f5e3", color="#27ae60"];
+    ES [label="estHandle\n→ EST_Obj (FAST)", fillcolor="#d4e6f1", color="#2980b9"];
+    EM [label="esmoHandle\n→ ESMO_Obj", fillcolor="#d4e6f1", color="#2980b9"];
+    TT [label="tiTuneHandle\n→ TiTune_Obj", fillcolor="#d4e6f1", color="#2980b9"];
+    TR [label="traj_spd\n(TRAJ_Obj)", fillcolor="#f2f3f4", color="#7f8c8d"];
+    AG [label="angleGen\n(ANGLE_GEN_Obj)", fillcolor="#f2f3f4", color="#7f8c8d"];
+    AD [label="adcData\n→ HAL_ADCData_t", fillcolor="#fdebd0", color="#e67e22"];
+
+    MV -> IC; MV -> OV; MV -> SV; MV -> MS; MV -> UP;
+    MV -> HI; MV -> PI; MV -> ES; MV -> EM; MV -> TT;
+    MV -> TR; MV -> AG; MV -> AD;
+}
+```
+
+---
+
+### `SYSTEM_Vars_t` — System-Level Flags
+
+**File**: [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+(global: `systemVars` in `main.c`)
+
+`SYSTEM_Vars_t` holds **system-wide flags** shared between the ISR and the background
+loop. It is separate from `MOTOR_Vars_t` to allow multi-motor configurations.
+
+| Field | Description |
+|-------|-------------|
+| `flagInitializeDone` | Set after all init functions complete |
+| `flagEnableSystem` | Background loop runs while this is `true` |
+| `flagOffsetCalibDone` | Set by ISR when ADC offset calibration completes |
+| `timerCntFOCCtrlISR` | ISR tick counter — used to gate the 1 ms background loop |
+| `powerRelayWaitTime_ms` | Relay energize delay before motor start |
+| `dacCtrl1`, `dacCtrl2` | DAC debug output control (serial plot) |
+
+---
+
+## Structure Initialization Flow
+
+```{graphviz}
+digraph init_flow {
+    rankdir=TB;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, margin="0.25,0.1"];
+    edge [color="#555555"];
+
+    A [label="main()", fillcolor="#d4e6f1", color="#2980b9"];
+    B [label="initMotor1Handles()\nLinks all handles inside MOTOR_Vars_t\n(motorSetsHandle, userParamsHandle,\nhalInterface, esmoHandle, tiTuneHandle, ...)", fillcolor="#fdebd0", color="#e67e22"];
+    C [label="initMotor1CtrlParameters()\nCopies Motor_ParamsType → USER_Params\nCopies Motor_ParamsType → MOTOR_SetVars_t\nComputes timing counts from time macros", fillcolor="#fdebd0", color="#e67e22"];
+    D [label="initMotorControlSystem()\nRegisters ISR, enables PWM,\ninitializes gate driver,\ncalls setupControllers()", fillcolor="#fdebd0", color="#e67e22"];
+    E [label="setupControllers()\nComputes PI gains from USER_Params:\nKp_Id = Ls_d × BWc\nKi_Id = 0.25 × Rs/Ls_d × T\nKp_spd = J × BWs / (1.5 × P × λ)", fillcolor="#d5f5e3", color="#27ae60"];
+    F [label="ISR running\nAll structures live, FOC executing", fillcolor="#f9ebea", color="#e74c3c"];
+
+    A -> B -> C -> D -> E -> F;
+}
+```

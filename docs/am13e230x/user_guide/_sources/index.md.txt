@@ -1,6 +1,6 @@
 # Introduction
 
-Welcome to {{TI_SDK_DEVICE_UPPERCASE}} SDK {{TI_SDK_VERSION}}. This SDK contains examples, libraries and tools to
+Welcome to {{TI_SDK_NAME}} {{TI_SDK_VERSION}}. This SDK contains examples, libraries and tools to
 develop RTOS and non-RTOS based applications for {{TI_SDK_DEVICE_UPPERCASE}} device peripherals and CPU(s).
 
 ## Getting Started
@@ -69,6 +69,6 @@ chapters/getting_started/getting_started.md
 chapters/release_notes/release_notes.md
 chapters/driverlib/driverlib.md
 chapters/examples/examples.md
-chapters/examples/solutions.md
+chapters/solutions/am13e230x/motor_control/solutions_motor_control.md
 doxybook2-md-files/index_groups.md
 ```

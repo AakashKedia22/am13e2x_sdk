@@ -1,3 +1,51 @@
+commit 7397d1986382cfef2712dc32f780b3a630fa9e49
+Author: Kedar Chitnis <k-chitnis@ti.com>
+Date:   Thu Mar 12 13:39:34 2026 +0530
+
+    all: infra: update map/unmap drive
+    
+    update the map/unmap drive make targets to map the SDK root
+    folder to T:\ vs SDK/.. folder since otherwise in the
+    SDK installer view really the path only shortens by 3 chars.
+    
+    SDK installer for am13e230x is at C:\ti\am13e230x_sdk_xx_xx_xx_xx\
+    So mapping this to T:\ saves 29 chars which is lot
+    and then cmake build does not throw warnings
+    
+    Signed-off-by: Kedar Chitnis <k-chitnis@ti.com>
+
+ makefile | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+commit 64a1f91c3eef865dbf2bf10dd1f1abfb13379c3e
+Author: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+Date:   Thu Mar 12 03:06:26 2026 +0530
+
+    am13e230x: docs: Motor Control Solutions
+    
+    Added documentation for Motor Control Solutions
+    
+    Fixes: <None>
+    
+    Signed-off-by: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+
+ .../user_guide/chapters/examples/solutions.md      |  20 -
+ .../motor_control/control_advance_features.md      | 576 ++++++++++++++++++
+ .../am13e230x/motor_control/control_algorithms.md  |   9 +
+ .../motor_control/control_motor_tuning.md          | 658 +++++++++++++++++++++
+ .../motor_control/control_start_sequence.md        | 539 +++++++++++++++++
+ .../am13e230x/motor_control/mca_board_migration.md | 394 ++++++++++++
+ .../am13e230x/motor_control/mca_custom_control.md  | 373 ++++++++++++
+ .../am13e230x/motor_control/mca_data_structures.md | 298 ++++++++++
+ .../am13e230x/motor_control/mca_file_structure.md  | 258 ++++++++
+ .../am13e230x/motor_control/mca_state_machines.md  | 310 ++++++++++
+ .../motor_control/motor_control_architecture.md    |  26 +
+ .../motor_control/motor_control_solution_faq.md    | 420 +++++++++++++
+ .../motor_control/solutions_motor_control.md       |  18 +
+ .../docs_source/ti_users_guide/user_guide/conf.py  |   3 +
+ .../docs_source/ti_users_guide/user_guide/index.md |   2 +-
+ 15 files changed, 3883 insertions(+), 21 deletions(-)
+
 commit 661c93642e687673a73ae289f2ce115b25c1d865
 Author: Sira Rao <s-rao2@ti.com>
 Date:   Wed Mar 11 12:41:57 2026 -0500

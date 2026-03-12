@@ -1,0 +1,420 @@
+# Motor Control — Frequently Asked Questions
+
+This page is a navigation guide for engineers new to the AM13E230X motor control solution.
+Each question links directly to the relevant section of the documentation.
+
+---
+
+## Quick Navigation
+
+### Getting Started
+
+- [Which example should I start with?](#which-example-should-i-start-with)
+- [What files do I actually need to edit to get the motor spinning?](#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning)
+- [What hardware is required to run the reference examples?](#what-hardware-is-required-to-run-the-reference-examples)
+- [What is SysConfig and why does the motor control solution use it?](#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it)
+
+### Understanding the Software Architecture
+
+- [What is the overall file structure of the motor control solution?](#what-is-the-overall-file-structure-of-the-motor-control-solution)
+- [How does the FOC algorithm execute? What calls what?](#how-does-the-foc-algorithm-execute-what-calls-what)
+- [How fast does the ISR run? Can I change the ISR frequency?](#how-fast-does-the-isr-run-can-i-change-the-isr-frequency)
+- [What are the motor control state machines and how do they interact?](#what-are-the-motor-control-state-machines-and-how-do-they-interact)
+- [What happens during startup before the motor runs?](#what-happens-during-startup-before-the-motor-runs)
+- [What motor states exist and what do they mean?](#what-motor-states-exist-and-what-do-they-mean)
+- [What data structures control the motor at runtime?](#what-data-structures-control-the-motor-at-runtime)
+- [How do I command the motor to start/stop and set speed?](#how-do-i-command-the-motor-to-startstop-and-set-speed)
+
+### Motor Parameter Identification
+
+- [I don't know my motor's Rs, Ld, Lq, or flux. How do I identify them?](#i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them)
+- [What does TiTune identify and what does it output?](#what-does-titune-identify-and-what-does-it-output)
+
+### Porting to a New Board
+
+- [I have a different PCB with the same gate driver. What do I need to change?](#i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change)
+- [I have a different gate driver IC. How do I add support for it?](#i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it)
+- [What is the board guard macro and where do I define it?](#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it)
+- [What is the difference between 1-shunt and 3-shunt current sensing?](#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing)
+
+### Adding Custom Code
+
+- [How do I add a new interrupt-driven peripheral?](#how-do-i-add-a-new-interrupt-driven-peripheral-eg-a-custom-uart-or-timer-isr)
+- [How do I add code that runs synchronously with the FOC ISR?](#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate)
+- [How do I add a slow background task?](#how-do-i-add-a-slow-background-task-eg-a-status-report-or-outer-loop-controller)
+- [How much ISR execution time is available for custom code?](#how-much-isr-execution-time-is-available-for-custom-code)
+
+### Control Algorithms
+
+- [Which observer should I use — FAST or ESMO?](#which-observer-should-i-use-fast-or-esmo)
+- [How do I enable Field Weakening (FWC) to run above base speed?](#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed)
+- [What is MTPA and when should I use it?](#what-is-mtpa-and-when-should-i-use-it)
+- [The motor vibrates or makes noise at low speed. What should I tune?](#the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune)
+- [Where are all the tunable parameters and what do they control?](#where-are-all-the-tunable-parameters-and-what-do-they-control)
+
+---
+
+## Getting Started
+
+### Which example should I start with?
+
+Start with the example that matches your current sensing topology:
+
+- **3-shunt** (per-phase current sensing, DRV8323RH gate driver) →
+  [3-Shunt FOC README](generated_files/3sh_sl_foc_drv8323rh/README.md)
+- **1-shunt** (DC-link current sensing, DRV8329A gate driver) →
+  [1-Shunt FOC README](generated_files/1sh_sl_foc_drv8329a/README.md)
+
+---
+
+### What files do I actually need to edit to get the motor spinning?
+
+Only three files need changes for a first bring-up on the reference hardware:
+
+1. [`user_mtr1.h`](mca_file_structure.md#motor-configuration) — set PWM frequency,
+   current/voltage scale factors, and over-current limit to match your board schematic
+2. [`motor_params.c`](mca_file_structure.md#motor-configuration) — add your motor's
+   nameplate data (Rs, Ld, Lq, flux, pole pairs)
+3. The `.syscfg` file — reassign ADC, PWM, and GPIO pins if your board differs from
+   the reference EVM
+
+See the full [Migration Checklist](mca_board_migration.md#migration-checklist) for a
+step-by-step list.
+
+---
+
+### What hardware is required to run the reference examples?
+
+See the Hardware Requirements section in each example README:
+
+- [3-Shunt Hardware Requirements](generated_files/3sh_sl_foc_drv8323rh/README.md#hardware-requirements)
+- [1-Shunt Hardware Requirements](generated_files/1sh_sl_foc_drv8329a/README.md#hardware-requirements)
+
+---
+
+### What is SysConfig and why does the motor control solution use it?
+
+SysConfig is a graphical peripheral configuration tool. The motor control solution uses
+it to configure all hardware peripherals (ADC, MCPWM, CMPSS, GPIO, UART) and
+auto-generate `ti_sdk_dl_config.h` / `ti_sdk_dl_config.c`. This means pin assignments
+and peripheral settings can be changed without editing C source code.
+
+See [SysConfig Integration](mca_file_structure.md#sysconfig-integration) for details on
+what SysConfig configures and how the generated macros are used in the HAL.
+
+---
+
+## Understanding the Software Architecture
+
+### What is the overall file structure of the motor control solution?
+
+See [File Structure and Software Layers](mca_file_structure.md). The key directories are:
+
+| Directory | Contents |
+|-----------|----------|
+| `ufoc_lp_bxl/3sh_sl_foc_drv8323rh/` | Example entry point: `main.c`, `isr.c`, `main.h`, `.syscfg` |
+| `common_files/app_lib/` | FOC algorithm, state machines, data structures |
+| `common_files/hal/` | Hardware abstraction: FOC interface, gate driver interface |
+| `common_files/motor_config/` | Board constants (`user_mtr1.h`), motor parameters |
+
+---
+
+### How does the FOC algorithm execute? What calls what?
+
+The FOC runs inside the ADC ISR, triggered every PWM cycle:
+
+```text
+MCPWM → ADC SOC trigger → ADC0_INT1_IRQHandler (isr.c)
+    └─ application_run()
+           ├─ FOC_runFeedback()      — read ADC, compute currents/voltages
+           ├─ FOC_runObservers()     — FAST or ESMO angle/speed estimation
+           ├─ FOC_runStateMachine()  — state transitions
+           ├─ FOC_runFeedforward()   — Park transform, SVPWM output
+           └─ data logging
+```
+
+See [Execution Architecture](mca_state_machines.md#execution-architecture) for the full
+diagram including the background loop.
+
+---
+
+### How fast does the ISR run? Can I change the ISR frequency?
+
+The ISR runs at the same frequency as the PWM switching frequency. The default is
+**15 kHz** (66 µs per tick). It can be scaled up to **100 kHz** by changing
+`USER_M1_PWM_FREQ_kHz` in
+[`user_mtr1.h`](mca_file_structure.md#motor-configuration) and matching the MCPWM
+period in SysConfig.
+
+See [Execution Architecture](mca_state_machines.md#execution-architecture) for the
+PWM→ADC trigger chain explanation.
+
+---
+
+### What are the motor control state machines and how do they interact?
+
+There are three state machines:
+
+| State Machine | Runs In | Frequency | Purpose |
+|---------------|---------|-----------|---------|
+| High-priority SM | ADC ISR | Every PWM cycle | FOC angle/current control, state transitions |
+| Low-priority SM | Background loop | ~1 ms | Fault checking, trajectory, monitoring |
+| TiTune SM | ADC ISR (during IDENT) | Every PWM cycle | Automated motor parameter identification |
+
+See [State Machines](mca_state_machines.md) for diagrams of all three.
+
+---
+
+### What happens during startup before the motor runs?
+
+Two calibration phases must complete before the motor can be commanded:
+
+1. **Comparator DAC offset calibration** — blocking, runs before ISR starts, calibrates
+   CMPSS hardware over-current trip points
+2. **ADC IIR offset calibration** — ISR-driven, runs with PWM active at 0% duty,
+   calibrates ADC current/voltage channel offsets
+
+See [Startup and Calibration Sequence](mca_state_machines.md#startup-and-calibration-sequence)
+for the full sequence diagram and explanation of why two phases are needed.
+
+---
+
+### What motor states exist and what do they mean?
+
+See [High-Priority State Machine](mca_state_machines.md#high-priority-state-machine) for
+the full state diagram. Key states:
+
+| State | Meaning |
+|-------|---------|
+| `MOTOR_STOP_IDLE` | Motor stopped, waiting for command |
+| `MOTOR_OFFSET_CALIB` | ADC calibration running |
+| `MOTOR_ALIGNMENT` | Rotor forced to known angle |
+| `MOTOR_OL_START` | Open-loop speed ramp |
+| `MOTOR_CTRL_RUN` | Closed-loop FOC active |
+| `MOTOR_FAULT_STOP` | Fault active, PWM disabled |
+
+---
+
+### What data structures control the motor at runtime?
+
+See [Motor Data Structures](mca_data_structures.md). The key structures are:
+
+| Structure | Purpose |
+|-----------|---------|
+| `MOTOR_SetVars_t` | **Runtime setpoints** — speed reference, current limits, enable flags |
+| `MOTOR_InputCtrl_t` | **User commands** — start/stop, mode selection |
+| `MOTOR_OutVars_t` | **FOC outputs** — Id, Iq, Vd, Vq, angle, speed |
+| `MOTOR_StatusVars_t` | **Internal status** — observer state, PI integrators |
+| `MOTOR_Vars_t` | **Master object** — contains all of the above |
+| `Motor_ParamsType` | **Motor nameplate** — Rs, Ld, Lq, flux, pole pairs |
+
+---
+
+### How do I command the motor to start/stop and set speed?
+
+Use the `MOTOR_SetVars_t` fields in the watch window or via your application code:
+
+```c
+/* Enable the motor */
+motorSetVars_M1.flagEnableSystem  = TRUE;
+motorSetVars_M1.flagEnableRunning = TRUE;
+
+/* Set speed reference (Hz) */
+motorSetVars_M1.speedRef_Hz = 50.0f;
+```
+
+See [MOTOR_SetVars_t — Runtime Setpoints](mca_data_structures.md#motor-setvars-t-runtime-setpoints)
+for all available fields.
+
+---
+
+## Motor Parameter Identification
+
+### I don't know my motor's Rs, Ld, Lq, or flux. How do I identify them?
+
+Use **TiTune** — the automated parameter identification tool built into the solution.
+Set `motorParamIdentifyMethod = MOTOR_PARAM_IDENTIFY_TITUNE` and enable
+`flagEnableRunAndIdentify`. TiTune runs a sequence of HF injection, DC injection,
+open-loop ramp, and closed-loop flux estimation to identify all parameters automatically.
+
+See [TiTune State Machine](mca_state_machines.md#titune-state-machine) for the
+identification sequence and [Motor Parameter Tuning](control_motor_tuning.md) for
+step-by-step instructions.
+
+---
+
+### What does TiTune identify and what does it output?
+
+| Parameter | Identification Method | Output Field |
+|-----------|-----------------------|--------------|
+| `Ld`, `Lq` | HF voltage injection at standstill | `TiTune_Obj.ld_Final`, `lq_Final` |
+| `Rs` | DC current injection | `TiTune_Obj.Rs_Final` |
+| `λ_PM` (flux) | Closed-loop flux estimation | `TiTune_Obj.lambda_PM` |
+| `J` (inertia) | Coast-down frequency sweep | `TiTune_Obj.J_Kgm2` |
+| Speed PI gains | Computed from J/Kt | `TiTune_PI_Speed` |
+
+See [TiTune State Descriptions](mca_state_machines.md#titune-state-descriptions).
+
+---
+
+## Porting to a New Board
+
+### I have a different PCB with the same gate driver. What do I need to change?
+
+Only SysConfig and `user_mtr1.h`:
+
+1. Open the `.syscfg` file and reassign ADC channels, PWM pins, CMPSS inputs, and GPIO
+   to match your board's pin connections
+2. Update `USER_M1_CURRENT_SF`, `USER_M1_VOLTAGE_SF`, and `USER_M1_MAX_CURRENT_A` in
+   `user_mtr1.h` to match your shunt resistor value, op-amp gain, and voltage divider
+
+See [Step 2 — Update SysConfig](mca_board_migration.md#step-2-update-sysconfig-syscfg)
+and [Step 3 — Update user_mtr1.h](mca_board_migration.md#step-3-update-user-mtr1-h).
+
+---
+
+### I have a different gate driver IC. How do I add support for it?
+
+Create a new gate driver interface header following the pattern of the existing ones
+(`drv8329a_interface.h` / `drv8323rh_interface.h`), implement the `HAL_GD_vTable_t`
+virtual function table, and add the header directory to the CCS project include paths.
+
+See [Adding a New Gate Driver Interface](mca_board_migration.md#adding-a-new-gate-driver-interface)
+for the complete step-by-step guide with code templates.
+
+---
+
+### What is the board guard macro (`DRV8329AEVM_REVA`, `BSXL8323RH_REVB`) and where do I define it?
+
+Each gate driver interface header is wrapped in an `#ifdef BOARD_GUARD_MACRO` guard.
+The correct macro must be defined as a compile-time preprocessor symbol in the CCS
+project settings (**Project Properties → Build → Arm Compiler → Predefined Symbols**).
+
+See [Existing Gate Driver Interfaces](mca_board_migration.md#existing-gate-driver-interfaces)
+for the macro names and
+[Step 4 — Define the board guard macro](mca_board_migration.md#adding-a-new-gate-driver-interface)
+for how to set it in CCS.
+
+---
+
+### What is the difference between 1-shunt and 3-shunt current sensing?
+
+| Aspect | 1-Shunt (DRV8329A) | 3-Shunt (DRV8323RH) |
+|--------|-------------------|---------------------|
+| Shunt location | DC link (single resistor) | Per phase (three resistors) |
+| ADC channels | 1 current channel | 3 current channels |
+| Current reconstruction | Required (sample timing critical) | Not needed |
+| ADC offset | ~4096/8 (unipolar) | 4096/2 (bipolar) |
+| Sample timing macros | `DCLINKSS_MIN_DURATION`, `DCLINKSS_SAMPLE_DELAY` | Not needed |
+
+See [1-Shunt vs 3-Shunt Topology](mca_file_structure.md#1-shunt-vs-3-shunt-topology) and
+[Key Differences: 1-Shunt vs 3-Shunt](mca_board_migration.md#key-differences-1-shunt-vs-3-shunt-current-sensing).
+
+---
+
+## Adding Custom Code
+
+### How do I add a new interrupt-driven peripheral (e.g. a custom UART or timer ISR)?
+
+1. Add the peripheral in SysConfig to get the generated init code and IRQ number
+2. Write the ISR handler in `isr.c`
+3. Set the NVIC priority **lower** than the ADC ISR (higher numeric value) so it cannot
+   preempt the FOC execution
+
+See [Adding an Interrupt-Based Routine](mca_custom_control.md#adding-an-interrupt-based-routine).
+
+---
+
+### How do I add code that runs synchronously with the FOC ISR (same rate)?
+
+Add your code inside `application_run()` in
+[`application.c`](../../../../../solutions/motor_control/common_files/app_lib/source/application.c),
+after the five FOC sections. Keep execution time within the ISR budget (66 µs at 15 kHz).
+Place time-critical code in RAM using the `MOTOR_CTRL_RAMFUNC` attribute.
+
+See [Adding Synchronous Routines](mca_custom_control.md#adding-synchronous-routines-same-rate-as-foc-isr).
+
+---
+
+### How do I add a slow background task (e.g. a status report or outer-loop controller)?
+
+Add it to the background loop in `main.c` or inside
+`FOC_runLowPriorityStateMachine()`. The background loop runs approximately every 1 ms.
+Use the `timerCntFOCCtrlISR` counter to create sub-multiples of the 1 ms tick if needed.
+
+See [Adding Asynchronous Low-Priority Routines](mca_custom_control.md#adding-asynchronous-low-priority-routines).
+
+---
+
+### How much ISR execution time is available for custom code?
+
+At 15 kHz the ISR budget is **66 µs**. At 100 kHz it is **10 µs**. Use the
+`CPU_TIME_Obj` (`cpuTime`) in `main.h` to measure actual ISR execution time.
+Custom code added to `application_run()` must be RAM-resident (`MOTOR_CTRL_RAMFUNC`)
+to avoid flash wait-state latency.
+
+See [ISR Execution Budget](mca_state_machines.md#isr-execution-budget).
+
+---
+
+## Control Algorithms
+
+### Which observer should I use — FAST or ESMO?
+
+| Observer | Best For |
+|----------|----------|
+| **FAST** (InstaSPIN) | Wide speed range, robust startup, handles parameter variation |
+| **ESMO** | Simpler tuning, lower CPU load, good for steady-state operation |
+
+See [FAST Observer](control_advance_features.md#fast-observer-flux-angle-speed-torque) and
+[ESMO Observer](control_advance_features.md#esmo-extended-sliding-mode-observer) for
+configuration details and a comparison table.
+
+---
+
+### How do I enable Field Weakening (FWC) to run above base speed?
+
+Set `flagEnableFWC = TRUE` in `MOTOR_SetVars_t` and configure the FWC voltage limit
+(`VsRef`) and maximum negative d-axis current (`IdMin_A`).
+
+See [Field Weakening](control_advance_features.md#field-weakening-fwc).
+
+---
+
+### What is MTPA and when should I use it?
+
+MTPA (Maximum Torque Per Ampere) minimizes copper losses by finding the optimal d/q
+current split for a given torque. It is most beneficial for interior permanent magnet
+(IPM) motors where Ld ≠ Lq. Enable with `flagEnableMTPA = TRUE`.
+
+See [MTPA](control_advance_features.md#mtpa-maximum-torque-per-ampere).
+
+---
+
+### The motor vibrates or makes noise at low speed. What should I tune?
+
+Common causes and tuning targets:
+
+| Symptom | Likely Cause | Where to Tune |
+|---------|-------------|---------------|
+| Vibration at low speed | Current loop bandwidth too high or Rs mismatch | `USER_M1_CURRENT_SF`, current PI gains |
+| Noise during open-loop ramp | `OlAccelRate_Hzps` too fast | `motor_params.c` |
+| Oscillation after OL→CL transition | Observer not locked, `OlSpeedThr_Hz` too low | `motor_params.c` |
+| Dead-time distortion at low speed | Dead-time compensation not enabled | [Dead-Time Compensation](control_advance_features.md#dead-time-compensation) |
+
+---
+
+### Where are all the tunable parameters and what do they control?
+
+See [Motor Data Structures](mca_data_structures.md) for a complete map of all runtime
+parameters and their locations. Key tuning parameters:
+
+| Parameter | Location | Controls |
+|-----------|----------|---------|
+| `speedRef_Hz` | `MOTOR_SetVars_t` | Speed setpoint |
+| `IsRef_A` | `MOTOR_SetVars_t` | Current limit |
+| `Kp_spd`, `Ki_spd` | `MOTOR_SetVars_t` | Speed PI gains |
+| `Kp_Id`, `Ki_Id` | `MOTOR_SetVars_t` | D-axis current PI gains |
+| `Kp_Iq`, `Ki_Iq` | `MOTOR_SetVars_t` | Q-axis current PI gains |
+| `OlAccelRate_Hzps` | `Motor_ParamsType` | Open-loop ramp rate |
+| `AlignCurrent_A` | `Motor_ParamsType` | Alignment current |

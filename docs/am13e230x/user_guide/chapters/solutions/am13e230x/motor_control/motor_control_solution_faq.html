@@ -1,0 +1,756 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Control — Frequently Asked Questions &mdash; AM13E230X SDK User Guide  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Control Algorithms" href="control_algorithms.html" />
+    <link rel="prev" title="Solutions - Motor Control" href="solutions_motor_control.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="version">
+    26.00.00
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Motor Control — Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quick-navigation">Quick Navigation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#getting-started">Getting Started</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#understanding-the-software-architecture">Understanding the Software Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#motor-parameter-identification">Motor Parameter Identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#porting-to-a-new-board">Porting to a New Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-custom-code">Adding Custom Code</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-algorithms">Control Algorithms</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Getting Started</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#which-example-should-i-start-with">Which example should I start with?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning">What files do I actually need to edit to get the motor spinning?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-hardware-is-required-to-run-the-reference-examples">What hardware is required to run the reference examples?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it">What is SysConfig and why does the motor control solution use it?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Understanding the Software Architecture</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-the-overall-file-structure-of-the-motor-control-solution">What is the overall file structure of the motor control solution?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-does-the-foc-algorithm-execute-what-calls-what">How does the FOC algorithm execute? What calls what?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-fast-does-the-isr-run-can-i-change-the-isr-frequency">How fast does the ISR run? Can I change the ISR frequency?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-are-the-motor-control-state-machines-and-how-do-they-interact">What are the motor control state machines and how do they interact?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-happens-during-startup-before-the-motor-runs">What happens during startup before the motor runs?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-motor-states-exist-and-what-do-they-mean">What motor states exist and what do they mean?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-data-structures-control-the-motor-at-runtime">What data structures control the motor at runtime?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-do-i-command-the-motor-to-start-stop-and-set-speed">How do I command the motor to start/stop and set speed?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Motor Parameter Identification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them">I don’t know my motor’s Rs, Ld, Lq, or flux. How do I identify them?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-does-titune-identify-and-what-does-it-output">What does TiTune identify and what does it output?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Porting to a New Board</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change">I have a different PCB with the same gate driver. What do I need to change?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it">I have a different gate driver IC. How do I add support for it?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it">What is the board guard macro (<code class="docutils literal notranslate"><span class="pre">DRV8329AEVM_REVA</span></code>, <code class="docutils literal notranslate"><span class="pre">BSXL8323RH_REVB</span></code>) and where do I define it?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing">What is the difference between 1-shunt and 3-shunt current sensing?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Adding Custom Code</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-a-new-interrupt-driven-peripheral-e-g-a-custom-uart-or-timer-isr">How do I add a new interrupt-driven peripheral (e.g. a custom UART or timer ISR)?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate">How do I add code that runs synchronously with the FOC ISR (same rate)?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-a-slow-background-task-e-g-a-status-report-or-outer-loop-controller">How do I add a slow background task (e.g. a status report or outer-loop controller)?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-much-isr-execution-time-is-available-for-custom-code">How much ISR execution time is available for custom code?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">Control Algorithms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#which-observer-should-i-use-fast-or-esmo">Which observer should I use — FAST or ESMO?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed">How do I enable Field Weakening (FWC) to run above base speed?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-mtpa-and-when-should-i-use-it">What is MTPA and when should I use it?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune">The motor vibrates or makes noise at low speed. What should I tune?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-are-all-the-tunable-parameters-and-what-do-they-control">Where are all the tunable parameters and what do they control?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E230X SDK User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+      <li class="breadcrumb-item active">Motor Control — Frequently Asked Questions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-control-frequently-asked-questions">
+<h1>Motor Control — Frequently Asked Questions<a class="headerlink" href="#motor-control-frequently-asked-questions" title="Link to this heading"></a></h1>
+<p>This page is a navigation guide for engineers new to the AM13E230X motor control solution.
+Each question links directly to the relevant section of the documentation.</p>
+<hr class="docutils" />
+<section id="quick-navigation">
+<h2>Quick Navigation<a class="headerlink" href="#quick-navigation" title="Link to this heading"></a></h2>
+<section id="getting-started">
+<h3>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#which-example-should-i-start-with"><span class="xref myst">Which example should I start with?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning"><span class="xref myst">What files do I actually need to edit to get the motor spinning?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-hardware-is-required-to-run-the-reference-examples"><span class="xref myst">What hardware is required to run the reference examples?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it"><span class="xref myst">What is SysConfig and why does the motor control solution use it?</span></a></p></li>
+</ul>
+</section>
+<section id="understanding-the-software-architecture">
+<h3>Understanding the Software Architecture<a class="headerlink" href="#understanding-the-software-architecture" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#what-is-the-overall-file-structure-of-the-motor-control-solution"><span class="xref myst">What is the overall file structure of the motor control solution?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-does-the-foc-algorithm-execute-what-calls-what"><span class="xref myst">How does the FOC algorithm execute? What calls what?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-fast-does-the-isr-run-can-i-change-the-isr-frequency"><span class="xref myst">How fast does the ISR run? Can I change the ISR frequency?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-are-the-motor-control-state-machines-and-how-do-they-interact"><span class="xref myst">What are the motor control state machines and how do they interact?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-happens-during-startup-before-the-motor-runs"><span class="xref myst">What happens during startup before the motor runs?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-motor-states-exist-and-what-do-they-mean"><span class="xref myst">What motor states exist and what do they mean?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-data-structures-control-the-motor-at-runtime"><span class="xref myst">What data structures control the motor at runtime?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-command-the-motor-to-startstop-and-set-speed"><span class="xref myst">How do I command the motor to start/stop and set speed?</span></a></p></li>
+</ul>
+</section>
+<section id="motor-parameter-identification">
+<h3>Motor Parameter Identification<a class="headerlink" href="#motor-parameter-identification" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them"><span class="xref myst">I don’t know my motor’s Rs, Ld, Lq, or flux. How do I identify them?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-does-titune-identify-and-what-does-it-output"><span class="xref myst">What does TiTune identify and what does it output?</span></a></p></li>
+</ul>
+</section>
+<section id="porting-to-a-new-board">
+<h3>Porting to a New Board<a class="headerlink" href="#porting-to-a-new-board" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change"><span class="xref myst">I have a different PCB with the same gate driver. What do I need to change?</span></a></p></li>
+<li><p><a class="reference internal" href="#i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it"><span class="xref myst">I have a different gate driver IC. How do I add support for it?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it"><span class="xref myst">What is the board guard macro and where do I define it?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing"><span class="xref myst">What is the difference between 1-shunt and 3-shunt current sensing?</span></a></p></li>
+</ul>
+</section>
+<section id="adding-custom-code">
+<h3>Adding Custom Code<a class="headerlink" href="#adding-custom-code" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#how-do-i-add-a-new-interrupt-driven-peripheral-eg-a-custom-uart-or-timer-isr"><span class="xref myst">How do I add a new interrupt-driven peripheral?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate"><span class="xref myst">How do I add code that runs synchronously with the FOC ISR?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-add-a-slow-background-task-eg-a-status-report-or-outer-loop-controller"><span class="xref myst">How do I add a slow background task?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-much-isr-execution-time-is-available-for-custom-code"><span class="xref myst">How much ISR execution time is available for custom code?</span></a></p></li>
+</ul>
+</section>
+<section id="control-algorithms">
+<h3>Control Algorithms<a class="headerlink" href="#control-algorithms" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#which-observer-should-i-use-fast-or-esmo"><span class="xref myst">Which observer should I use — FAST or ESMO?</span></a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed"><span class="xref myst">How do I enable Field Weakening (FWC) to run above base speed?</span></a></p></li>
+<li><p><a class="reference internal" href="#what-is-mtpa-and-when-should-i-use-it"><span class="xref myst">What is MTPA and when should I use it?</span></a></p></li>
+<li><p><a class="reference internal" href="#the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune"><span class="xref myst">The motor vibrates or makes noise at low speed. What should I tune?</span></a></p></li>
+<li><p><a class="reference internal" href="#where-are-all-the-tunable-parameters-and-what-do-they-control"><span class="xref myst">Where are all the tunable parameters and what do they control?</span></a></p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id1">
+<h2>Getting Started<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="which-example-should-i-start-with">
+<h3>Which example should I start with?<a class="headerlink" href="#which-example-should-i-start-with" title="Link to this heading"></a></h3>
+<p>Start with the example that matches your current sensing topology:</p>
+<ul class="simple">
+<li><p><strong>3-shunt</strong> (per-phase current sensing, DRV8323RH gate driver) →
+<a class="reference internal" href="#generated_files/3sh_sl_foc_drv8323rh/README.md"><span class="xref myst">3-Shunt FOC README</span></a></p></li>
+<li><p><strong>1-shunt</strong> (DC-link current sensing, DRV8329A gate driver) →
+<a class="reference internal" href="#generated_files/1sh_sl_foc_drv8329a/README.md"><span class="xref myst">1-Shunt FOC README</span></a></p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning">
+<h3>What files do I actually need to edit to get the motor spinning?<a class="headerlink" href="#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning" title="Link to this heading"></a></h3>
+<p>Only three files need changes for a first bring-up on the reference hardware:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="mca_file_structure.html#motor-configuration"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a> — set PWM frequency,
+current/voltage scale factors, and over-current limit to match your board schematic</p></li>
+<li><p><a class="reference internal" href="mca_file_structure.html#motor-configuration"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a> — add your motor’s
+nameplate data (Rs, Ld, Lq, flux, pole pairs)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> file — reassign ADC, PWM, and GPIO pins if your board differs from
+the reference EVM</p></li>
+</ol>
+<p>See the full <a class="reference internal" href="mca_board_migration.html#migration-checklist"><span class="std std-ref">Migration Checklist</span></a> for a
+step-by-step list.</p>
+</section>
+<hr class="docutils" />
+<section id="what-hardware-is-required-to-run-the-reference-examples">
+<h3>What hardware is required to run the reference examples?<a class="headerlink" href="#what-hardware-is-required-to-run-the-reference-examples" title="Link to this heading"></a></h3>
+<p>See the Hardware Requirements section in each example README:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#generated_files/3sh_sl_foc_drv8323rh/README.md#hardware-requirements"><span class="xref myst">3-Shunt Hardware Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="#generated_files/1sh_sl_foc_drv8329a/README.md#hardware-requirements"><span class="xref myst">1-Shunt Hardware Requirements</span></a></p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="what-is-sysconfig-and-why-does-the-motor-control-solution-use-it">
+<h3>What is SysConfig and why does the motor control solution use it?<a class="headerlink" href="#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it" title="Link to this heading"></a></h3>
+<p>SysConfig is a graphical peripheral configuration tool. The motor control solution uses
+it to configure all hardware peripherals (ADC, MCPWM, CMPSS, GPIO, UART) and
+auto-generate <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_config.h</span></code> / <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_config.c</span></code>. This means pin assignments
+and peripheral settings can be changed without editing C source code.</p>
+<p>See <a class="reference internal" href="mca_file_structure.html#sysconfig-integration"><span class="std std-ref">SysConfig Integration</span></a> for details on
+what SysConfig configures and how the generated macros are used in the HAL.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>Understanding the Software Architecture<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="what-is-the-overall-file-structure-of-the-motor-control-solution">
+<h3>What is the overall file structure of the motor control solution?<a class="headerlink" href="#what-is-the-overall-file-structure-of-the-motor-control-solution" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="mca_file_structure.html"><span class="std std-doc">File Structure and Software Layers</span></a>. The key directories are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ufoc_lp_bxl/3sh_sl_foc_drv8323rh/</span></code></p></td>
+<td><p>Example entry point: <code class="docutils literal notranslate"><span class="pre">main.c</span></code>, <code class="docutils literal notranslate"><span class="pre">isr.c</span></code>, <code class="docutils literal notranslate"><span class="pre">main.h</span></code>, <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/app_lib/</span></code></p></td>
+<td><p>FOC algorithm, state machines, data structures</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/hal/</span></code></p></td>
+<td><p>Hardware abstraction: FOC interface, gate driver interface</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/motor_config/</span></code></p></td>
+<td><p>Board constants (<code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>), motor parameters</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="how-does-the-foc-algorithm-execute-what-calls-what">
+<h3>How does the FOC algorithm execute? What calls what?<a class="headerlink" href="#how-does-the-foc-algorithm-execute-what-calls-what" title="Link to this heading"></a></h3>
+<p>The FOC runs inside the ADC ISR, triggered every PWM cycle:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MCPWM → ADC SOC trigger → ADC0_INT1_IRQHandler (isr.c)
+    └─ application_run()
+           ├─ FOC_runFeedback()      — read ADC, compute currents/voltages
+           ├─ FOC_runObservers()     — FAST or ESMO angle/speed estimation
+           ├─ FOC_runStateMachine()  — state transitions
+           ├─ FOC_runFeedforward()   — Park transform, SVPWM output
+           └─ data logging
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="mca_state_machines.html#execution-architecture"><span class="std std-ref">Execution Architecture</span></a> for the full
+diagram including the background loop.</p>
+</section>
+<hr class="docutils" />
+<section id="how-fast-does-the-isr-run-can-i-change-the-isr-frequency">
+<h3>How fast does the ISR run? Can I change the ISR frequency?<a class="headerlink" href="#how-fast-does-the-isr-run-can-i-change-the-isr-frequency" title="Link to this heading"></a></h3>
+<p>The ISR runs at the same frequency as the PWM switching frequency. The default is
+<strong>15 kHz</strong> (66 µs per tick). It can be scaled up to <strong>100 kHz</strong> by changing
+<code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> in
+<a class="reference internal" href="mca_file_structure.html#motor-configuration"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a> and matching the MCPWM
+period in SysConfig.</p>
+<p>See <a class="reference internal" href="mca_state_machines.html#execution-architecture"><span class="std std-ref">Execution Architecture</span></a> for the
+PWM→ADC trigger chain explanation.</p>
+</section>
+<hr class="docutils" />
+<section id="what-are-the-motor-control-state-machines-and-how-do-they-interact">
+<h3>What are the motor control state machines and how do they interact?<a class="headerlink" href="#what-are-the-motor-control-state-machines-and-how-do-they-interact" title="Link to this heading"></a></h3>
+<p>There are three state machines:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State Machine</p></th>
+<th class="head"><p>Runs In</p></th>
+<th class="head"><p>Frequency</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>High-priority SM</p></td>
+<td><p>ADC ISR</p></td>
+<td><p>Every PWM cycle</p></td>
+<td><p>FOC angle/current control, state transitions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Low-priority SM</p></td>
+<td><p>Background loop</p></td>
+<td><p>~1 ms</p></td>
+<td><p>Fault checking, trajectory, monitoring</p></td>
+</tr>
+<tr class="row-even"><td><p>TiTune SM</p></td>
+<td><p>ADC ISR (during IDENT)</p></td>
+<td><p>Every PWM cycle</p></td>
+<td><p>Automated motor parameter identification</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="mca_state_machines.html"><span class="std std-doc">State Machines</span></a> for diagrams of all three.</p>
+</section>
+<hr class="docutils" />
+<section id="what-happens-during-startup-before-the-motor-runs">
+<h3>What happens during startup before the motor runs?<a class="headerlink" href="#what-happens-during-startup-before-the-motor-runs" title="Link to this heading"></a></h3>
+<p>Two calibration phases must complete before the motor can be commanded:</p>
+<ol class="arabic simple">
+<li><p><strong>Comparator DAC offset calibration</strong> — blocking, runs before ISR starts, calibrates
+CMPSS hardware over-current trip points</p></li>
+<li><p><strong>ADC IIR offset calibration</strong> — ISR-driven, runs with PWM active at 0% duty,
+calibrates ADC current/voltage channel offsets</p></li>
+</ol>
+<p>See <a class="reference internal" href="mca_state_machines.html#startup-and-calibration-sequence"><span class="std std-ref">Startup and Calibration Sequence</span></a>
+for the full sequence diagram and explanation of why two phases are needed.</p>
+</section>
+<hr class="docutils" />
+<section id="what-motor-states-exist-and-what-do-they-mean">
+<h3>What motor states exist and what do they mean?<a class="headerlink" href="#what-motor-states-exist-and-what-do-they-mean" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="mca_state_machines.html#high-priority-state-machine"><span class="std std-ref">High-Priority State Machine</span></a> for
+the full state diagram. Key states:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_STOP_IDLE</span></code></p></td>
+<td><p>Motor stopped, waiting for command</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_OFFSET_CALIB</span></code></p></td>
+<td><p>ADC calibration running</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_ALIGNMENT</span></code></p></td>
+<td><p>Rotor forced to known angle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_OL_START</span></code></p></td>
+<td><p>Open-loop speed ramp</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RUN</span></code></p></td>
+<td><p>Closed-loop FOC active</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_FAULT_STOP</span></code></p></td>
+<td><p>Fault active, PWM disabled</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="what-data-structures-control-the-motor-at-runtime">
+<h3>What data structures control the motor at runtime?<a class="headerlink" href="#what-data-structures-control-the-motor-at-runtime" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc">Motor Data Structures</span></a>. The key structures are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Structure</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p><strong>Runtime setpoints</strong> — speed reference, current limits, enable flags</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_InputCtrl_t</span></code></p></td>
+<td><p><strong>User commands</strong> — start/stop, mode selection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_OutVars_t</span></code></p></td>
+<td><p><strong>FOC outputs</strong> — Id, Iq, Vd, Vq, angle, speed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_StatusVars_t</span></code></p></td>
+<td><p><strong>Internal status</strong> — observer state, PI integrators</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code></p></td>
+<td><p><strong>Master object</strong> — contains all of the above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p><strong>Motor nameplate</strong> — Rs, Ld, Lq, flux, pole pairs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="how-do-i-command-the-motor-to-start-stop-and-set-speed">
+<h3>How do I command the motor to start/stop and set speed?<a class="headerlink" href="#how-do-i-command-the-motor-to-start-stop-and-set-speed" title="Link to this heading"></a></h3>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code> fields in the watch window or via your application code:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Enable the motor */</span>
+<span class="n">motorSetVars_M1</span><span class="p">.</span><span class="n">flagEnableSystem</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+<span class="n">motorSetVars_M1</span><span class="p">.</span><span class="n">flagEnableRunning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+
+<span class="cm">/* Set speed reference (Hz) */</span>
+<span class="n">motorSetVars_M1</span><span class="p">.</span><span class="n">speedRef_Hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">50.0f</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="mca_data_structures.html#motor-setvars-t-runtime-setpoints"><span class="std std-ref">MOTOR_SetVars_t — Runtime Setpoints</span></a>
+for all available fields.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>Motor Parameter Identification<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them">
+<h3>I don’t know my motor’s Rs, Ld, Lq, or flux. How do I identify them?<a class="headerlink" href="#i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them" title="Link to this heading"></a></h3>
+<p>Use <strong>TiTune</strong> — the automated parameter identification tool built into the solution.
+Set <code class="docutils literal notranslate"><span class="pre">motorParamIdentifyMethod</span> <span class="pre">=</span> <span class="pre">MOTOR_PARAM_IDENTIFY_TITUNE</span></code> and enable
+<code class="docutils literal notranslate"><span class="pre">flagEnableRunAndIdentify</span></code>. TiTune runs a sequence of HF injection, DC injection,
+open-loop ramp, and closed-loop flux estimation to identify all parameters automatically.</p>
+<p>See <a class="reference internal" href="mca_state_machines.html#titune-state-machine"><span class="std std-ref">TiTune State Machine</span></a> for the
+identification sequence and <a class="reference internal" href="control_motor_tuning.html"><span class="std std-doc">Motor Parameter Tuning</span></a> for
+step-by-step instructions.</p>
+</section>
+<hr class="docutils" />
+<section id="what-does-titune-identify-and-what-does-it-output">
+<h3>What does TiTune identify and what does it output?<a class="headerlink" href="#what-does-titune-identify-and-what-does-it-output" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Identification Method</p></th>
+<th class="head"><p>Output Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ld</span></code>, <code class="docutils literal notranslate"><span class="pre">Lq</span></code></p></td>
+<td><p>HF voltage injection at standstill</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TiTune_Obj.ld_Final</span></code>, <code class="docutils literal notranslate"><span class="pre">lq_Final</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rs</span></code></p></td>
+<td><p>DC current injection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TiTune_Obj.Rs_Final</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">λ_PM</span></code> (flux)</p></td>
+<td><p>Closed-loop flux estimation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TiTune_Obj.lambda_PM</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">J</span></code> (inertia)</p></td>
+<td><p>Coast-down frequency sweep</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TiTune_Obj.J_Kgm2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Speed PI gains</p></td>
+<td><p>Computed from J/Kt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TiTune_PI_Speed</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="mca_state_machines.html#titune-state-descriptions"><span class="std std-ref">TiTune State Descriptions</span></a>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>Porting to a New Board<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change">
+<h3>I have a different PCB with the same gate driver. What do I need to change?<a class="headerlink" href="#i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change" title="Link to this heading"></a></h3>
+<p>Only SysConfig and <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Open the <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> file and reassign ADC channels, PWM pins, CMPSS inputs, and GPIO
+to match your board’s pin connections</p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">USER_M1_CURRENT_SF</span></code>, <code class="docutils literal notranslate"><span class="pre">USER_M1_VOLTAGE_SF</span></code>, and <code class="docutils literal notranslate"><span class="pre">USER_M1_MAX_CURRENT_A</span></code> in
+<code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code> to match your shunt resistor value, op-amp gain, and voltage divider</p></li>
+</ol>
+<p>See <a class="reference internal" href="mca_board_migration.html#step-2-update-sysconfig-syscfg"><span class="std std-ref">Step 2 — Update SysConfig</span></a>
+and <a class="reference internal" href="mca_board_migration.html#step-3-update-user-mtr1-h"><span class="std std-ref">Step 3 — Update user_mtr1.h</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it">
+<h3>I have a different gate driver IC. How do I add support for it?<a class="headerlink" href="#i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it" title="Link to this heading"></a></h3>
+<p>Create a new gate driver interface header following the pattern of the existing ones
+(<code class="docutils literal notranslate"><span class="pre">drv8329a_interface.h</span></code> / <code class="docutils literal notranslate"><span class="pre">drv8323rh_interface.h</span></code>), implement the <code class="docutils literal notranslate"><span class="pre">HAL_GD_vTable_t</span></code>
+virtual function table, and add the header directory to the CCS project include paths.</p>
+<p>See <a class="reference internal" href="mca_board_migration.html#adding-a-new-gate-driver-interface"><span class="std std-ref">Adding a New Gate Driver Interface</span></a>
+for the complete step-by-step guide with code templates.</p>
+</section>
+<hr class="docutils" />
+<section id="what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it">
+<h3>What is the board guard macro (<code class="docutils literal notranslate"><span class="pre">DRV8329AEVM_REVA</span></code>, <code class="docutils literal notranslate"><span class="pre">BSXL8323RH_REVB</span></code>) and where do I define it?<a class="headerlink" href="#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it" title="Link to this heading"></a></h3>
+<p>Each gate driver interface header is wrapped in an <code class="docutils literal notranslate"><span class="pre">#ifdef</span> <span class="pre">BOARD_GUARD_MACRO</span></code> guard.
+The correct macro must be defined as a compile-time preprocessor symbol in the CCS
+project settings (<strong>Project Properties → Build → Arm Compiler → Predefined Symbols</strong>).</p>
+<p>See <a class="reference internal" href="mca_board_migration.html#existing-gate-driver-interfaces"><span class="std std-ref">Existing Gate Driver Interfaces</span></a>
+for the macro names and
+<a class="reference internal" href="mca_board_migration.html#adding-a-new-gate-driver-interface"><span class="std std-ref">Step 4 — Define the board guard macro</span></a>
+for how to set it in CCS.</p>
+</section>
+<hr class="docutils" />
+<section id="what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing">
+<h3>What is the difference between 1-shunt and 3-shunt current sensing?<a class="headerlink" href="#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>1-Shunt (DRV8329A)</p></th>
+<th class="head"><p>3-Shunt (DRV8323RH)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Shunt location</p></td>
+<td><p>DC link (single resistor)</p></td>
+<td><p>Per phase (three resistors)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADC channels</p></td>
+<td><p>1 current channel</p></td>
+<td><p>3 current channels</p></td>
+</tr>
+<tr class="row-even"><td><p>Current reconstruction</p></td>
+<td><p>Required (sample timing critical)</p></td>
+<td><p>Not needed</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADC offset</p></td>
+<td><p>~4096/8 (unipolar)</p></td>
+<td><p>4096/2 (bipolar)</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample timing macros</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DCLINKSS_MIN_DURATION</span></code>, <code class="docutils literal notranslate"><span class="pre">DCLINKSS_SAMPLE_DELAY</span></code></p></td>
+<td><p>Not needed</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="mca_file_structure.html#1-shunt-vs-3-shunt-topology"><span class="std std-ref">1-Shunt vs 3-Shunt Topology</span></a> and
+<a class="reference internal" href="mca_board_migration.html#key-differences-1-shunt-vs-3-shunt-current-sensing"><span class="std std-ref">Key Differences: 1-Shunt vs 3-Shunt</span></a>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>Adding Custom Code<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="how-do-i-add-a-new-interrupt-driven-peripheral-e-g-a-custom-uart-or-timer-isr">
+<h3>How do I add a new interrupt-driven peripheral (e.g. a custom UART or timer ISR)?<a class="headerlink" href="#how-do-i-add-a-new-interrupt-driven-peripheral-e-g-a-custom-uart-or-timer-isr" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Add the peripheral in SysConfig to get the generated init code and IRQ number</p></li>
+<li><p>Write the ISR handler in <code class="docutils literal notranslate"><span class="pre">isr.c</span></code></p></li>
+<li><p>Set the NVIC priority <strong>lower</strong> than the ADC ISR (higher numeric value) so it cannot
+preempt the FOC execution</p></li>
+</ol>
+<p>See <a class="reference internal" href="mca_custom_control.html#adding-an-interrupt-based-routine"><span class="std std-ref">Adding an Interrupt-Based Routine</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate">
+<h3>How do I add code that runs synchronously with the FOC ISR (same rate)?<a class="headerlink" href="#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate" title="Link to this heading"></a></h3>
+<p>Add your code inside <code class="docutils literal notranslate"><span class="pre">application_run()</span></code> in
+<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>,
+after the five FOC sections. Keep execution time within the ISR budget (66 µs at 15 kHz).
+Place time-critical code in RAM using the <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RAMFUNC</span></code> attribute.</p>
+<p>See <a class="reference internal" href="mca_custom_control.html#adding-synchronous-routines-same-rate-as-foc-isr"><span class="std std-ref">Adding Synchronous Routines</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="how-do-i-add-a-slow-background-task-e-g-a-status-report-or-outer-loop-controller">
+<h3>How do I add a slow background task (e.g. a status report or outer-loop controller)?<a class="headerlink" href="#how-do-i-add-a-slow-background-task-e-g-a-status-report-or-outer-loop-controller" title="Link to this heading"></a></h3>
+<p>Add it to the background loop in <code class="docutils literal notranslate"><span class="pre">main.c</span></code> or inside
+<code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code>. The background loop runs approximately every 1 ms.
+Use the <code class="docutils literal notranslate"><span class="pre">timerCntFOCCtrlISR</span></code> counter to create sub-multiples of the 1 ms tick if needed.</p>
+<p>See <a class="reference internal" href="mca_custom_control.html#adding-asynchronous-low-priority-routines"><span class="std std-ref">Adding Asynchronous Low-Priority Routines</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="how-much-isr-execution-time-is-available-for-custom-code">
+<h3>How much ISR execution time is available for custom code?<a class="headerlink" href="#how-much-isr-execution-time-is-available-for-custom-code" title="Link to this heading"></a></h3>
+<p>At 15 kHz the ISR budget is <strong>66 µs</strong>. At 100 kHz it is <strong>10 µs</strong>. Use the
+<code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> (<code class="docutils literal notranslate"><span class="pre">cpuTime</span></code>) in <code class="docutils literal notranslate"><span class="pre">main.h</span></code> to measure actual ISR execution time.
+Custom code added to <code class="docutils literal notranslate"><span class="pre">application_run()</span></code> must be RAM-resident (<code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RAMFUNC</span></code>)
+to avoid flash wait-state latency.</p>
+<p>See <a class="reference internal" href="mca_state_machines.html#isr-execution-budget"><span class="std std-ref">ISR Execution Budget</span></a>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>Control Algorithms<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="which-observer-should-i-use-fast-or-esmo">
+<h3>Which observer should I use — FAST or ESMO?<a class="headerlink" href="#which-observer-should-i-use-fast-or-esmo" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Observer</p></th>
+<th class="head"><p>Best For</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>FAST</strong> (InstaSPIN)</p></td>
+<td><p>Wide speed range, robust startup, handles parameter variation</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ESMO</strong></p></td>
+<td><p>Simpler tuning, lower CPU load, good for steady-state operation</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> and
+<a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO Observer</span></a> for
+configuration details and a comparison table.</p>
+</section>
+<hr class="docutils" />
+<section id="how-do-i-enable-field-weakening-fwc-to-run-above-base-speed">
+<h3>How do I enable Field Weakening (FWC) to run above base speed?<a class="headerlink" href="#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed" title="Link to this heading"></a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">flagEnableFWC</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> in <code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code> and configure the FWC voltage limit
+(<code class="docutils literal notranslate"><span class="pre">VsRef</span></code>) and maximum negative d-axis current (<code class="docutils literal notranslate"><span class="pre">IdMin_A</span></code>).</p>
+<p>See <a class="reference internal" href="control_advance_features.html#field-weakening-fwc"><span class="std std-ref">Field Weakening</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="what-is-mtpa-and-when-should-i-use-it">
+<h3>What is MTPA and when should I use it?<a class="headerlink" href="#what-is-mtpa-and-when-should-i-use-it" title="Link to this heading"></a></h3>
+<p>MTPA (Maximum Torque Per Ampere) minimizes copper losses by finding the optimal d/q
+current split for a given torque. It is most beneficial for interior permanent magnet
+(IPM) motors where Ld ≠ Lq. Enable with <code class="docutils literal notranslate"><span class="pre">flagEnableMTPA</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>.</p>
+<p>See <a class="reference internal" href="control_advance_features.html#mtpa-maximum-torque-per-ampere"><span class="std std-ref">MTPA</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune">
+<h3>The motor vibrates or makes noise at low speed. What should I tune?<a class="headerlink" href="#the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune" title="Link to this heading"></a></h3>
+<p>Common causes and tuning targets:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Likely Cause</p></th>
+<th class="head"><p>Where to Tune</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vibration at low speed</p></td>
+<td><p>Current loop bandwidth too high or Rs mismatch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_CURRENT_SF</span></code>, current PI gains</p></td>
+</tr>
+<tr class="row-odd"><td><p>Noise during open-loop ramp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code> too fast</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Oscillation after OL→CL transition</p></td>
+<td><p>Observer not locked, <code class="docutils literal notranslate"><span class="pre">OlSpeedThr_Hz</span></code> too low</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dead-time distortion at low speed</p></td>
+<td><p>Dead-time compensation not enabled</p></td>
+<td><p><a class="reference internal" href="control_advance_features.html#dead-time-compensation"><span class="std std-ref">Dead-Time Compensation</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="where-are-all-the-tunable-parameters-and-what-do-they-control">
+<h3>Where are all the tunable parameters and what do they control?<a class="headerlink" href="#where-are-all-the-tunable-parameters-and-what-do-they-control" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc">Motor Data Structures</span></a> for a complete map of all runtime
+parameters and their locations. Key tuning parameters:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Location</p></th>
+<th class="head"><p>Controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speedRef_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p>Speed setpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IsRef_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p>Current limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Kp_spd</span></code>, <code class="docutils literal notranslate"><span class="pre">Ki_spd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p>Speed PI gains</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Kp_Id</span></code>, <code class="docutils literal notranslate"><span class="pre">Ki_Id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p>D-axis current PI gains</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Kp_Iq</span></code>, <code class="docutils literal notranslate"><span class="pre">Ki_Iq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_SetVars_t</span></code></p></td>
+<td><p>Q-axis current PI gains</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p>Open-loop ramp rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AlignCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p>Alignment current</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="solutions_motor_control.html" class="btn btn-neutral float-left" title="Solutions - Motor Control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control_algorithms.html" class="btn btn-neutral float-right" title="Control Algorithms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

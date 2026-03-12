@@ -27,7 +27,7 @@ Ubuntu 22.04 and above is recommended
 
 ## Download and Install the SDK
 
-Download and install the {{TI_SDK_DEVICE_UPPERCASE}} SDK
+Download and install the {{TI_SDK_NAME}}
 
 ::::{tabs}
 :::{group-tab} Windows

@@ -26,23 +26,14 @@ The steps on this page need to be done once on a given host machine
 - Goto `File > Preferences > Code Composer Studio Settings`
 
 - Goto `Code Composer Studio Settings > General > Products`,
-  - Make sure you see the {{TI_SDK_DEVICE_UPPERCASE}} SDK listed here.
+  - Make sure you see the {{TI_SDK_NAME}} and SysConfig {{VAR_SYSCFG_VERSION}} listed here.
   - Sometimes, you need to click `Refresh`.
   - If SDK is not installed in the default location, add the installed path under `Product discovery-path` and
     click `Refresh`
 
-    ```{image} ./images/ccs_discovery_sdk.png
-    :alt: CCS Products (SDK)
+    ```{image} ./images/ccs_discovery_products.png
+    :alt: CCS Products
     :width: 100%
-    :align: center
-    ```
-
-- Goto `Code Composer Studio Settings > General > Products`,
-  - Make sure you see "SysConfig {{VAR_SYSCFG_VERSION}}" listed here.
-  - Sometimes, you need to click `Refresh`
-
-    ```{image} ./images/ccs_discovery_sysconfig.png
-    :alt: CCS Products (Sysconfig)
     :align: center
     ```
 
