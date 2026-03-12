@@ -329,6 +329,7 @@ void resetMotorControl(MOTOR_Handle handle)
 
     obj->inputCtrl.svmMode = SVM_COM_C;
 
+    // #TAG_TI_TUNE_START#
     obj->tiTuneHandle->TiTune_enable = false;
 
     obj->statusVars.flagMotorTiTuneRun = false;
@@ -343,6 +344,7 @@ void resetMotorControl(MOTOR_Handle handle)
     /* Zero Vdq working output so IPARK produces zero Vab on the first tick */
     obj->tiTuneHandle->Status.Out_Vdq_V.value[0] = 0.0f;
     obj->tiTuneHandle->Status.Out_Vdq_V.value[1] = 0.0f;
+    // #TAG_TI_TUNE_END#
 
     return;
 }
@@ -976,6 +978,8 @@ void initMotorControlSystem(MOTOR_Handle motorHandle, void (*isrFunc)(void))
 {
     MOTOR_Vars_t *obj = (MOTOR_Vars_t *)motorHandle;
 
+    (void)memset(&obj->statusVars, 0, sizeof(MOTOR_StatusVars_t));
+
     // Initialize the interrupt vector table with motor-specific ISR
     HAL_initIntVectorTableWithISR(&obj->halInterface->halFOCConfigHandle->intCfg, isrFunc);
 
@@ -1015,8 +1019,8 @@ void initDatalogging(MOTOR_Handle motorHandle, HAL_Handle halHandle, DATALOG_Han
     HAL_setupDMAforDLOG(halHandle, 1, &datalogBuff2[0], &datalogBuff2[1]);
 
     // Configure datalog input pointers (what to log)
-    datalogObj->iptr[0] = &obj->statusVars.anglePLL_rad;
-    datalogObj->iptr[1] = &obj->statusVars.angleEST_rad;
+    datalogObj->iptr[0] = &obj->statusVars.angleObs_rad;
+    datalogObj->iptr[1] = &obj->outVars.angleFOC_rad;
     //
     //    // Configure DAC outputs for real-time debugging
     //    obj->dacCtrl1.dacEn = 1;

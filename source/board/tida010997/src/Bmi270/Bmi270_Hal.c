@@ -660,18 +660,22 @@ sint32 Bmi270_Hal_ConfigureInterrupt(Bmi270_Hal_IntTypeType intType, Bmi270_Hal_
     }
 #endif /* BMI270_HAL_CFG_ERROR_CHECK == STD_ON */
 
+    /* To avoid KW issue CXX.SUSPICIOUS_INDEX_CHECK */
+    Bmi270_Hal_IntTypeType intType_local = intType;
+    Bmi270_Hal_IntPinType  intPin_local  = intPin;
+
     if (retVal == BMI270_HAL_ERROR_NONE)
     {
         /* Configure INT pin output (active high, push-pull, output enabled) */
-        regAddr  = (intPin == BMI270_HAL_INT_PIN_1) ? BMI270_REG_INT1_IO_CTRL : BMI270_REG_INT2_IO_CTRL;
+        regAddr  = (intPin_local == BMI270_HAL_INT_PIN_1) ? BMI270_REG_INT1_IO_CTRL : BMI270_REG_INT2_IO_CTRL;
         regValue = BMI270_INT_IO_CTRL_OUTPUT_EN | BMI270_INT_IO_CTRL_ACTIVE_HIGH;
         retVal   = Bmi270_WriteRegister(regAddr, &regValue, 1U);
     }
 
     if (retVal == BMI270_HAL_ERROR_NONE)
     {
-        regAddr = Bmi270_IntRegLut[intType][intPin];
-        intBit  = Bmi270_IntBitLut[intType][intPin];
+        regAddr = Bmi270_IntRegLut[intType_local][intPin_local];
+        intBit  = Bmi270_IntBitLut[intType_local][intPin_local];
 
         retVal = Bmi270_ReadRegister(regAddr, &regValue, 1U);
         if (retVal == BMI270_HAL_ERROR_NONE)
@@ -863,14 +867,15 @@ static sint32 Bmi270_ReadRegister(uint8 regAddr, uint8 *bufferPtr, uint32 length
     }
     else
     {
-        /* Set read bit */
-        txBuffer[0U] = regAddr | BMI270_SPI_READ_MASK;
-
-        /* Fill rest with dummy bytes */
-        for (i = 1U; i < totalLength; i++)
+        /* Initial fill with dummy bytes */
+        for (i = 0U; i < totalLength; i++)
         {
             txBuffer[i] = 0x00U;
+            rxBuffer[i] = 0x00U;
         }
+
+        /* First byte initiates register read */
+        txBuffer[0U] = regAddr | BMI270_SPI_READ_MASK;
 
         Bmi270_Hal_State.TransferComplete  = FALSE;
         Bmi270_Hal_State.TransferErrorMask = 0U;

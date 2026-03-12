@@ -1,3 +1,522 @@
+commit 661c93642e687673a73ae289f2ce115b25c1d865
+Author: Sira Rao <s-rao2@ti.com>
+Date:   Wed Mar 11 12:41:57 2026 -0500
+
+    am13e230x: benchmarks: update Coremark portme
+    
+    - Delete unnecessary arch counter init call
+    
+    Fixes: RTLIBS-29
+    
+    Signed-off-by: Sira Rao <s-rao2@ti.com>
+
+ examples/benchmarks/coremark/core_portme.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 703d6ffc50caa48a9111165477738f13820cc41d
+Author: a1257440 <s-yadav3@ti.com>
+Date:   Tue Mar 10 09:30:45 2026 +0530
+
+    am13e230x: driverlib/aes: Added CTR 256 encrypt/decrypt example
+    
+    Added polling-based example demonstrating AES-256 CTR encryption and
+    decryption using hardware AES accelerator with polling operation.
+    
+    The example shows both encryption and decryption in a single flow, with
+    proper IV handling for CTR mode. Implements clean function parameters for
+    reusable encryption/decryption processing.
+    
+    Key features:
+    
+    - Multi-block AES-256 CTR encryption and decryption (80 bytes)
+    - Generic verification function with parameterized expected/actual buffers
+    - Proper IV composition (12-byte nonce + 4-byte counter)
+    - Reusable ProcessBlocks function with input/output buffer parameters
+    - Clean error handling with LOG_ASSERT for API status validation
+    - Uses NIST CAVP test vectors for validation
+    
+    Also enabled syscfg in hello world and re-ran gen-buildfiles-all
+    
+    Fixes: TIFSMCU-4936
+    
+    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |   33 +
+ cmake/ti_sdk_install_am13e230x.cmake               |    5 +
+ examples/am13e230x_m33.cmake                       |    1 +
+ ...256_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ewp |    2 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |    1 -
+ .../aes/aes_ctr_256_enc_dec/.project/README.md.xdt |   30 +
+ .../.project/example.syscfg.xdt                    |   38 +
+ .../aes/aes_ctr_256_enc_dec/.project/project.js    |    8 +
+ .../.project/project_am13e230x.js                  |   40 +
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |   25 +
+ .../am13e230x_lp/m33_nortos/example.syscfg         |   39 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ ...256_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ewd |   52 +
+ ...256_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ...56_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ipcf |  103 ++
+ ...ec_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   84 +
+ .../ti_arm_clang/makefile_ccs_project.mk           |   20 +
+ examples/driverlib/aes/aes_ctr_256_enc_dec/main.c  |  215 +++
+ examples/hello_world/.project/project_am13e230x.js |    3 +
+ examples/hello_world/am13e230x_lp/app_cfg.h        |   64 +
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |    4 +
+ .../am13e230x_lp/m33_nortos/example.syscfg         |   31 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ ...hello_world_am13e230x_lp_m33_nortos_iar_arm.ewp |    3 +
+ ...ello_world_am13e230x_lp_m33_nortos_iar_arm.ipcf |   14 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |    1 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |    5 +
+ examples/hello_world/am2cx_som/app_cfg.h           |   60 +
+ examples/hello_world/main.c                        |    6 +-
+ .../examples/am13e230x/examples_driverlib.md       |    3 +-
+ make/makefile_ccs_projects_am13e230x.mk            |    1 +
+ make/makefile_iar_projects_am13e230x.mk            |    1 +
+ 36 files changed, 2900 insertions(+), 4 deletions(-)
+
+commit 9af001c8f34dad4175ef2992a4c70ed5ff537a4a
+Author: a1257440 <s-yadav3@ti.com>
+Date:   Mon Mar 9 21:22:12 2026 +0530
+
+    am13e230x: driverlib/aes: Added CBC 256 encrypt/decrypt example
+    
+    Added polling-based example demonstrating AES-256 CBC encryption
+    and decryption using hardware AES accelerator with polling operation.
+    The example shows both encryption and decryption in a single flow,
+    with proper IV handling for CBC mode. Implements clean function
+    parameters for reusable encryption/decryption processing.
+    
+    Key features:
+    - Multi-block AES-256 CBC encryption and decryption (64 bytes)
+    - Generic verification function with parameterized expected/actual buffers
+    - Proper IV reload before decryption
+    - Reusable ProcessBlocks function with input/output buffer parameters
+    - Clean error handling with LOG_ASSERT for API status validation
+    - Result verification for both encryption and decryption operations
+    - Uses NIST CAVP test vectors for validation
+    
+    Fixes: TIFSMCU-4795
+    
+    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |   33 +
+ cmake/ti_sdk_install_am13e230x.cmake               |    5 +
+ examples/am13e230x_m33.cmake                       |    1 +
+ .../aes/aes_cbc_256_enc_dec/.project/README.md.xdt |   17 +
+ .../.project/example.syscfg.xdt                    |   38 +
+ .../aes/aes_cbc_256_enc_dec/.project/project.js    |    8 +
+ .../.project/project_am13e230x.js                  |   40 +
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |   25 +
+ .../am13e230x_lp/m33_nortos/example.syscfg         |   39 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ ...256_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ewd |   52 +
+ ...256_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ewp | 1931 ++++++++++++++++++++
+ ...56_enc_dec_am13e230x_lp_m33_nortos_iar_arm.ipcf |  103 ++
+ ...ec_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   85 +
+ .../ti_arm_clang/makefile_ccs_project.mk           |   20 +
+ examples/driverlib/aes/aes_cbc_256_enc_dec/main.c  |  220 +++
+ .../examples/am13e230x/examples_driverlib.md       |    1 +
+ make/makefile_ccs_projects_am13e230x.mk            |    1 +
+ make/makefile_iar_projects_am13e230x.mk            |    1 +
+ 22 files changed, 2674 insertions(+)
+
+commit 7c6885dace4c8453f1b2d7f0fd65db56a4cccce3
+Author: Sira Rao <s-rao2@ti.com>
+Date:   Mon Mar 9 12:44:12 2026 -0500
+
+    am13e230x: all: IAR compiler options update
+    
+    - Add relaxed floating point and no size constraints options
+    
+    Fixes: <none>
+    
+    Signed-off-by: Sira Rao <s-rao2@ti.com>
+
+ .project/cgt/iar_arm.js                                               | 4 +++-
+ cmake/toolchain/toolchain_m33_iar_arm.cmake                           | 4 ++--
+ .../m33_nortos/iar_arm/aci_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../m33_nortos/iar_arm/coremark_am13e230x_lp_m33_nortos_iar_arm.ewp   | 2 ++
+ .../iar_arm/cmsis_dsp_fft_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../iar_arm/cmsis_dsp_svm_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../stm32g4_hal_GPIO_IOToggle_am13e230x_lp_m33_nortos_iar_arm.ewp     | 2 ++
+ .../m33_nortos/iar_arm/DF22_am13e230x_lp_m33_nortos_iar_arm.ewp       | 2 ++
+ .../m33_nortos/iar_arm/PI_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../m33_nortos/iar_arm/PID_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../iar_arm/adc_dma_transfer_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../iar_arm/adc_interrupt_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../iar_arm/adc_mcpwm_trigger_am13e230x_lp_m33_nortos_iar_arm.ewp     | 2 ++
+ .../adc_performance_cpu_latency_am13e230x_lp_m33_nortos_iar_arm.ewp   | 2 ++
+ .../iar_arm/adc_ppb_limit_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../iar_arm/adc_results_fifo_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ ..._software_triggered_conversion_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../iar_arm/adc_timg_trigger_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../iar_arm/aes_ecb_256_encrypt_am13e230x_lp_m33_nortos_iar_arm.ewp   | 2 ++
+ .../iar_arm/cmpsslite_dac_output_am13e230x_lp_m33_nortos_iar_arm.ewp  | 2 ++
+ ...sslite_mcpwm_asynchronous_trip_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../iar_arm/dma_block_transfer_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../iar_arm/dma_fill_table_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../iar_arm/dma_table_transfer_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../iar_arm/ecap_capture_pwm_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../m33_nortos/iar_arm/flash_api_am13e230x_lp_m33_nortos_iar_arm.ewp  | 2 ++
+ .../iar_arm/gpio_output_toggle_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ ...2c_external_loopback_interrupt_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../i2c_external_loopback_polling_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../iar_arm/mcan_fifo_loopback_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../iar_arm/mcan_loopback_am13e230x_lp_m33_nortos_iar_arm.ewp         | 2 ++
+ .../mcpwm_adcsoc_trigger_gen_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../mcpwm_basic_pwm_generation_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../iar_arm/mcpwm_deadband_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../mcpwm_global_load_use_case_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../iar_arm/mcpwm_synchronization_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../iar_arm/mcpwm_tripzone_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../iar_arm/pga_noninverting_mode_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../spi_external_loopback_polling_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../iar_arm/sysctl_extclkout_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ ...sysctl_frequency_clock_counter_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../systick_periodic_timer_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../timer_periodic_interrupt_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ ...rt_external_loopback_interrupt_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ ...uart_external_loopback_polling_am13e230x_lp_m33_nortos_iar_arm.ewp | 2 ++
+ .../uart_internal_loopback_am13e230x_lp_m33_nortos_iar_arm.ewp        | 2 ++
+ .../wwdt_interval_timer_mode_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../iar_arm/wwdt_window_mode_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../hal_i2c_loopback_interrupt_am13e230x_lp_m33_nortos_iar_arm.ewp    | 2 ++
+ .../hal_i2c_loopback_polling_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../iar_arm/hal_spi_loopback_am13e230x_lp_m33_nortos_iar_arm.ewp      | 2 ++
+ .../iar_arm/hal_uart_log_am13e230x_lp_m33_nortos_iar_arm.ewp          | 2 ++
+ .../iar_arm/hal_uart_loopback_am13e230x_lp_m33_nortos_iar_arm.ewp     | 2 ++
+ .../iar_arm/hello_world_am13e230x_lp_m33_nortos_iar_arm.ewp           | 2 ++
+ .../freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp        | 2 ++
+ .../iar_arm/mathlib_fastrts_am13e230x_lp_m33_nortos_iar_arm.ewp       | 2 ++
+ .../iar_arm/1sh_sl_foc_drv8329a_am13e230x_lp_m33_nortos_iar_arm.ewp   | 2 ++
+ .../iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp  | 2 ++
+ 58 files changed, 117 insertions(+), 3 deletions(-)
+
+commit de7160ff315f6412fb64ff67a0bc58280ade7b54
+Author: Kedar Chitnis <k-chitnis@ti.com>
+Date:   Wed Mar 11 21:18:56 2026 +0530
+
+    all: infra: fix SDK product name
+    
+    - Separate SDK product name from device
+    - Use the name am13e2x for am13e230x device
+    - Use this in CCS and SysConfig product discovery related files
+    - This allows to include multiple devices in the same SDK family
+      called am13e2x
+    
+    Signed-off-by: Kedar Chitnis <k-chitnis@ti.com>
+
+ .metadata/.tirex/package.tirex.json            |  2 +-
+ .metadata/product.json                         |  2 +-
+ .project/board/am13e230x_lp.js                 |  2 +-
+ .project/common.js                             |  7 ++++++-
+ .project/device/project_am13e230x.js           |  7 ++++++-
+ .project/device/project_am2cx.js               |  7 ++++++-
+ .project/templates/ccs/example.projectspec.xdt |  2 +-
+ .project/templates/package.ccs.json.xdt        |  5 ++++-
+ .project/templates/package.tirex.json.xdt      | 24 +++++-------------------
+ .project/templates/product.json.xdt            | 15 ++++++++-------
+ 10 files changed, 39 insertions(+), 34 deletions(-)
+
+commit 940013ff22f8a5892e686abd6129eaf4e0dbe20f
+Author: Arnav Menon <a-menonr@ti.com>
+Date:   Wed Mar 11 19:48:00 2026 +0530
+
+    am13e230x: hal: update uart hal default clock, fix klocwork issues in board
+    
+    - udpated uart hal default clock frequency to 100MHz
+    - increase DAP link tx ready timeout
+    - fix rx buffer uninitialized issue in bmi270 and hdc3020 hal
+    
+    Signed-off-by: Arnav Menon <a-menonr@ti.com>
+
+ source/ai/dap/dap_link/Dap_Link.c                 |  2 +-
+ source/board/tida010997/src/Bmi270/Bmi270_Hal.c   | 21 +++++++++++++--------
+ source/board/tida010997/src/Hdc3020/Hdc3020_Hal.c | 19 +++++++++++++++----
+ source/hal/.project/Uart/v1/Uart_Hal.c.xdt        |  2 +-
+ source/hal/am13e230x/src/Uart/Uart_Hal.c          |  2 +-
+ 5 files changed, 31 insertions(+), 15 deletions(-)
+
+commit 12343dc1c924d2186f2662c8bf57afa347d9b22c
+Author: Arnav Menon <a-menonr@ti.com>
+Date:   Wed Mar 11 20:00:18 2026 +0530
+
+    am13e230x: ai: add dap jerk detection example
+    
+    source
+    - Enabled inference capability
+    
+    examples
+    - add DAP + TIDA010997 Jerk Detection example, using BMI270
+    - Supports live capture and preview on Edge AI Studio
+    
+    Signed-off-by: Arnav Menon <a-menonr@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |  32 ++
+ .project/library/tida010997.js                     |  18 +
+ cmake/ti_sdk_install.cmake                         |   2 +-
+ cmake/ti_sdk_install_am13e230x.cmake               |   7 +
+ examples/ai/jerk_detection/.project/README.md.xdt  |  26 ++
+ examples/ai/jerk_detection/.project/project.js     |   8 +
+ .../jerk_detection/.project/project_am13e230x.js   |  54 +++
+ examples/ai/jerk_detection/am13e230x_lp/app_cfg.h  | 108 +++++
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |  39 ++
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  31 ++
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |  12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    | 101 +++++
+ .../ti_arm_clang/makefile_ccs_project.mk           |  20 +
+ examples/ai/jerk_detection/app_cfg.c               | 117 ++++++
+ .../artifacts/mod_m33_ti_arm_clang.a               | Bin 0 -> 61992 bytes
+ .../ai/jerk_detection/artifacts/tvmgen_default.h   | 106 +++++
+ examples/ai/jerk_detection/images/capture.png      | Bin 0 -> 190776 bytes
+ examples/ai/jerk_detection/images/preview.png      | Bin 0 -> 132036 bytes
+ examples/ai/jerk_detection/main.c                  | 434 +++++++++++++++++++++
+ examples/ai/jerk_detection/test_vector.c           | 408 +++++++++++++++++++
+ examples/ai/jerk_detection/user_input_config.h     |  19 +
+ examples/am13e230x_m33.cmake                       |   1 +
+ .../chapters/examples/am13e230x/examples_ai.md     |   8 +
+ .../user_guide/chapters/examples/examples.md       |   1 +
+ make/makefile_ccs_projects_am13e230x.mk            |   1 +
+ source/ai/dap/Dap.c                                |   4 +-
+ source/ai/dap/dap_interface/Dap_Interface.h        |   2 +-
+ source/ai/dap/dap_link/Dap_Link.c                  |   2 +-
+ source/board/tida010997/tida010997_doxy.h          |   1 -
+ 29 files changed, 1556 insertions(+), 6 deletions(-)
+
+commit d7c398851d1432ab01ee06f59cf8208a1f0a6fe6
+Author: Kedar Chitnis <k-chitnis@ti.com>
+Date:   Wed Mar 11 18:14:00 2026 +0530
+
+    am13e230x: example: updated aci example to syscfg file as template
+    
+    Moved ACI syscfg to template in .project folder
+    
+    Signed-off-by: Kedar Chitnis <k-chitnis@ti.com>
+
+ .../benchmarks/aci/.project/example.syscfg.xdt     | 110 +++++++++++++++++++++
+ .../benchmarks/aci/.project/project_am13e230x.js   |   1 -
+ .../aci/am13e230x_lp/m33_nortos/CMakeLists.txt     |   2 +-
+ .../m33_nortos/{aci.syscfg => example.syscfg}      |   6 +-
+ .../aci_am13e230x_lp_m33_nortos_iar_arm.ipcf       |   2 +-
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   3 +-
+ 6 files changed, 118 insertions(+), 6 deletions(-)
+
+commit 45f2b685d9e50435e7e3aa1747f3b94929c9dea7
+Author: Sira Rao <s-rao2@ti.com>
+Date:   Fri Mar 6 06:38:23 2026 -0600
+
+    am13e230x: benchmarks: add ACI signal-chain benchmark example
+    
+    - Add ACI signal-chain benchmark example
+    
+    Fixes: RTLIBS-29
+    
+    Signed-off-by: Sira Rao <s-rao2@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |   32 +
+ cmake/ti_sdk_install_am13e230x.cmake               |    5 +
+ examples/am13e230x_m33.cmake                       |    1 +
+ examples/benchmarks/aci/.project/README.md.xdt     |   39 +
+ examples/benchmarks/aci/.project/project.js        |    8 +
+ .../benchmarks/aci/.project/project_am13e230x.js   |   61 +
+ examples/benchmarks/aci/IQmathLib.h                |   83 +
+ examples/benchmarks/aci/aci.h                      |  169 ++
+ examples/benchmarks/aci/aci_const.c                |   65 +
+ examples/benchmarks/aci/aci_const.h                |  119 ++
+ examples/benchmarks/aci/aci_fe.h                   |  200 ++
+ examples/benchmarks/aci/aci_fe_const.c             |   59 +
+ examples/benchmarks/aci/aci_fe_const.h             |   79 +
+ examples/benchmarks/aci/aci_main.c                 |  755 ++++++++
+ examples/benchmarks/aci/aci_main.h                 |  121 ++
+ examples/benchmarks/aci/aci_se.h                   |  125 ++
+ examples/benchmarks/aci/aci_se_const.c             |   65 +
+ examples/benchmarks/aci/aci_se_const.h             |   71 +
+ .../aci/am13e230x_lp/m33_nortos/CMakeLists.txt     |   30 +
+ .../aci/am13e230x_lp/m33_nortos/aci.syscfg         |  107 ++
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../aci_am13e230x_lp_m33_nortos_iar_arm.ewd        |   52 +
+ .../aci_am13e230x_lp_m33_nortos_iar_arm.ewp        | 1931 ++++++++++++++++++++
+ .../aci_am13e230x_lp_m33_nortos_iar_arm.ipcf       |  124 ++
+ ...ci_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |  106 ++
+ .../ti_arm_clang/makefile_ccs_project.mk           |   20 +
+ examples/benchmarks/aci/clarke.h                   |   73 +
+ examples/benchmarks/aci/iclarke.h                  |   74 +
+ examples/benchmarks/aci/ipark.h                    |   70 +
+ examples/benchmarks/aci/parameter.h                |   40 +
+ examples/benchmarks/aci/park.h                     |   76 +
+ examples/benchmarks/aci/pid_reg3.h                 |   99 +
+ examples/benchmarks/aci/svgen.h                    |  101 +
+ .../examples/am13e230x/examples_benchmarks.md      |    1 +
+ make/makefile_ccs_projects_am13e230x.mk            |    1 +
+ make/makefile_iar_projects_am13e230x.mk            |    1 +
+ 39 files changed, 5017 insertions(+)
+
+commit 94a0bc3b96dee83c7e69b44fb7c16167beafa571
+Author: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+Date:   Tue Mar 10 18:39:11 2026 +0530
+
+    am13e230x: solution: Motor Control hal updates
+    
+    Inlined few critical hal functions, added const qualifier for few pointers
+    
+    added comments for few objects. Added SW Comparator calib routine for better accuracy
+    
+    Fixes: <None>
+    
+    Signed-off-by: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+
+ .project/library/motor_control_1shunt_drv8329a.js  |   1 +
+ .project/library/motor_control_3shunt_drv8323rh.js |   1 +
+ .../common_files/app_lib/include/application.h     |   3 +
+ .../common_files/app_lib/include/foc.h             |   6 +-
+ .../common_files/app_lib/include/motor_common.h    |   2 +-
+ .../common_files/app_lib/source/motor_common.c     |   2 +
+ .../hal/controller_interface/include/hal_obj.h     |  48 +++
+ .../foc_interface/include/hal_1sh_foc_interface.h  | 173 ++++++++++
+ .../foc_interface/include/hal_3sh_foc_interface.h  | 160 +++++++++
+ .../hal/foc_interface/include/hal_foc_interface.h  | 360 +++++++++++++--------
+ .../foc_interface/source/hal_1sh_foc_interface.c   | 313 ++++++++++--------
+ .../foc_interface/source/hal_3sh_foc_interface.c   | 312 +++++++++++-------
+ .../include/hal_gate_driver.h                      |  17 +-
+ .../drv8323_3sh_config/drv8323_3sh_config.c        |   4 +-
+ .../drv8323_3sh_config/drv8323_3sh_config.h        |   6 +
+ .../drv8329_1sh_config/drv8329_1sh_config.c        |   2 +
+ .../drv8329_1sh_config/drv8329_1sh_config.h        |   6 +
+ .../common_files/motor_config/source/mtr1_init.c   |   3 +-
+ ...c_drv8329a_am13e230x_lp_m33_nortos_iar_arm.ipcf |   1 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   1 +
+ .../ufoc_lp_bxl/1sh_sl_foc_drv8329a/main.c         |   7 +
+ ..._drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ipcf |   1 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   1 +
+ .../ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.c        |   7 +
+ 24 files changed, 1062 insertions(+), 375 deletions(-)
+
+commit 02fd25cf84fb50ac64afe51a5d5fd58c0f9f6955
+Author: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+Date:   Tue Mar 10 02:25:39 2026 +0530
+
+    am13e230x: solutions: Tags Fix
+    
+    Added the Tags for various features to be filtered by script
+    
+    Fixes: <none>
+    
+    Signed-off-by: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+
+ solutions/motor_control/common_files/app_lib/include/foc.h   | 10 ++++++----
+ .../common_files/app_lib/include/motor_common.h              |  2 +-
+ .../motor_control/common_files/app_lib/source/application.c  | 12 ++++++++----
+ .../motor_control/common_files/app_lib/source/motor_common.c |  6 ++++--
+ .../common_files/motor_config/include/mtr1_init.h            |  4 +---
+ .../common_files/motor_config/source/mtr1_init.c             | 12 +++---------
+ 6 files changed, 23 insertions(+), 23 deletions(-)
+
+commit 565551a434398456b991f48dd713b0c801bfa19a
+Author: Tanmay <t-jha@ti.com>
+Date:   Wed Mar 11 13:26:13 2026 +0530
+
+    am13e230x: fixes: Removed flto, Example and HAL TC improvements
+    
+    - flto removed for cmake and projectspec infra
+    - example fix for timer_periodic_interrupt example
+    - Data and Instruction Sync Barriers for Controller Initializations
+    - Increased timeout for hal test cases
+    - MISRA fix for uart hal tc
+    
+    Fixes: <JIRA-ID> # optional for now
+    Signed-off-by: Tanmay <t-jha@ti.com>
+
+ .project/cgt/ti_arm_clang.js                                       | 1 -
+ cmake/toolchain/toolchain_m33_ti_arm_clang.cmake                   | 4 ++--
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../DF22/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec  | 1 -
+ .../PI/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec    | 1 -
+ .../PID/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec   | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../flash/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ examples/driverlib/timer/timer_periodic_interrupt/main.c           | 4 ++--
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ examples/driverlib/uart/uart_external_loopback_interrupt/main.c    | 2 +-
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ examples/driverlib/uart/uart_external_loopback_polling/main.c      | 2 +-
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_freertos/ti_arm_clang/example.projectspec     | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ .../am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec       | 1 -
+ source/driverlib/.project/unicommi2c/v0/dl_unicommi2cc.h.xdt       | 7 +++++--
+ source/driverlib/am13e230x/dl_unicommi2cc.h                        | 6 ++++--
+ test/hal/i2c/am13e230x/test_cfg.h                                  | 2 --
+ test/hal/i2c/test_i2c_interrupt.c                                  | 2 +-
+ test/hal/i2c/test_i2c_polling.c                                    | 2 +-
+ test/hal/uart/test_uart_multitask_server.c                         | 6 +++++-
+ 78 files changed, 22 insertions(+), 83 deletions(-)
+
 commit 85d847fb22f08d1f664998c90b40b2d6728885b4
 Author: Sanmveg Saini <a0500224@ti.com>
 Date:   Wed Mar 11 15:19:49 2026 +0530

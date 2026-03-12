@@ -5,11 +5,12 @@
         deviceCore="CORTEX_M33"
         cgtVersion="4.0.4.LTS"
         toolChain="TICLANG"
-        products="sysconfig;am13e230x-sdk"
+        products="sysconfig;AM13E2X-SDK"
         connection="TIXDS110_Connection.xml"
         endianness="little"
         outputFormat="ELF"
         outputType="executable"
+        enableSysConfigTool="true"
         compilerBuildOptions="
             -mcpu=cortex-m33
             -march=armv8.1-m.main+cdecp0
@@ -65,7 +66,6 @@
         compilerBuildOptions="
             -O3
             -ffast-math
-            -flto
             -finline-functions
         "
         linkerBuildOptions="
@@ -78,6 +78,7 @@
 
 
 
+    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/stm32g4_hal_GPIO_IOToggle/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

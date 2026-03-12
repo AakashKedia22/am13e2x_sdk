@@ -7,6 +7,7 @@ This page lists all the examples and demos supported in this SDK.
 ```{toctree}
 :maxdepth: 1
 am13e230x/generated_files/hello_world/README.md
+am13e230x/examples_ai.md
 am13e230x/examples_benchmarks.md
 am13e230x/examples_cmsis.md
 am13e230x/examples_compatibility_stm32g4hal.md

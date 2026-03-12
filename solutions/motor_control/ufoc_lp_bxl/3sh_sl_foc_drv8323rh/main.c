@@ -86,6 +86,13 @@ int main(void)
     // Initialize motor control system (ISR, interrupts, PWM, gate driver, parameters, offset cal)
     initMotorControlSystem((MOTOR_Handle)&motorVars_M1, &motor1CtrlISR);
 
+    // Run comparator DAC offset calibration (blocking, before ISR starts).
+    HAL_CompOffsetCalInit(motorVars_M1.halInterface);
+    while (HAL_CompOffsetCalStep(motorVars_M1.halInterface) == 0U)
+    {
+        /* blocking DAC sweep 1800 -> 2400 counts, 2 ms per step */
+    }
+
     // Seed ADC offsets and enable PWM at 0% duty cycle before ISR starts.
     // The IIR filter calibration runs inside the ISR in MOTOR_OFFSET_CALIB state
     // using PWM-synchronous ADC data.

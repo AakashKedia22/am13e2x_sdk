@@ -44,7 +44,7 @@
 /* STD_ON if Tx operation shoult wait for previous Tx to complete*/
 #define DAP_LINK_CFG_TX_WAIT_FOR_COMPLETE (STD_ON)
 /* Number to times to loop before wait time out (if enabled) */
-#define DAP_LINK_CFG_TX_READY_TIMEOUT     (5000U)
+#define DAP_LINK_CFG_TX_READY_TIMEOUT     (100000U)
 
 /* ========================================================================== */
 /*                 Public Functions - Common Link APIs                        */

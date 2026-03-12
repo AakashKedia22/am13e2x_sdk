@@ -109,11 +109,11 @@ set(CMAKE_EXE_LINKER_FLAGS_DEBUG
 # ~~~
 # Release flags for IAR compiler
 set(CMAKE_C_FLAGS_RELEASE
-    "-Ohs" # High optimization for size (equivalent to -Os)
+    "-Ohs --relaxed_fp --no_size_constraints" # High optimization for speed
     CACHE INTERNAL "C Compiler options for release build type")
 
 set(CMAKE_CXX_FLAGS_RELEASE
-    "-Ohs" # High optimization for size
+    "-Ohs --relaxed_fp --no_size_constraints" # High optimization for speed
     CACHE INTERNAL "C++ Compiler options for release build type")
 
 set(CMAKE_ASM_FLAGS_RELEASE

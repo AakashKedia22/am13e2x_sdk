@@ -40,7 +40,7 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define APP_UART_TIMEOUT_COUNT            (100000U)
+#define APP_UART_TIMEOUT_COUNT            (500000U)
 #define APP_UART_BUFFER_SIZE_BYTES        (128U)
 #define APP_UART_TRANSFER_DATA_SIZE_BYTES (128U) /*Transfering 128 Bytes of Data */
 

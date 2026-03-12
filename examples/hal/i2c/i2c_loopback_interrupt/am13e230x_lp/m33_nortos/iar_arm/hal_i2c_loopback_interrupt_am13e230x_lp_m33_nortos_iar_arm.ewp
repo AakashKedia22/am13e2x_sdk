@@ -1233,6 +1233,8 @@
                 <option>
                     <name>IExtraOptions</name>
                     <state>-Ohs</state>
+                    <state>--relaxed_fp</state>
+                    <state>--no_size_constraints</state>
                 </option>
                 <option>
                     <name>CCLangConformance</name>

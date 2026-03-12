@@ -11,6 +11,8 @@ generated_files/adc_ppb_limit/README.md
 generated_files/adc_results_fifo/README.md
 generated_files/adc_software_triggered_conversion/README.md
 generated_files/adc_timg_trigger/README.md
+generated_files/aes_cbc_256_enc_dec/README.md
+generated_files/aes_ctr_256_enc_dec/README.md
 generated_files/aes_ecb_256_encrypt/README.md
 generated_files/cmpsslite_dac_output/README.md
 generated_files/cmpsslite_mcpwm_asynchronous_trip/README.md

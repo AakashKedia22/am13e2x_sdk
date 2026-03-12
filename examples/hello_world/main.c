@@ -31,8 +31,10 @@
  */
 
 /* SDK includes */
-#include "device.h"
 #include "log.h"
+
+/* Example includes */
+#include "app_cfg.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -56,7 +58,7 @@
 
 int main()
 {
-    Device_Init();
+    App_Init();
 
     LOG("Hello World!!!\r\n");
 

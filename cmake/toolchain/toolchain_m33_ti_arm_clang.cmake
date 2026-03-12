@@ -96,10 +96,10 @@ set(CMAKE_EXE_LINKER_FLAGS_DEBUG
 # Options for RELEASE build
 # ~~~
 set(CMAKE_C_FLAGS_RELEASE
-    "-O3 -ffast-math -flto -finline-functions"
+    "-O3 -ffast-math -finline-functions"
     CACHE INTERNAL "C Compiler options for release build type")
 set(CMAKE_CXX_FLAGS_RELEASE
-    "-O3 -ffast-math -flto"
+    "-O3 -ffast-math "
     CACHE INTERNAL "C++ Compiler options for release build type")
 set(CMAKE_ASM_FLAGS_RELEASE
     ""

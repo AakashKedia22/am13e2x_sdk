@@ -78,6 +78,12 @@ extern const HAL_FOC_Config_t hal1SFOCConfig_M1;
 /** \brief DC link single-shunt object */
 extern DCLINK_SS_Obj dcLinkObj;
 
+/** \brief Gate driver interface instance for Motor 1 (const — enables LTO const-propagation) */
+extern const HAL_GD_Interface_t halGDInst_M1;
+
+/** \brief FOC interface instance for Motor 1 (const — enables LTO const-propagation) */
+extern const HAL_FOC_Interface_t halFOCInterface_M1;
+
 /** @} */
 
 #endif /* DRV8329AEVM_REVA */

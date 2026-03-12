@@ -86,6 +86,13 @@ int main(void)
     // set the driver parameters
     HAL_setParams(halHandle);
 
+    // Run comparator DAC offset calibration (blocking, before ISR starts).
+    // HAL_1S_setCompIlimConfig for over-current protection and IPD current limiting.
+    HAL_CompOffsetCalInit(motorVars_M1.halInterface);
+    while (HAL_CompOffsetCalStep(motorVars_M1.halInterface) == 0U)
+    {
+    }
+
     // Seed ADC offsets and enable PWM at 0% duty cycle before ISR starts.
     // The IIR filter calibration runs inside the ISR in MOTOR_OFFSET_CALIB state
     // using PWM-synchronous ADC data.

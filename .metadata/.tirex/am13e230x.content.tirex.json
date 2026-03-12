@@ -295,6 +295,38 @@
         "resourceSubClass": [
             "example.general"
         ],
+        "description": "A Jerk Detection Example.",
+        "name": "jerk_detection",
+        "location": "../../examples/ai/jerk_detection/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec",
+        "devtools": [
+            "LP-AM13E230"
+        ],
+        "kernel": [
+            "nortos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "ai",
+            "jerk_detection",
+            "m33_nortos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
         "description": "A Motor Fault Example.",
         "name": "motor_fault",
         "location": "../../examples/ai/motor_fault/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec",
@@ -374,6 +406,38 @@
         "subCategories": [
             "ai",
             "washing_machine_load_weighing",
+            "m33_nortos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
+        "description": "A Aci Example.",
+        "name": "aci",
+        "location": "../../examples/benchmarks/aci/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec",
+        "devtools": [
+            "LP-AM13E230"
+        ],
+        "kernel": [
+            "nortos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "benchmarks",
+            "aci",
             "m33_nortos"
         ],
         "mainCategories": [
@@ -863,6 +927,72 @@
             "driverlib",
             "adc",
             "adc_timg_trigger",
+            "m33_nortos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
+        "description": "A Aes Cbc 256 Enc Dec Example.",
+        "name": "aes_cbc_256_enc_dec",
+        "location": "../../examples/driverlib/aes/aes_cbc_256_enc_dec/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec",
+        "devtools": [
+            "LP-AM13E230"
+        ],
+        "kernel": [
+            "nortos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "driverlib",
+            "aes",
+            "aes_cbc_256_enc_dec",
+            "m33_nortos"
+        ],
+        "mainCategories": [
+            [
+                "Examples",
+                "Development Tools"
+            ]
+        ]
+    },
+    {
+        "resourceType": "project.ccs",
+        "resourceClass": [
+            "example"
+        ],
+        "resourceSubClass": [
+            "example.general"
+        ],
+        "description": "A Aes Ctr 256 Enc Dec Example.",
+        "name": "aes_ctr_256_enc_dec",
+        "location": "../../examples/driverlib/aes/aes_ctr_256_enc_dec/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec",
+        "devtools": [
+            "LP-AM13E230"
+        ],
+        "kernel": [
+            "nortos"
+        ],
+        "compiler": [
+            "ticlang"
+        ],
+        "subCategories": [
+            "driverlib",
+            "aes",
+            "aes_ctr_256_enc_dec",
             "m33_nortos"
         ],
         "mainCategories": [

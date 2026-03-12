@@ -142,11 +142,26 @@ function(ti_sdk_add_syscfg_file TARGET SYSCONFIG_INPUT_FILE)
     # Ensure the output directory exists
     file(MAKE_DIRECTORY ${SYSCONFIG_OUTPUT_DIR})
 
+    # Collect all sysconfig meta files as dependencies. These are the .syscfg.js, .xdt, and .js files that sysconfig uses
+    file(GLOB_RECURSE
+         SYSCONFIG_META_FILES
+         "${CMAKE_SOURCE_DIR}/source/.meta/*"
+         "${CMAKE_SOURCE_DIR}/source/clocktree/.meta/*")
+
     # Create a custom command to run sysconfig
+    # ~~~
+    # TODO: Revert to following direct command once PMUX-4757 is resolved to add sysconfig CLI arg to suppress info messages
+    # add_custom_command(OUTPUT ${SYSCONFIG_OUTPUT_C_FILES} ${SYSCONFIG_OUTPUT_H_FILES}
+    #                    COMMAND ${SYSCFG_NODE} ${SYSCFG_PATH}/dist/cli.js --product ${CMAKE_SOURCE_DIR}/.metadata/product.json --quiet --treatWarningsAsErrors --output ${SYSCONFIG_OUTPUT_DIR}
+    #                            ${SYSCONFIG_INPUT_FILE}
+    #                    DEPENDS ${SYSCONFIG_INPUT_FILE})
+    # ~~~
+    # Workaround: Use CMake script mode with execute_process to filter out "info:" messages from sysconfig output while preserving error detection. See ti_sdk_run_sysconfig.cmake.
     add_custom_command(OUTPUT ${SYSCONFIG_OUTPUT_C_FILES} ${SYSCONFIG_OUTPUT_H_FILES}
-                       COMMAND ${SYSCFG_NODE} ${SYSCFG_PATH}/dist/cli.js --product ${CMAKE_SOURCE_DIR}/.metadata/product.json --quiet --treatWarningsAsErrors --output ${SYSCONFIG_OUTPUT_DIR}
-                               ${SYSCONFIG_INPUT_FILE}
-                       DEPENDS ${SYSCONFIG_INPUT_FILE})
+                       COMMAND ${CMAKE_COMMAND} -DSYSCFG_NODE=${SYSCFG_NODE} -DSYSCFG_PATH=${SYSCFG_PATH} -DPRODUCT_JSON=${CMAKE_SOURCE_DIR}/.metadata/product.json -DOUTPUT_DIR=${SYSCONFIG_OUTPUT_DIR}
+                               -DINPUT_FILE=${SYSCONFIG_INPUT_FILE} -P ${CMAKE_SOURCE_DIR}/cmake/ti_sdk_run_sysconfig.cmake
+                       DEPENDS ${SYSCONFIG_INPUT_FILE} ${SYSCONFIG_META_FILES}
+                       VERBATIM)
 
     # Make sure the generated folder is removed when cmake target is clean is called
     set_directory_properties(PROPERTIES ADDITIONAL_CLEAN_FILES ${SYSCONFIG_OUTPUT_DIR})

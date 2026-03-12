@@ -172,6 +172,7 @@
         </group>
         <group name="motor_control_3shunt_drv8323rh">
             <path reference="$PROJ_DIR$/solutions/motor_control/common_files/hal/foc_interface/source/hal_3sh_foc_interface.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/hal/foc_interface/source/hal_3sh_foc_interface.c</path>
+            <path reference="$PROJ_DIR$/solutions/motor_control/common_files/hal/foc_interface/include/hal_3sh_foc_interface.h">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/hal/foc_interface/include/hal_3sh_foc_interface.h</path>
             <path reference="$PROJ_DIR$/solutions/motor_control/common_files/hal/gate_driver_interface/drv8323rh/drv8323rh_interface.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/hal/gate_driver_interface/drv8323rh/drv8323rh_interface.c</path>
             <path reference="$PROJ_DIR$/solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.c</path>
             <path reference="$PROJ_DIR$/solutions/motor_control/common_files/hal/gate_driver_interface/drv8323rh/drv8323rh_interface.h">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/hal/gate_driver_interface/drv8323rh/drv8323rh_interface.h</path>

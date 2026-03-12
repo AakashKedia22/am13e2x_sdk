@@ -126,6 +126,21 @@ typedef enum
 } Dap_PipelineModeType;
 
 /**
+ * \brief Data channel type for streaming
+ *
+ * Identifies the data channel for streaming operations.
+ * Maps to \ref Dap_Core_DataChannels values.
+ */
+typedef enum
+{
+    DAP_DATA_CHANNEL_SENSOR_SIGNAL = DAP_CHANNEL_SENSOR_SIGNAL, /**< Sensor signal data channel */
+    DAP_DATA_CHANNEL_INF_SIGNAL    = DAP_CHANNEL_INF_SIGNAL,    /**< Inference signal data channel */
+    DAP_DATA_CHANNEL_INF_RESULT    = DAP_CHANNEL_INF_RESULT,    /**< Inference result data channel */
+    DAP_DATA_CHANNEL_INF_VALUE     = DAP_CHANNEL_INF_VALUE,     /**< Inference value data channel */
+    DAP_DATA_CHANNEL_INF_LOG       = DAP_CHANNEL_INF_LOG        /**< Inference log data channel */
+} Dap_DataChannelType;
+
+/**
  * \brief Pipeline configuration structure
  *
  * Contains the current pipeline configuration state.
@@ -182,6 +197,8 @@ typedef struct
     uint32           CurrentSampleCount;
     /** \brief TRUE after stream header has been transmitted */
     boolean          HeaderSent;
+    /** \brief Active streaming channel (\ref Dap_DataChannelType) */
+    uint8            Channel;
     /** \brief TRUE when streaming is active */
     volatile boolean IsActive;
 } Dap_StreamingContextType;
@@ -279,11 +296,12 @@ sint32 Dap_Process(Dap_InstanceType *instancePtr);
  * \param[in] sampleSizesBytesPtr Array of sample sizes in bytes per sensor (indexed by sensor slot)
  * \param[in] sampleSizesCount    Number of elements in sampleSizesBytesPtr array
  * \param[in] totalSamples        Total number of samples to stream
+ * \param[in] channel             Data channel to stream on (\ref Dap_DataChannelType)
  *
  * \return DAP_ERROR_NONE on success, positive error code on failure
  */
 sint32 Dap_StartSensorStream(Dap_InstanceType *instancePtr, const uint16 *sampleSizesBytesPtr, uint32 sampleSizesCount,
-                             uint32 totalSamples);
+                             uint32 totalSamples, Dap_DataChannelType channel);
 
 /**
  * \brief Stream a single sensor sample

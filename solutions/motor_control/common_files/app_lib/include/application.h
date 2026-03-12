@@ -486,6 +486,9 @@ static inline void StateMachine_handleFlyingStart(MOTOR_Vars_t *obj)
         {
             obj->statusVars.enableSpeedCtrl = true;
             obj->statusVars.speed_int_Hz    = obj->outVars.speed_Hz;
+            // #TAG_ESMO_START#
+            obj->statusVars.speedPLL_Hz     = obj->outVars.speed_Hz;
+            // #TAG_ESMO_END#
             TRAJ_setIntValue(&obj->traj_spd, obj->outVars.speed_Hz);
             PI_setUi(&obj->pi_spd, obj->outVars.Idq_in_A.value[1]);
             obj->outVars.motorState = MOTOR_CTRL_RUN;

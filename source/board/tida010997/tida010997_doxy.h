@@ -43,5 +43,4 @@
  * This group contains the HAL drivers for sensors on the TIDA-010997 board:
  * - BMI270 6-Axis IMU
  * - HDC3020 Temperature/Humidity
- * - Generic sensor abstraction layer
  */

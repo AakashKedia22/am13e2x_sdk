@@ -53,7 +53,7 @@
 /*                 Private Variable Declaration                               */
 /* ========================================================================== */
 
-uint32_t App_TimerInterruptCount = 0;
+volatile uint32_t App_TimerInterruptCount = 0;
 
 /* ========================================================================== */
 /*                 Public Functions                                           */
@@ -84,7 +84,7 @@ int main()
 /*                 Private Callback Handlers                                  */
 /* ========================================================================== */
 
-void Timer_0_INT_Handler(void)
+void APP_TIMER_0_INT_Handler(void)
 {
     switch (DL_TimerG_getPendingInterrupt(APP_TIMER_0_INST))
     {

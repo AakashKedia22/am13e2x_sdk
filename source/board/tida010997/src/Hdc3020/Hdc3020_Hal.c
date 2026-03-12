@@ -160,15 +160,19 @@ sint32 Hdc3020_Hal_SetMode(Hdc3020_Hal_MeasurementModeType mode, Hdc3020_Hal_Low
     }
 #endif /* HDC3020_HAL_CFG_ERROR_CHECK == STD_ON */
 
+    /* To avoid KW issue CXX.SUSPICIOUS_INDEX_CHECK */
+    Hdc3020_Hal_MeasurementRateType rate_local         = rate;
+    Hdc3020_Hal_LowPowerModeType    lowPowerMode_local = lowPowerMode;
+
     if (retVal == HDC3020_HAL_ERROR_NONE)
     {
         Hdc3020_Hal_State.Config.Mode         = mode;
-        Hdc3020_Hal_State.Config.LowPowerMode = lowPowerMode;
+        Hdc3020_Hal_State.Config.LowPowerMode = lowPowerMode_local;
 
         if (mode == HDC3020_HAL_MODE_AUTO_MEASUREMENT)
         {
-            Hdc3020_Hal_State.Config.MeasurementRate = rate;
-            retVal                                   = Hdc3020_SendCommand(Hdc3020_AutoCmdLut[rate][lowPowerMode]);
+            Hdc3020_Hal_State.Config.MeasurementRate = rate_local;
+            retVal = Hdc3020_SendCommand(Hdc3020_AutoCmdLut[rate_local][lowPowerMode_local]);
         }
     }
 
@@ -223,6 +227,7 @@ sint32 Hdc3020_Hal_GetData(Hdc3020_Hal_DataType *dataPtr, Hdc3020_Hal_SensorType
     uint8  rxBuffer[HDC3020_DATA_SIZE_BOTH_BYTES];
     sint32 retVal = HDC3020_HAL_ERROR_NONE;
     uint32 readSize;
+    uint32 i;
 
 #if HDC3020_HAL_CFG_ERROR_CHECK == STD_ON
     if (dataPtr == NULL_PTR)
@@ -263,7 +268,7 @@ sint32 Hdc3020_Hal_GetData(Hdc3020_Hal_DataType *dataPtr, Hdc3020_Hal_SensorType
         }
         else
         {
-            /* HW does not provide to read only temperature */
+            /* HW does not provide command to read only temperature */
             retVal = Hdc3020_SendCommand(HDC3020_CMD_READ_BOTH);
         }
     }
@@ -271,6 +276,12 @@ sint32 Hdc3020_Hal_GetData(Hdc3020_Hal_DataType *dataPtr, Hdc3020_Hal_SensorType
     /* Read the measurement data */
     if (retVal == HDC3020_HAL_ERROR_NONE)
     {
+        /* Initial fill with dummy bytes */
+        for (i = 0U; i < HDC3020_DATA_SIZE_BOTH_BYTES; i++)
+        {
+            rxBuffer[i] = 0x00U;
+        }
+
         if (sensorType == HDC3020_HAL_SENSOR_HUMIDITY)
         {
             readSize = HDC3020_DATA_SIZE_SINGLE_BYTES;

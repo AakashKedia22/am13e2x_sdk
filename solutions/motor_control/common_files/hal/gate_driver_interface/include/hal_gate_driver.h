@@ -120,9 +120,20 @@ typedef struct _HAL_GD_DATA_Obj_ *HAL_GD_DATA_Handle;
  */
 typedef struct _HAL_GD_Interface_t_
 {
-    const HAL_GD_vTable_t *vGDTable;     /**< \brief Pointer to the virtual function table */
-    const void            *halGDHandle;  /**< \brief Handle to the gate driver instance */
-    const HAL_GD_DATA_Obj *gdDataHandle; /**< \brief Pointer to gate driver data object */
+    /**
+     * \brief Pointer to the virtual function table
+     */
+    const HAL_GD_vTable_t *const vGDTable;
+
+    /**
+     * \brief Handle to the gate driver instance
+     */
+    const void *const halGDHandle;
+
+    /**
+     * \brief Pointer to gate driver data object
+     */
+    const HAL_GD_DATA_Obj *const gdDataHandle;
 
 } HAL_GD_Interface_t;
 

@@ -66,14 +66,12 @@ extern MOTOR_Vars_t motorVars_M1;
 //! Motor settings/configuration variables
 extern MOTOR_SetVars_t motorSetVars_M1;
 
-// #TAG_FAST_OBS_START#
 //! User parameters structure
 extern USER_Params userParams_M1;
-// #TAG_FAST_OBS_END#
 //=============================================================================
 //  Optional Feature Objects for Motor 1
 //=============================================================================
-//  #TAG_ESMO_START#
+// #TAG_ESMO_START#
 extern ESMO_Obj    esmo_M1;
 // #TAG_ESMO_END#
 

@@ -72,6 +72,12 @@ extern const HAL_FOC_vTable_t hal3SFOCFnTable;
 /** \brief FOC configuration for Motor 1 */
 extern const HAL_FOC_Config_t halFOCConfig_M1;
 
+/** \brief Gate driver interface instance for Motor 1 (const — enables LTO const-propagation) */
+extern const HAL_GD_Interface_t halGDInst;
+
+/** \brief FOC interface instance for Motor 1 (const — enables LTO const-propagation) */
+extern const HAL_FOC_Interface_t halFOCInterface;
+
 /** @} */
 
 #ifdef __cplusplus

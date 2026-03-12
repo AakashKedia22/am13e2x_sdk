@@ -36,6 +36,9 @@
 #include "stm32g4xx_hal_gpio_ex.h"
 #include "stm32g4xx_hal_gpio.h"
 
+/* Syscfg includes */
+#include "ti_sdk_dl_config.h"
+
 #define LED1_PIN       LL_GPIO_PIN_0
 #define LED1_GPIO_PORT GPIOG
 
@@ -60,6 +63,9 @@ int main()
 
     /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
     HAL_Init();
+
+    /* init peripherals specified in syscfg file like CPU clock */
+    SYSCFG_DL_init();
 
     /* USER CODE BEGIN Init */
 

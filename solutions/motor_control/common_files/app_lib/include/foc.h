@@ -70,15 +70,17 @@ extern "C" {
  */
 static inline void FOC_runFeedback(MOTOR_Vars_t *obj)
 {
+    const HAL_FOC_Interface_t *const halInterface = obj->halInterface;
+
     // Read three-phase currents
-    HAL_ReadPhaseCurrents(obj->halInterface);
+    HAL_ReadPhaseCurrents(halInterface);
 
     // #TAG_FAST_OBS_START#
 
     // #TAG_READ_INV_VOLT_START#
 
     // Read DC bus voltage and three-phase voltages
-    HAL_ReadInverterVoltages(obj->halInterface);
+    HAL_ReadInverterVoltages(halInterface);
 
     // #TAG_READ_INV_VOLT_END#
 
@@ -102,6 +104,7 @@ static inline void FOC_runFeedback(MOTOR_Vars_t *obj)
  * SECTION 2: OBSERVER/ESTIMATOR - Angle and Speed Estimation
  * ============================================================================ */
 
+// #TAG_FAST_OBS_START#
 /* Runs FAST estimator for angle and speed estimation */
 static inline void FOC_runFASTEstimator(MOTOR_Vars_t *obj)
 {
@@ -127,7 +130,9 @@ static inline void FOC_runFASTEstimator(MOTOR_Vars_t *obj)
 
     obj->IdRated_A = EST_getIdRated_A(obj->estHandle);
 }
+// #TAG_FAST_OBS_END#
 
+// #TAG_ESMO_START#
 /* Runs ESMO (Enhanced Sliding Mode Observer) for sensorless control */
 static inline void FOC_runESMOEstimator(MOTOR_Vars_t *obj)
 {
@@ -147,6 +152,7 @@ static inline void FOC_runESMOEstimator(MOTOR_Vars_t *obj)
     obj->outVars.speed_Hz        = obj->esmoHandle->speedFlt * obj->userParamsHandle->maxFrequency_Hz;
     obj->statusVars.angleObs_rad = obj->statusVars.anglePLL_rad;
 }
+// #TAG_ESMO_END#
 
 /* Runs both estimators (FAST and ESMO) and manages speed references */
 static inline void FOC_runObservers(MOTOR_Vars_t *obj)
@@ -164,11 +170,7 @@ static inline void FOC_runObservers(MOTOR_Vars_t *obj)
     else
     {
         // #TAG_ESMO_START#
-        // Start Tag used to identify ESMO - Observer Code
-
         FOC_runESMOEstimator(obj);
-
-        // End Tag used to identify ESMO - Observer Code
         // #TAG_ESMO_END#
     }
 }
@@ -360,6 +362,7 @@ static inline void FOC_runPWMGeneration(MOTOR_Vars_t *obj)
     // Run inverse Park transform (dq -> alpha-beta)
     IPARK_run(&obj->ipark_V, &obj->outVars.Vdq_out_V, &obj->outVars.Vab_out_V);
 
+    // #TAG_TI_TUNE_START#
     if (obj->statusVars.flagMotorTiTuneRun)
     {
         /* Link the output Alpha Beta Voltages */
@@ -367,6 +370,7 @@ static inline void FOC_runPWMGeneration(MOTOR_Vars_t *obj)
 
         obj->outVars.Vab_out_V.value[1] = obj->tiTuneHandle->Status.Out_Vab_V.value[1];
     }
+    // #TAG_TI_TUNE_END#
 
     if (obj->inputCtrl.svmMode == SVM_COM_C)
     {

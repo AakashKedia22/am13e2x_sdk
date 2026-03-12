@@ -42,7 +42,7 @@
 #define UART_HAL_RX_ERROR_INTR_MASK                                                                     \
     (DL_UART_INTERRUPT_OVERRUN_ERROR | DL_UART_INTERRUPT_BREAK_ERROR | DL_UART_INTERRUPT_PARITY_ERROR | \
      DL_UART_INTERRUPT_FRAMING_ERROR | DL_UART_INTERRUPT_NOISE_ERROR)
-#define UART_HAL_IP_CLOCK_FREQ (32000000U)
+#define UART_HAL_IP_CLOCK_FREQ (100000000U)
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */

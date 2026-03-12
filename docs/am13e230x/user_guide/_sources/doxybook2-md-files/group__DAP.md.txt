@@ -19,6 +19,7 @@
 |                | Name           |
 | -------------- | -------------- |
 | enum| **[Dap_PipelineModeType](group__DAP.md#enum-dap-pipelinemodetype)** { DAP_PIPELINE_MODE_UNINITIALIZED = 0x00U, DAP_PIPELINE_MODE_DATA_ACQUISITION = 0x01U, DAP_PIPELINE_MODE_SENSOR_INFERENCE = 0x02U, DAP_PIPELINE_MODE_HOST_INFERENCE = 0x03U, DAP_PIPELINE_MODE_LOOPBACK = 0x04U}<br>Pipeline mode enumeration.  |
+| enum| **[Dap_DataChannelType](group__DAP.md#enum-dap-datachanneltype)** { DAP_DATA_CHANNEL_SENSOR_SIGNAL = DAP_CHANNEL_SENSOR_SIGNAL, DAP_DATA_CHANNEL_INF_SIGNAL = DAP_CHANNEL_INF_SIGNAL, DAP_DATA_CHANNEL_INF_RESULT = DAP_CHANNEL_INF_RESULT, DAP_DATA_CHANNEL_INF_VALUE = DAP_CHANNEL_INF_VALUE, DAP_DATA_CHANNEL_INF_LOG = DAP_CHANNEL_INF_LOG}<br>Data channel type for streaming.  |
 
 ## Functions
 
@@ -28,7 +29,7 @@
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_Init](group__DAP.md#function-dap-init)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr, const [Dap_InitParamsType](structDap__InitParamsType.md) * paramsPtr)<br>Initialize DAP instance.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_Open](group__DAP.md#function-dap-open)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr)<br>Start DAP instance.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_Process](group__DAP.md#function-dap-process)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr)<br>Process DAP communication.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_StartSensorStream](group__DAP.md#function-dap-startsensorstream)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr, const [uint16](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint16) * sampleSizesBytesPtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) sampleSizesCount, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) totalSamples)<br>Start continuous sensor streaming.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_StartSensorStream](group__DAP.md#function-dap-startsensorstream)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr, const [uint16](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint16) * sampleSizesBytesPtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) sampleSizesCount, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) totalSamples, [Dap_DataChannelType](group__DAP.md#enum-dap-datachanneltype) channel)<br>Start continuous sensor streaming.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_StreamSensorSample](group__DAP.md#function-dap-streamsensorsample)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) sensorIndex, const [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) * dataPtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) sizeInBytes)<br>Stream a single sensor sample.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_StopSensorStream](group__DAP.md#function-dap-stopsensorstream)**([Dap_InstanceType](structDap__InstanceType.md) * instancePtr)<br>Stop continuous sensor streaming.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Dap_IsStreaming](group__DAP.md#function-dap-isstreaming)**(const [Dap_InstanceType](structDap__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) * isStreamingPtr)<br>Check if streaming is active.  |
@@ -82,6 +83,23 @@ The DAP component provides a communication interface between Edge AI Studio (hos
 Pipeline mode enumeration. 
 
 Defines the operating mode for the data pipeline. 
+
+
+### enum Dap_DataChannelType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DAP_DATA_CHANNEL_SENSOR_SIGNAL | DAP_CHANNEL_SENSOR_SIGNAL|  Sensor signal data channel  |
+| DAP_DATA_CHANNEL_INF_SIGNAL | DAP_CHANNEL_INF_SIGNAL|  Inference signal data channel  |
+| DAP_DATA_CHANNEL_INF_RESULT | DAP_CHANNEL_INF_RESULT|  Inference result data channel  |
+| DAP_DATA_CHANNEL_INF_VALUE | DAP_CHANNEL_INF_VALUE|  Inference value data channel  |
+| DAP_DATA_CHANNEL_INF_LOG | DAP_CHANNEL_INF_LOG|  Inference log data channel  |
+
+
+
+Data channel type for streaming. 
+
+Identifies the data channel for streaming operations. Maps to [Dap_Core_DataChannels] values. 
 
 
 
@@ -176,7 +194,8 @@ sint32 Dap_StartSensorStream(
     Dap_InstanceType * instancePtr,
     const uint16 * sampleSizesBytesPtr,
     uint32 sampleSizesCount,
-    uint32 totalSamples
+    uint32 totalSamples,
+    Dap_DataChannelType channel
 )
 ```
 
@@ -187,7 +206,8 @@ Start continuous sensor streaming.
   * **instancePtr** Pointer to DAP instance 
   * **sampleSizesBytesPtr** Array of sample sizes in bytes per sensor (indexed by sensor slot) 
   * **sampleSizesCount** Number of elements in sampleSizesBytesPtr array 
-  * **totalSamples** Total number of samples to stream
+  * **totalSamples** Total number of samples to stream 
+  * **channel** Data channel to stream on ([Dap_DataChannelType](group__DAP.md#enum-dap-datachanneltype))
 
 
 **Return**: DAP_ERROR_NONE on success, positive error code on failure 

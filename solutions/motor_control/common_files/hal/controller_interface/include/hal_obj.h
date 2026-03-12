@@ -194,6 +194,54 @@ typedef struct _HAL_3S_CMP_Config_t_
 } HAL_3S_CMP_Config_t;
 
 /**
+ * \anchor HAL_COMP_CAL_CONSTANTS
+ * \brief Comparator DAC offset calibration sweep constants
+ *
+ * Used by HAL_3S_CompOffsetCalInit/Step and HAL_1S_CompOffsetCalInit/Step
+ * to define the binary-search window for the CMPSS-Lite DAC trip-point.
+ * The 12-bit DAC range is 0–4095; the window 1800–2400 covers the expected
+ * zero-current operating point.
+ */
+/** \brief DAC sweep lower bound (inclusive), raw 12-bit counts */
+#define HAL_COMP_DAC_SWEEP_LOW_COUNTS  (100)
+/** \brief DAC sweep upper bound (inclusive), raw 12-bit counts */
+#define HAL_COMP_DAC_SWEEP_HIGH_COUNTS (4000)
+/** \brief DAC midpoint fallback value, raw 12-bit counts */
+#define HAL_COMP_DAC_SWEEP_MID_COUNTS  (2048U)
+/** \brief Comparator settle time in CPU cycles (2 ms at 200 MHz) */
+#define HAL_COMP_DAC_SETTLE_CYCLES     (400000U)
+
+/**
+ * \brief Three-shunt comparator DAC offset calibration context
+ *
+ * Holds the binary-search state for all three phase comparator channels.
+ * One static instance is kept per translation unit in hal_3sh_foc_interface.c.
+ */
+typedef struct
+{
+    uint16_t DacVal[3];     /**< \brief Last DAC midpoint written per channel */
+    uint16_t Lo[3];         /**< \brief Binary search lower bound (inclusive) per channel */
+    uint16_t Hi[3];         /**< \brief Binary search upper bound (inclusive) per channel */
+    uint16_t InitStatus[3]; /**< \brief Comparator filter-output status captured at cal start */
+    uint8_t  Done[3];       /**< \brief 1 = binary search converged for this channel */
+} HAL_3S_CompCalCtx_t;
+
+/**
+ * \brief Single-shunt comparator DAC offset calibration context
+ *
+ * Holds the binary-search state for the DC-link comparator channel.
+ * One static instance is kept per translation unit in hal_1sh_foc_interface.c.
+ */
+typedef struct
+{
+    uint16_t DacVal;     /**< \brief Last DAC midpoint written */
+    uint16_t Lo;         /**< \brief Binary search lower bound (inclusive) */
+    uint16_t Hi;         /**< \brief Binary search upper bound (inclusive) */
+    uint16_t InitStatus; /**< \brief Comparator filter-output status captured at cal start */
+    uint8_t  Done;       /**< \brief 1 = binary search converged */
+} HAL_1S_CompCalCtx_t;
+
+/**
  * \brief ADC result configuration structure
  */
 typedef struct _HAL_ADC_Result_Config_t_

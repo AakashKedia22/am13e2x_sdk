@@ -104,7 +104,7 @@ static SemaphoreHandle_t App_TaskSwitch_PongSemHandle;
 
 int main()
 {
-    Device_Init();
+    App_Init();
 
     /* create all tasks and FreeRTOS objects needed for this test,
      * including the `App_TaskSwitch_MainTask`

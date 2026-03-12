@@ -131,7 +131,7 @@ const HAL_DRV8323_Obj drv8323Inst_M1 = {
  *
  * Links the gate driver function table, instance, and data objects.
  */
-HAL_GD_Interface_t halGDInst = {
+const HAL_GD_Interface_t halGDInst = {
     .vGDTable     = &halDRV8323FnTable, /**< Gate driver function table */
     .halGDHandle  = &drv8323Inst_M1,    /**< Gate driver instance handle */
     .gdDataHandle = &drv8323Data_M1,    /**< Gate driver data handle */
@@ -147,7 +147,7 @@ HAL_FOC_Data_Obj halFOCDataObj_M1;
  *
  * Links the FOC function table, data object, and configuration.
  */
-HAL_FOC_Interface_t halFOCInterface = {
+const HAL_FOC_Interface_t halFOCInterface = {
     .vFOCTable          = &hal3SFOCFnTable,  /**< FOC function table */
     .halFOCDataHandle   = &halFOCDataObj_M1, /**< FOC data handle */
     .halFOCConfigHandle = &halFOCConfig_M1,  /**< FOC configuration handle */

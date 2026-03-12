@@ -8,6 +8,7 @@ IAR_WORKSPACE=$(TI_SDK_PATH)/build/am13e230x/iar_projects
 
 all: export build
 
+include examples/benchmarks/aci/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/benchmarks/coremark/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/cmsis/cmsis_dsp_fft/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/cmsis/cmsis_dsp_svm/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
@@ -23,6 +24,8 @@ include examples/driverlib/adc/adc_ppb_limit/am13e230x_lp/m33_nortos/iar_arm/mak
 include examples/driverlib/adc/adc_results_fifo/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/adc/adc_software_triggered_conversion/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/adc/adc_timg_trigger/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/aes/aes_cbc_256_enc_dec/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/aes/aes_ctr_256_enc_dec/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/aes/aes_ecb_256_encrypt/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/cmpsslite/cmpsslite_dac_output/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/cmpsslite/cmpsslite_mcpwm_asynchronous_trip/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

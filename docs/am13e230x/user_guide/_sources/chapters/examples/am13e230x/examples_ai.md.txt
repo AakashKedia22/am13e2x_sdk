@@ -1,0 +1,8 @@
+# AI examples
+
+```{toctree}
+:maxdepth: 1
+
+generated_files/jerk_detection/README.md
+
+```

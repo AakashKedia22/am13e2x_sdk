@@ -1233,6 +1233,8 @@
                 <option>
                     <name>IExtraOptions</name>
                     <state>-Ohs</state>
+                    <state>--relaxed_fp</state>
+                    <state>--no_size_constraints</state>
                 </option>
                 <option>
                     <name>CCLangConformance</name>
@@ -1923,5 +1925,8 @@
     </configuration>
     <file>
         <name>$PROJ_DIR$/stm32g4_hal_GPIO_IOToggle_am13e230x_lp_m33_nortos_iar_arm.ipcf</name>
+    </file>
+    <file>
+        <name>$PROJ_DIR$/SysConfig_Generated_Files.ipcf</name>
     </file>
 </project>

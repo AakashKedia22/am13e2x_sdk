@@ -809,7 +809,8 @@ __STATIC_INLINE void DL_I2CC_startTransfer(DL_UNICOMM_Inst_Regs *unicomm, uint32
     // Start the frame
     DL_Common_updateReg(&unicomm->i2cc->CTR, UNICOMMI2CC_CTR_FRM_START_ENABLE, UNICOMMI2CC_CTR_FRM_START_MASK);
 
-    DL_Common_delayCycles(DL_UNICOMM_COMMON_DELAY_CYCLES);
+    __DSB();
+    __ISB();
 }
 
 /**
@@ -859,7 +860,8 @@ __STATIC_INLINE void DL_I2CC_startTransferAdvanced(DL_UNICOMM_Inst_Regs *unicomm
     // Start the frame
     DL_Common_updateReg(&unicomm->i2cc->CTR, UNICOMMI2CC_CTR_FRM_START_ENABLE, UNICOMMI2CC_CTR_FRM_START_MASK);
 
-    DL_Common_delayCycles(DL_UNICOMM_COMMON_DELAY_CYCLES);
+    __DSB();
+    __ISB();
 }
 
 /**

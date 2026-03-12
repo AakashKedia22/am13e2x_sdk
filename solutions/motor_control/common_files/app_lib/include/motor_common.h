@@ -786,9 +786,9 @@ typedef struct _MOTOR_Vars_t_
     //!        TAG markers are preserved for code-generation tools.
     //! @{
 
-    // #TAG_FAST_OBS_START#
     userParams_Handle userParamsHandle;  //!< User parameters handle
-    EST_Handle        estHandle;         //!< Estimator handle (external library)
+    // #TAG_FAST_OBS_START#
+    EST_Handle        estHandle;  //!< Estimator handle (external library)
     // #TAG_FAST_OBS_END#
 
     IPARK_Obj ipark_V;  //!< Inverse Park transform object

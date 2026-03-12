@@ -137,9 +137,8 @@ ee_u32 default_num_contexts = 1;
 */
 void portable_init(core_portable *p, int *argc, char *argv[])
 {
-    SYSCFG_DL_init();
     Device_Init();
-    Arch_Counter_Init();
+    SYSCFG_DL_init();
 
     if (sizeof(ee_ptr_int) != sizeof(ee_u8 *))
     {

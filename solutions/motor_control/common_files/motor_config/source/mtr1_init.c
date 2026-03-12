@@ -57,11 +57,8 @@ volatile MOTOR_Handle motorHandle_M1;
 //! Motor settings/configuration variables
 MOTOR_SetVars_t motorSetVars_M1;
 
-// #TAG_FAST_OBS_START#
 //! User parameters structure
 USER_Params userParams_M1;
-
-// #TAG_FAST_OBS_END#
 
 // #TAG_ESMO_START#
 ESMO_Obj esmo_M1;
@@ -92,7 +89,6 @@ TiTune_Obj TiTune_M1;
 // Motor 1 USER Parameter Configuration
 //=============================================================================
 
-// #TAG_FAST_OBS_START#
 //*****************************************************************************
 //
 //  USER_setMotor1Params - Set USER parameters for Motor 1 based on macros
@@ -313,11 +309,9 @@ void initMotor1Handles(MOTOR_Handle handle)
 
     obj->motorSetsHandle = &motorSetVars_M1;
 
-    // #TAG_FAST_OBS_START#
     obj->userParamsHandle            = &userParams_M1;
     // false - enables identification, true - disables identification
     userParams_M1.flag_bypassMotorId = true;
-    // #TAG_FAST_OBS_END#
 
     // set the control parameters for motor 1
     motorHandle_M1 = (MOTOR_Handle)(obj);
@@ -345,15 +339,14 @@ void initMotor1CtrlParameters(MOTOR_Handle handle, const Motor_ParamsType *motor
     MOTOR_SetVars_t       *objSets = (MOTOR_SetVars_t *)(handle->motorSetsHandle);
     const HAL_GD_DATA_Obj *gdObj   = (HAL_GD_DATA_Obj *)(obj->gateDriveHandle->gdDataHandle);
 
-    // #TAG_FAST_OBS_START#
     USER_Params *objUser = (USER_Params *)(handle->userParamsHandle);
-
-    // Initialize the user parameters
-    USER_setParams_priv(obj->userParamsHandle);
 
     // Initialize Motor 1 specific parameters
     USER_setMotor1Params(obj->userParamsHandle, obj->gateDriveHandle->gdDataHandle, motorParams);
 
+    // #TAG_FAST_OBS_START#
+    // Initialize the user parameters (FAST estimator-specific fields)
+    USER_setParams_priv(obj->userParamsHandle);
     // #TAG_FAST_OBS_END#
 
     // Turn on the gate driver if present
@@ -663,7 +656,7 @@ void initMotor1CtrlParameters(MOTOR_Handle handle, const Motor_ParamsType *motor
     // Optional Feature: IPD (Initial Position Detection)
     //=========================================================================
 
-    obj->inputCtrl.startupMode = STARTUP_ALIGN;
+    obj->inputCtrl.startupMode = STARTUP_IPD;
 
     // Initialize the IPD module handle
     obj->ipdHandle = IPD_memInit(&ipd_M1, sizeof(IPD_Obj));

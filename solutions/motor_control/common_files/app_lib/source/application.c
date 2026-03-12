@@ -77,20 +77,22 @@ static inline void FOC_runStateMachine(MOTOR_Vars_t *obj)
             break;
             // #TAG_IPD_END#
 
-        // # TAG_PARAM_ID_START
+        // #TAG_PARAM_ID_START#
         case MOTOR_PARAM_IDENT:
-            // # TAG_INSTA_SPIN_START
+            // #TAG_INSTA_SPIN_START#
             if (obj->statusVars.flagMotorTiTuneRun == false)
             {
                 StateMachine_handleParameterID(obj);
             }
-            // # TAG_INSTA_SPIN_END
+            // #TAG_INSTA_SPIN_END#
+            // #TAG_TI_TUNE_START#
             else
             {
                 StateMachine_handleTiTune(obj);
             }
+            // #TAG_TI_TUNE_END#
             break;
-            // # TAG_PARAM_ID_END
+            // #TAG_PARAM_ID_END#
 
         case MOTOR_ALIGNMENT:
             StateMachine_handleAlignment(obj);
@@ -293,7 +295,9 @@ void FOC_runLowPriorityStateMachine(MOTOR_Handle motorHandle)
 
     LowPriority_handleControllerSetup(motorHandle);
 
+    // #TAG_ESMO_START#
     LowPriority_handleESMOParameterUpdates(motorHandle);
+    // #TAG_ESMO_END#
 
     LowPriority_handleGlobalVariablesUpdate(motorHandle);
 }

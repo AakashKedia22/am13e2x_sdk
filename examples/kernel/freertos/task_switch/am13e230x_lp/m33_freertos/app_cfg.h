@@ -37,6 +37,12 @@
 extern "C" {
 #endif
 
+/* SDK includes */
+#include "device.h"
+
+/* Syscfg includes */
+#include "ti_sdk_dl_config.h"
+
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */
@@ -48,6 +54,16 @@ extern "C" {
 
 /* Interrupt attributes are not used for M33 */
 #define APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE
+
+/* ========================================================================== */
+/*                 Common Function Prototypes                                 */
+/* ========================================================================== */
+
+static inline void App_Init()
+{
+    Device_Init();
+    SYSCFG_DL_init();
+}
 
 #ifdef __cplusplus
 }

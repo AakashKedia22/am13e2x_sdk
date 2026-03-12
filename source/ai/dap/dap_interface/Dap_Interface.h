@@ -90,7 +90,7 @@ extern "C" {
 /** \brief Model upload capability enabled */
 #define DAP_INTERFACE_UPLOAD_ENABLED        0
 /** \brief On-device inference capability enabled */
-#define DAP_INTERFACE_INFERENCE_ENABLED     0
+#define DAP_INTERFACE_INFERENCE_ENABLED     1
 /** \brief Attach sequencing metadata when streaming */
 #define DAP_INTERFACE_USE_SEQUENCE_HEADERS  1
 

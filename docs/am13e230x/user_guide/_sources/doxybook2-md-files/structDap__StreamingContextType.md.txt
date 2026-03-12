@@ -17,6 +17,7 @@ Streaming context structure.  [More...](#detailed-description)
 | [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TotalSampleCount](structDap__StreamingContextType.md#variable-totalsamplecount)** <br>Total samples to stream.  |
 | [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[CurrentSampleCount](structDap__StreamingContextType.md#variable-currentsamplecount)** <br>Samples streamed so far.  |
 | [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) | **[HeaderSent](structDap__StreamingContextType.md#variable-headersent)** <br>TRUE after stream header has been transmitted.  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[Channel](structDap__StreamingContextType.md#variable-channel)** <br>Active streaming channel ([Dap_DataChannelType]())  |
 | volatile [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) | **[IsActive](structDap__StreamingContextType.md#variable-isactive)** <br>TRUE when streaming is active.  |
 
 ## Detailed Description
@@ -62,6 +63,14 @@ boolean HeaderSent;
 ```
 
 TRUE after stream header has been transmitted. 
+
+### variable Channel
+
+```cpp
+uint8 Channel;
+```
+
+Active streaming channel ([Dap_DataChannelType]()) 
 
 ### variable IsActive
 

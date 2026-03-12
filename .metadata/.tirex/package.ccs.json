@@ -1,7 +1,7 @@
 
 [
     {
-        "rootMacroName": "COM_TI_MCU_SDK_INSTALL_DIR",
+        "rootMacroName": "COM_TI_AM13E2X_SDK_INSTALL_DIR",
         "compilerIncludePath": [],
         "compilerSymbols": [],
         "linkerSearchPath": [],
