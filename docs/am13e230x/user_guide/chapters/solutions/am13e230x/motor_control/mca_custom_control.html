@@ -29,7 +29,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="1-Shunt Sensorless FOC motor control solution using the DRV8329 gate driver" href="../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.html" />
+    <link rel="next" title="1-Shunt Sensorless FOC — DRV8329" href="../../../examples/am13e230x/1sh_sl_foc_drv8329a_index.html" />
     <link rel="prev" title="Migration to a New Board" href="mca_board_migration.html" /> 
 </head>
 
@@ -125,14 +125,14 @@ control logic at three different execution rates:</p>
 <hr class="docutils" />
 <section id="execution-context-summary">
 <h2>Execution Context Summary<a class="headerlink" href="#execution-context-summary" title="Link to this heading"></a></h2>
-<div class="graphviz"><object data="../../../../_images/graphviz-f45e561880664a666fdd33d7d7265642c1a0823e.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../../../../_images/graphviz-5ac37b7fd258f609a2bd3420499c6ee91262695a.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph execution_contexts {
     rankdir=TB;
     node [shape=box, style=&quot;filled,rounded&quot;, fontname=&quot;Helvetica&quot;, fontsize=10, margin=&quot;0.2,0.08&quot;];
     edge [color=&quot;#555555&quot;];
 
     subgraph cluster_high {
-        label=&quot;High Priority — 15 kHz (66 µs budget)&quot;;
+        label=&quot;High Priority — ISR rate (= PWM freq, e.g. 66 µs at 15 kHz)&quot;;
         style=filled;
         fillcolor=&quot;#fff8f8&quot;;
         color=&quot;#e74c3c&quot;;
@@ -186,7 +186,7 @@ edge, SPI completion, etc.) at a rate independent of the FOC ISR.</p>
 </section>
 <section id="step-2-add-the-isr-handler-in-isr-c">
 <h3>Step 2 — Add the ISR Handler in <code class="docutils literal notranslate"><span class="pre">isr.c</span></code><a class="headerlink" href="#step-2-add-the-isr-handler-in-isr-c" title="Link to this heading"></a></h3>
-<p>Add the new ISR handler in <a class="reference internal" href="#../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/isr.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a>:</p>
+<p>Add the new ISR handler in <a class="reference download internal" download="" href="../../../../_downloads/252d90adfd34fe89e6fdfdd9b581cf3c/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* isr.c */</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;application.h&quot;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mtr_config.h&quot;</span>
@@ -279,7 +279,7 @@ among motor control interrupts. Any custom ISR must be assigned a <strong>lower<
 a custom current feedforward, a custom observer, or a data capture buffer.</p>
 <section id="where-to-add-code">
 <h3>Where to Add Code<a class="headerlink" href="#where-to-add-code" title="Link to this heading"></a></h3>
-<p>Add custom code in <a class="reference internal" href="#../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>
+<p>Add custom code in <a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>
 inside <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>, <strong>after</strong> <code class="docutils literal notranslate"><span class="pre">FOC_runFeedforward()</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
 <span class="n">MOTOR_CTRL_RAMFUNC</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">application_run</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
@@ -302,7 +302,7 @@ inside <code class="docutils literal notranslate"><span class="pre">application_
 
 <span class="w">    </span><span class="cm">/* ================================================================</span>
 <span class="cm">     * Section 5: CUSTOM SYNCHRONOUS CODE</span>
-<span class="cm">     * Executes every PWM cycle (15 kHz).</span>
+<span class="cm">     * Executes every PWM cycle (at USER_M1_PWM_FREQ_kHz rate).</span>
 <span class="cm">     * All FOC outputs (Idq, Vdq, angleFOC, speed) are available here.</span>
 <span class="cm">     * ================================================================ */</span>
 <span class="w">    </span><span class="n">myCustomSynchronousTask</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
@@ -340,7 +340,9 @@ inside <code class="docutils literal notranslate"><span class="pre">application_
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The total ISR execution time (all 5 sections + custom code) must fit within the PWM
-period: <strong>66 µs at 15 kHz</strong>. Use <code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> to measure:</p>
+period: <strong>1000 / USER_M1_PWM_FREQ_kHz µs</strong> (e.g. 66 µs at 15 kHz, 10 µs at 100 kHz).
+The motor control algorithm itself consumes approximately <strong>6–10 µs</strong>; the remaining
+budget is available for custom code. Use <code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> to measure:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* main.h already declares: */</span>
 <span class="k">extern</span><span class="w"> </span><span class="n">CPU_TIME_Obj</span><span class="w">    </span><span class="n">cpuTime</span><span class="p">;</span>
 <span class="k">extern</span><span class="w"> </span><span class="n">CPU_TIME_Handle</span><span class="w"> </span><span class="n">cpuTimeHandle</span><span class="p">;</span>
@@ -397,7 +399,7 @@ protocols, LED control, fault logging, host interface updates, or slow outer-loo
 <h3>Option B — Add Inside <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code><a class="headerlink" href="#option-b-add-inside-foc-runlowprioritystatemachine" title="Link to this heading"></a></h3>
 <p>For tasks that need access to the motor state machine context, add them inside
 <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code> in
-<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">FOC_runLowPriorityStateMachine</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
 <span class="p">{</span>
@@ -473,7 +475,8 @@ protocols, LED control, fault logging, host interface updates, or slow outer-loo
 <p class="admonition-title">Note</p>
 <p>Writing to <code class="docutils literal notranslate"><span class="pre">motor-&gt;inputCtrl.speedRef_Hz</span></code> from the background loop is safe because
 the speed controller runs at a decimated rate (<code class="docutils literal notranslate"><span class="pre">numCtrlTicksPerSpeedTick</span></code> = 10 ISR
-ticks). The background loop update at 1 ms is much slower than the 15 kHz ISR, so
+ticks). The background loop runs every <code class="docutils literal notranslate"><span class="pre">LOW_PRIORITY_WAIT_TIME_1ms</span></code> ISR ticks
+(= 1000 / <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code>), which is much slower than the FOC ISR, so
 there is no race condition on this float variable on a single-core M33.</p>
 </div>
 </section>
@@ -496,12 +499,12 @@ there is no race condition on this float variable on a single-core M33.</p>
 <td><p>Sensor read, protocol response</p></td>
 </tr>
 <tr class="row-odd"><td><p>Synchronous</p></td>
-<td><p>15 kHz (every PWM cycle)</p></td>
+<td><p>Every PWM cycle (<code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">application_run()</span></code> in <code class="docutils literal notranslate"><span class="pre">application.c</span></code></p></td>
 <td><p>Custom observer, feedforward, data capture</p></td>
 </tr>
 <tr class="row-even"><td><p>Asynchronous (background)</p></td>
-<td><p>~1 ms</p></td>
+<td><p>Every <code class="docutils literal notranslate"><span class="pre">LOW_PRIORITY_WAIT_TIME_1ms</span></code> ISR ticks (~1 ms)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">main()</span></code> while-loop or <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code></p></td>
 <td><p>UART, LED, host interface, slow outer loop</p></td>
 </tr>
@@ -511,7 +514,7 @@ there is no race condition on this float variable on a single-core M33.</p>
 <p class="admonition-title">Warning</p>
 <p><strong>Never</strong> add blocking delays (<code class="docutils literal notranslate"><span class="pre">while</span></code>, <code class="docutils literal notranslate"><span class="pre">for</span></code> loops waiting on hardware) inside the
 FOC ISR or <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>. Any blocking code will cause the ISR to overrun its
-66 µs budget and corrupt the FOC execution.</p>
+execution budget (1000 / <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> µs) and corrupt the FOC execution.</p>
 </div>
 </section>
 </section>
@@ -521,7 +524,7 @@ FOC ISR or <code class="docutils literal notranslate"><span class="pre">applicat
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="mca_board_migration.html" class="btn btn-neutral float-left" title="Migration to a New Board" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.html" class="btn btn-neutral float-right" title="1-Shunt Sensorless FOC motor control solution using the DRV8329 gate driver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../../examples/am13e230x/1sh_sl_foc_drv8329a_index.html" class="btn btn-neutral float-right" title="1-Shunt Sensorless FOC — DRV8329" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

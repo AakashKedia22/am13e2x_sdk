@@ -181,6 +181,7 @@ MOTOR_CTRL_RAMFUNC void application_run(MOTOR_Handle motorHandle)
     // ========================================================================
     // SECTION 5: DATA LOGGING - Diagnostics and Monitoring
     // ========================================================================
+    // Ensure  the DAC Pin is not connected to Boosterpack/ Bent
     // runMotorDataLogging();
 }
 

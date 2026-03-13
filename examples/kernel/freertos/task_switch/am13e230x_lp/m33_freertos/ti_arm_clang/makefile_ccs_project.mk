@@ -11,10 +11,12 @@ freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang-export: ## export
 freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang-build: freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang-clean
 freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang-build: ## build
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
-		-application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Release \
+		-application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Release
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
 		-application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Debug
 
 freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang-clean: ## clean
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
-	    -application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Release -ccs.clean \
+	    -application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Release -ccs.clean
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
 		-application projectBuild -ccs.projects freertos_task_switch_am13e230x_lp_m33_freertos_ti_arm_clang -ccs.configuration Debug -ccs.clean

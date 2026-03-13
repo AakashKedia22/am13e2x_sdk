@@ -13,6 +13,7 @@ Each question links directly to the relevant section of the documentation.
 - [What files do I actually need to edit to get the motor spinning?](#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning)
 - [What hardware is required to run the reference examples?](#what-hardware-is-required-to-run-the-reference-examples)
 - [What is SysConfig and why does the motor control solution use it?](#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it)
+- [How are the peripherals configured in SysConfig for the motor control application?](#how-are-the-peripherals-configured-in-sysconfig-for-the-motor-control-application)
 
 ### Understanding the Software Architecture
 
@@ -23,25 +24,34 @@ Each question links directly to the relevant section of the documentation.
 - [What happens during startup before the motor runs?](#what-happens-during-startup-before-the-motor-runs)
 - [What motor states exist and what do they mean?](#what-motor-states-exist-and-what-do-they-mean)
 - [What data structures control the motor at runtime?](#what-data-structures-control-the-motor-at-runtime)
-- [How do I command the motor to start/stop and set speed?](#how-do-i-command-the-motor-to-startstop-and-set-speed)
+- [What is HAL_FOC_Data_Obj and what does it carry at the hardware/FOC boundary?](#what-is-hal-foc-data-obj-and-what-does-it-carry-at-the-hardware-foc-boundary)
+- [How do I command the motor to start/stop and set speed?](#how-do-i-command-the-motor-to-start-stop-and-set-speed)
 
 ### Motor Parameter Identification
 
-- [I don't know my motor's Rs, Ld, Lq, or flux. How do I identify them?](#i-dont-know-my-motors-rs-ld-lq-or-flux-how-do-i-identify-them)
+- [How do I identify my motor's Rs, Ld, Lq, and flux linkage parameters?](#how-do-i-identify-my-motors-rs-ld-lq-and-flux-linkage-parameters)
 - [What does TiTune identify and what does it output?](#what-does-titune-identify-and-what-does-it-output)
+
+### Motor Startup Sequence
+
+- [How does the motor start from standstill — Motor Align or IPD?](#how-does-the-motor-start-from-standstill-motor-align-or-ipd)
+- [How do I tune the open-loop ramp and closed-loop transition?](#how-do-i-tune-the-open-loop-ramp-and-closed-loop-transition)
+- [How do I enable Flying Start for a motor that may already be spinning?](#how-do-i-enable-flying-start-for-a-motor-that-may-already-be-spinning)
 
 ### Porting to a New Board
 
-- [I have a different PCB with the same gate driver. What do I need to change?](#i-have-a-different-pcb-with-the-same-gate-driver-what-do-i-need-to-change)
-- [I have a different gate driver IC. How do I add support for it?](#i-have-a-different-gate-driver-ic-how-do-i-add-support-for-it)
-- [What is the board guard macro and where do I define it?](#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-do-i-define-it)
+- [My PCB uses the same gate driver but has different pin assignments. What needs to change?](#my-pcb-uses-the-same-gate-driver-but-has-different-pin-assignments-what-needs-to-change)
+- [My design uses a different gate driver IC. How do I add support for it?](#my-design-uses-a-different-gate-driver-ic-how-do-i-add-support-for-it)
+- [What is the board guard macro and where is it defined?](#what-is-the-board-guard-macro-and-where-is-it-defined)
 - [What is the difference between 1-shunt and 3-shunt current sensing?](#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing)
+- [Is there a migration checklist I can follow when porting to a new board?](#is-there-a-migration-checklist-i-can-follow-when-porting-to-a-new-board)
+- [How do I validate the signal path after porting to a new board?](#how-do-i-validate-the-signal-path-after-porting-to-a-new-board)
 
 ### Adding Custom Code
 
-- [How do I add a new interrupt-driven peripheral?](#how-do-i-add-a-new-interrupt-driven-peripheral-eg-a-custom-uart-or-timer-isr)
-- [How do I add code that runs synchronously with the FOC ISR?](#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-same-rate)
-- [How do I add a slow background task?](#how-do-i-add-a-slow-background-task-eg-a-status-report-or-outer-loop-controller)
+- [How do I add a new interrupt-driven peripheral (e.g. a custom UART or timer ISR)?](#how-do-i-add-a-new-interrupt-driven-peripheral-eg-a-custom-uart-or-timer-isr)
+- [How do I add code that runs synchronously with the FOC ISR at the same rate?](#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-at-the-same-rate)
+- [How do I add a slow background task (e.g. a status report or outer-loop controller)?](#how-do-i-add-a-slow-background-task-eg-a-status-report-or-outer-loop-controller)
 - [How much ISR execution time is available for custom code?](#how-much-isr-execution-time-is-available-for-custom-code)
 
 ### Control Algorithms
@@ -49,8 +59,10 @@ Each question links directly to the relevant section of the documentation.
 - [Which observer should I use — FAST or ESMO?](#which-observer-should-i-use-fast-or-esmo)
 - [How do I enable Field Weakening (FWC) to run above base speed?](#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed)
 - [What is MTPA and when should I use it?](#what-is-mtpa-and-when-should-i-use-it)
-- [The motor vibrates or makes noise at low speed. What should I tune?](#the-motor-vibrates-or-makes-noise-at-low-speed-what-should-i-tune)
+- [What is dead-time compensation and when should I enable it?](#what-is-dead-time-compensation-and-when-should-i-enable-it)
+- [What should I tune if the motor vibrates or makes noise at low speed?](#what-should-i-tune-if-the-motor-vibrates-or-makes-noise-at-low-speed)
 - [Where are all the tunable parameters and what do they control?](#where-are-all-the-tunable-parameters-and-what-do-they-control)
+- [How do I monitor and debug motor variables on an oscilloscope or serial plotter?](#how-do-i-monitor-and-debug-motor-variables-on-an-oscilloscope-or-serial-plotter)
 
 ---
 
@@ -61,9 +73,9 @@ Each question links directly to the relevant section of the documentation.
 Start with the example that matches your current sensing topology:
 
 - **3-shunt** (per-phase current sensing, DRV8323RH gate driver) →
-  [3-Shunt FOC README](generated_files/3sh_sl_foc_drv8323rh/README.md)
+  [3-Shunt FOC README](../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md)
 - **1-shunt** (DC-link current sensing, DRV8329A gate driver) →
-  [1-Shunt FOC README](generated_files/1sh_sl_foc_drv8329a/README.md)
+  [1-Shunt FOC README](../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md)
 
 ---
 
@@ -87,8 +99,8 @@ step-by-step list.
 
 See the Hardware Requirements section in each example README:
 
-- [3-Shunt Hardware Requirements](generated_files/3sh_sl_foc_drv8323rh/README.md#hardware-requirements)
-- [1-Shunt Hardware Requirements](generated_files/1sh_sl_foc_drv8329a/README.md#hardware-requirements)
+- [3-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md#hardware-requirements)
+- [1-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md#hardware-requirements)
 
 ---
 
@@ -101,6 +113,28 @@ and peripheral settings can be changed without editing C source code.
 
 See [SysConfig Integration](mca_file_structure.md#sysconfig-integration) for details on
 what SysConfig configures and how the generated macros are used in the HAL.
+
+---
+
+### How are the peripherals configured in SysConfig for the motor control application?
+
+SysConfig configures all hardware peripherals (MCPWM, ADC, CMPSS, crossbar, GPIO, UART)
+and auto-generates `ti_sdk_dl_config.h` / `ti_sdk_dl_config.c`. The peripheral
+configuration differs between the 1-shunt and 3-shunt topologies:
+
+| Peripheral | 3-Shunt (DRV8323RH) | 1-Shunt (DRV8329A) |
+|------------|--------------------|--------------------|
+| **MCPWM** | MCPWM4 only — three-phase centre-aligned PWM | MCPWM4 (motor PWM) + MCPWM0 (ADC trigger timing) |
+| **ADC** | ADC0, ADC1, ADC2 — one per phase current + phase/DC voltages | ADC0 only — DC-link current + phase/DC voltages; four triggers per cycle for current reconstruction |
+| **CMPSS** | CMPSS0/1/2 — per-phase hardware OC trip | CMPSS0 — single DC-link OC trip |
+| **Crossbar** | INPUTXBAR, PWMXBAR, OUTPUTXBAR for fault routing | Same crossbar structure |
+| **UART** | `UC1 / PA0` at 4 Mbaud — serial data plot | Same |
+
+For the complete pin mapping, ADC SOC sequencing, CMPSS DAC thresholds, crossbar
+routing, and software handle assignments, see the dedicated peripheral configuration pages:
+
+- [3-Shunt Peripheral Configuration (DRV8323RH)](../../../examples/am13e230x/3sh_sl_foc_drv8323rh_peripheral_config.md)
+- [1-Shunt Peripheral Configuration (DRV8329A)](../../../examples/am13e230x/1sh_sl_foc_drv8329a_peripheral_config.md)
 
 ---
 
@@ -210,27 +244,72 @@ See [Motor Data Structures](mca_data_structures.md). The key structures are:
 
 ---
 
+### What is HAL_FOC_Data_Obj and what does it carry at the hardware/FOC boundary?
+
+[`HAL_FOC_Data_Obj`](mca_data_structures.md#hal-foc-data-obj-hardware-interface-runtime-data)
+is the mutable runtime data object that sits at the boundary between the hardware abstraction
+layer (HAL) and the FOC algorithm. It is updated every PWM cycle inside the ADC ISR and
+carries all the live data the FOC algorithm needs to read from hardware and write back to it.
+
+| Field | Type | Direction | Purpose |
+|-------|------|-----------|---------|
+| `adcData` | `HAL_ADCData_t` | HAL → FOC | Phase currents (`I_A`), DC-bus voltage (`VdcBus_V`), ADC offset calibration values |
+| `pwmData` | `HAL_PWMData_t` | FOC → HAL | Duty-cycle commands (`Vabc_pu`), compare register values, PWM enable flag, ADC SOC triggers |
+| `gdDataHandle` | `HAL_GD_DATA_Obj *` | HAL → FOC (read-only) | Gate driver scaling constants and fault thresholds; FOC reads these to scale currents and voltages correctly |
+| `compOffsetData[3]` | `float32_t` | HAL → FOC | Comparator DAC trip-point offsets for hardware over-current protection |
+
+*ADC data and offset calibration:*
+`adcData.offset_I_ad[]` holds the IIR-filtered ADC zero-current offset for each phase.
+These are computed during the `MOTOR_OFFSET_CALIB` state and must be near mid-scale
+(≈ 2048 for 3-shunt, ≈ 511 for 1-shunt) before the motor can run.
+
+*PWM data flow:*
+The FOC algorithm writes normalised duty cycles to `pwmData.Vabc_pu[]`. The HAL converts
+these to compare register values (`cmpValue[]`) and writes them to the MCPWM hardware.
+`flagEnablePwm` gates the output — the HAL only updates the compare registers when this
+flag is set.
+
+*Gate driver fault communication:*
+`gdDataHandle` points to the gate driver's read-only data object. The FOC layer reads
+`gdDataHandle->overCurrentFaultThreshold_A` and the voltage scaling constants from this
+handle. The gate driver ISR sets fault bits in the same object, which the low-priority
+state machine polls to trigger `MOTOR_FAULT_STOP`.
+
+See [HAL FOC Data Object](mca_data_structures.md#hal-foc-data-obj-hardware-interface-runtime-data)
+for the complete field reference, sub-structure descriptions, and data-flow diagrams.
+
+---
+
 ### How do I command the motor to start/stop and set speed?
 
-Use the `MOTOR_SetVars_t` fields in the watch window or via your application code:
+Use the `MOTOR_InputCtrl_t` fields in the watch window or via your application code:
 
 ```c
-/* Enable the motor */
-motorSetVars_M1.flagEnableSystem  = TRUE;
-motorSetVars_M1.flagEnableRunning = TRUE;
+/* Set speed reference and direction */
+motorVars_M1.inputCtrl.speedRef_Hz = 50.0f;
+motorVars_M1.inputCtrl.direction   = 1.0f;
 
-/* Set speed reference (Hz) */
-motorSetVars_M1.speedRef_Hz = 50.0f;
+/* Select estimator (FAST or ESMO) */
+motorVars_M1.inputCtrl.estimatorMode = ESTIMATOR_MODE_ESMO;
+
+/* Enable run */
+motorVars_M1.inputCtrl.flagEnableRunAndIdentify = true;
 ```
 
-See [MOTOR_SetVars_t — Runtime Setpoints](mca_data_structures.md#motor-setvars-t-runtime-setpoints)
+To stop the motor, clear `flagEnableRunAndIdentify`:
+
+```c
+motorVars_M1.inputCtrl.flagEnableRunAndIdentify = false;
+```
+
+See [MOTOR_InputCtrl_t — User Commands](mca_data_structures.md#motor-inputctrl-t-user-commands)
 for all available fields.
 
 ---
 
 ## Motor Parameter Identification
 
-### I don't know my motor's Rs, Ld, Lq, or flux. How do I identify them?
+### How do I identify my motor's Rs, Ld, Lq, and flux linkage parameters?
 
 Use **TiTune** — the automated parameter identification tool built into the solution.
 Set `motorParamIdentifyMethod = MOTOR_PARAM_IDENTIFY_TITUNE` and enable
@@ -257,9 +336,103 @@ See [TiTune State Descriptions](mca_state_machines.md#titune-state-descriptions)
 
 ---
 
+## Motor Startup Sequence
+
+### How does the motor start from standstill — Motor Align or IPD?
+
+Before a sensorless FOC drive can enter closed-loop control, the rotor's initial angular
+position must be established. Two methods are available:
+
+| Method | How It Works | When to Use |
+|--------|-------------|-------------|
+| **Motor Align** | Applies a fixed DC voltage vector for a configurable hold time, forcing the rotor to a known angle | SPM motors, or when brief rotor movement at startup is acceptable |
+| **IPD** (Initial Position Detection) | Injects high-frequency voltage pulses in six sectors and measures the current response to detect the d-axis angle without moving the rotor | IPM motors, or when rotor movement at startup is not acceptable |
+
+Select the method in [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+
+```c
+/* Motor Align (default) */
+obj->inputCtrl.flagEnableAlignment = true;
+obj->inputCtrl.startupMode = STARTUP_ALIGN;
+
+/* IPD */
+obj->inputCtrl.startupMode = STARTUP_IPD;
+```
+
+Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+
+| Parameter | Method | Description |
+|-----------|--------|-------------|
+| `AlignCurrent_A` | Motor Align | DC hold current (A) — must be enough to move the rotor |
+| `AlignDelay_sec` | Motor Align | Hold duration (s) — allow 5 s for the rotor to fully settle |
+| `IpdPulseCurrent_A` | IPD | Peak current limit for each injection pulse (A) |
+| `IpdCycleCountMax` | IPD | Number of injection cycles per sector |
+
+See [Motor Startup](control_start_sequence.md#motor-startup) for the full configuration
+guide, watch window expressions, and troubleshooting tips.
+
+---
+
+### How do I tune the open-loop ramp and closed-loop transition?
+
+After initial position detection, the motor accelerates in open-loop (forced angle) until
+the sensorless observer locks on, then transitions to closed-loop FOC. The key parameters
+are in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+
+| Parameter | Description | Tuning Guidance |
+|-----------|-------------|-----------------|
+| `OlTorqueCurrent_A` | Torque current applied during the open-loop ramp | Start at 50–70% of rated current |
+| `OlAccelRate_Hzps` | Open-loop speed ramp rate (Hz/s) | Too high → rotor loses sync; too low → slow startup |
+| `OlSpeedThr_Hz` | Electrical speed at which OL→CL handover is triggered | Must be high enough for the observer to lock on (≥10–20% of rated speed for ESMO) |
+| `OlThetaRampRate_dps` | Angle blending step rate at the OL→CL transition | Smaller value = smoother handover; 360 deg/s is a good starting point |
+| `ClAccelRate_Hzps` | Closed-loop speed ramp rate after CL entry | Too high → current saturation; too low → slow ramp to target speed |
+
+To hold the motor in open-loop for debugging, set
+`motorVars_M1.inputCtrl.flagEnableOpenLoopDebug = true` in the watch window.
+
+See [Open-Loop Ramp](control_start_sequence.md#open-loop-ramp-forced-angle) and
+[Closed-Loop Transition](control_start_sequence.md#closed-loop-transition) for the full
+parameter reference and watch window expressions.
+
+---
+
+### How do I enable Flying Start for a motor that may already be spinning?
+
+Flying Start (ISD — Initial Speed Detection) allows the drive to detect a spinning rotor
+and transition directly to closed-loop without a full restart sequence. It is designed for
+fan, blower, and high-inertia loads that coast after a stop command or power interruption.
+
+Enable it in [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+
+```c
+obj->inputCtrl.flagEnableFlyingStart = true;
+```
+
+When enabled, the state machine enters `MOTOR_SEEK_POS` at startup. The sensorless observer
+runs passively for `FlyingStartDelay_sec` seconds. If the estimated speed exceeds
+`FlyingStartMinSpeed_Hz`, the drive transitions directly to closed-loop. Otherwise it falls
+through to the normal Motor Align → Open-Loop Ramp sequence.
+
+Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `FlyingStartMinSpeed_Hz` | Minimum electrical speed to consider the rotor spinning | `3.0` Hz |
+| `FlyingStartDelay_sec` | Detection window — how long to observe before deciding | `0.5` s |
+
+```{note}
+Flying Start does not require DC bus voltage sensing. Speed detection relies entirely on
+the sensorless observer (FAST or ESMO) using only phase current measurements.
+```
+
+See [Flying Start (ISD)](control_start_sequence.md#flying-start-initial-speed-detection)
+for the full configuration guide and watch window expressions.
+
+---
+
 ## Porting to a New Board
 
-### I have a different PCB with the same gate driver. What do I need to change?
+### My PCB uses the same gate driver but has different pin assignments. What needs to change?
 
 Only SysConfig and `user_mtr1.h`:
 
@@ -273,7 +446,7 @@ and [Step 3 — Update user_mtr1.h](mca_board_migration.md#step-3-update-user-mt
 
 ---
 
-### I have a different gate driver IC. How do I add support for it?
+### My design uses a different gate driver IC. How do I add support for it?
 
 Create a new gate driver interface header following the pattern of the existing ones
 (`drv8329a_interface.h` / `drv8323rh_interface.h`), implement the `HAL_GD_vTable_t`
@@ -284,7 +457,7 @@ for the complete step-by-step guide with code templates.
 
 ---
 
-### What is the board guard macro (`DRV8329AEVM_REVA`, `BSXL8323RH_REVB`) and where do I define it?
+### What is the board guard macro (`DRV8329AEVM_REVA`, `BSXL8323RH_REVB`) and where is it defined?
 
 Each gate driver interface header is wrapped in an `#ifdef BOARD_GUARD_MACRO` guard.
 The correct macro must be defined as a compile-time preprocessor symbol in the CCS
@@ -312,9 +485,64 @@ See [1-Shunt vs 3-Shunt Topology](mca_file_structure.md#1-shunt-vs-3-shunt-topol
 
 ---
 
+### Is there a migration checklist I can follow when porting to a new board?
+
+Yes. The [Migration Checklist](mca_board_migration.md#migration-checklist) in the board
+migration guide provides a step-by-step list covering all required changes:
+
+| Step | What to Do |
+|------|-----------|
+| 1 | Copy the reference project for your topology (1-shunt or 3-shunt) |
+| 2 | Update SysConfig (`.syscfg`) — reassign ADC, PWM, CMPSS, and GPIO pins |
+| 3 | Update `user_mtr1.h` — set current/voltage scale factors and over-current limit |
+| 4 | Define the board guard macro in the project preprocessor settings |
+| 5 | Update or create the gate driver interface header |
+| 6 | Update the hardware wiring file (`drv8323_3sh_config.c` / `drv8329_1sh_config.c`) |
+| 7 | Enter motor nameplate parameters in `motor_params.h` / `motor_params.c` |
+| 8 | Run motor parameter identification (TiTune or InstaSPIN) |
+
+See [Board Migration Guide](mca_board_migration.md) for the complete step-by-step
+instructions with code examples for each step.
+
+---
+
+### How do I validate the signal path after porting to a new board?
+
+Use the four-step **Signal Path Diagnostics** procedure in the
+[Board Migration Guide](mca_board_migration.md#signal-path-diagnostics). It walks through
+each layer of the signal chain in order, so you can isolate problems before attempting
+closed-loop motor operation:
+
+| Step | What It Validates | Key Variables |
+|------|------------------|---------------|
+| **1 — ADC & CMP Offsets** | ADC offset calibration completed correctly; CMPSS DAC trip-points are non-zero | `halFOCData.adcData.offset_I_ad[]`, `halFOCData.compOffsetData[]` |
+| **2 — Align Debug (voltage mode)** | ADC channel-to-phase mapping, current scaling, and sign convention | `motorVars_M1.motorOutVars.Iabc_A`, `Id_A`, `Iq_A` |
+| **3 — Continuous Align (closed-loop current)** | Current loop gains (`Kp`/`Ki`) are correctly tuned | `motorVars_M1.motorOutVars.Id_A` tracks `alignCurrent_A`; `Iq_A` ≈ 0 |
+| **4 — Open-Loop Debug (observer lock)** | Speed observer converges before closing the speed loop | `motorVars_M1.motorStatusVars.speedObs_Hz` tracks `speedStart_Hz` |
+
+*Enable flags* (set in the CCS Watch Window):
+
+```text
+/* Step 2 — voltage-mode align */
+motorVars_M1.motorCtrl.flagEnableAlignDebug = 1
+motorVars_M1.motorCtrl.flagEnableContAlign  = 1
+
+/* Step 3 — closed-loop current, clear align-debug */
+motorVars_M1.motorCtrl.flagEnableAlignDebug = 0
+motorVars_M1.motorCtrl.flagEnableContAlign  = 1
+
+/* Step 4 — open-loop observer validation */
+motorVars_M1.motorCtrl.flagEnableOpenLoopDebug = 1
+```
+
+See [Signal Path Diagnostics](mca_board_migration.md#signal-path-diagnostics) for the
+complete procedure with pass/fail criteria and troubleshooting guidance for each step.
+
+---
+
 ## Adding Custom Code
 
-### How do I add a new interrupt-driven peripheral (e.g. a custom UART or timer ISR)?
+### How do I add a new interrupt-driven peripheral (e.g., a custom UART or timer ISR)?
 
 1. Add the peripheral in SysConfig to get the generated init code and IRQ number
 2. Write the ISR handler in `isr.c`
@@ -325,18 +553,19 @@ See [Adding an Interrupt-Based Routine](mca_custom_control.md#adding-an-interrup
 
 ---
 
-### How do I add code that runs synchronously with the FOC ISR (same rate)?
+### How do I add code that runs synchronously with the FOC ISR at the same rate?
 
 Add your code inside `application_run()` in
-[`application.c`](../../../../../solutions/motor_control/common_files/app_lib/source/application.c),
-after the five FOC sections. Keep execution time within the ISR budget (66 µs at 15 kHz).
+[`application.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c),
+after the five FOC sections. Keep execution time within the ISR budget
+(1000 / `USER_M1_PWM_FREQ_kHz` µs — e.g. 66 µs at 15 kHz, 10 µs at 100 kHz).
 Place time-critical code in RAM using the `MOTOR_CTRL_RAMFUNC` attribute.
 
 See [Adding Synchronous Routines](mca_custom_control.md#adding-synchronous-routines-same-rate-as-foc-isr).
 
 ---
 
-### How do I add a slow background task (e.g. a status report or outer-loop controller)?
+### How do I add a slow background task (e.g., a status report or outer-loop controller)?
 
 Add it to the background loop in `main.c` or inside
 `FOC_runLowPriorityStateMachine()`. The background loop runs approximately every 1 ms.
@@ -391,7 +620,52 @@ See [MTPA](control_advance_features.md#mtpa-maximum-torque-per-ampere).
 
 ---
 
-### The motor vibrates or makes noise at low speed. What should I tune?
+### What is dead-time compensation and when should I enable it?
+
+Dead-time compensation (DTC) corrects the voltage distortion introduced by the mandatory
+dead-time inserted between complementary switch transitions in each inverter leg. Without
+compensation, dead-time causes harmonic distortion in the output voltage, leading to torque
+ripple and reduced control accuracy — especially at low speeds and low modulation indices.
+
+DTC is disabled by default. Enable it in
+[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c)
+or at runtime via the watch window:
+
+```c
+/* In mtr1_init.c — enable DTC during initialisation */
+DTC_InitParams_t dtcParams;
+DTC_setDefaultParams(&dtcParams);
+dtcParams.speedEnableLimit_Hz  = 10.0f;  /* Enable DTC above 10 Hz electrical speed */
+dtcParams.speedDisableLimit_Hz = 5.0f;   /* Disable DTC below 5 Hz (hysteresis) */
+dtcParams.enableDTC = true;
+DTC_initParams(obj->deadTimeCompHandle, &dtcParams);
+```
+
+Or toggle at runtime:
+
+```c
+/* Watch window expression */
+motorVars_M1.inputCtrl.flagEnableDTC = true;
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `speedEnableLimit_Hz` | `10.0` Hz | Minimum electrical speed to activate DTC |
+| `speedDisableLimit_Hz` | `5.0` Hz | Speed at which DTC deactivates when decelerating |
+| `maxOutFactor` | `0.05` | Maximum compensation voltage as a fraction of DC bus voltage |
+
+DTC is most effective when:
+
+- The motor runs at low speed or low modulation index
+- The ESMO observer is used (DTC improves voltage accuracy for the back-EMF estimator)
+- Torque ripple or current THD at low speed is unacceptable
+
+See [Dead-Time Compensation](control_advance_features.md#dead-time-compensation) for the
+full configuration guide and effect on performance.
+
+---
+
+### What should I tune if the motor vibrates or makes noise at low speed?
 
 Common causes and tuning targets:
 
@@ -401,6 +675,54 @@ Common causes and tuning targets:
 | Noise during open-loop ramp | `OlAccelRate_Hzps` too fast | `motor_params.c` |
 | Oscillation after OL→CL transition | Observer not locked, `OlSpeedThr_Hz` too low | `motor_params.c` |
 | Dead-time distortion at low speed | Dead-time compensation not enabled | [Dead-Time Compensation](control_advance_features.md#dead-time-compensation) |
+
+---
+
+### How do I monitor and debug motor variables on an oscilloscope or serial plotter?
+
+The solution provides two real-time diagnostic output paths that share the same variable
+pointer configuration:
+
+| Method | Output | Hardware Required |
+|--------|--------|-------------------|
+| **DAC output** | Analogue voltage on CMPSSLITE pin, viewable on a CRO | Oscilloscope probe on the DAC output pin |
+| **Serial Plot** | Two float values streamed over back-channel UART (`UC1 / PA0`) | PC serial plotter at 4 000 000 baud via XDS110 USB |
+
+**To select which variables to plot**, edit `initDACOutputs()` in
+[`motor_common.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_common.c)
+and point `pDacOutAddr` at any `float32_t` field in `motorVars_M1`:
+
+```c
+/* Plot FOC angle on channel 1 (bipolar, 0–2π → 0–4095) */
+sysVarsPtr->dacCtrl1.pDacOutAddr      = (float32_t *)&obj->outVars.angleFOC_rad;
+sysVarsPtr->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
+sysVarsPtr->dacCtrl1.mode             = 0;   /* 0 = bipolar, 1 = unipolar */
+sysVarsPtr->dacCtrl1.dacEn            = 1U;
+
+/* Plot speed on channel 2 */
+sysVarsPtr->dacCtrl2.pDacOutAddr = (float32_t *)&obj->outVars.speed_Hz;
+sysVarsPtr->dacCtrl2.dacEn       = 1U;
+```
+
+**To activate both outputs**, uncomment `runMotorDataLogging()` in `application_run()`:
+
+```c
+/* application.c — Section 5: DATA LOGGING */
+runMotorDataLogging();
+```
+
+Common variable addresses for the DAC pointer:
+
+| Signal | Pointer expression |
+|--------|--------------------|
+| FOC angle | `&obj->outVars.angleFOC_rad` |
+| Phase-A current | `&obj->halInterface->halFOCDataHandle->adcData.I_A.value[0]` |
+| Speed (Hz) | `&obj->outVars.speed_Hz` |
+| Iq reference | `&obj->outVars.IdqRef_A.value[1]` |
+| ESMO Ealpha | `&obj->esmoHandle->Ealpha` |
+
+See [Real-Time Diagnostics — DAC Output and Serial Plot](control_motor_tuning.md#real-time-diagnostics-dac-output-and-serial-plot)
+for the full configuration guide, scaling formulas, packet format, and oscilloscope screenshots.
 
 ---
 

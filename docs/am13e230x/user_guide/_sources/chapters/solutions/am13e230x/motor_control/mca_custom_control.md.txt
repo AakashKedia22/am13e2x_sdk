@@ -18,7 +18,7 @@ digraph execution_contexts {
     edge [color="#555555"];
 
     subgraph cluster_high {
-        label="High Priority — 15 kHz (66 µs budget)";
+        label="High Priority — ISR rate (= PWM freq, e.g. 66 µs at 15 kHz)";
         style=filled;
         fillcolor="#fff8f8";
         color="#e74c3c";
@@ -76,7 +76,7 @@ SysConfig generates the IRQ handler name in `ti_sdk_dl_config.h`:
 
 ### Step 2 — Add the ISR Handler in `isr.c`
 
-Add the new ISR handler in [`isr.c`](../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/isr.c):
+Add the new ISR handler in [`isr.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/isr.c):
 
 ```c
 /* isr.c */
@@ -151,7 +151,7 @@ a custom current feedforward, a custom observer, or a data capture buffer.
 
 ### Where to Add Code
 
-Add custom code in [`application.c`](../../../../../solutions/motor_control/common_files/app_lib/source/application.c)
+Add custom code in [`application.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c)
 inside `application_run()`, **after** `FOC_runFeedforward()`:
 
 ```c
@@ -176,7 +176,7 @@ MOTOR_CTRL_RAMFUNC void application_run(MOTOR_Handle motorHandle)
 
     /* ================================================================
      * Section 5: CUSTOM SYNCHRONOUS CODE
-     * Executes every PWM cycle (15 kHz).
+     * Executes every PWM cycle (at USER_M1_PWM_FREQ_kHz rate).
      * All FOC outputs (Idq, Vdq, angleFOC, speed) are available here.
      * ================================================================ */
     myCustomSynchronousTask(obj);
@@ -213,7 +213,9 @@ static void myCustomSynchronousTask(MOTOR_Vars_t *obj)
 
 :::{warning}
 The total ISR execution time (all 5 sections + custom code) must fit within the PWM
-period: **66 µs at 15 kHz**. Use `CPU_TIME_Obj` to measure:
+period: **1000 / USER_M1_PWM_FREQ_kHz µs** (e.g. 66 µs at 15 kHz, 10 µs at 100 kHz).
+The motor control algorithm itself consumes approximately **6–10 µs**; the remaining
+budget is available for custom code. Use `CPU_TIME_Obj` to measure:
 
 ```c
 /* main.h already declares: */
@@ -275,7 +277,7 @@ while (systemVars.flagEnableSystem == true)
 
 For tasks that need access to the motor state machine context, add them inside
 `FOC_runLowPriorityStateMachine()` in
-[`application.c`](../../../../../solutions/motor_control/common_files/app_lib/source/application.c):
+[`application.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c):
 
 ```c
 /* application.c */
@@ -352,7 +354,8 @@ static void myCustomOuterLoop(MOTOR_Vars_t *motor)
 ```{note}
 Writing to `motor->inputCtrl.speedRef_Hz` from the background loop is safe because
 the speed controller runs at a decimated rate (`numCtrlTicksPerSpeedTick` = 10 ISR
-ticks). The background loop update at 1 ms is much slower than the 15 kHz ISR, so
+ticks). The background loop runs every `LOW_PRIORITY_WAIT_TIME_1ms` ISR ticks
+(= 1000 / `USER_M1_PWM_FREQ_kHz`), which is much slower than the FOC ISR, so
 there is no race condition on this float variable on a single-core M33.
 ```
 
@@ -363,11 +366,11 @@ there is no race condition on this float variable on a single-core M33.
 | Approach | Rate | Where to Add | Use Case |
 |----------|------|-------------|----------|
 | New ISR | Custom (hardware event) | `isr.c` + SysConfig | Sensor read, protocol response |
-| Synchronous | 15 kHz (every PWM cycle) | `application_run()` in `application.c` | Custom observer, feedforward, data capture |
-| Asynchronous (background) | ~1 ms | `main()` while-loop or `FOC_runLowPriorityStateMachine()` | UART, LED, host interface, slow outer loop |
+| Synchronous | Every PWM cycle (`USER_M1_PWM_FREQ_kHz`) | `application_run()` in `application.c` | Custom observer, feedforward, data capture |
+| Asynchronous (background) | Every `LOW_PRIORITY_WAIT_TIME_1ms` ISR ticks (~1 ms) | `main()` while-loop or `FOC_runLowPriorityStateMachine()` | UART, LED, host interface, slow outer loop |
 
 ```{warning}
 **Never** add blocking delays (`while`, `for` loops waiting on hardware) inside the
 FOC ISR or `application_run()`. Any blocking code will cause the ISR to overrun its
-66 µs budget and corrupt the FOC execution.
+execution budget (1000 / `USER_M1_PWM_FREQ_kHz` µs) and corrupt the FOC execution.
 ```

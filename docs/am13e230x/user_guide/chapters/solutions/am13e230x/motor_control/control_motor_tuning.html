@@ -75,6 +75,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#instaspin-parameter-identification">InstaSPIN Parameter Identification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#titune-parameter-identification">TiTune Parameter Identification</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#applying-results-to-motor-params-h">Applying Results to motor_params.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#real-time-diagnostics-dac-output-and-serial-plot">Real-Time Diagnostics — DAC Output and Serial Plot</a></li>
 </ul>
 </li>
 </ul>
@@ -197,12 +198,12 @@ estimator during the open-loop phase.</p>
 <section id="step-1-enter-nameplate-parameters">
 <h2>Step 1 — Enter Nameplate Parameters<a class="headerlink" href="#step-1-enter-nameplate-parameters" title="Link to this heading"></a></h2>
 <p>All motor parameters are stored in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
 To add a new motor:</p>
 <ol class="arabic">
-<li><p>Open <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and add a macro block for your motor. Use an existing motor block as a template:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* ---- MY_MOTOR nameplate parameters ---- */</span>
 <span class="cp">#define MOTOR_MY_MOTOR_NUM_POLE_PAIRS     (4U)</span>
@@ -223,7 +224,7 @@ and add a macro block for your motor. Use an existing motor block as a template:
 </pre></div>
 </div>
 </li>
-<li><p>Open <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 and add a <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Motor_ParamsType</span></code> entry for your motor:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="n">Motor_MyMotorParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">.</span><span class="n">NumPolePairs</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_MY_MOTOR_NUM_POLE_PAIRS</span><span class="p">,</span>
@@ -241,7 +242,7 @@ and add a <code class="docutils literal notranslate"><span class="pre">const</sp
 </div>
 </li>
 <li><p>Update the <code class="docutils literal notranslate"><span class="pre">motorParams_M1</span></code> pointer in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 to point to your new entry:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="o">*</span><span class="n">motorParams_M1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Motor_MyMotorParams</span><span class="p">;</span>
 </pre></div>
@@ -318,7 +319,7 @@ shaft is free to spin and the load is safe to move before triggering identificat
 <section id="tuning-the-estimation-user-mtr1-h-instaspin-est-parameters">
 <h3>Tuning the Estimation (user_mtr1.h INSTASPIN_EST_ parameters)<a class="headerlink" href="#tuning-the-estimation-user-mtr1-h-instaspin-est-parameters" title="Link to this heading"></a></h3>
 <p>The following parameters in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
 control the test signal levels used during identification. Review and adjust them for your
 motor before running InstaSPIN.</p>
 <table class="docutils align-default">
@@ -371,17 +372,17 @@ observer shows oscillation or poor tracking at high speed:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_FLUX_HF_SF</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.25f</span></code></p></td>
 <td><p>Flux estimation scale factor (0.1–1.25)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_FREQ_HF_SF</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 <td><p>Frequency estimation scale factor (0.5–1.5)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_BEMF_HF_SF</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 <td><p>BEMF estimation scale factor (0.50–1.25)</p></td>
 </tr>
@@ -455,7 +456,7 @@ observer shows oscillation or poor tracking at high speed:</p>
 </tbody>
 </table>
 <p>Copy these values into the macro block in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 to make them permanent. See <a class="reference internal" href="#applying-results-to-motor_paramsh"><span class="xref myst">Applying Results to motor_params.h</span></a>.</p>
 </section>
 </section>
@@ -465,7 +466,7 @@ to make them permanent. See <a class="reference internal" href="#applying-result
 <section id="id1">
 <h3>Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <p>TiTune is TI’s automated motor parameter identification and PI tuning utility. It runs a
-structured state machine that measures <code class="docutils literal notranslate"><span class="pre">Rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Ld</span></code>, <code class="docutils literal notranslate"><span class="pre">Lq</span></code> at standstill and  , and <code class="docutils literal notranslate"><span class="pre">Ke</span></code>at low
+structured state machine that measures <code class="docutils literal notranslate"><span class="pre">Rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Ld</span></code>, <code class="docutils literal notranslate"><span class="pre">Lq</span></code> at standstill and <code class="docutils literal notranslate"><span class="pre">Ke</span></code> at low
 speed, then estimates rotor inertia (<code class="docutils literal notranslate"><span class="pre">J</span></code>) and damping (<code class="docutils literal notranslate"><span class="pre">B</span></code>) via a coast-down test. From these
 measurements it computes optimal current and speed PI gains. TiTune works with both FAST and
 ESMO observers.</p>
@@ -531,9 +532,9 @@ measures the current responses and identifies the minimum inductance (Ld) and ma
 <section id="ldq-estimation-parameters">
 <h5>LDQ Estimation Parameters<a class="headerlink" href="#ldq-estimation-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are set in <code class="docutils literal notranslate"><span class="pre">TiTune_LDQ_setParams()</span></code> in
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/source/ti_tune.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/26b224f6dfb17889118debb93828f8ce/ti_tune.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
 The user-tunable values are defined in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -544,42 +545,42 @@ The user-tunable values are defined in Section B of
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_ELEC_THETA_STEP</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.004f</span></code></p></td>
 <td><p>Electrical angle step per measurement point (per-unit, 0→0.5 = 180°). Default gives ~0.72° per step. For surface-mount PMSM with very similar Ld/Lq, reduce for finer resolution.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_INJ_HALF_PRD_INIT</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">8.0f</span></code></p></td>
 <td><p>Initial half-period samples — sets the starting injection frequency. Higher value = lower frequency.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_INJ_HALF_PRD_MAX</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">30.0f</span></code></p></td>
 <td><p>Maximum half-period samples — sets the minimum injection frequency. For motors with very high inductance (large motors), increase to allow lower injection frequencies.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_INJ_SETTLE_PRD</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.0f</span></code></p></td>
 <td><p>Injection periods for settling before DFT measurement begins.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_INJ_VOL_MAGN_INIT</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.002f</span></code></p></td>
 <td><p>Starting injection voltage magnitude (per-unit of Vdc). Intentionally small — the algorithm ramps up automatically. No need to change in most cases.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_IS_MAGN_MIN_LIM</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.02f</span></code></p></td>
 <td><p>Minimum acceptable current response (per-unit of rated current). For large motors with high inductance, consider reducing if the algorithm fails to find a suitable voltage.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_IS_MAGN_MAX_LIM</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
 <td><p>Maximum acceptable current response (per-unit of rated current). For small motors with low rated current, consider reducing to prevent overcurrent.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_LDQ_INJ_VOL_MAGN_MAX_LIM</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.98f</span></code></p></td>
 <td><p>Hard ceiling on injection voltage (per-unit of Vdc). Do not increase above 1.0. If this limit is reached and current response is still insufficient, the algorithm automatically reduces the injection frequency instead.</p></td>
 </tr>
@@ -701,7 +702,7 @@ reduce it. Typical range is 200–1000 rad/s.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_TORQUE_LOOP_BW_RADPS</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MATH_TWO_PI</span> <span class="pre">*</span> <span class="pre">100.0f</span></code> (≈ 628 rad/s, 100 Hz)</p></td>
 <td><p>Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–1000 rad/s.</p></td>
 </tr>
@@ -711,9 +712,9 @@ reduce it. Typical range is 200–1000 rad/s.</p>
 <section id="rs-estimation-parameters">
 <h5>Rs Estimation Parameters<a class="headerlink" href="#rs-estimation-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are set in <code class="docutils literal notranslate"><span class="pre">TiTune_Rs_setParams()</span></code> in
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/source/ti_tune.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/26b224f6dfb17889118debb93828f8ce/ti_tune.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
 The user-tunable values are defined in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -724,12 +725,12 @@ The user-tunable values are defined in Section B of
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_RS_TEST_CURRENT1_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.4f</span></code></p></td>
 <td><p>First DC test current as a fraction of rated current. Increase for motors with very low resistance where the voltage drop at 40% rated current is too small to measure accurately.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_RS_TEST_CURRENT2_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
 <td><p>Second DC test current as a fraction of rated current. Keep the ratio between current 1 and current 2 approximately 1.25× for best differential accuracy.</p></td>
 </tr>
@@ -833,7 +834,7 @@ safe to move before starting identification.</p>
 <section id="open-loop-ramp-parameters">
 <h5>Open-Loop Ramp Parameters<a class="headerlink" href="#open-loop-ramp-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are defined in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -844,17 +845,17 @@ safe to move before starting identification.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SPEED_TARGET_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
 <td><p>Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to <code class="docutils literal notranslate"><span class="pre">0.4</span></code>–<code class="docutils literal notranslate"><span class="pre">0.5</span></code> if the observer fails to lock reliably at the default 30%.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Open-loop Iq current as a fraction of rated current. Increase for high-friction or high-inertia loads that require more torque to accelerate. Reduce if the motor oscillates during the ramp.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SETTLE_TIME_SEC</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">4.0f</span></code></p></td>
 <td><p>Time (seconds) to hold at the open-loop target speed before handing off to the observer. Increase if the observer needs more time to stabilize before the closed-loop transition.</p></td>
 </tr>
@@ -914,7 +915,7 @@ This phase waits for the speed to stabilize before entering inertia estimation.<
 <section id="closed-loop-torque-settle-parameters">
 <h5>Closed-Loop Torque Settle Parameters<a class="headerlink" href="#closed-loop-torque-settle-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are defined in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -925,12 +926,12 @@ This phase waits for the speed to stabilize before entering inertia estimation.<
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.3f</span></code></p></td>
 <td><p>Steady-state Iq bias as a fraction of rated current. Higher values improve signal-to-noise ratio for inertia estimation but increase motor heating. Reduce to <code class="docutils literal notranslate"><span class="pre">0.2</span></code> for low-inertia motors; increase to <code class="docutils literal notranslate"><span class="pre">0.4</span></code> for high-inertia or high-friction loads.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_SETTLE_TIME_SEC</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
 <td><p>Time (seconds) to wait after transitioning to closed-loop before entering inertia estimation. Increase if the motor speed takes longer to stabilize after the open-loop to closed-loop transition.</p></td>
 </tr>
@@ -995,9 +996,9 @@ Combined with <code class="docutils literal notranslate"><span class="pre">G_DC<
 <section id="inertia-estimation-parameters">
 <h5>Inertia Estimation Parameters<a class="headerlink" href="#inertia-estimation-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are set in <code class="docutils literal notranslate"><span class="pre">TiTune_J_Coast_setParams()</span></code> in
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/source/ti_tune.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/26b224f6dfb17889118debb93828f8ce/ti_tune.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.c</span></code></span></a>.
 The user-tunable values are defined in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1008,37 +1009,37 @@ The user-tunable values are defined in Section B of
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SETTLING_TIME_SEC</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
 <td><p>Settling time per steady-state test point (seconds). The motor is held at each current step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
 <td><p>Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
 <td><p>Current decrement step for the downward steady-state sweep (percentage of initial current per step). Reduce for finer resolution on motors with a weak torque-speed relationship.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_MIN_CURRENT_PERCENT</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
 <td><p>Minimum current percentage during the steady-state sweep. The sweep stops when this level is reached. Increase if the motor stalls at low current levels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Coast-down stop threshold as a fraction of the initial coast-down speed. The coast-down recording stops when speed falls below this fraction. Reduce for high-damping systems where speed decays slowly.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
 <td><p>IIR low-pass filter cutoff frequency for Iq and Vq signals during steady-state settling (Hz). Reduce for noisy current measurements.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ</span></code></p></td>
-<td><p><a class="reference internal" href="#solutions/motor_control/common_files/app_lib/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.0f</span></code></p></td>
 <td><p>IIR low-pass filter cutoff frequency for speed signal during steady-state settling (Hz). Reduce for noisy speed feedback.</p></td>
 </tr>
@@ -1148,7 +1149,7 @@ example, from <code class="docutils literal notranslate"><span class="pre">0.5</
 <section id="key-tuning-parameters-section-b-of-ti-tune-h">
 <h3>Key Tuning Parameters (Section B of ti_tune.h)<a class="headerlink" href="#key-tuning-parameters-section-b-of-ti-tune-h" title="Link to this heading"></a></h3>
 <p>The following parameters are in Section B of
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/ti_tune.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a>
 and are intended for user adjustment. Do not modify Section C parameters.</p>
 <table class="docutils align-default">
 <thead>
@@ -1273,7 +1274,7 @@ and are intended for user adjustment. Do not modify Section C parameters.</p>
 </tbody>
 </table>
 <p>Copy these values into the macro block in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 to make them permanent. See <a class="reference internal" href="#applying-results-to-motor_paramsh"><span class="xref myst">Applying Results to motor_params.h</span></a>.</p>
 </section>
 </section>
@@ -1282,7 +1283,7 @@ to make them permanent. See <a class="reference internal" href="#applying-result
 <h2>Applying Results to motor_params.h<a class="headerlink" href="#applying-results-to-motor-params-h" title="Link to this heading"></a></h2>
 <p>After a successful identification run (InstaSPIN or TiTune), copy the identified values back
 into the motor macro block in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
 <ol class="arabic">
 <li><p>Read the identified values from the watch window (see Results sections above).</p></li>
 <li><p>Update the corresponding macros in the <code class="docutils literal notranslate"><span class="pre">MOTOR_MY_MOTOR_*</span></code> block:</p>
@@ -1303,6 +1304,274 @@ power-up without requiring re-identification.</p></li>
 <code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableMotorIdentify</span></code> at its default <code class="docutils literal notranslate"><span class="pre">false</span></code> value. The stored
 parameters will be used directly.</p>
 </div>
+</section>
+<hr class="docutils" />
+<section id="real-time-diagnostics-dac-output-and-serial-plot">
+<h2>Real-Time Diagnostics — DAC Output and Serial Plot<a class="headerlink" href="#real-time-diagnostics-dac-output-and-serial-plot" title="Link to this heading"></a></h2>
+<p>The AM13E230X includes a <strong>CMPSSLITE DAC</strong> that can be used to output any floating-point
+motor variable as an analogue voltage on a physical pin, viewable on an oscilloscope (CRO).
+The same variable pointers are also used by the <strong>Serial Plot</strong> feature, which streams
+two float values over the back-channel UART to a PC serial plotter.</p>
+<p>Both features share the same <code class="docutils literal notranslate"><span class="pre">RAM_DAC_CNTRL_T</span></code> control structures inside <code class="docutils literal notranslate"><span class="pre">SYSTEM_Vars_t</span></code>
+and are configured once in <a class="reference download internal" download="" href="../../../../_downloads/fecce05c91c4c9f9ee2070732e431778/motor_common.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">initDACOutputs()</span></code></span></a>
+called from <code class="docutils literal notranslate"><span class="pre">main.c</span></code> before the ISR starts.</p>
+<hr class="docutils" />
+<section id="dac-output-plotting-variables-on-an-oscilloscope">
+<h3>DAC Output — Plotting Variables on an Oscilloscope<a class="headerlink" href="#dac-output-plotting-variables-on-an-oscilloscope" title="Link to this heading"></a></h3>
+<section id="how-it-works">
+<h4>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h4>
+<p><a class="reference download internal" download="" href="../../../../_downloads/2abfbc4ac9841d3d81ab754b8df5547c/hal_communication.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">HAL_updateDACOutputs()</span></code></span></a>
+reads the variable pointed to by <code class="docutils literal notranslate"><span class="pre">systemVars.dacCtrl1.pDacOutAddr</span></code>, scales it to a
+12-bit integer (0–4095), and writes it to the CMPSSLITE DAC low register via
+<a class="reference internal" href="#../../../../../../../../source/driverlib/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">DL_CMPSSLITE_setDACValueLow()</span></code></span></a>.
+The DAC output appears on the CMPSSLITE output pin and can be probed with an oscilloscope.</p>
+<p>The scaling formula depends on the <code class="docutils literal notranslate"><span class="pre">mode</span></code> field:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></th>
+<th class="head"><p>Formula</p></th>
+<th class="head"><p>Use case</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> (bipolar)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(value</span> <span class="pre">×</span> <span class="pre">scalingFactor)</span> <span class="pre">+</span> <span class="pre">2048</span></code></p></td>
+<td><p>Signed signals centred at mid-rail (angle, current)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> (unipolar)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">×</span> <span class="pre">scalingFactor</span></code></p></td>
+<td><p>Unsigned signals (speed magnitude, DC bus)</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span></code> is defined as <code class="docutils literal notranslate"><span class="pre">4095</span></code> in
+<a class="reference download internal" download="" href="../../../../_downloads/2a096477acbcb7900a11ff741ed192a0/hal_obj.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">hal_obj.h</span></code></span></a>.</p>
+</section>
+<section id="configuration-in-initdacoutputs">
+<h4>Configuration in <code class="docutils literal notranslate"><span class="pre">initDACOutputs()</span></code><a class="headerlink" href="#configuration-in-initdacoutputs" title="Link to this heading"></a></h4>
+<p>Edit <a class="reference download internal" download="" href="../../../../_downloads/fecce05c91c4c9f9ee2070732e431778/motor_common.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_common.c</span></code></span></a>
+inside <code class="docutils literal notranslate"><span class="pre">initDACOutputs()</span></code> to select which variables to plot:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_common.c — initDACOutputs() */</span>
+
+<span class="cm">/* Enable DAC channel 1 */</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl1</span><span class="p">.</span><span class="n">dacEn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+
+<span class="cm">/* Example A: Plot FOC angle (bipolar, 0–2π → 0–4095) */</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl1</span><span class="p">.</span><span class="n">pDacOutAddr</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">float32_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">angleFOC_rad</span><span class="p">;</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl1</span><span class="p">.</span><span class="n">dacScalingFactor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">DAC_MAX_VALUE</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">MATH_TWO_PI</span><span class="p">);</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl1</span><span class="p">.</span><span class="n">mode</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="cm">/* bipolar */</span>
+
+<span class="cm">/* Example B: Plot phase-A current (bipolar, ±maxCurrent → 0–4095) */</span>
+<span class="cm">/* sysVarsPtr-&gt;dacCtrl1.pDacOutAddr =</span>
+<span class="cm"> *     (float32_t *)&amp;obj-&gt;halInterface-&gt;halFOCDataHandle-&gt;adcData.I_A.value[0];</span>
+<span class="cm"> * sysVarsPtr-&gt;dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / objUser-&gt;maxCurrent_A);</span>
+<span class="cm"> * sysVarsPtr-&gt;dacCtrl1.mode = 0; */</span>
+</pre></div>
+</div>
+<figure class="align-center" id="dac-plot-angle-cro">
+<img alt="../../../../_images/DAC_PLOT_ANGLE_CRO.png" src="../../../../_images/DAC_PLOT_ANGLE_CRO.png" />
+<figcaption>
+<p><span class="caption-text">DAC output of <code class="docutils literal notranslate"><span class="pre">angleFOC_rad</span></code> viewed on an oscilloscope — sawtooth waveform at motor
+electrical frequency.</span><a class="headerlink" href="#dac-plot-angle-cro" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="dac-plot-phase-current">
+<img alt="../../../../_images/DAC_PLOT_PHASE_CURRENT.png" src="../../../../_images/DAC_PLOT_PHASE_CURRENT.png" />
+<figcaption>
+<p><span class="caption-text">DAC output of phase-A current viewed on an oscilloscope — sinusoidal waveform at motor
+electrical frequency.</span><a class="headerlink" href="#dac-plot-phase-current" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="common-variable-addresses-for-dac">
+<h4>Common Variable Addresses for DAC<a class="headerlink" href="#common-variable-addresses-for-dac" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Signal</p></th>
+<th class="head"><p>Pointer expression</p></th>
+<th class="head"><p>Scaling</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FOC angle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;outVars.angleFOC_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">MATH_TWO_PI</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Phase-A current</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;halInterface-&gt;halFOCDataHandle-&gt;adcData.I_A.value[0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">maxCurrent_A</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Phase-B current</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;halInterface-&gt;halFOCDataHandle-&gt;adcData.I_A.value[1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">maxCurrent_A</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Speed (Hz)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;outVars.speed_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">maxSpeed_Hz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Iq reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;outVars.IdqRef_A.value[1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">maxCurrent_A</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ESMO Ealpha</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;obj-&gt;esmoHandle-&gt;Ealpha</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DAC_MAX_VALUE</span> <span class="pre">/</span> <span class="pre">dcBus_nominal_V</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-hal-updatedacoutputs-is-called">
+<h4>Where <code class="docutils literal notranslate"><span class="pre">HAL_updateDACOutputs()</span></code> Is Called<a class="headerlink" href="#where-hal-updatedacoutputs-is-called" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">HAL_updateDACOutputs()</span></code> is called from <code class="docutils literal notranslate"><span class="pre">runMotorDataLogging()</span></code> in
+<a class="reference download internal" download="" href="../../../../_downloads/fecce05c91c4c9f9ee2070732e431778/motor_common.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_common.c</span></code></span></a>.
+To activate it, uncomment the <code class="docutils literal notranslate"><span class="pre">runMotorDataLogging()</span></code> call in <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c — application_run() */</span>
+
+<span class="cm">/* Section 5: DATA LOGGING — uncomment to enable DAC + serial plot */</span>
+<span class="n">runMotorDataLogging</span><span class="p">();</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">runMotorDataLogging()</span></code> executes inside the FOC ISR. For best ISR performance, consider
+moving it to the low-priority background loop by calling it from
+<code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code> instead.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="serial-plot-streaming-variables-to-a-pc">
+<h3>Serial Plot — Streaming Variables to a PC<a class="headerlink" href="#serial-plot-streaming-variables-to-a-pc" title="Link to this heading"></a></h3>
+<p>The Serial Plot feature streams two float variables over UART to a PC serial plotter
+(e.g. the Arduino Serial Plotter, or any tool that accepts the same framing).</p>
+<section id="back-channel-uart-hardware">
+<h4>Back-Channel UART — Hardware<a class="headerlink" href="#back-channel-uart-hardware" title="Link to this heading"></a></h4>
+<p>The AM13E230X LaunchPad routes <strong>UC1 / PA0</strong> to the XDS110 back-channel UART, which
+appears as a virtual COM port on the PC when the LaunchPad USB cable is connected.
+No additional hardware is required.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SysConfig name</p></th>
+<th class="head"><p>MSPM0 peripheral</p></th>
+<th class="head"><p>Pin</p></th>
+<th class="head"><p>Baud rate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SERIAL_DATA_PLOT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UC1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA0</span></code> (TX only)</p></td>
+<td><p>4 000 000</p></td>
+</tr>
+</tbody>
+</table>
+<p>The UART is already configured in the reference <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> files
+(<a class="reference download internal" download="" href="../../../../_downloads/297378789a58df2346c23221c1d0e1c4/3sh_sl_foc_drv8323rh.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">3sh_sl_foc_drv8323rh.syscfg</span></code></span></a>,
+<a class="reference download internal" download="" href="../../../../_downloads/b6ab273ca41e919b6abadc3755a97c52/1sh_sl_foc_drv8329a.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">1sh_sl_foc_drv8329a.syscfg</span></code></span></a>).</p>
+</section>
+<section id="packet-format">
+<h4>Packet Format<a class="headerlink" href="#packet-format" title="Link to this heading"></a></h4>
+<p><a class="reference download internal" download="" href="../../../../_downloads/2abfbc4ac9841d3d81ab754b8df5547c/hal_communication.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">HAL_updateSerialPlot()</span></code></span></a>
+sends a 10-byte packet over <code class="docutils literal notranslate"><span class="pre">SERIAL_DATA_PLOT_INST</span></code> (the generated macro for <code class="docutils literal notranslate"><span class="pre">UC1</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Byte</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xAA</span></code> (header byte 1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x55</span></code> (header byte 2)</p></td>
+</tr>
+<tr class="row-even"><td><p>2–5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data1</span></code> — float32 little-endian (from <code class="docutils literal notranslate"><span class="pre">dacCtrl1.pDacOutAddr</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6–9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data2</span></code> — float32 little-endian (from <code class="docutils literal notranslate"><span class="pre">dacCtrl2.pDacOutAddr</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The same <code class="docutils literal notranslate"><span class="pre">pDacOutAddr</span></code> pointers configured for the DAC are reused for the serial plot,
+so both outputs always show the same two variables.</p>
+</section>
+<section id="configuring-the-serial-plotter">
+<h4>Configuring the Serial Plotter<a class="headerlink" href="#configuring-the-serial-plotter" title="Link to this heading"></a></h4>
+<p>Open a serial terminal or plotter at <strong>4 000 000 baud</strong> on the XDS110 back-channel COM
+port. Configure the tool to expect the <code class="docutils literal notranslate"><span class="pre">0xAA</span> <span class="pre">0x55</span></code> header followed by two 4-byte
+little-endian floats.</p>
+<figure class="align-center" id="serial-plot-config">
+<img alt="../../../../_images/SERIAL_PLOT_CONFIG.png" src="../../../../_images/SERIAL_PLOT_CONFIG.png" />
+<figcaption>
+<p><span class="caption-text">Serial plotter configuration — set baud rate to 4 000 000 and header bytes to <code class="docutils literal notranslate"><span class="pre">0xAA</span> <span class="pre">0x55</span></code>.</span><a class="headerlink" href="#serial-plot-config" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="serial-plot-angle">
+<img alt="../../../../_images/SERIAL_PLOT_ANGLE.png" src="../../../../_images/SERIAL_PLOT_ANGLE.png" />
+<figcaption>
+<p><span class="caption-text">Serial plotter showing <code class="docutils literal notranslate"><span class="pre">angleFOC_rad</span></code> (channel 1) and <code class="docutils literal notranslate"><span class="pre">speed_Hz</span></code> (channel 2) during
+motor run.</span><a class="headerlink" href="#serial-plot-angle" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="enabling-serial-plot">
+<h4>Enabling Serial Plot<a class="headerlink" href="#enabling-serial-plot" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">HAL_updateSerialPlot()</span></code> is called from <code class="docutils literal notranslate"><span class="pre">runMotorDataLogging()</span></code> alongside
+<code class="docutils literal notranslate"><span class="pre">HAL_updateDACOutputs()</span></code>. Uncomment <code class="docutils literal notranslate"><span class="pre">runMotorDataLogging()</span></code> in <code class="docutils literal notranslate"><span class="pre">application_run()</span></code> as
+described in the DAC section above.</p>
+<p>To change which variables are plotted, update <code class="docutils literal notranslate"><span class="pre">pDacOutAddr</span></code> in <code class="docutils literal notranslate"><span class="pre">initDACOutputs()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Plot angle on channel 1, speed on channel 2 */</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl1</span><span class="p">.</span><span class="n">pDacOutAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">float32_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">angleFOC_rad</span><span class="p">;</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl2</span><span class="p">.</span><span class="n">pDacOutAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">float32_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">speed_Hz</span><span class="p">;</span>
+<span class="n">sysVarsPtr</span><span class="o">-&gt;</span><span class="n">dacCtrl2</span><span class="p">.</span><span class="n">dacEn</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="back-channel-uart-using-it-for-custom-communication">
+<h3>Back-Channel UART — Using It for Custom Communication<a class="headerlink" href="#back-channel-uart-using-it-for-custom-communication" title="Link to this heading"></a></h3>
+<p>The same <code class="docutils literal notranslate"><span class="pre">UC1</span> <span class="pre">/</span> <span class="pre">PA0</span></code> UART can be used for any custom serial communication from the
+background loop. The <a class="reference download internal" download="" href="../../../../_downloads/b05a0f7e47fcdecad551afe5a4a1bbcc/hal.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">SCI_writeBytesNonBlocking()</span></code></span></a>
+helper writes bytes to the UART TX FIFO without blocking the caller:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Custom background task — send a status byte over back-channel UART */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">myCustomUARTTask</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">txBuf</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* Pack speed as a 4-byte float */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorVars_M1</span><span class="p">.</span><span class="n">outVars</span><span class="p">.</span><span class="n">speed_Hz</span><span class="p">;</span>
+<span class="w">    </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txBuf</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">float32_t</span><span class="p">));</span>
+<span class="w">    </span><span class="n">txBuf</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">motorVars_M1</span><span class="p">.</span><span class="n">outVars</span><span class="p">.</span><span class="n">motorState</span><span class="p">;</span>
+<span class="w">    </span><span class="n">txBuf</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">SCI_writeBytesNonBlocking</span><span class="p">(</span><span class="n">SERIAL_DATA_PLOT_INST</span><span class="p">,</span><span class="w"> </span><span class="n">txBuf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">idx</span><span class="p">,</span><span class="w"> </span><span class="mi">6U</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Call this from the 1 ms background loop in <code class="docutils literal notranslate"><span class="pre">main.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">systemVars</span><span class="p">.</span><span class="n">flagEnableSystem</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">systemVars</span><span class="p">.</span><span class="n">timerCntFOCCtrlISR</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LOW_PRIORITY_WAIT_TIME_1ms</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">systemVars</span><span class="p">.</span><span class="n">timerCntFOCCtrlISR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">FOC_runLowPriorityStateMachine</span><span class="p">(</span><span class="o">&amp;</span><span class="n">motorVars_M1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">myCustomUARTTask</span><span class="p">();</span><span class="w">   </span><span class="cm">/* custom serial output */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do <strong>not</strong> call <code class="docutils literal notranslate"><span class="pre">SCI_writeBytesNonBlocking()</span></code> from inside the FOC ISR
+(<code class="docutils literal notranslate"><span class="pre">ADC0_INT1_IRQHandler</span></code>) or <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>. UART FIFO writes from the ISR add
+latency to the FOC loop and can cause ISR overruns at high PWM frequencies. Always
+place UART communication in the low-priority background loop.</p>
+</div>
+</section>
 </section>
 </section>
 

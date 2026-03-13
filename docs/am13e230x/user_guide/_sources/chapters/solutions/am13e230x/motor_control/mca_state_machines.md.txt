@@ -16,7 +16,7 @@ start-of-conversion (SOC) trigger via the PWM XBAR. When the ADC conversion comp
 `ADC0_INT1_IRQHandler` fires. The ISR frequency therefore equals the PWM switching
 frequency — at the default 15 kHz PWM setting the ISR runs every 66 µs, and the
 frequency can be scaled up to 100 kHz by increasing `USER_M1_PWM_FREQ_kHz` in
-[`user_mtr1.h`](../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
 and matching the MCPWM period in SysConfig.
 
 ```{graphviz}
@@ -28,7 +28,7 @@ digraph execution_arch {
 
     HW  [label="MCPWM Hardware\nPWM period end → ADC SOC trigger\n(ISR freq = PWM freq, up to 100 kHz)",
          fillcolor="#f2f3f4", color="#7f8c8d"];
-    ISR [label="ADC0_INT1_IRQHandler  (isr.c)\nADC conversion complete\nDefault: 15 kHz / 66 µs per tick",
+    ISR [label="ADC0_INT1_IRQHandler  (isr.c)\nADC conversion complete\nISR period = 1 / USER_M1_PWM_FREQ_kHz ms\n(e.g. 66 µs at 15 kHz, 10 µs at 100 kHz)",
          fillcolor="#f9ebea", color="#e74c3c"];
     APP [label="application_run(&motorVars_M1)\n1. FOC_runFeedback()   — read ADC, compute I/V\n2. FOC_runObservers()  — FAST / ESMO angle\n3. FOC_runStateMachine() — state transitions\n4. FOC_runFeedforward() — Park, SVPWM output\n5. Data logging",
          fillcolor="#fdebd0", color="#e67e22"];
@@ -207,7 +207,7 @@ digraph low_priority_sm {
 
 ### Fault Flags
 
-The `FAULT_MTR_BITS` structure in [`motor_common.h`](../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
+The `FAULT_MTR_BITS` structure in [`motor_common.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h)
 tracks all active faults as individual bits in a 16-bit register:
 
 | Bit | Fault | Detection |
@@ -284,7 +284,7 @@ digraph titune_sm {
 ### What Happens at TiTune_STATE_DONE
 
 When identification completes, `TiTune_applyFOCControllers()` in
-[`application.h`](../../../../../solutions/motor_control/common_files/app_lib/include/application.h)
+[`application.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/application.h)
 performs the following in sequence:
 
 1. Writes identified `Ld`, `Lq`, `Rs`, `λ_PM` into `USER_Params`
@@ -299,12 +299,28 @@ performs the following in sequence:
 
 ## ISR Execution Budget
 
-The ADC ISR runs at 15 kHz, giving a budget of **66 µs** per ISR tick. The
-`CPU_TIME_Obj` (`cpuTime`) in [`main.h`](../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.h)
+The ADC ISR runs at the configured PWM frequency (`USER_M1_PWM_FREQ_kHz` in
+[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)).
+The available ISR budget per tick is therefore:
+
+| PWM Frequency | ISR Period (budget) |
+|---------------|---------------------|
+| 15 kHz (default) | 66 µs |
+| 20 kHz | 50 µs |
+| 40 kHz | 25 µs |
+| 100 kHz (max) | 10 µs |
+
+The motor control algorithm itself (FOC feedback, observers, state machine, feedforward)
+consumes approximately **6–10 µs**. The remaining budget is available for custom code
+added to `application_run()`. At higher PWM frequencies the available margin shrinks
+significantly — plan custom code accordingly.
+
+The `CPU_TIME_Obj` (`cpuTime`) in [`main.h`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.h)
 can be used to measure actual ISR execution time.
 
 ```{note}
 The ISR is placed in RAM (`.motor_ctrl_ramfunc` section) via the `MOTOR_CTRL_RAMFUNC`
 attribute to minimize execution latency. Any custom code added to `application_run()`
-must also be RAM-resident or fast enough to fit within the 66 µs budget.
+must also be RAM-resident or fast enough to fit within the available budget for the
+configured PWM frequency.
 ```

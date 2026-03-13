@@ -611,3 +611,24 @@ void I2c_Hal_ControllerInterruptHandler(I2c_Hal_ControllerInstanceType* controll
         }
     }
 }
+
+/* ========================================================================== */
+/*                       Private Callback Handlers                            */
+/* ========================================================================== */
+
+__WEAK void I2c_Hal_ControllerTransferCompleteCallback(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
+                                                       I2c_Hal_TransactionStatusType*  transferStatusPtr,
+                                                       void*                           userArgsPtr)
+{
+    (void)controllerInstancePtr;
+    (void)transferStatusPtr;
+    (void)userArgsPtr;
+}
+
+__WEAK void I2c_Hal_ControllerErrorCallback(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
+                                            I2c_Hal_TransactionStatusType* transferStatusPtr, void* userArgsPtr)
+{
+    (void)controllerInstancePtr;
+    (void)transferStatusPtr;
+    (void)userArgsPtr;
+}

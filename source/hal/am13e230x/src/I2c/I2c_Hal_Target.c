@@ -539,3 +539,35 @@ void I2c_Hal_TargetInterruptHandler(I2c_Hal_TargetInstanceType* targetInstancePt
         }
     }
 }
+
+/* ========================================================================== */
+/*                       Private Callback Handlers                            */
+/* ========================================================================== */
+
+__WEAK sint32 I2c_Hal_TargetAddressMatchCallback(I2c_Hal_TargetInstanceType* targetInstancePtr,
+                                                 boolean isTransferDirectionRead, uint16 matchedAddress,
+                                                 void* userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)isTransferDirectionRead;
+    (void)matchedAddress;
+    (void)userArgsPtr;
+
+    return I2C_HAL_ERROR_NONE;
+}
+
+__WEAK void I2c_Hal_TargetTransferCompleteCallback(I2c_Hal_TargetInstanceType*    targetInstancePtr,
+                                                   I2c_Hal_TransactionStatusType* transferStatusPtr, void* userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)transferStatusPtr;
+    (void)userArgsPtr;
+}
+
+__WEAK void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType*    targetInstancePtr,
+                                        I2c_Hal_TransactionStatusType* transferStatusPtr, void* userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)transferStatusPtr;
+    (void)userArgsPtr;
+}

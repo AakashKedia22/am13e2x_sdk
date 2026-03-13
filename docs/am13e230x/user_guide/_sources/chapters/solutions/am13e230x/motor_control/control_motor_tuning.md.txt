@@ -40,12 +40,12 @@ estimator during the open-loop phase.
 ## Step 1 — Enter Nameplate Parameters
 
 All motor parameters are stored in
-[`motor_params.h`](solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
 and
-[`motor_params.c`](solutions/motor_control/common_files/motor_config/source/motor_params.c).
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c).
 To add a new motor:
 
-1. Open [`motor_params.h`](solutions/motor_control/common_files/motor_config/include/motor_params.h)
+1. Open [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
    and add a macro block for your motor. Use an existing motor block as a template:
 
    ```c
@@ -69,7 +69,7 @@ To add a new motor:
    #define MOTOR_PH_Ls_q_H    MOTOR_MY_MOTOR_Ls_q_H
    ```
 
-1. Open [`motor_params.c`](solutions/motor_control/common_files/motor_config/source/motor_params.c)
+1. Open [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
    and add a `const Motor_ParamsType` entry for your motor:
 
    ```c
@@ -88,7 +88,7 @@ To add a new motor:
    ```
 
 1. Update the `motorParams_M1` pointer in
-   [`motor_params.c`](solutions/motor_control/common_files/motor_config/source/motor_params.c)
+   [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
    to point to your new entry:
 
    ```c
@@ -160,7 +160,7 @@ shaft is free to spin and the load is safe to move before triggering identificat
 ### Tuning the Estimation (user_mtr1.h INSTASPIN_EST_ parameters)
 
 The following parameters in
-[`user_mtr1.h`](solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
 control the test signal levels used during identification. Review and adjust them for your
 motor before running InstaSPIN.
 
@@ -179,9 +179,9 @@ observer shows oscillation or poor tracking at high speed:
 
 | Parameter | Location | Default | Description |
 |-----------|----------|---------|-------------|
-| `USER_M1_EST_FLUX_HF_SF` | [`user_mtr1.h`](solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `0.25f` | Flux estimation scale factor (0.1–1.25) |
-| `USER_M1_EST_FREQ_HF_SF` | [`user_mtr1.h`](solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | Frequency estimation scale factor (0.5–1.5) |
-| `USER_M1_EST_BEMF_HF_SF` | [`user_mtr1.h`](solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | BEMF estimation scale factor (0.50–1.25) |
+| `USER_M1_EST_FLUX_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `0.25f` | Flux estimation scale factor (0.1–1.25) |
+| `USER_M1_EST_FREQ_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | Frequency estimation scale factor (0.5–1.5) |
+| `USER_M1_EST_BEMF_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | BEMF estimation scale factor (0.50–1.25) |
 
 ### Watch Window — Monitoring Identification
 
@@ -210,7 +210,7 @@ After InstaSPIN completes, the identified values are written to `motorSetVars_M1
 | `motorSetVars_M1.Ki_spd` | Computed speed loop Ki |
 
 Copy these values into the macro block in
-[`motor_params.h`](solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
 to make them permanent. See [Applying Results to motor_params.h](#applying-results-to-motor_paramsh).
 
 ---
@@ -220,7 +220,7 @@ to make them permanent. See [Applying Results to motor_params.h](#applying-resul
 ### Overview
 
 TiTune is TI's automated motor parameter identification and PI tuning utility. It runs a
-structured state machine that measures `Rs`, `Ld`, `Lq` at standstill and  , and `Ke`at low
+structured state machine that measures `Rs`, `Ld`, `Lq` at standstill and `Ke` at low
 speed, then estimates rotor inertia (`J`) and damping (`B`) via a coast-down test. From these
 measurements it computes optimal current and speed PI gains. TiTune works with both FAST and
 ESMO observers.
@@ -272,20 +272,20 @@ measures the current responses and identifies the minimum inductance (Ld) and ma
 ##### LDQ Estimation Parameters
 
 The parameters below are set in `TiTune_LDQ_setParams()` in
-[`ti_tune.c`](solutions/motor_control/common_files/app_lib/source/ti_tune.c).
+[`ti_tune.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/ti_tune.c).
 The user-tunable values are defined in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h).
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h).
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_LDQ_ELEC_THETA_STEP` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.004f` | Electrical angle step per measurement point (per-unit, 0→0.5 = 180°). Default gives ~0.72° per step. For surface-mount PMSM with very similar Ld/Lq, reduce for finer resolution. |
-| `TI_TUNE_LDQ_INJ_HALF_PRD_INIT` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `8.0f` | Initial half-period samples — sets the starting injection frequency. Higher value = lower frequency. |
-| `TI_TUNE_LDQ_INJ_HALF_PRD_MAX` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `30.0f` | Maximum half-period samples — sets the minimum injection frequency. For motors with very high inductance (large motors), increase to allow lower injection frequencies. |
-| `TI_TUNE_LDQ_INJ_SETTLE_PRD` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | Injection periods for settling before DFT measurement begins. |
-| `TI_TUNE_LDQ_INJ_VOL_MAGN_INIT` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.002f` | Starting injection voltage magnitude (per-unit of Vdc). Intentionally small — the algorithm ramps up automatically. No need to change in most cases. |
-| `TI_TUNE_LDQ_IS_MAGN_MIN_LIM` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.02f` | Minimum acceptable current response (per-unit of rated current). For large motors with high inductance, consider reducing if the algorithm fails to find a suitable voltage. |
-| `TI_TUNE_LDQ_IS_MAGN_MAX_LIM` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Maximum acceptable current response (per-unit of rated current). For small motors with low rated current, consider reducing to prevent overcurrent. |
-| `TI_TUNE_LDQ_INJ_VOL_MAGN_MAX_LIM` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.98f` | Hard ceiling on injection voltage (per-unit of Vdc). Do not increase above 1.0. If this limit is reached and current response is still insufficient, the algorithm automatically reduces the injection frequency instead. |
+| `TI_TUNE_LDQ_ELEC_THETA_STEP` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.004f` | Electrical angle step per measurement point (per-unit, 0→0.5 = 180°). Default gives ~0.72° per step. For surface-mount PMSM with very similar Ld/Lq, reduce for finer resolution. |
+| `TI_TUNE_LDQ_INJ_HALF_PRD_INIT` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `8.0f` | Initial half-period samples — sets the starting injection frequency. Higher value = lower frequency. |
+| `TI_TUNE_LDQ_INJ_HALF_PRD_MAX` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `30.0f` | Maximum half-period samples — sets the minimum injection frequency. For motors with very high inductance (large motors), increase to allow lower injection frequencies. |
+| `TI_TUNE_LDQ_INJ_SETTLE_PRD` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | Injection periods for settling before DFT measurement begins. |
+| `TI_TUNE_LDQ_INJ_VOL_MAGN_INIT` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.002f` | Starting injection voltage magnitude (per-unit of Vdc). Intentionally small — the algorithm ramps up automatically. No need to change in most cases. |
+| `TI_TUNE_LDQ_IS_MAGN_MIN_LIM` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.02f` | Minimum acceptable current response (per-unit of rated current). For large motors with high inductance, consider reducing if the algorithm fails to find a suitable voltage. |
+| `TI_TUNE_LDQ_IS_MAGN_MAX_LIM` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Maximum acceptable current response (per-unit of rated current). For small motors with low rated current, consider reducing to prevent overcurrent. |
+| `TI_TUNE_LDQ_INJ_VOL_MAGN_MAX_LIM` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.98f` | Hard ceiling on injection voltage (per-unit of Vdc). Do not increase above 1.0. If this limit is reached and current response is still insufficient, the algorithm automatically reduces the injection frequency instead. |
 
 ##### Automatic Voltage Adjustment
 
@@ -358,19 +358,19 @@ reduce it. Typical range is 200–1000 rad/s.
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `MATH_TWO_PI * 100.0f` (≈ 628 rad/s, 100 Hz) | Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–1000 rad/s. |
+| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `MATH_TWO_PI * 100.0f` (≈ 628 rad/s, 100 Hz) | Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–1000 rad/s. |
 
 ##### Rs Estimation Parameters
 
 The parameters below are set in `TiTune_Rs_setParams()` in
-[`ti_tune.c`](solutions/motor_control/common_files/app_lib/source/ti_tune.c).
+[`ti_tune.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/ti_tune.c).
 The user-tunable values are defined in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h).
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h).
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_RS_TEST_CURRENT1_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.4f` | First DC test current as a fraction of rated current. Increase for motors with very low resistance where the voltage drop at 40% rated current is too small to measure accurately. |
-| `TI_TUNE_RS_TEST_CURRENT2_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Second DC test current as a fraction of rated current. Keep the ratio between current 1 and current 2 approximately 1.25× for best differential accuracy. |
+| `TI_TUNE_RS_TEST_CURRENT1_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.4f` | First DC test current as a fraction of rated current. Increase for motors with very low resistance where the voltage drop at 40% rated current is too small to measure accurately. |
+| `TI_TUNE_RS_TEST_CURRENT2_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Second DC test current as a fraction of rated current. Keep the ratio between current 1 and current 2 approximately 1.25× for best differential accuracy. |
 
 ##### Watch Window — Rs Estimation
 
@@ -429,13 +429,13 @@ safe to move before starting identification.
 ##### Open-Loop Ramp Parameters
 
 The parameters below are defined in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h).
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h).
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to `0.4`–`0.5` if the observer fails to lock reliably at the default 30%. |
-| `TI_TUNE_OL_CURRENT_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Open-loop Iq current as a fraction of rated current. Increase for high-friction or high-inertia loads that require more torque to accelerate. Reduce if the motor oscillates during the ramp. |
-| `TI_TUNE_OL_SETTLE_TIME_SEC` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `4.0f` | Time (seconds) to hold at the open-loop target speed before handing off to the observer. Increase if the observer needs more time to stabilize before the closed-loop transition. |
+| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to `0.4`–`0.5` if the observer fails to lock reliably at the default 30%. |
+| `TI_TUNE_OL_CURRENT_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Open-loop Iq current as a fraction of rated current. Increase for high-friction or high-inertia loads that require more torque to accelerate. Reduce if the motor oscillates during the ramp. |
+| `TI_TUNE_OL_SETTLE_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `4.0f` | Time (seconds) to hold at the open-loop target speed before handing off to the observer. Increase if the observer needs more time to stabilize before the closed-loop transition. |
 
 ##### Watch Window — Open-Loop Ramp
 
@@ -469,12 +469,12 @@ This phase waits for the speed to stabilize before entering inertia estimation.
 ##### Closed-Loop Torque Settle Parameters
 
 The parameters below are defined in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h).
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h).
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_CL_IQ_TARGET_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.3f` | Steady-state Iq bias as a fraction of rated current. Higher values improve signal-to-noise ratio for inertia estimation but increase motor heating. Reduce to `0.2` for low-inertia motors; increase to `0.4` for high-inertia or high-friction loads. |
-| `TI_TUNE_CL_SETTLE_TIME_SEC` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Time (seconds) to wait after transitioning to closed-loop before entering inertia estimation. Increase if the motor speed takes longer to stabilize after the open-loop to closed-loop transition. |
+| `TI_TUNE_CL_IQ_TARGET_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.3f` | Steady-state Iq bias as a fraction of rated current. Higher values improve signal-to-noise ratio for inertia estimation but increase motor heating. Reduce to `0.2` for low-inertia motors; increase to `0.4` for high-inertia or high-friction loads. |
+| `TI_TUNE_CL_SETTLE_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Time (seconds) to wait after transitioning to closed-loop before entering inertia estimation. Increase if the motor speed takes longer to stabilize after the open-loop to closed-loop transition. |
 
 ##### Watch Window — Closed-Loop Torque Settle
 
@@ -513,19 +513,19 @@ TiTune estimates rotor inertia (`J`) and damping (`B`) using a two-phase process
 ##### Inertia Estimation Parameters
 
 The parameters below are set in `TiTune_J_Coast_setParams()` in
-[`ti_tune.c`](solutions/motor_control/common_files/app_lib/source/ti_tune.c).
+[`ti_tune.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/ti_tune.c).
 The user-tunable values are defined in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h).
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h).
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Settling time per steady-state test point (seconds). The motor is held at each current step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state. |
-| `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning. |
-| `TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Current decrement step for the downward steady-state sweep (percentage of initial current per step). Reduce for finer resolution on motors with a weak torque-speed relationship. |
-| `TI_TUNE_J_COAST_MIN_CURRENT_PERCENT` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Minimum current percentage during the steady-state sweep. The sweep stops when this level is reached. Increase if the motor stalls at low current levels. |
-| `TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Coast-down stop threshold as a fraction of the initial coast-down speed. The coast-down recording stops when speed falls below this fraction. Reduce for high-damping systems where speed decays slowly. |
-| `TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | IIR low-pass filter cutoff frequency for Iq and Vq signals during steady-state settling (Hz). Reduce for noisy current measurements. |
-| `TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ` | [`ti_tune.h`](solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | IIR low-pass filter cutoff frequency for speed signal during steady-state settling (Hz). Reduce for noisy speed feedback. |
+| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Settling time per steady-state test point (seconds). The motor is held at each current step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state. |
+| `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning. |
+| `TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Current decrement step for the downward steady-state sweep (percentage of initial current per step). Reduce for finer resolution on motors with a weak torque-speed relationship. |
+| `TI_TUNE_J_COAST_MIN_CURRENT_PERCENT` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Minimum current percentage during the steady-state sweep. The sweep stops when this level is reached. Increase if the motor stalls at low current levels. |
+| `TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Coast-down stop threshold as a fraction of the initial coast-down speed. The coast-down recording stops when speed falls below this fraction. Reduce for high-damping systems where speed decays slowly. |
+| `TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | IIR low-pass filter cutoff frequency for Iq and Vq signals during steady-state settling (Hz). Reduce for noisy current measurements. |
+| `TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | IIR low-pass filter cutoff frequency for speed signal during steady-state settling (Hz). Reduce for noisy speed feedback. |
 
 ##### Watch Window — Inertia Estimation
 
@@ -580,7 +580,7 @@ All parameters have been identified. Results are available in `TiTune_M1.Results
 ### Key Tuning Parameters (Section B of ti_tune.h)
 
 The following parameters are in Section B of
-[`ti_tune.h`](solutions/motor_control/common_files/motor_config/include/ti_tune.h)
+[`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h)
 and are intended for user adjustment. Do not modify Section C parameters.
 
 | Parameter | Default | Description |
@@ -625,7 +625,7 @@ After TiTune completes, the identified values are in `TiTune_M1.Results`:
 | `TiTune_M1.Results.Spd_Ki` | Computed speed loop Ki |
 
 Copy these values into the macro block in
-[`motor_params.h`](solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
 to make them permanent. See [Applying Results to motor_params.h](#applying-results-to-motor_paramsh).
 
 ---
@@ -634,7 +634,7 @@ to make them permanent. See [Applying Results to motor_params.h](#applying-resul
 
 After a successful identification run (InstaSPIN or TiTune), copy the identified values back
 into the motor macro block in
-[`motor_params.h`](solutions/motor_control/common_files/motor_config/include/motor_params.h):
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
 
 1. Read the identified values from the watch window (see Results sections above).
 
@@ -655,4 +655,226 @@ into the motor macro block in
 After updating `motor_params.h`, you can disable identification on the next run by leaving
 `motorVars_M1.inputCtrl.flagEnableMotorIdentify` at its default `false` value. The stored
 parameters will be used directly.
+```
+
+---
+
+## Real-Time Diagnostics — DAC Output and Serial Plot
+
+The AM13E230X includes a **CMPSSLITE DAC** that can be used to output any floating-point
+motor variable as an analogue voltage on a physical pin, viewable on an oscilloscope (CRO).
+The same variable pointers are also used by the **Serial Plot** feature, which streams
+two float values over the back-channel UART to a PC serial plotter.
+
+Both features share the same `RAM_DAC_CNTRL_T` control structures inside `SYSTEM_Vars_t`
+and are configured once in [`initDACOutputs()`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_common.c)
+called from `main.c` before the ISR starts.
+
+---
+
+### DAC Output — Plotting Variables on an Oscilloscope
+
+#### How It Works
+
+[`HAL_updateDACOutputs()`](../../../../../../../../solutions/motor_control/common_files/hal/communication_interface/include/hal_communication.h)
+reads the variable pointed to by `systemVars.dacCtrl1.pDacOutAddr`, scales it to a
+12-bit integer (0–4095), and writes it to the CMPSSLITE DAC low register via
+[`DL_CMPSSLITE_setDACValueLow()`](../../../../../../../../source/driverlib/).
+The DAC output appears on the CMPSSLITE output pin and can be probed with an oscilloscope.
+
+The scaling formula depends on the `mode` field:
+
+| `mode` | Formula | Use case |
+|--------|---------|----------|
+| `0` (bipolar) | `(value × scalingFactor) + 2048` | Signed signals centred at mid-rail (angle, current) |
+| `1` (unipolar) | `value × scalingFactor` | Unsigned signals (speed magnitude, DC bus) |
+
+`DAC_MAX_VALUE` is defined as `4095` in
+[`hal_obj.h`](../../../../../../../../solutions/motor_control/common_files/hal/controller_interface/include/hal_obj.h).
+
+#### Configuration in `initDACOutputs()`
+
+Edit [`motor_common.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_common.c)
+inside `initDACOutputs()` to select which variables to plot:
+
+```c
+/* motor_common.c — initDACOutputs() */
+
+/* Enable DAC channel 1 */
+sysVarsPtr->dacCtrl1.dacEn = 1U;
+
+/* Example A: Plot FOC angle (bipolar, 0–2π → 0–4095) */
+sysVarsPtr->dacCtrl1.pDacOutAddr      = (float32_t *)&obj->outVars.angleFOC_rad;
+sysVarsPtr->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
+sysVarsPtr->dacCtrl1.mode             = 0;   /* bipolar */
+
+/* Example B: Plot phase-A current (bipolar, ±maxCurrent → 0–4095) */
+/* sysVarsPtr->dacCtrl1.pDacOutAddr =
+ *     (float32_t *)&obj->halInterface->halFOCDataHandle->adcData.I_A.value[0];
+ * sysVarsPtr->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
+ * sysVarsPtr->dacCtrl1.mode = 0; */
+```
+
+```{figure} ./images/DAC_PLOT_ANGLE_CRO.png
+:name: DAC_PLOT_ANGLE_CRO
+:align: center
+
+DAC output of `angleFOC_rad` viewed on an oscilloscope — sawtooth waveform at motor
+electrical frequency.
+```
+
+```{figure} ./images/DAC_PLOT_PHASE_CURRENT.png
+:name: DAC_PLOT_PHASE_CURRENT
+:align: center
+
+DAC output of phase-A current viewed on an oscilloscope — sinusoidal waveform at motor
+electrical frequency.
+```
+
+#### Common Variable Addresses for DAC
+
+| Signal | Pointer expression | Scaling |
+|--------|--------------------|---------|
+| FOC angle | `&obj->outVars.angleFOC_rad` | `DAC_MAX_VALUE / MATH_TWO_PI` |
+| Phase-A current | `&obj->halInterface->halFOCDataHandle->adcData.I_A.value[0]` | `DAC_MAX_VALUE / maxCurrent_A` |
+| Phase-B current | `&obj->halInterface->halFOCDataHandle->adcData.I_A.value[1]` | `DAC_MAX_VALUE / maxCurrent_A` |
+| Speed (Hz) | `&obj->outVars.speed_Hz` | `DAC_MAX_VALUE / maxSpeed_Hz` |
+| Iq reference | `&obj->outVars.IdqRef_A.value[1]` | `DAC_MAX_VALUE / maxCurrent_A` |
+| ESMO Ealpha | `&obj->esmoHandle->Ealpha` | `DAC_MAX_VALUE / dcBus_nominal_V` |
+
+#### Where `HAL_updateDACOutputs()` Is Called
+
+`HAL_updateDACOutputs()` is called from `runMotorDataLogging()` in
+[`motor_common.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_common.c).
+To activate it, uncomment the `runMotorDataLogging()` call in `application_run()`:
+
+```c
+/* application.c — application_run() */
+
+/* Section 5: DATA LOGGING — uncomment to enable DAC + serial plot */
+runMotorDataLogging();
+```
+
+```{note}
+`runMotorDataLogging()` executes inside the FOC ISR. For best ISR performance, consider
+moving it to the low-priority background loop by calling it from
+`FOC_runLowPriorityStateMachine()` instead.
+```
+
+---
+
+### Serial Plot — Streaming Variables to a PC
+
+The Serial Plot feature streams two float variables over UART to a PC serial plotter
+(e.g. the Arduino Serial Plotter, or any tool that accepts the same framing).
+
+#### Back-Channel UART — Hardware
+
+The AM13E230X LaunchPad routes **UC1 / PA0** to the XDS110 back-channel UART, which
+appears as a virtual COM port on the PC when the LaunchPad USB cable is connected.
+No additional hardware is required.
+
+| SysConfig name | MSPM0 peripheral | Pin | Baud rate |
+|----------------|-----------------|-----|-----------|
+| `SERIAL_DATA_PLOT` | `UC1` | `PA0` (TX only) | 4 000 000 |
+
+The UART is already configured in the reference `.syscfg` files
+([`3sh_sl_foc_drv8323rh.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/am13e230x_lp/m33_nortos/3sh_sl_foc_drv8323rh.syscfg),
+[`1sh_sl_foc_drv8329a.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/am13e230x_lp/m33_nortos/1sh_sl_foc_drv8329a.syscfg)).
+
+#### Packet Format
+
+[`HAL_updateSerialPlot()`](../../../../../../../../solutions/motor_control/common_files/hal/communication_interface/include/hal_communication.h)
+sends a 10-byte packet over `SERIAL_DATA_PLOT_INST` (the generated macro for `UC1`):
+
+| Byte | Content |
+|------|---------|
+| 0 | `0xAA` (header byte 1) |
+| 1 | `0x55` (header byte 2) |
+| 2–5 | `data1` — float32 little-endian (from `dacCtrl1.pDacOutAddr`) |
+| 6–9 | `data2` — float32 little-endian (from `dacCtrl2.pDacOutAddr`) |
+
+The same `pDacOutAddr` pointers configured for the DAC are reused for the serial plot,
+so both outputs always show the same two variables.
+
+#### Configuring the Serial Plotter
+
+Open a serial terminal or plotter at **4 000 000 baud** on the XDS110 back-channel COM
+port. Configure the tool to expect the `0xAA 0x55` header followed by two 4-byte
+little-endian floats.
+
+```{figure} ./images/SERIAL_PLOT_CONFIG.png
+:name: SERIAL_PLOT_CONFIG
+:align: center
+
+Serial plotter configuration — set baud rate to 4 000 000 and header bytes to `0xAA 0x55`.
+```
+
+```{figure} ./images/SERIAL_PLOT_ANGLE.png
+:name: SERIAL_PLOT_ANGLE
+:align: center
+
+Serial plotter showing `angleFOC_rad` (channel 1) and `speed_Hz` (channel 2) during
+motor run.
+```
+
+#### Enabling Serial Plot
+
+`HAL_updateSerialPlot()` is called from `runMotorDataLogging()` alongside
+`HAL_updateDACOutputs()`. Uncomment `runMotorDataLogging()` in `application_run()` as
+described in the DAC section above.
+
+To change which variables are plotted, update `pDacOutAddr` in `initDACOutputs()`:
+
+```c
+/* Plot angle on channel 1, speed on channel 2 */
+sysVarsPtr->dacCtrl1.pDacOutAddr = (float32_t *)&obj->outVars.angleFOC_rad;
+sysVarsPtr->dacCtrl2.pDacOutAddr = (float32_t *)&obj->outVars.speed_Hz;
+sysVarsPtr->dacCtrl2.dacEn       = 1U;
+```
+
+---
+
+### Back-Channel UART — Using It for Custom Communication
+
+The same `UC1 / PA0` UART can be used for any custom serial communication from the
+background loop. The [`SCI_writeBytesNonBlocking()`](../../../../../../../../solutions/motor_control/common_files/hal/controller_interface/include/hal.h)
+helper writes bytes to the UART TX FIFO without blocking the caller:
+
+```c
+/* Custom background task — send a status byte over back-channel UART */
+static void myCustomUARTTask(void)
+{
+    uint8_t  txBuf[6];
+    uint16_t idx = 0;
+
+    /* Pack speed as a 4-byte float */
+    float32_t speed = motorVars_M1.outVars.speed_Hz;
+    memcpy(&txBuf[0], &speed, sizeof(float32_t));
+    txBuf[4] = (uint8_t)motorVars_M1.outVars.motorState;
+    txBuf[5] = '\n';
+
+    SCI_writeBytesNonBlocking(SERIAL_DATA_PLOT_INST, txBuf, &idx, 6U);
+}
+```
+
+Call this from the 1 ms background loop in `main.c`:
+
+```c
+while (systemVars.flagEnableSystem == true)
+{
+    if (systemVars.timerCntFOCCtrlISR > LOW_PRIORITY_WAIT_TIME_1ms)
+    {
+        systemVars.timerCntFOCCtrlISR = 0;
+        FOC_runLowPriorityStateMachine(&motorVars_M1);
+        myCustomUARTTask();   /* custom serial output */
+    }
+}
+```
+
+```{warning}
+Do **not** call `SCI_writeBytesNonBlocking()` from inside the FOC ISR
+(`ADC0_INT1_IRQHandler`) or `application_run()`. UART FIFO writes from the ISR add
+latency to the FOC loop and can cause ISR overruns at high PWM frequencies. Always
+place UART communication in the low-priority background loop.
 ```

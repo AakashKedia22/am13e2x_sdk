@@ -1,3 +1,41 @@
+commit f6e631095826a56d547bcde621d9e5a0171e2de9
+Author: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+Date:   Thu Mar 12 11:55:04 2026 +0530
+
+    am13e230x: docs: Documentation updates
+    
+    Documentation updates for Solutions 1 shunt and 3 shunt
+    
+    Real Time diagnostics section, FAQ, Syscfg based config
+    
+    Signed-off-by: Venkata Pavan Mahankali <pavan.venkat@ti.com>
+
+ .../am13e230x/1sh_sl_foc_drv8329a_index.md         |   7 +
+ .../1sh_sl_foc_drv8329a_peripheral_config.md       | 503 +++++++++++++++++++++
+ .../am13e230x/3sh_sl_foc_drv8323rh_index.md        |   7 +
+ .../3sh_sl_foc_drv8323rh_peripheral_config.md      | 474 +++++++++++++++++++
+ .../motor_control/control_advance_features.md      |  34 +-
+ .../motor_control/control_motor_tuning.md          | 312 +++++++++++--
+ .../motor_control/control_start_sequence.md        |  34 +-
+ .../motor_control/images/DAC_PLOT_ANGLE_CRO.png    | Bin 0 -> 94515 bytes
+ .../images/DAC_PLOT_PHASE_CURRENT.png              | Bin 0 -> 93926 bytes
+ .../motor_control/images/SERIAL_PLOT_ANGLE.png     | Bin 0 -> 41265 bytes
+ .../motor_control/images/SERIAL_PLOT_CONFIG.png    | Bin 0 -> 15299 bytes
+ .../am13e230x/motor_control/mca_board_migration.md | 285 +++++++++++-
+ .../am13e230x/motor_control/mca_custom_control.md  |  23 +-
+ .../am13e230x/motor_control/mca_data_structures.md | 277 +++++++++++-
+ .../am13e230x/motor_control/mca_file_structure.md  |  41 +-
+ .../am13e230x/motor_control/mca_state_machines.md  |  30 +-
+ .../motor_control/motor_control_solution_faq.md    | 382 ++++++++++++++--
+ .../motor_control/solutions_motor_control.md       |   8 +-
+ .../common_files/app_lib/source/application.c      |   1 +
+ .../motor_control_watch_variables.json             |   1 +
+ .../1sh_sl_foc_drv8329a/.project/README.md.xdt     | 130 +++++-
+ .../1sh_sl_foc_drv8329a/README_AM13E230X.md        | 130 +++++-
+ .../3sh_sl_foc_drv8323rh/.project/README.md.xdt    | 152 +++++--
+ .../3sh_sl_foc_drv8323rh/README_AM13E230X.md       | 151 +++++--
+ 24 files changed, 2703 insertions(+), 279 deletions(-)
+
 
 commit 7397d1986382cfef2712dc32f780b3a630fa9e49
 Author: Kedar Chitnis <k-chitnis@ti.com>

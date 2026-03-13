@@ -176,9 +176,9 @@ Once alignment is complete, the rotor angle is known and the open-loop ramp can 
 <section id="configuration">
 <h4>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h4>
 <p>Motor Align parameters are defined as macros in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
 To configure for your motor, update the macro block for your motor and the struct initializer:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor alignment macros */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_ALIGN_CURRENT_A    (1.0f)   </span><span class="cm">/* DC hold current (A) */</span>
@@ -210,7 +210,7 @@ To configure for your motor, update the macro block for your motor and the struc
 </tr>
 </tbody>
 </table>
-<p>These are consumed by <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>These are consumed by <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">alignCurrent_A</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">AlignCurrent_A</span><span class="p">;</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">alignTimeDelay_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">AlignDelay_sec</span><span class="p">);</span>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">angleAlign_rad</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
@@ -280,9 +280,9 @@ of the rotor magnet (180° ambiguity resolution).</p></li>
 <section id="id1">
 <h4>Configuration<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
 <p>IPD parameters are defined as macros in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor IPD macros */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_IPD_PULSE_CURRENT_A   (2.0f)  </span><span class="cm">/* Pulse current limit (A) */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_IPD_CYCLE_COUNT_MAX   (2U)    </span><span class="cm">/* Injection cycles per sector */</span>
@@ -319,7 +319,7 @@ and stored in the <code class="docutils literal notranslate"><span class="pre">M
 </tr>
 </tbody>
 </table>
-<p>These are consumed by <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>These are consumed by <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">startupMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STARTUP_IPD</span><span class="p">;</span>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">ipdHandle</span><span class="o">-&gt;</span><span class="n">halInterface</span><span class="o">-&gt;</span><span class="n">halFOCDataHandle</span><span class="o">-&gt;</span><span class="n">ipdCurrentLimit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">IpdPulseCurrent_A</span><span class="p">;</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">ipdCycleCountMax</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">IpdCycleCountMax</span><span class="p">;</span>
@@ -407,9 +407,9 @@ to <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RUN</
 <section id="id5">
 <h3>Configuration<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p>Open-loop ramp parameters are defined as macros in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor open-loop ramp macros */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_OL_SPEED_THR_Hz        (30.0f)   </span><span class="cm">/* Speed threshold to trigger OL-&gt;CL handover (Hz) */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_OL_ACCEL_RATE_Hzps     (10.0f)   </span><span class="cm">/* Open-loop speed ramp rate (Hz/s) */</span>
@@ -458,7 +458,7 @@ and stored in the <code class="docutils literal notranslate"><span class="pre">M
 </tr>
 </tbody>
 </table>
-<p>These are consumed by <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>These are consumed by <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">olSpeedThr</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlSpeedThr_Hz</span><span class="p">;</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">accelerationStart_Hzps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlAccelRate_Hzps</span><span class="p">;</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">startCurrent_A</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlTorqueCurrent_A</span><span class="p">;</span>
@@ -553,7 +553,7 @@ best DC bus utilisation.</p></li>
 <h3>Estimator Method<a class="headerlink" href="#estimator-method" title="Link to this heading"></a></h3>
 <p>The estimator used for closed-loop angle and speed estimation is selected at runtime via
 <code class="docutils literal notranslate"><span class="pre">inputCtrl.estimatorMode</span></code> in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In mtr1_init.c — select the sensorless observer */</span>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">estimatorMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ESTIMATOR_MODE_FAST</span><span class="p">;</span><span class="w">   </span><span class="cm">/* TI FAST observer (default) */</span>
 <span class="c1">// obj-&gt;inputCtrl.estimatorMode = ESTIMATOR_MODE_ESMO; /* Extended Sliding Mode Observer */</span>
@@ -580,8 +580,8 @@ best DC bus utilisation.</p></li>
 <section id="id10">
 <h3>Configuration<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <p>Closed-loop transition parameters are defined in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
-and <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and <a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_params.h — per-motor closed-loop tuning macros */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_CL_ACCEL_RATE_Hzps   (20.0f)   </span><span class="cm">/* Closed-loop speed ramp rate (Hz/s) */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_RATED_CURRENT_A       (2.2f)    </span><span class="cm">/* Maximum phase current (A) */</span>
@@ -592,7 +592,7 @@ and <a class="reference internal" href="#solutions/motor_control/common_files/mo
 </pre></div>
 </div>
 <p>These are consumed by
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Closed-loop acceleration rate */</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">accelerationMax_Hzps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">ClAccelRate_Hzps</span><span class="p">;</span>
 
@@ -744,7 +744,7 @@ falls through to the normal startup sequence (Motor Align or IPD → Open-Loop R
 </li>
 </ol>
 <p>The detection logic is implemented in
-<a class="reference internal" href="#solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a> via
+<a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a> via
 <code class="docutils literal notranslate"><span class="pre">StateMachine_handleFlyingStart()</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Simplified flying start decision in application.c */</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">statusVars</span><span class="p">.</span><span class="n">stateRunTimeCnt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">motorSetsHandle</span><span class="o">-&gt;</span><span class="n">flyingStartTimeDelay_cnt</span><span class="p">)</span>
@@ -776,9 +776,9 @@ unacceptable delay.</p></li>
 <section id="id16">
 <h3>Configuration<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <p>Flying Start parameters are defined as macros in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/include/motor_params.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
-<a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor flying start macros */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_FLYING_START_MIN_SPEED_Hz  (3.0f)   </span><span class="cm">/* Min speed to detect (Hz) */</span>
 <span class="cp">#define MOTOR_&lt;NAME&gt;_FLYING_START_DELAY_sec     (0.5f)   </span><span class="cm">/* Detection window (s) */</span>
@@ -809,7 +809,7 @@ and stored in the <code class="docutils literal notranslate"><span class="pre">M
 </tr>
 </tbody>
 </table>
-<p>These are consumed by <a class="reference internal" href="#solutions/motor_control/common_files/motor_config/source/mtr1_init.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>These are consumed by <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">speedFlyingStart_Hz</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">FlyingStartMinSpeed_Hz</span><span class="p">;</span>
 <span class="n">objSets</span><span class="o">-&gt;</span><span class="n">flyingStartTimeDelay_cnt</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">FlyingStartDelay_sec</span><span class="p">);</span>

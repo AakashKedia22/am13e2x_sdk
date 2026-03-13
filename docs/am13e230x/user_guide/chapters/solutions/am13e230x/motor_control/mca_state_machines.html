@@ -129,9 +129,9 @@ start-of-conversion (SOC) trigger via the PWM XBAR. When the ADC conversion comp
 <code class="docutils literal notranslate"><span class="pre">ADC0_INT1_IRQHandler</span></code> fires. The ISR frequency therefore equals the PWM switching
 frequency — at the default 15 kHz PWM setting the ISR runs every 66 µs, and the
 frequency can be scaled up to 100 kHz by increasing <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> in
-<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
 and matching the MCPWM period in SysConfig.</p>
-<div class="graphviz"><object data="../../../../_images/graphviz-25d4605c4253fd1448149dcc506f0a0e02def64e.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../../../../_images/graphviz-257f11a526ce8ffc1fa2770f38c7d3d084cc4f7c.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph execution_arch {
     rankdir=TB;
     size=&quot;6,9&quot;;
@@ -140,7 +140,7 @@ and matching the MCPWM period in SysConfig.</p>
 
     HW  [label=&quot;MCPWM Hardware\nPWM period end → ADC SOC trigger\n(ISR freq = PWM freq, up to 100 kHz)&quot;,
          fillcolor=&quot;#f2f3f4&quot;, color=&quot;#7f8c8d&quot;];
-    ISR [label=&quot;ADC0_INT1_IRQHandler  (isr.c)\nADC conversion complete\nDefault: 15 kHz / 66 µs per tick&quot;,
+    ISR [label=&quot;ADC0_INT1_IRQHandler  (isr.c)\nADC conversion complete\nISR period = 1 / USER_M1_PWM_FREQ_kHz ms\n(e.g. 66 µs at 15 kHz, 10 µs at 100 kHz)&quot;,
          fillcolor=&quot;#f9ebea&quot;, color=&quot;#e74c3c&quot;];
     APP [label=&quot;application_run(&amp;motorVars_M1)\n1. FOC_runFeedback()   — read ADC, compute I/V\n2. FOC_runObservers()  — FAST / ESMO angle\n3. FOC_runStateMachine() — state transitions\n4. FOC_runFeedforward() — Park, SVPWM output\n5. Data logging&quot;,
          fillcolor=&quot;#fdebd0&quot;, color=&quot;#e67e22&quot;];
@@ -369,7 +369,7 @@ monitoring, and trajectory management.</p>
 }</p></object></div>
 <section id="fault-flags">
 <h3>Fault Flags<a class="headerlink" href="#fault-flags" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">FAULT_MTR_BITS</span></code> structure in <a class="reference internal" href="#../../../../../solutions/motor_control/common_files/app_lib/include/motor_common.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_common.h</span></code></span></a>
+<p>The <code class="docutils literal notranslate"><span class="pre">FAULT_MTR_BITS</span></code> structure in <a class="reference download internal" download="" href="../../../../_downloads/b0b1339956a2ad0e70509cfaa6c955d7/motor_common.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_common.h</span></code></span></a>
 tracks all active faults as individual bits in a 16-bit register:</p>
 <table class="docutils align-default">
 <thead>
@@ -509,7 +509,7 @@ the motor enters <code class="docutils literal notranslate"><span class="pre">MO
 <section id="what-happens-at-titune-state-done">
 <h3>What Happens at TiTune_STATE_DONE<a class="headerlink" href="#what-happens-at-titune-state-done" title="Link to this heading"></a></h3>
 <p>When identification completes, <code class="docutils literal notranslate"><span class="pre">TiTune_applyFOCControllers()</span></code> in
-<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/app_lib/include/application.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/091e46b93273294721dfef80fcdd6b59/application.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.h</span></code></span></a>
 performs the following in sequence:</p>
 <ol class="arabic simple">
 <li><p>Writes identified <code class="docutils literal notranslate"><span class="pre">Ld</span></code>, <code class="docutils literal notranslate"><span class="pre">Lq</span></code>, <code class="docutils literal notranslate"><span class="pre">Rs</span></code>, <code class="docutils literal notranslate"><span class="pre">λ_PM</span></code> into <code class="docutils literal notranslate"><span class="pre">USER_Params</span></code></p></li>
@@ -525,14 +525,42 @@ performs the following in sequence:</p>
 <hr class="docutils" />
 <section id="isr-execution-budget">
 <h2>ISR Execution Budget<a class="headerlink" href="#isr-execution-budget" title="Link to this heading"></a></h2>
-<p>The ADC ISR runs at 15 kHz, giving a budget of <strong>66 µs</strong> per ISR tick. The
-<code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> (<code class="docutils literal notranslate"><span class="pre">cpuTime</span></code>) in <a class="reference internal" href="#../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">main.h</span></code></span></a>
+<p>The ADC ISR runs at the configured PWM frequency (<code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> in
+<a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>).
+The available ISR budget per tick is therefore:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PWM Frequency</p></th>
+<th class="head"><p>ISR Period (budget)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15 kHz (default)</p></td>
+<td><p>66 µs</p></td>
+</tr>
+<tr class="row-odd"><td><p>20 kHz</p></td>
+<td><p>50 µs</p></td>
+</tr>
+<tr class="row-even"><td><p>40 kHz</p></td>
+<td><p>25 µs</p></td>
+</tr>
+<tr class="row-odd"><td><p>100 kHz (max)</p></td>
+<td><p>10 µs</p></td>
+</tr>
+</tbody>
+</table>
+<p>The motor control algorithm itself (FOC feedback, observers, state machine, feedforward)
+consumes approximately <strong>6–10 µs</strong>. The remaining budget is available for custom code
+added to <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>. At higher PWM frequencies the available margin shrinks
+significantly — plan custom code accordingly.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> (<code class="docutils literal notranslate"><span class="pre">cpuTime</span></code>) in <a class="reference download internal" download="" href="../../../../_downloads/a3f3565ed9d43a34ebbe230258df516c/main.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">main.h</span></code></span></a>
 can be used to measure actual ISR execution time.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The ISR is placed in RAM (<code class="docutils literal notranslate"><span class="pre">.motor_ctrl_ramfunc</span></code> section) via the <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RAMFUNC</span></code>
 attribute to minimize execution latency. Any custom code added to <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>
-must also be RAM-resident or fast enough to fit within the 66 µs budget.</p>
+must also be RAM-resident or fast enough to fit within the available budget for the
+configured PWM frequency.</p>
 </div>
 </section>
 </section>

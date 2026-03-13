@@ -75,6 +75,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#what-needs-to-change">What Needs to Change</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#step-by-step-migration-guide">Step-by-Step Migration Guide</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#migration-checklist">Migration Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#signal-path-diagnostics">Signal Path Diagnostics</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
@@ -227,7 +228,7 @@ ensure <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_co
 <hr class="docutils" />
 <section id="step-3-update-user-mtr1-h">
 <h3>Step 3 — Update <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code><a class="headerlink" href="#step-3-update-user-mtr1-h" title="Link to this heading"></a></h3>
-<p><a class="reference internal" href="#../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
+<p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
 contains <strong>board-level constants</strong> that must match your hardware. These are not generated
 by SysConfig — they must be set manually.</p>
 <p><strong>Critical parameters to review:</strong></p>
@@ -235,11 +236,15 @@ by SysConfig — they must be set manually.</p>
 <span class="cp">#define USER_M1_PWM_FREQ_kHz    (15)</span>
 
 <span class="cm">/* Current sense scale factor — depends on shunt resistor and op-amp gain */</span>
-<span class="cm">/* Formula: I_A = ADC_count × USER_M1_CURRENT_SF */</span>
-<span class="cp">#define USER_M1_CURRENT_SF      (float32_t)(xxx)</span>
+<span class="cm">/* Formula: I_A = ADC_count × USER_M1_CURRENT_SF                          */</span>
+<span class="cm">/* For DRV8323RH: use DRV8323_CURRENT_SF from drv8323rh_interface.h       */</span>
+<span class="cm">/* For DRV8329A:  use DRV8329_CURRENT_SF from drv8329a_interface.h        */</span>
+<span class="cp">#define USER_M1_CURRENT_SF      (float32_t)(DRV8323_CURRENT_SF)</span>
 
-<span class="cm">/* DC bus voltage scale factor — depends on voltage divider ratio */</span>
-<span class="cp">#define USER_M1_VOLTAGE_SF      (float32_t)(xxx)</span>
+<span class="cm">/* DC bus voltage scale factor — depends on voltage divider ratio          */</span>
+<span class="cm">/* For DRV8323RH: use DRV8323_VOLTAGE_SF from drv8323rh_interface.h       */</span>
+<span class="cm">/* For DRV8329A:  use DRV8329_VOLTAGE_SF from drv8329a_interface.h        */</span>
+<span class="cp">#define USER_M1_VOLTAGE_SF      (float32_t)(DRV8323_VOLTAGE_SF)</span>
 
 <span class="cm">/* Hardware over-current trip threshold — set to match CMPSS DAC level */</span>
 <span class="cp">#define USER_M1_MAX_CURRENT_A   (float32_t)(10.0f)</span>
@@ -259,7 +264,7 @@ values against your board schematic before running the motor.</p>
 <section id="step-4-update-the-motor-parameters">
 <h3>Step 4 — Update the Motor Parameters<a class="headerlink" href="#step-4-update-the-motor-parameters" title="Link to this heading"></a></h3>
 <p>If connecting a different motor, add its parameters to
-<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 and update the active motor pointer:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_params.c — add new motor entry */</span>
 <span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="n">Motor_myMotor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -329,7 +334,7 @@ the project’s compile-time defines (CCS project settings or SysConfig):</p>
 <hr class="docutils" />
 <section id="drv8329a-interface-macros-1-shunt">
 <h4>DRV8329A Interface Macros (1-Shunt)<a class="headerlink" href="#drv8329a-interface-macros-1-shunt" title="Link to this heading"></a></h4>
-<p><strong>File</strong>: <a class="reference internal" href="#../../../../../solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a/drv8329a_interface.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">drv8329a_interface.h</span></code></span></a></p>
+<p><strong>File</strong>: <a class="reference download internal" download="" href="../../../../_downloads/a00f29d3fc6c354cde8e562730ae4dc1/drv8329a_interface.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8329a_interface.h</span></code></span></a></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Macro</p></th>
@@ -424,7 +429,7 @@ the project’s compile-time defines (CCS project settings or SysConfig):</p>
 <hr class="docutils" />
 <section id="drv8323rh-interface-macros-3-shunt">
 <h4>DRV8323RH Interface Macros (3-Shunt)<a class="headerlink" href="#drv8323rh-interface-macros-3-shunt" title="Link to this heading"></a></h4>
-<p><strong>File</strong>: <a class="reference internal" href="#../../../../../solutions/motor_control/common_files/hal/gate_driver_interface/drv8323rh/drv8323rh_interface.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">drv8323rh_interface.h</span></code></span></a></p>
+<p><strong>File</strong>: <a class="reference download internal" download="" href="../../../../_downloads/d6d9842308a72f274f28fbf34205fad4/drv8323rh_interface.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323rh_interface.h</span></code></span></a></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Macro</p></th>
@@ -558,7 +563,7 @@ the project’s compile-time defines (CCS project settings or SysConfig):</p>
 <h4>Adding a New Gate Driver Interface<a class="headerlink" href="#adding-a-new-gate-driver-interface" title="Link to this heading"></a></h4>
 <p>If your board uses a gate driver not already supported, implement the
 <code class="docutils literal notranslate"><span class="pre">HAL_GD_vTable_t</span></code> virtual function table interface defined in
-<a class="reference internal" href="#../../../../../solutions/motor_control/common_files/hal/gate_driver_interface/include/hal_gate_driver.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">hal_gate_driver.h</span></code></span></a>.</p>
+<a class="reference download internal" download="" href="../../../../_downloads/4801eaa81c4241e9aac72a7b71a2d01c/hal_gate_driver.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">hal_gate_driver.h</span></code></span></a>.</p>
 <p><strong>1. Create the interface header</strong> with the same macro pattern:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* my_new_driver_interface.h */</span>
 <span class="cp">#ifdef MY_NEW_DRIVER_BOARD_REV</span>
@@ -623,42 +628,83 @@ the project’s compile-time defines (CCS project settings or SysConfig):</p>
 </section>
 </section>
 <hr class="docutils" />
-<section id="step-6-verify-calibration-timing">
-<h3>Step 6 — Verify Calibration Timing<a class="headerlink" href="#step-6-verify-calibration-timing" title="Link to this heading"></a></h3>
-<p>Review the calibration and startup timing constants in
-<a class="reference internal" href="#../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">main.c</span></code></span></a>
-and <a class="reference internal" href="#../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Constant</p></th>
-<th class="head"><p>Location</p></th>
-<th class="head"><p>Typical Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POWER_RELAY_WAIT_TIME_ms</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">main.h</span></code></p></td>
-<td><p>1000 ms</p></td>
-<td><p>Relay energize delay</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_OFFSET_CALIB_TIME_SEC</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
-<td><p>0.5 s</p></td>
-<td><p>ADC IIR calibration window</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AlignDelay_sec</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></p></td>
-<td><p>0.5–2.0 s</p></td>
-<td><p>Rotor alignment hold time</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></p></td>
-<td><p>10–50 Hz/s</p></td>
-<td><p>Open-loop acceleration rate</p></td>
-</tr>
-</tbody>
-</table>
+<section id="step-6-update-the-motor-config-wiring-file">
+<h3>Step 6 — Update the Motor Config Wiring File<a class="headerlink" href="#step-6-update-the-motor-config-wiring-file" title="Link to this heading"></a></h3>
+<p>The file
+<a class="reference download internal" download="" href="../../../../_downloads/90e625f3a8021085161af1d91926c48c/drv8323_3sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code></span></a>
+(and its header
+<a class="reference download internal" download="" href="../../../../_downloads/1ebf530bc7f66530eacb018366945b90/drv8323_3sh_config.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.h</span></code></span></a>)
+is the <strong>primary hardware wiring file</strong> for the 3-shunt example. It instantiates and
+links together all hardware-specific objects that the application layer uses at runtime.</p>
+<p>When migrating to a new board or gate driver, copy this file pair into your new example
+folder and update the following objects:</p>
+<section id="hal-foc-config-t-halfocconfig-m1">
+<h4><code class="docutils literal notranslate"><span class="pre">HAL_FOC_Config_t</span> <span class="pre">halFOCConfig_M1</span></code><a class="headerlink" href="#hal-foc-config-t-halfocconfig-m1" title="Link to this heading"></a></h4>
+<p>Maps SysConfig-generated macros to the HAL FOC configuration. After updating SysConfig
+(Step 2), verify that the ADC, PWM, CMPSS, and ECAP macro names used here match the
+names generated in <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_config.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">HAL_FOC_Config_t</span><span class="w"> </span><span class="n">halFOCConfig_M1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* ADC current channels — update if ADC pin assignments changed */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adcCurrentCfg</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">adcResultBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_IU_SEN_ADC_RESULT_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adcCurrentCfg</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">adcResultBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_IV_SEN_ADC_RESULT_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adcCurrentCfg</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">adcResultBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_IW_SEN_ADC_RESULT_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* ADC voltage channels */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adcVoltageCfg</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">adcResultBase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_VU_SEN_ADC_RESULT_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* ... */</span>
+<span class="w">    </span><span class="cm">/* PWM peripheral */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pwmCfg</span><span class="p">.</span><span class="n">pwmHandle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_MCPWM_BASE_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* CMPSS overcurrent comparators */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">cmpCfg</span><span class="p">.</span><span class="n">cmpssHandle</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_CMPSS_U_BASE_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* ECAP for IPD */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ecapIPDConfig</span><span class="p">.</span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">IPD_CAPTURE_BASE</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* ... */</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="hal-drv8323-obj-drv8323inst-m1">
+<h4><code class="docutils literal notranslate"><span class="pre">HAL_DRV8323_Obj</span> <span class="pre">drv8323Inst_M1</span></code><a class="headerlink" href="#hal-drv8323-obj-drv8323inst-m1" title="Link to this heading"></a></h4>
+<p>Holds the GPIO port/pin assignments for the gate driver control signals. Update these
+to match your board’s GPIO connections for the gate driver enable and calibration pins:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">HAL_DRV8323_Obj</span><span class="w"> </span><span class="n">drv8323Inst_M1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">gateCalGPIO</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_DRV_CAL_PORT</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">gateCalGPIONum</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_DRV_CAL_PIN</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">gateEnableGPIO</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_DRV_EN_PORT</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">gateEnableGPIONum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_DRV_EN_PIN</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="hal-gd-interface-t-halgdinst-and-hal-foc-interface-t-halfocinterface">
+<h4><code class="docutils literal notranslate"><span class="pre">HAL_GD_Interface_t</span> <span class="pre">halGDInst</span></code> and <code class="docutils literal notranslate"><span class="pre">HAL_FOC_Interface_t</span> <span class="pre">halFOCInterface</span></code><a class="headerlink" href="#hal-gd-interface-t-halgdinst-and-hal-foc-interface-t-halfocinterface" title="Link to this heading"></a></h4>
+<p>These link the vtable, instance data, and configuration together. If you are using the
+same gate driver (DRV8323RH) on a new board, these do not need to change — only the
+GPIO macros above need updating. If switching to a different gate driver IC, update the
+vtable pointer to point to the new driver’s vtable:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">HAL_GD_Interface_t</span><span class="w"> </span><span class="n">halGDInst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">vTable</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">halDRV8323FnTable</span><span class="p">,</span><span class="w">   </span><span class="cm">/* ← change for new gate driver */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">drv8323Inst_M1</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">data</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">drv8323Data_M1</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="motor-vars-t-motorvars-m1">
+<h4><code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span> <span class="pre">motorVars_M1</span></code><a class="headerlink" href="#motor-vars-t-motorvars-m1" title="Link to this heading"></a></h4>
+<p>Links the gate driver and FOC interfaces into the top-level motor object. This
+typically does not need to change when migrating boards:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="n">motorVars_M1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">halInterface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">halFOCInterface</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For the 1-shunt topology, the equivalent file is
+<a class="reference download internal" download="" href="../../../../_downloads/240e66c7fafb78809b7bd7d320f15bcf/drv8329_1sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.c</span></code></span></a>.
+The same update procedure applies.</p>
+</div>
+</section>
 </section>
 </section>
 <hr class="docutils" />
@@ -686,9 +732,171 @@ and <a class="reference internal" href="#../../../../../solutions/motor_control/
 <li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Gate driver header: Board guard macro defined in project compile-time defines
 (<code class="docutils literal notranslate"><span class="pre">DRV8329AEVM_REVA</span></code>, <code class="docutils literal notranslate"><span class="pre">BSXL8323RH_REVB</span></code>, or custom)</p></li>
 <li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Gate driver vtable: New driver vtable implemented (if using a new gate driver IC)</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code> (or <code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.c</span></code>): ADC macro names verified against <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_config.h</span></code></p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code>: GPIO macros for gate driver EN and CAL pins updated to new board pin names</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code>: <code class="docutils literal notranslate"><span class="pre">halGDInst.vTable</span></code> updated if switching to a different gate driver IC</p></li>
 <li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Build succeeds</p></li>
 <li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> First run: verify current and voltage readings in watch window before enabling motor</p></li>
 </ul>
+</section>
+<hr class="docutils" />
+<section id="signal-path-diagnostics">
+<h2>Signal Path Diagnostics<a class="headerlink" href="#signal-path-diagnostics" title="Link to this heading"></a></h2>
+<p>After migrating to a new board, use this four-step procedure to validate the complete signal
+path — from raw ADC counts through current feedback, current control, and finally the speed
+observer — before attempting closed-loop motor operation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All variables referenced below are accessible in the CCS Watch Window.
+<code class="docutils literal notranslate"><span class="pre">halFOCData</span></code> is the <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">HAL_FOC_Data_Obj</span></code></span></a> instance for motor 1.
+<code class="docutils literal notranslate"><span class="pre">motorVars_M1</span></code> is the <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code></span></a> master object.</p>
+</div>
+<hr class="docutils" />
+<section id="step-1-verify-adc-and-comparator-offsets">
+<h3>Step 1 — Verify ADC and Comparator Offsets<a class="headerlink" href="#step-1-verify-adc-and-comparator-offsets" title="Link to this heading"></a></h3>
+<p>Before enabling the motor, confirm that the ADC offset calibration has produced values in the
+expected range. Offsets are stored in <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">HAL_FOC_Data_Obj.adcData</span></code></span></a>
+after <code class="docutils literal notranslate"><span class="pre">HAL_RunOffsetCalStep()</span></code> completes.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topology</p></th>
+<th class="head"><p>Field to inspect</p></th>
+<th class="head"><p>Expected value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>3-shunt</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halFOCData.adcData.offset_I_ad[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[1]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
+<td><p>≈ 2048 (mid-scale of 12-bit ADC)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>1-shunt (DRV8329A)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">halFOCData.adcData.offset_I_ad[0]</span></code></p></td>
+<td><p>≈ 511 (quarter-scale, unipolar sensing)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparator DAC offsets</strong> are stored in <code class="docutils literal notranslate"><span class="pre">halFOCData.compOffsetData[0..2]</span></code>. These represent
+the hardware over-current trip-point calibration. Verify they are non-zero and within the
+range defined by <code class="docutils literal notranslate"><span class="pre">OVER_CURRENT_FAULT_A</span></code> in the gate driver header.</p>
+<p><strong>Watch window variables:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>halFOCData.adcData.offset_I_ad[0]   /* Phase A (or DC-link for 1-shunt) */
+halFOCData.adcData.offset_I_ad[1]   /* Phase B (3-shunt only) */
+halFOCData.adcData.offset_I_ad[2]   /* Phase C (3-shunt only) */
+halFOCData.compOffsetData[0]        /* CMPSS comparator DAC offset, phase A */
+halFOCData.compOffsetData[1]        /* CMPSS comparator DAC offset, phase B */
+halFOCData.compOffsetData[2]        /* CMPSS comparator DAC offset, phase C */
+</pre></div>
+</div>
+<p><strong>Pass criteria:</strong> Offset values within ±10 % of the expected mid-scale value. Values near 0
+or near full-scale (4095) indicate a wiring or SysConfig error — recheck ADC channel
+assignments and the <code class="docutils literal notranslate"><span class="pre">IDC_OFFSET_AD</span></code> macro in the gate driver header.</p>
+</section>
+<hr class="docutils" />
+<section id="step-2-align-debug-validate-adc-current-feedback-voltage-mode">
+<h3>Step 2 — Align Debug: Validate ADC Current Feedback (Voltage Mode)<a class="headerlink" href="#step-2-align-debug-validate-adc-current-feedback-voltage-mode" title="Link to this heading"></a></h3>
+<p>Enable align-debug mode to inject a known DC voltage vector and observe the resulting phase
+currents. This validates ADC channel assignment, current scaling, and sign convention without
+running the current controller.</p>
+<p><strong>Enable flags</strong> (set in <a class="reference internal" href="mca_data_structures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">MOTOR_InputCtrl_t</span></code></span></a>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorCtrl.flagEnableAlignDebug = 1
+motorVars_M1.motorCtrl.flagEnableContAlign  = 1
+</pre></div>
+</div>
+<p>With both flags set the motor is held continuously in the align state. The applied voltage
+is <code class="docutils literal notranslate"><span class="pre">V_q</span> <span class="pre">=</span> <span class="pre">I_align</span> <span class="pre">×</span> <span class="pre">Rs</span></code> (voltage-mode, open-loop — no current feedback used).</p>
+<p><strong>Procedure:</strong></p>
+<ol class="arabic simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">flagEnableAlignDebug</span> <span class="pre">=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">flagEnableContAlign</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p></li>
+<li><p>Enable the motor (<code class="docutils literal notranslate"><span class="pre">flagEnableRunAndIdentify</span> <span class="pre">=</span> <span class="pre">1</span></code>). The rotor will lock to the align angle.</p></li>
+<li><p>Vary the align angle via <code class="docutils literal notranslate"><span class="pre">motorVars_M1.motorSetVars.alignAngle_rad</span></code> across 0 → 2π.</p></li>
+<li><p>Monitor the phase currents and the d/q projections:</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorOutVars.Iabc_A.value[0]   /* Phase A current, amperes */
+motorVars_M1.motorOutVars.Iabc_A.value[1]   /* Phase B current, amperes */
+motorVars_M1.motorOutVars.Iabc_A.value[2]   /* Phase C current, amperes */
+motorVars_M1.motorOutVars.Id_A              /* d-axis current */
+motorVars_M1.motorOutVars.Iq_A              /* q-axis current */
+</pre></div>
+</div>
+<p><strong>Pass criteria:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Iabc_A</span></code> values are smooth and symmetric as the align angle rotates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Id_A</span></code> tracks the commanded align current; <code class="docutils literal notranslate"><span class="pre">Iq_A</span></code> stays near zero.</p></li>
+<li><p>No phase reads a constant zero (would indicate an open ADC channel or wrong pin mapping).</p></li>
+</ul>
+<p><strong>If the feedback looks wrong:</strong> Recheck ADC channel-to-phase mapping in SysConfig and
+verify <code class="docutils literal notranslate"><span class="pre">USER_M1_CURRENT_SF</span></code> in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>. Adjust current loop gains (<code class="docutils literal notranslate"><span class="pre">Kp</span></code>, <code class="docutils literal notranslate"><span class="pre">Ki</span></code>) in
+<code class="docutils literal notranslate"><span class="pre">motorVars_M1.motorSetVars</span></code> or re-run TiTune / InstaSPIN parameter identification.</p>
+</section>
+<hr class="docutils" />
+<section id="step-3-continuous-align-validate-closed-loop-current-control">
+<h3>Step 3 — Continuous Align: Validate Closed-Loop Current Control<a class="headerlink" href="#step-3-continuous-align-validate-closed-loop-current-control" title="Link to this heading"></a></h3>
+<p>Disable align-debug mode while keeping continuous align active. The current controller is
+now closed and regulates <code class="docutils literal notranslate"><span class="pre">Id</span></code> to the align current setpoint. This step validates current
+loop tuning independently of the speed observer.</p>
+<p><strong>Enable flags:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorCtrl.flagEnableAlignDebug = 0   /* disable voltage-mode align */
+motorVars_M1.motorCtrl.flagEnableContAlign  = 1   /* keep continuous align active */
+</pre></div>
+</div>
+<p><strong>Procedure:</strong></p>
+<ol class="arabic simple">
+<li><p>Clear <code class="docutils literal notranslate"><span class="pre">flagEnableAlignDebug</span></code> (leave <code class="docutils literal notranslate"><span class="pre">flagEnableContAlign</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p></li>
+<li><p>Step through several align angles and observe <code class="docutils literal notranslate"><span class="pre">Id_A</span></code> and <code class="docutils literal notranslate"><span class="pre">Iq_A</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Id_A</span></code> should tightly track the commanded align current with minimal overshoot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Iq_A</span></code> should remain near zero at all angles.</p></li>
+</ol>
+<p><strong>Watch window variables:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorOutVars.Id_A              /* should equal alignCurrent_A setpoint */
+motorVars_M1.motorOutVars.Iq_A              /* should be ≈ 0 */
+motorVars_M1.motorSetVars.alignCurrent_A    /* commanded align current */
+motorVars_M1.motorSetVars.Kp_Id             /* d-axis proportional gain */
+motorVars_M1.motorSetVars.Ki_Id             /* d-axis integral gain */
+</pre></div>
+</div>
+<p><strong>Pass criteria:</strong> <code class="docutils literal notranslate"><span class="pre">Id_A</span></code> settles to within 5 % of <code class="docutils literal notranslate"><span class="pre">alignCurrent_A</span></code> within a few PWM cycles.
+Oscillation or steady-state error indicates incorrect <code class="docutils literal notranslate"><span class="pre">Kp</span></code>/<code class="docutils literal notranslate"><span class="pre">Ki</span></code> — re-run parameter
+identification or manually tune the current loop gains.</p>
+</section>
+<hr class="docutils" />
+<section id="step-4-open-loop-debug-validate-the-speed-observer">
+<h3>Step 4 — Open-Loop Debug: Validate the Speed Observer<a class="headerlink" href="#step-4-open-loop-debug-validate-the-speed-observer" title="Link to this heading"></a></h3>
+<p>Enable open-loop debug mode to run the motor under closed-loop current control with an
+open-loop speed ramp. The speed observer runs in parallel but does not yet close the speed
+loop. This lets you verify that the observer locks to the rotor before switching to full
+sensorless closed-loop operation.</p>
+<p><strong>Enable flag:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorCtrl.flagEnableOpenLoopDebug = 1
+</pre></div>
+</div>
+<p><strong>Procedure:</strong></p>
+<ol class="arabic simple">
+<li><p>Clear <code class="docutils literal notranslate"><span class="pre">flagEnableContAlign</span></code> and set <code class="docutils literal notranslate"><span class="pre">flagEnableOpenLoopDebug</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p></li>
+<li><p>Enable the motor. The firmware ramps speed open-loop to <code class="docutils literal notranslate"><span class="pre">motorSetVars.speedStart_Hz</span></code>.</p></li>
+<li><p>Monitor the observer output speed and angle:</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>motorVars_M1.motorStatusVars.speedObs_Hz    /* observer estimated speed */
+motorVars_M1.motorStatusVars.angleObs_rad   /* observer estimated angle */
+motorVars_M1.motorSetVars.speedStart_Hz     /* open-loop ramp target speed */
+</pre></div>
+</div>
+<p><strong>Pass criteria:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">speedObs_Hz</span></code> converges to and tracks <code class="docutils literal notranslate"><span class="pre">speedStart_Hz</span></code> (the open-loop ramp target).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">angleObs_rad</span></code> advances smoothly without large jumps.</p></li>
+<li><p>Observer lock is confirmed when <code class="docutils literal notranslate"><span class="pre">speedObs_Hz</span></code> is within ±5 % of the commanded speed.</p></li>
+</ul>
+<p><strong>If the observer does not lock:</strong></p>
+<ul class="simple">
+<li><p>Verify motor parameters (<code class="docutils literal notranslate"><span class="pre">Rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Ld</span></code>, <code class="docutils literal notranslate"><span class="pre">Lq</span></code>, <code class="docutils literal notranslate"><span class="pre">flux</span></code>) in <code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code>.</p></li>
+<li><p>Check that <code class="docutils literal notranslate"><span class="pre">USER_M1_MOTOR_NUM_POLE_PAIRS</span></code> is correct.</p></li>
+<li><p>Reduce <code class="docutils literal notranslate"><span class="pre">speedStart_Hz</span></code> to a lower value and retry.</p></li>
+<li><p>Re-run InstaSPIN or TiTune identification to obtain accurate motor parameters.</p></li>
+</ul>
+<p><strong>Transition to Closed-Loop:</strong></p>
+<p>Once the observer locks reliably in open-loop debug mode, clear
+<code class="docutils literal notranslate"><span class="pre">flagEnableOpenLoopDebug</span></code> and proceed with normal closed-loop sensorless FOC operation.</p>
+</section>
 </section>
 </section>
 

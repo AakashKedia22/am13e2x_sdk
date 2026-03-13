@@ -12,7 +12,7 @@ motor_control_architecture.md
 ## Examples
 
 ```{toctree}
-:maxdepth: 1
-../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md
-../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md
-````
+:maxdepth: 2
+../../../examples/am13e230x/1sh_sl_foc_drv8329a_index.md
+../../../examples/am13e230x/3sh_sl_foc_drv8323rh_index.md
+```
