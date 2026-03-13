@@ -8,6 +8,7 @@ ecap_capture_pwm_am13e230x_lp_m33_nortos_ti_arm_clang-export: ## export
 	@$(MKDIR) $(CCS_WORKSPACE)
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) -application projectCreate -ccs.projectSpec examples/driverlib/ecap/ecap_capture_pwm/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec -ccs.overwrite full
 
+ecap_capture_pwm_am13e230x_lp_m33_nortos_ti_arm_clang-build: ecap_capture_pwm_am13e230x_lp_m33_nortos_ti_arm_clang-clean
 ecap_capture_pwm_am13e230x_lp_m33_nortos_ti_arm_clang-build: ## build
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
 		-application projectBuild -ccs.projects ecap_capture_pwm_am13e230x_lp_m33_nortos_ti_arm_clang -ccs.configuration Release \

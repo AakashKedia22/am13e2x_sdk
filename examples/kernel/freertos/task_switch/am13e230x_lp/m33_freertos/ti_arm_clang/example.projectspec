@@ -39,9 +39,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/kernel/freertos/FreeRTOS_Kernel/portable/GCC/ARM_CM33_NTZ/non_secure
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_freertos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -76,11 +76,12 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos/app_cfg.h" targetDirectory="am13e230x_lp/m33_freertos"/>
 
 
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/freertos_task_switch/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

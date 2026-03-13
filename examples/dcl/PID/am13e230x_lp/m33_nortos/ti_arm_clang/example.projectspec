@@ -37,9 +37,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/driverlib/am13e230x
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/am13e230x_lp/m33_nortos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -73,24 +73,24 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/dcl_pid_example.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/dcl_pid_example.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-3.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-3.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-3.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/dcl_pid_example.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/dcl_pid_example.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_ctl-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_rk-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_yk-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/PID/data/PID_lk-3.dat" targetDirectory="data"/>
 
 
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/PID/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

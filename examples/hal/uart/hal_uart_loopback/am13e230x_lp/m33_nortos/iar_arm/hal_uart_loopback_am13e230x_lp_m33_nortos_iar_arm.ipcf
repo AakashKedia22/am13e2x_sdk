@@ -96,6 +96,7 @@
 
     <files>
         <path reference="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_loopback/main.c</path>
+        <path reference="$PROJ_DIR$/am13e230x_lp/app_cfg.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_loopback/am13e230x_lp/app_cfg.h</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_loopback/am13e230x_lp/m33_nortos/example.syscfg</path>

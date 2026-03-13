@@ -44,9 +44,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/board_cfg/tida010997
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/am13e230x_lp/m33_nortos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -84,16 +84,17 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/main.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/app_cfg.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/user_input_config.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/artifacts/tvmgen_default.h" targetDirectory="artifacts"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/artifacts/mod_m33_ti_arm_clang.a" targetDirectory="artifacts"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/app_cfg.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/user_input_config.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/artifacts/tvmgen_default.h" targetDirectory="artifacts"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/artifacts/mod_m33_ti_arm_clang.a" targetDirectory="artifacts"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/jerk_detection/am13e230x_lp/app_cfg.h" targetDirectory="am13e230x_lp"/>
 
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/ai/feature_extract/feature_extract.c" targetDirectory="source/ai/feature_extract" />
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/jerk_detection/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

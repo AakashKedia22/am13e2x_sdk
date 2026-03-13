@@ -8,6 +8,7 @@ uart_internal_loopback_am13e230x_lp_m33_nortos_ti_arm_clang-export: ## export
 	@$(MKDIR) $(CCS_WORKSPACE)
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) -application projectCreate -ccs.projectSpec examples/driverlib/uart/uart_internal_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec -ccs.overwrite full
 
+uart_internal_loopback_am13e230x_lp_m33_nortos_ti_arm_clang-build: uart_internal_loopback_am13e230x_lp_m33_nortos_ti_arm_clang-clean
 uart_internal_loopback_am13e230x_lp_m33_nortos_ti_arm_clang-build: ## build
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
 		-application projectBuild -ccs.projects uart_internal_loopback_am13e230x_lp_m33_nortos_ti_arm_clang -ccs.configuration Release \

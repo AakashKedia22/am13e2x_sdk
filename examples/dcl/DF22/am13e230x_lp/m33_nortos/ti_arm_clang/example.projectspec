@@ -37,9 +37,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/driverlib/am13e230x
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/am13e230x_lp/m33_nortos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -73,18 +73,18 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/dcl_df22_example.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/dcl_df22_example.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-3.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-1.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-2.dat" targetDirectory="data"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/dcl_df22_example.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/dcl_df22_example.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_ctl-3.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-1.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-2.dat" targetDirectory="data"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/dcl/DF22/data/DF22_in-3.dat" targetDirectory="data"/>
 
 
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/DF22/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

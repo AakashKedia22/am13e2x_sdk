@@ -40,9 +40,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/cmsis/DSP/Include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/am13e230x_lp/m33_nortos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -78,16 +78,16 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/main.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/test_vector.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/user_input_config.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/artifacts/tvmgen_default.h" targetDirectory="artifacts"/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/artifacts/mod_m33_ti_arm_clang.a" targetDirectory="artifacts"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/test_vector.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/user_input_config.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/artifacts/tvmgen_default.h" targetDirectory="artifacts"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/ai/generic_timeseries_classification/artifacts/mod_m33_ti_arm_clang.a" targetDirectory="artifacts"/>
 
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/ai/feature_extract/feature_extract.c" targetDirectory="source/ai/feature_extract" />
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
   </project>
 </projectSpec>

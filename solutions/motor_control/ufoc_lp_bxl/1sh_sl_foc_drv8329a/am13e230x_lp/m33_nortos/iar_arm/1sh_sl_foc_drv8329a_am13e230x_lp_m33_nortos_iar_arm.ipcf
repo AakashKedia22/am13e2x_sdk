@@ -147,6 +147,7 @@
     <files>
         <path reference="$PROJ_DIR$/isr.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/isr.c</path>
         <path reference="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/main.c</path>
+        <path reference="$PROJ_DIR$/main.h">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/main.h</path>
 
         <group name="motor_control_common">
             <path reference="$PROJ_DIR$/solutions/motor_control/common_files/hal/controller_interface/source/hal.c">$TI_AM13E230X_SDK_INSTALL_DIR$/solutions/motor_control/common_files/hal/controller_interface/source/hal.c</path>
@@ -222,10 +223,8 @@
             <path reference="$PROJ_DIR$/source/realtimelib/control/fwc/include/fwc.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/fwc/include/fwc.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/vs_freq/include/vs_freq.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/vs_freq/include/vs_freq.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_rs.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_rs.h</path>
-            <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_sat_ldq.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_sat_ldq.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_ldq.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_ldq.h</path>
-            <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_j.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_j.h</path>
-            <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_flux.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_flux.h</path>
+            <path reference="$PROJ_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_j_coast.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ti_tune/include/ti_tune_j_coast.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/pid/include/pid.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/pid/include/pid.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/dclink_ss/include/dclink_ss.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/dclink_ss/include/dclink_ss.h</path>
             <path reference="$PROJ_DIR$/source/realtimelib/control/ipd/include/ipd.h">$TI_AM13E230X_SDK_INSTALL_DIR$/source/realtimelib/control/ipd/include/ipd.h</path>

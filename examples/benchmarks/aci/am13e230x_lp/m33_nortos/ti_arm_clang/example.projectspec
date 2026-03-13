@@ -38,9 +38,9 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/mathlib/fastrts
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/am13e230x_lp/m33_nortos
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/am13e230x_lp
-            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
         "
         linkerBuildOptions="
             -Wl,--diag_suppress=10063
@@ -75,29 +75,29 @@
 
     <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_main.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_const.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe_const.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se_const.c" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_main.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_const.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe_const.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se_const.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/clarke.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/iclarke.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/park.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/ipark.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/pid_reg3.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/svgen.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/parameter.h" targetDirectory="."/>
-    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/IQmathLib.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_const.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe_const.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se_const.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_main.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_const.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_fe_const.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/aci_se_const.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/clarke.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/iclarke.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/park.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/ipark.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/pid_reg3.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/svgen.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/parameter.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/benchmarks/aci/IQmathLib.h" targetDirectory="."/>
 
 
 
-    <file action="link" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+    <file action="copy" path="../example.syscfg" openOnCreation="false" excludeFromBuild="false"/>
 
     <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/aci/README.html" openOnCreation="false" excludeFromBuild="false"/>
   </project>

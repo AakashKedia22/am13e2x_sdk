@@ -8,6 +8,7 @@ clean: 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_ti_arm_clang-clean
 	@$(MKDIR) $(CCS_WORKSPACE)
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) -application projectCreate -ccs.projectSpec solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/am13e230x_lp/m33_nortos/ti_arm_clang/example.projectspec -ccs.overwrite full
 
+3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_ti_arm_clang-build: 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_ti_arm_clang-clean
 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_ti_arm_clang-build: ## build
 	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
 		-application projectBuild -ccs.projects 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_ti_arm_clang -ccs.configuration Release \
