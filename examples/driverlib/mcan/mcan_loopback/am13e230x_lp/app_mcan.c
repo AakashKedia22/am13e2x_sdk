@@ -163,10 +163,20 @@ int32_t App_Mcan_SendCanTxFrame(void)
 
 int32_t App_Mcan_GetRxFrameData(uint8_t *data, size_t lenBytes)
 {
-    DL_MCAN_RxNewDataStatus newData;
+    DL_MCAN_RxNewDataStatus newDataStatus;
     int32_t                 retVal;
     if (NULL != data && lenBytes >= APP_MCAN_DATA_LENGTH_BYTES)
     {
+        /*
+         * Poll NDAT register to ensure message RAM write is complete.
+         * The DRX interrupt may fire before the bus fabric write to message
+         * RAM is visible to the CPU. Polling NDAT guarantees data integrity.
+         */
+        do
+        {
+            DL_MCAN_getNewDataStatus(APP_MCAN_INSTANCE, &newDataStatus);
+        } while ((newDataStatus.statusLow & (1U << APP_MCAN_RXBUFF_INDEX)) == 0U);
+
         memset(App_McanRxFrameConfig.data, 0, sizeof(App_McanRxFrameConfig.data));
         /*
          * Extract received message from MCAN RAM RX buffer and copy content to
@@ -181,9 +191,9 @@ int32_t App_Mcan_GetRxFrameData(uint8_t *data, size_t lenBytes)
          * Clear new data status flag. Read the registers and write
          * same value to it, to clean the enabled bits
          */
-        DL_MCAN_getNewDataStatus(APP_MCAN_INSTANCE, &newData);
+        DL_MCAN_getNewDataStatus(APP_MCAN_INSTANCE, &newDataStatus);
 
-        DL_MCAN_clearNewDataStatus(APP_MCAN_INSTANCE, &newData);
+        DL_MCAN_clearNewDataStatus(APP_MCAN_INSTANCE, &newDataStatus);
         retVal = APP_API_PASS;
     }
     else

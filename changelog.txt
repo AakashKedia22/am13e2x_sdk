@@ -1,3 +1,20 @@
+commit df0f6609b26e44f60e1576280b1735942d3aada7
+Author: Sanmveg Saini <a0500224@ti.com>
+Date:   Fri Mar 13 11:15:05 2026 +0530
+
+    am13e230x: Demos: fix MCAN RX data race condition
+    
+    Add NDAT register polling before reading message RAM to ensure
+    bus fabric write is complete. Prevents data corruption when
+    DRX interrupt fires before RAM write is visible to CPU.
+    
+    Fixes: MSDK-339
+    
+    Signed-off-by: Sanmveg Saini <sanmveg@ti.com>
+
+ .../driverlib/mcan/mcan_loopback/am13e230x_lp/app_mcan.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
 commit f6e631095826a56d547bcde621d9e5a0171e2de9
 Author: Venkata Pavan Mahankali <pavan.venkat@ti.com>
 Date:   Thu Mar 12 11:55:04 2026 +0530
