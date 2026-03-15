@@ -237,6 +237,7 @@ sint32 I2c_Hal_TargetTransferAbort(I2c_Hal_TargetInstanceType*    targetInstance
 {
     sint32 status;
     status = I2C_HAL_ERROR_NONE;
+
 #if I2C_HAL_CFG_ERROR_CHECK == STD_ON
     if (NULL_PTR == targetInstancePtr)
     {
@@ -253,8 +254,10 @@ sint32 I2c_Hal_TargetTransferAbort(I2c_Hal_TargetInstanceType*    targetInstance
 
         // Disable all the interrupts and Reset the Controller to return to Bus Idle
 
-        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
-        DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr,
+                                 I2C_HAL_TARGET_INTR_MASK | I2C_HAL_TARGET_INTR_ERROR_MASK);
+        DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr,
+                                     I2C_HAL_TARGET_INTR_MASK | I2C_HAL_TARGET_INTR_ERROR_MASK);
 
         /* Flush existing State */
 
@@ -337,6 +340,7 @@ static sint32 I2c_Hal_TargetProcessRemainingBytes(I2c_Hal_TargetInstanceType*   
             if (isReceiveMode)
             {
                 // RECEIVE mode (Target receiving data)
+
                 if (!DL_I2CT_isRXFIFOEmpty(unicomm) && targetInstancePtr->RemainingSizeInBytes > 0)
                 {
                     uint8* currentBufferPtr = targetInstancePtr->BufferPtr + (targetInstancePtr->SizeInBytes -

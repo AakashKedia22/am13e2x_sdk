@@ -1,3 +1,37 @@
+commit 9f1112956a4ea416f54d5d65d8d8787457729a1e
+Author: Tanmay <t-jha@ti.com>
+Date:   Fri Mar 13 21:54:28 2026 +0530
+
+    am13e230x: hal: fix for latest clock speed i2c test cases
+    
+    - Due to high CPU speed I2C transactions were not able to keep
+    - Up with the Status updates and Error Handling mechanisms
+    - These fixes make the transfer lot more deterministic with specific handling mechanisms
+    - At this stage 20/21 test cases pass With Os Release Mode and Debug mode, with one corner case under debug
+    - [TODO] Fix for O3
+    
+    Fixes: <JIRA-ID> # optional for now
+    Signed-off-by: Tanmay <t-jha@ti.com>
+
+ cmake/toolchain/toolchain_m33_ti_arm_clang.cmake   |   2 +-
+ examples/hal/i2c/i2c_loopback_interrupt/main.c     |  12 +-
+ examples/hal/i2c/i2c_loopback_polling/main.c       |  20 +-
+ .../.project/unicommi2c/v0/dl_unicommi2cc.h.xdt    |   4 +-
+ source/driverlib/am13e230x/dl_unicommi2cc.h        |   3 +
+ source/hal/.project/I2c/interface/I2c_Hal.h.xdt    |  15 +-
+ .../hal/.project/I2c/v0/I2c_Hal_Controller.c.xdt   |  68 ++++-
+ source/hal/.project/I2c/v0/I2c_Hal_Target.c.xdt    |  35 +--
+ source/hal/am13e230x/include/I2c_Hal.h             |   4 +-
+ source/hal/am13e230x/src/I2c/I2c_Hal_Controller.c  |  73 ++++--
+ source/hal/am13e230x/src/I2c/I2c_Hal_Target.c      |   8 +-
+ test/driverlib/i2c/v0/test_i2c.c                   |  27 +-
+ test/hal/i2c/am13e230x/test_cfg.c                  |   5 +
+ test/hal/i2c/am13e230x/test_cfg.h                  |   3 +-
+ test/hal/i2c/test_i2c_common.h                     |   4 +
+ test/hal/i2c/test_i2c_interrupt.c                  |  26 +-
+ test/hal/i2c/test_i2c_polling.c                    | 284 +++++++++++++--------
+ 17 files changed, 406 insertions(+), 187 deletions(-)
+
 commit df0f6609b26e44f60e1576280b1735942d3aada7
 Author: Sanmveg Saini <a0500224@ti.com>
 Date:   Fri Mar 13 11:15:05 2026 +0530

@@ -53,7 +53,8 @@
 /* ========================================================================== */
 
 static sint32 I2c_Hal_ControllerProcessRemainingBytes(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
-                                                      I2c_Hal_TransactionStatusType*  transferStatusPtr);
+                                                      I2c_Hal_TransactionStatusType*  transferStatusPtr,
+                                                      boolean                         isInterruptMode);
 static sint32 I2c_Hal_ControllerErrorProcessing(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
                                                 I2c_Hal_TransactionStatusType*  transferStatusPtr);
 
@@ -200,7 +201,7 @@ sint32 I2c_Hal_ControllerTransferPolling(I2c_Hal_ControllerInstanceType*        
 
     if (I2C_HAL_ERROR_NONE == status)
     {
-        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus);
+        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus, FALSE);
     }
 
     return status;
@@ -215,7 +216,7 @@ sint32 I2c_Hal_ControllerTransferInterrupt(I2c_Hal_ControllerInstanceType*      
 
     if (I2C_HAL_ERROR_NONE == status)
     {
-        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus);
+        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus, TRUE);
     }
 
     return status;
@@ -236,7 +237,7 @@ sint32 I2c_Hal_ControllerTransferContinuePolling(I2c_Hal_ControllerInstanceType*
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
     if (I2C_HAL_ERROR_NONE == status)
     {
-        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, transferStatusPtr);
+        status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, transferStatusPtr, FALSE);
         if (I2C_HAL_ERROR_NONE == status)
         {
             if (I2C_HAL_ERROR_NONE == status)
@@ -275,8 +276,8 @@ sint32 I2c_Hal_GetControllerCurrentState(const I2c_Hal_ControllerInstanceType* c
     return status;
 }
 
-sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
-                                       I2c_Hal_TransactionStatusType*  transferStatusPtr)
+sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controllerInstancePtr, uint32 timeoutCount,
+                                       I2c_Hal_TransactionStatusType* transferStatusPtr)
 {
     sint32 status;
     status = I2C_HAL_ERROR_NONE;
@@ -308,6 +309,29 @@ sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controlle
 
         controllerInstancePtr->CurrentState   = I2C_HAL_STATE_READY;
         transferStatusPtr->IsTransferComplete = FALSE;
+
+        volatile uint32 hardwareBusyTimeoutCycles = timeoutCount;
+
+        while (true)
+        {
+            volatile boolean isBusy = DL_I2CC_getStatus(controllerInstancePtr->HwRegsPtr) & DL_I2CC_STATUS_BUSY;
+
+            if (!isBusy)
+            {
+                break;
+            }
+            else
+            {
+                if (hardwareBusyTimeoutCycles == 0)
+                {
+                    transferStatusPtr->ErrorCodeMask = I2C_HAL_TRANSFER_ERROR_BUS_BUSY;
+                    status                           = I2C_HAL_ERROR_HW_BUSY;
+                    break;
+                }
+                hardwareBusyTimeoutCycles--;
+            }
+            // Wait for transfer to be fully aborted and bus to be idle
+        }
     }
     return status;
 }
@@ -341,19 +365,20 @@ sint32 I2c_Hal_ControllerDeInit(I2c_Hal_ControllerInstanceType* controllerInstan
 /* ========================================================================== */
 
 static sint32 I2c_Hal_ControllerProcessRemainingBytes(I2c_Hal_ControllerInstanceType* controllerInstancePtr,
-                                                      I2c_Hal_TransactionStatusType*  transferStatusPtr)
+                                                      I2c_Hal_TransactionStatusType*  transferStatusPtr,
+                                                      boolean                         isInterruptMode)
 {
     sint32                status = I2C_HAL_ERROR_NONE;
     DL_UNICOMM_Inst_Regs* unicomm;
     boolean               isReceiveMode;
-    boolean               isTransferInProgress;
+    volatile boolean      isTransferInProgress;
 
     unicomm = controllerInstancePtr->HwRegsPtr;
 
     // Check hardware status
 
-    uint32 hwStatus      = DL_I2CC_getStatus(unicomm);
-    isTransferInProgress = (hwStatus & DL_I2CC_STATUS_BUSY);
+    volatile uint32 hwStatus = DL_I2CC_getStatus(unicomm);
+    isTransferInProgress     = (hwStatus & DL_I2CC_STATUS_BUSY);
 
     transferStatusPtr->SizeInBytes          = controllerInstancePtr->SizeInBytes;
     transferStatusPtr->RemainingSizeInBytes = controllerInstancePtr->RemainingSizeInBytes;
@@ -427,10 +452,26 @@ static sint32 I2c_Hal_ControllerProcessRemainingBytes(I2c_Hal_ControllerInstance
             }
 
             // Recheck transfer status
-            boolean isTransferComplete = (controllerInstancePtr->RemainingSizeInBytes == 0);
-            boolean isFIFOEmpty        = DL_I2CC_isTXFIFOEmpty(unicomm);
+            volatile boolean isTransferComplete = (controllerInstancePtr->RemainingSizeInBytes == 0);
+            volatile boolean isFIFOEmpty        = DL_I2CC_isTXFIFOEmpty(unicomm);
+            volatile boolean isBusy             = FALSE;
 
-            transferStatusPtr->IsTransferComplete = (isTransferComplete && isFIFOEmpty);
+            // In polling mode the Controller will start when the next transfer operation
+            // in the repeated loop I2c_Hal_ControllerTransferContinuePolling() is called, this creates
+            // race conditions if the previous transaction is still going on
+            // wherein the intended data to be sent is missed out because the second START came before the bus was
+            // actually freed and the data remains in the TX FIFO with no one comes later to service it
+
+            // In interrupt mode the CPU Interrupt Service Routine adds enough delay
+            // For the bus to release control and the controller to issue a fresh transfer
+            // without interfering with the previous transaction
+
+            if (!isInterruptMode)
+            {
+                isBusy = (DL_I2CC_getStatus(unicomm) & DL_I2CC_STATUS_BUSY);
+            }
+
+            transferStatusPtr->IsTransferComplete = (isTransferComplete && isFIFOEmpty && !isBusy);
         }
         else
         {
@@ -541,7 +582,7 @@ void I2c_Hal_ControllerInterruptHandler(I2c_Hal_ControllerInstanceType* controll
             case DL_I2CC_IIDX_TXFIFO_TRIGGER:
                 if (controllerInstancePtr->RemainingSizeInBytes > 0)
                 {
-                    status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus);
+                    status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus, TRUE);
                     if (I2C_HAL_ERROR_NONE != status)
                     {
                         // Error in Transfer
@@ -563,7 +604,7 @@ void I2c_Hal_ControllerInterruptHandler(I2c_Hal_ControllerInstanceType* controll
 
                 if (I2C_HAL_OPERATING_MODE_RECEIVE == controllerInstancePtr->CurrentMode)
                 {
-                    status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus);
+                    status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus, TRUE);
                     if (I2C_HAL_ERROR_NONE != status)
                     {
                         I2c_Hal_ControllerErrorCallback(controllerInstancePtr, &transferStatus,
@@ -584,7 +625,7 @@ void I2c_Hal_ControllerInterruptHandler(I2c_Hal_ControllerInstanceType* controll
                 // Transaction Complete, Stop condition detected
                 //  Reset and Disable Start and Stop conditions
 
-                status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus);
+                status = I2c_Hal_ControllerProcessRemainingBytes(controllerInstancePtr, &transferStatus, TRUE);
                 if (I2C_HAL_ERROR_NONE != status)
                 {
                     I2c_Hal_ControllerErrorCallback(controllerInstancePtr, &transferStatus,

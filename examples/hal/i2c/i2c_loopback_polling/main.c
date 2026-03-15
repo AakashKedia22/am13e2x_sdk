@@ -46,9 +46,10 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define APP_I2C_BUFFER_SIZE_BYTES 16
-#define APP_I2C_TIMEOUT_COUNT     1000
-#define APP_I2C_MODULO_BASE       256U
+#define APP_I2C_BUFFER_SIZE_BYTES     16
+#define APP_I2C_TIMEOUT_COUNT         100000
+#define APP_I2C_MODULO_BASE           256U
+#define APP_I2C_HW_BUSY_TIMEOUT_COUNT (10000U)
 
 #define APP_I2C_CIPHER_MODE_COMPARISON_TRUE  (1U)
 #define APP_I2C_CIPHER_MODE_COMPARISON_FALSE (0U)
@@ -118,6 +119,7 @@ int main(void)
     targetRxConfig.TransferOptions = I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE;
 
     status = I2c_Hal_TargetTransferPolling(&App_I2c_TargetHandle, &targetRxConfig);
+
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Transfer Polling Failed");
 
     controllerTxConfig.BufferPtr      = App_I2c_ControllerTxBuffer;
@@ -261,16 +263,17 @@ static void App_I2c_CipherShiftData(uint8* dataPtr, uint32 sizeBytes)
     }
 }
 
-static sint32 App_I2c_WaitForTransferCompletion(uint32 timeoutCount)
+static sint32 App_I2c_WaitForTransferCompletion(volatile uint32 timeoutCount)
 {
     I2c_Hal_TransactionStatusType controllerStatus, targetStatus;
     sint32                        status = I2C_HAL_ERROR_NONE;
     do
     {
-        sint32 controllerTransferStatus =
-            I2c_Hal_ControllerTransferContinuePolling(&App_I2c_ControllerHandle, &controllerStatus);
+        volatile sint32 targetTransferStatus =
+            I2c_Hal_TargetTransferContinuePolling(&App_I2c_TargetHandle, &targetStatus);
 
-        sint32 targetTransferStatus = I2c_Hal_TargetTransferContinuePolling(&App_I2c_TargetHandle, &targetStatus);
+        volatile sint32 controllerTransferStatus =
+            I2c_Hal_ControllerTransferContinuePolling(&App_I2c_ControllerHandle, &controllerStatus);
 
         if ((controllerTransferStatus != I2C_HAL_ERROR_NONE) || (targetTransferStatus != I2C_HAL_ERROR_NONE))
         {
@@ -282,7 +285,8 @@ static sint32 App_I2c_WaitForTransferCompletion(uint32 timeoutCount)
         if (timeoutCount == 0)
         {
             /* Abort transfers on timeout */
-            I2c_Hal_ControllerTransferAbort(&App_I2c_ControllerHandle, &controllerStatus);
+            I2c_Hal_ControllerTransferAbort(&App_I2c_ControllerHandle, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
+                                            &controllerStatus);
             I2c_Hal_TargetTransferAbort(&App_I2c_TargetHandle, &targetStatus);
             status = I2C_HAL_ERROR_TRANSFER;
             break;

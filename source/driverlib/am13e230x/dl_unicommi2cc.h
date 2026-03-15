@@ -857,6 +857,9 @@ __STATIC_INLINE void DL_I2CC_startTransferAdvanced(DL_UNICOMM_Inst_Regs *unicomm
                             (UNICOMMI2CC_CTR_START_MASK | UNICOMMI2CC_CTR_STOP_MASK | UNICOMMI2CC_CTR_ACK_MASK));
     }
 
+    __DSB();
+    __ISB();
+
     // Start the frame
     DL_Common_updateReg(&unicomm->i2cc->CTR, UNICOMMI2CC_CTR_FRM_START_ENABLE, UNICOMMI2CC_CTR_FRM_START_MASK);
 

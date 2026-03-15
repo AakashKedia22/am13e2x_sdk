@@ -531,8 +531,8 @@ sint32 I2c_Hal_ControllerDeInit(I2c_Hal_ControllerInstanceType *controllerInstan
  *
  * @return I2C_HAL_ERROR_NONE if successful, otherwise an error code
  */
-sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType *targetInstancePtr,
-                                       I2c_Hal_TransactionStatusType  *transferStatusPtr);
+sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType *targetInstancePtr, uint32 timeoutCount,
+                                       I2c_Hal_TransactionStatusType *transferStatusPtr);
 
 /**
  * @brief Initializes the I2C target hardware

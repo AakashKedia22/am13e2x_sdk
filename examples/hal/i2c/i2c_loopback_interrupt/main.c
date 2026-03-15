@@ -47,9 +47,10 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define APP_I2C_BUFFER_SIZE_BYTES 16
-#define APP_I2C_TIMEOUT_COUNT     10000
-#define APP_I2C_MODULO_BASE       256U
+#define APP_I2C_BUFFER_SIZE_BYTES     16
+#define APP_I2C_TIMEOUT_COUNT         100000
+#define APP_I2C_MODULO_BASE           256U
+#define APP_I2C_HW_BUSY_TIMEOUT_COUNT (10000U)
 
 #define APP_I2C_CIPHER_MODE_COMPARISON_TRUE  (1U)
 #define APP_I2C_CIPHER_MODE_COMPARISON_FALSE (0U)
@@ -239,7 +240,8 @@ static sint32 App_I2c_WaitForTransferCompletion(uint32 timeoutCount)
         if (timeoutCount == 0)
         {
             /* Abort transfers on timeout */
-            I2c_Hal_ControllerTransferAbort(&App_I2c_ControllerHandle, &controllerStatus);
+            I2c_Hal_ControllerTransferAbort(&App_I2c_ControllerHandle, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
+                                            &controllerStatus);
             I2c_Hal_TargetTransferAbort(&App_I2c_TargetHandle, &targetStatus);
             status = I2C_HAL_ERROR_TRANSFER;
             break;
@@ -393,7 +395,7 @@ void I2c_Hal_ControllerErrorCallback(I2c_Hal_ControllerInstanceType *controllerI
     (void)transferStatusPtr;
 
     App_I2c_ControllerTransferError = TRUE;
-    I2c_Hal_ControllerTransferAbort(controllerInstancePtr, &controllerStatus);
+    I2c_Hal_ControllerTransferAbort(controllerInstancePtr, APP_I2C_HW_BUSY_TIMEOUT_COUNT, &controllerStatus);
 }
 
 void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
