@@ -1,16 +1,10 @@
 # Software Bill of Materials
 
+## Libraries - SOC Drivers
+
 ```{list-table}
-:widths: 50 150 50 40 40 50 70
-:header-rows: 1
-*   - Component Type
-    - Component Name
-    - Production or reference
-    - Process Compliance
-    - Certification
-    - Distribution
-    - Comments
-*   - Libraries/Driver
+:widths: 25 75
+*   - Component
     - [SDK_Install_Path]/source/.meta/*,
       [SDK_Install_Path]/source/ai/*,
       [SDK_Install_Path]/source/arch/*,
@@ -22,72 +16,159 @@
       [SDK_Install_Path]/source/mathlib/*,
       [SDK_Install_Path]/source/utils/*,
       [SDK_Install_Path]/ti_sdk_config/*,
+*   - Production or reference
     - Production
+*   - Process Compliance
     - BQ
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website / TI GitHub
+*   - Comments
     - Drivers for various IPs in the SOC
-*   - Libraries/Driver
-    - Board Drivers
-      [SDK_Install_Path]/source/board/*
+```
+
+## Libraries - Board Drivers
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/source/board/*
+*   - Production or reference
     - Reference
+*   - Process Compliance
     - Demo Quality
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Board peripheral drivers.
-*   - Examples
-    - Driver, Kernel Examples
-      [SDK_Install_Path]/examples/*
+```
+
+## Examples
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/examples/*
+*   - Production or reference
     - Reference
+*   - Process Compliance
     - Demo Quality
+*   - Certification
     - NA
-    - Ti.com/GitHub
-    - Application examples to show how to use the driver APIs
-*   - Solutions
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
+    - Driver and Kernel Examples to show how to use the driver APIs
+```
+
+## Solutions
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/solutions/*
+*   - Production or reference
+    - Reference
+*   - Process Compliance
+    - Demo Quality
+*   - Certification
+    - NA
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Reference applications such as motor control
-      [SDK_Install_Path]/solutions/*
+```
+
+## Libraries - CMSIS
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/source/cmsis/*
+*   - Production or reference
     - Reference
-    - Demo Quality
-    - NA
-    - Ti.com/GitHub
-    - Applications to showcase different SOC use cases.
-*   - Libraries
-    - CMSIS
-      [SDK_Install_Path]/source/cmsis/*
-    - Reference
+*   - Process Compliance
     - FOSS†
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Common Microcontroller Software Interface Standard
-*   - Libraries
-    - DCL and Real Time Library
-      [SDK_Install_Path]/source/dcl/*
+```
+
+## Libraries - DCL and RTLibs
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/source/dcl/*
       [SDK_Install_Path]/source/realtimelib/*
+*   - Production or reference
     - Production
+*   - Process Compliance
     - BQ
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Digital Control and Real time libraries used for Motor control applications
-*   - OS
-    - FreeRTOS
-      [SDK_Install_Path]/source/kernel/freertos/FreeRTOS-Kernel
+```
+
+## OS - FreeRTOS
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - [SDK_Install_Path]/source/kernel/freertos/FreeRTOS-Kernel
+*   - Production or reference
     - Reference
+*   - Process Compliance
     - FOSS†
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Reference OS for ARM M33
-*   - Tools
-    - ARM CLANG compiler
+```
+
+## Tools - TI Clang Compiler
+
+```{list-table}
+:widths: 25 75
+*   - Component
+    - ARM Clang Compiler
+*   - Production or reference
     - Production
+*   - Process Compliance
     - BQ
+*   - Certification
     - NA
-    - Ti.com/GitHub
-    - Compiler tool for ARM R5F and M4F
-*   - Tools
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
+    - Compiler tool for M33 Core
+```
+
+## Tools - SysConfig
+
+```{list-table}
+:widths: 25 75
+*   - Component
     - SysConfig
+*   - Production or reference
     - Production
+*   - Process Compliance
     - BQ
+*   - Certification
     - NA
-    - Ti.com/GitHub
+*   - Distribution
+    - TI Website/TI GitHub
+*   - Comments
     - Tool to configure SOC pinmux and driver parameters
 ```
