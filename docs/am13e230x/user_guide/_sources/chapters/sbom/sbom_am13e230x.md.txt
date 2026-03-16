@@ -1,0 +1,93 @@
+# Software Bill of Materials
+
+```{list-table}
+:widths: 50 150 50 40 40 50 70
+:header-rows: 1
+*   - Component Type
+    - Component Name
+    - Production or reference
+    - Process Compliance
+    - Certification
+    - Distribution
+    - Comments
+*   - Libraries/Driver
+    - [SDK_Install_Path]/source/.meta/*,
+      [SDK_Install_Path]/source/ai/*,
+      [SDK_Install_Path]/source/arch/*,
+      [SDK_Install_Path]/source/clocktree/*,
+      [SDK_Install_Path]/source/compiler/*,
+      [SDK_Install_Path]/source/device/*,
+      [SDK_Install_Path]/source/driverlib/*,
+      [SDK_Install_Path]/source/hal/*,
+      [SDK_Install_Path]/source/mathlib/*,
+      [SDK_Install_Path]/source/utils/*,
+      [SDK_Install_Path]/ti_sdk_config/*,
+    - Production
+    - BQ
+    - NA
+    - Ti.com/GitHub
+    - Drivers for various IPs in the SOC
+*   - Libraries/Driver
+    - Board Drivers
+      [SDK_Install_Path]/source/board/*
+    - Reference
+    - Demo Quality
+    - NA
+    - Ti.com/GitHub
+    - Board peripheral drivers.
+*   - Examples
+    - Driver, Kernel Examples
+      [SDK_Install_Path]/examples/*
+    - Reference
+    - Demo Quality
+    - NA
+    - Ti.com/GitHub
+    - Application examples to show how to use the driver APIs
+*   - Solutions
+    - Reference applications such as motor control
+      [SDK_Install_Path]/solutions/*
+    - Reference
+    - Demo Quality
+    - NA
+    - Ti.com/GitHub
+    - Applications to showcase different SOC use cases.
+*   - Libraries
+    - CMSIS
+      [SDK_Install_Path]/source/cmsis/*
+    - Reference
+    - FOSS†
+    - NA
+    - Ti.com/GitHub
+    - Common Microcontroller Software Interface Standard
+*   - Libraries
+    - DCL and Real Time Library
+      [SDK_Install_Path]/source/dcl/*
+      [SDK_Install_Path]/source/realtimelib/*
+    - Production
+    - BQ
+    - NA
+    - Ti.com/GitHub
+    - Digital Control and Real time libraries used for Motor control applications
+*   - OS
+    - FreeRTOS
+      [SDK_Install_Path]/source/kernel/freertos/FreeRTOS-Kernel
+    - Reference
+    - FOSS†
+    - NA
+    - Ti.com/GitHub
+    - Reference OS for ARM M33
+*   - Tools
+    - ARM CLANG compiler
+    - Production
+    - BQ
+    - NA
+    - Ti.com/GitHub
+    - Compiler tool for ARM R5F and M4F
+*   - Tools
+    - SysConfig
+    - Production
+    - BQ
+    - NA
+    - Ti.com/GitHub
+    - Tool to configure SOC pinmux and driver parameters
+```

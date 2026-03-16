@@ -2273,7 +2273,6 @@
             "ticlang"
         ],
         "subCategories": [
-            "..",
             "solutions",
             "motor_control",
             "ufoc_lp_bxl",
@@ -2308,7 +2307,6 @@
             "ticlang"
         ],
         "subCategories": [
-            "..",
             "solutions",
             "motor_control",
             "ufoc_lp_bxl",

@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Driverlib" href="../../driverlib/driverlib.html" />
+    <link rel="next" title="Software Bill of Materials" href="../../sbom/sbom_am13e230x.html" />
     <link rel="prev" title="Release Notes" href="../release_notes.html" /> 
 </head>
 
@@ -64,6 +64,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Release Notes v26.00.00.STS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#device-support">Device Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#tool-versions">Tool versions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#migration-to-ti-arm-clang-5-1-0">Migration to TI ARM CLANG 5.1.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#what-is-supported">What Is Supported</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#what-is-not-supported">What Is Not Supported</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
@@ -72,6 +73,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
@@ -144,6 +146,19 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="migration-to-ti-arm-clang-5-1-0">
+<h2>Migration to TI ARM CLANG 5.1.0<a class="headerlink" href="#migration-to-ti-arm-clang-5-1-0" title="Link to this heading"></a></h2>
+<p>Below steps should be followed to change TI ARM CLANG version from 4.0.4.LTS to 5.1.0.LTS</p>
+<ul class="simple">
+<li><p>Install TI ARM CLANG 5.1.0 LTS from <a class="reference external" href="https://www.ti.com/tool/download/ARM-CGT-CLANG">https://www.ti.com/tool/download/ARM-CGT-CLANG</a></p></li>
+<li><p>Goto <code class="docutils literal notranslate"><span class="pre">Code</span> <span class="pre">Composer</span> <span class="pre">Studio</span> <span class="pre">Settings</span> <span class="pre">&gt;</span> <span class="pre">General</span> <span class="pre">&gt;</span> <span class="pre">Compilers</span></code></p></li>
+<li><p>Make sure you see “TI Clang v5.1.0.LTS” listed here. Sometimes, you need to click <code class="docutils literal notranslate"><span class="pre">Refresh</span></code>.</p></li>
+<li><p>Now import the required example into CCS.</p></li>
+<li><p>Right click on the CCS project and Goto <code class="docutils literal notranslate"><span class="pre">Properties</span> <span class="pre">&gt;</span> <span class="pre">General</span> <span class="pre">&gt;</span> <span class="pre">Compiler</span></code>.</p></li>
+<li><p>Select TI CLANG v5.1.0 LTS from the dropdown.</p></li>
+<li><p>Build and Run the imported project.</p></li>
+</ul>
 </section>
 <section id="what-is-supported">
 <h2>What Is Supported<a class="headerlink" href="#what-is-supported" title="Link to this heading"></a></h2>
@@ -300,7 +315,7 @@ instances support the advanced features</p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>MCAN</p></td>
-<td><p>The MCAN loopback example fails during
+<td><p>The MCAN internal loopback example fails during
 free-run execution after the first iteration.
 The root cause appears to be a timing issue
 where the CPU reads RX data from MCAN
@@ -310,7 +325,8 @@ TC (Transmission Complete) interrupts
 being set.</p></td>
 <td><p>A temporary workaround using a delay
 loop before reading the RX frame
-resolves the issue.</p></td>
+resolves the issue. This workaround has been implemented
+in the example.</p></td>
 </tr>
 <tr class="row-odd"><td><p>UART-HAL</p></td>
 <td><p>UART HAL, using Uart_Hal_RxAbort or Uart_Hal_TxAbort
@@ -318,6 +334,19 @@ causes hardware’s internal state machine to go into
 an invalid state.</p></td>
 <td><p>Deinit the UART IP and then init again if
 abort is required.</p></td>
+</tr>
+<tr class="row-even"><td><p>MCAN</p></td>
+<td><p>MCAN External Transfer tests fail due to an issue
+with the CAN Transceiver.</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>CCS</p></td>
+<td><p>CCS crashes when migrating from one device variant to another,
+saving the config and updating it back to the initial device variant.</p></td>
+<td><p>Close the SysCfg generated files view before doing the migration.</p></td>
 </tr>
 </tbody>
 </table>
@@ -329,7 +358,7 @@ abort is required.</p></td>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../release_notes.html" class="btn btn-neutral float-left" title="Release Notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../driverlib/driverlib.html" class="btn btn-neutral float-right" title="Driverlib" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../sbom/sbom_am13e230x.html" class="btn btn-neutral float-right" title="Software Bill of Materials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

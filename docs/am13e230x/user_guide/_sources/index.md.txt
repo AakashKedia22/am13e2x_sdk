@@ -67,6 +67,7 @@ Contact TI local field support engineers (FAE) for help
 :hidden:
 chapters/getting_started/getting_started.md
 chapters/release_notes/release_notes.md
+chapters/sbom/sbom_am13e230x.md
 chapters/driverlib/driverlib.md
 chapters/examples/examples.md
 chapters/solutions/am13e230x/motor_control/solutions_motor_control.md

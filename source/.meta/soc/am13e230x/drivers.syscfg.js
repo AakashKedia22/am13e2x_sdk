@@ -16,7 +16,7 @@ let xbarModulesList = [
 ]
 let commModulesList = [
     "/drivers/i2c",
-    "/drivers/lin",
+    // "/drivers/lin",
     "/drivers/mcan",
     "/drivers/spi",
     "/drivers/uart",

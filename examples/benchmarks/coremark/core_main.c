@@ -115,6 +115,10 @@ main(int argc, char *argv[])
     CORE_TICKS   total_time;
     core_results results[MULTITHREAD];
 
+#if __ti_major__ < 5
+    ee_printf("Compile with TI ARM CLANG 5.1.0 to see improved results. Refer SDK Release notes.");
+#endif
+
 #if (MEM_METHOD == MEM_STACK)
     ee_u8 stack_memblock[TOTAL_DATA_SIZE * MULTITHREAD];
 #endif
