@@ -228,9 +228,11 @@ function getLFCLKFreq()
 
 function getBUSCLKFreq(peripheralName)
 {
-    let MCLK_Peripherals = ["MCPWM", "ECAP", "EQEP", "EPI", "ADC", "CMPSSLITE", "DMA"];
+    let MCLK_Peripherals = ["MCPWM", "ECAP", "EQEP", "ADC", "CMPSSLITE", "DMA"];
     let SemiMCLK_Peripherals = ["PGA", "KEYSTORE", "AES", "CRC", "UART", "I2C", "SPI", "UNICOMM", "NPU", "TIMER"];
-    let QtrMCLK_Peripherals = ["GSC"];
+    /* EPI external interface clock = MCLK/4 (internal MCLK/2 + MCLK/4 divider chain,
+     * DeviceSpec: "External Interface clock of MCLK/4"). COUNT0 divides further. */
+    let QtrMCLK_Peripherals = ["GSC", "EPI"];
 
     if (MCLK_Peripherals.includes(peripheralName)) {
         return system.modules["/drivers/sysctl"].$static.MCLK_Freq;
@@ -382,7 +384,6 @@ function getGPIOConfigCode(inst) {
                                     "\n\t\t " + ioMuxName + ", " + ioMuxName + "_FUNC" +
                                     ",\n\t\t DL_GPIO_INVERSION_" + pinst.invert +
                                     ", DL_GPIO_RESISTOR_" + pinst.internalResistor +
-                                    ",\n\t\t DL_GPIO_HYSTERESIS_DISABLE" +
                                     ", DL_GPIO_WAKEUP_" + pinst.wakeupLogic + ");";
                             }
                         }
@@ -597,6 +598,8 @@ let deviceFamilyCommon = {
     getAllocatedAnalogPins,
     getGPIOPortMultiPad,
     getGPIONumberMultiPad,
+    getGPIOPort,
+    getGPIONumber,
     getGPIOGroupConfig,
     pushGPIOConfigInst,
     pushGPIOConfigInstAlt,

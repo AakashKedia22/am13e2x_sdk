@@ -3122,12 +3122,121 @@ __STATIC_INLINE uint32_t DL_UART_getRawDMATransmitEventStatus(DL_UNICOMM_Inst_Re
 }
 
 /**
+ *  @brief      Initiate a flush (clear) of the RX FIFO
+ *
+ *  Sets the RXCLR bit in the IFLS register to trigger a hardware clear of
+ *  the RX FIFO. Poll @ref DL_UART_isRxFifoClearDone to check when the
+ *  clear has completed, then call @ref DL_UART_disableFlushRxFifo to
+ *  deassert the clear request.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @sa         DL_UART_isRxFifoClearDone
+ *  @sa         DL_UART_disableFlushRxFifo
+ */
+__STATIC_INLINE void DL_UART_enableFlushRxFifo(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    unicomm->uart->IFLS |= UNICOMMUART_IFLS_RXCLR_ENABLE;
+}
+
+/**
+ *  @brief      Deassert the RX FIFO flush request
+ *
+ *  Clears the RXCLR bit in the IFLS register after the RX FIFO clear has
+ *  completed.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @sa         DL_UART_enableFlushRxFifo
+ *  @sa         DL_UART_isRxFifoClearDone
+ */
+__STATIC_INLINE void DL_UART_disableFlushRxFifo(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    unicomm->uart->IFLS &= ~(UNICOMMUART_IFLS_RXCLR_MASK);
+}
+
+/**
+ *  @brief      Initiate a flush (clear) of the TX FIFO
+ *
+ *  Sets the TXCLR bit in the IFLS register to trigger a hardware clear of
+ *  the TX FIFO. Poll @ref DL_UART_isTxFifoClearDone to check when the
+ *  clear has completed, then call @ref DL_UART_disableFlushTxFifo to
+ *  deassert the clear request.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @sa         DL_UART_isTxFifoClearDone
+ *  @sa         DL_UART_disableFlushTxFifo
+ */
+__STATIC_INLINE void DL_UART_enableFlushTxFifo(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    unicomm->uart->IFLS |= UNICOMMUART_IFLS_TXCLR_ENABLE;
+}
+
+/**
+ *  @brief      Deassert the TX FIFO flush request
+ *
+ *  Clears the TXCLR bit in the IFLS register after the TX FIFO clear has
+ *  completed.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @sa         DL_UART_enableFlushTxFifo
+ *  @sa         DL_UART_isTxFifoClearDone
+ */
+__STATIC_INLINE void DL_UART_disableFlushTxFifo(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    unicomm->uart->IFLS &= ~(UNICOMMUART_IFLS_TXCLR_MASK);
+}
+
+/**
+ *  @brief      Check if the RX FIFO hardware clear has completed
+ *
+ *  Reads the RXCLR status bit in the STAT register. This bit is set by
+ *  hardware once the RX FIFO clear initiated by @ref DL_UART_enableFlushRxFifo
+ *  is complete.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @return     Whether the RX FIFO clear is complete
+ *
+ *  @retval     true   RX FIFO clear is complete
+ *  @retval     false  RX FIFO clear is still in progress
+ *
+ *  @sa         DL_UART_enableFlushRxFifo
+ *  @sa         DL_UART_disableFlushRxFifo
+ */
+__STATIC_INLINE bool DL_UART_isRxFifoClearDone(const DL_UNICOMM_Inst_Regs *unicomm)
+{
+    return ((unicomm->uart->STAT & UNICOMMUART_STAT_RXCLR_MASK) == UNICOMMUART_STAT_RXCLR_SET);
+}
+
+/**
+ *  @brief      Check if the TX FIFO hardware clear has completed
+ *
+ *  Reads the TXCLR status bit in the STAT register. This bit is set by
+ *  hardware once the TX FIFO clear initiated by @ref DL_UART_enableFlushTxFifo
+ *  is complete.
+ *
+ *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
+ *
+ *  @return     Whether the TX FIFO clear is complete
+ *
+ *  @retval     true   TX FIFO clear is complete
+ *  @retval     false  TX FIFO clear is still in progress
+ *
+ *  @sa         DL_UART_enableFlushTxFifo
+ *  @sa         DL_UART_disableFlushTxFifo
+ */
+__STATIC_INLINE bool DL_UART_isTxFifoClearDone(const DL_UNICOMM_Inst_Regs *unicomm)
+{
+    return ((unicomm->uart->STAT & UNICOMMUART_STAT_TXCLR_MASK) == UNICOMMUART_STAT_TXCLR_SET);
+}
+
+/**
  *  @brief      Save UART configuration before entering a power loss
  *              state.
  *
- *  Some MSPM0G peripherals residing in PD1 domain do not retain register
- *  contents when entering STOP or STANDBY modes. Please refer to the datasheet
- *  for the full list of peripheral instances that exhibit this behavior.
  *
  *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
  *
@@ -3144,9 +3253,6 @@ bool DL_UART_saveConfiguration(DL_UNICOMM_Inst_Regs *unicomm, DL_UART_backupConf
  *  @brief      Restore UART configuration after leaving a power loss
  *              state.
  *
- *  Some MSPM0G peripherals residing in PD1 domain do not retain register
- *  contents when entering STOP or STANDBY modes. Please refer to the datasheet
- *  for the full list of peripheral instances that exhibit this behavior.
  *
  *  @param[in]  unicomm  Pointer to the register overlay for the peripheral
  *

@@ -97,6 +97,9 @@ static inline void FOC_runFeedback(MOTOR_Vars_t *obj)
     CLARKE_run_threeInput(obj->adcData->I_A.value[0], obj->adcData->I_A.value[1], obj->adcData->I_A.value[2],
                           &obj->estInputData.Iab_A.value[0], &obj->estInputData.Iab_A.value[1]);
 
+    // CLARKE_run_threeInput(obj->adcData->V_V.value[0], obj->adcData->V_V.value[1], obj->adcData->V_V.value[2],
+    //                       &obj->estInputData.Vab_V.value[0], &obj->estInputData.Vab_V.value[1]);
+
     obj->oneOverDcBus_invV = 1.0f / obj->adcData->VdcBus_V;
 }
 
@@ -153,6 +156,66 @@ static inline void FOC_runESMOEstimator(MOTOR_Vars_t *obj)
     obj->statusVars.angleObs_rad = obj->statusVars.anglePLL_rad;
 }
 // #TAG_ESMO_END#
+// #TAG_FLUX_OBS_START#
+/* Runs Flux Observer for sensorless control
+ *
+ * All speed signals are in physical units (rad/s):
+ *
+ *  velocity (rad/s)  →  [speedFiltConst IIR, inside FLUX_OBS_run]  →  velocityFilt / speedFlt (rad/s)
+ *  speedFlt (rad/s)  →  [LPF lpf_b0/lpf_a1, computed here]         →  speedEst (rad/s, doubly filtered)
+ *  speedEst (rad/s)  →  FLUX_OBS_setFilteredRefSpeed() next cycle   →  bemfFiltConst
+ *
+ * Voltage input: unfiltered Vαβ computed directly from pwmVabc_pu × VdcBus_V.
+ * VOLREC_run() applies a biquad IIR filter to the phase voltages before Clarke
+ * transform — that filtered output is unsuitable for the flux observer which
+ * needs the instantaneous applied voltage.  Instead, Vαβ is computed here
+ * using the same line-to-neutral formula as PHVOLC_run() but without filtering.
+ */
+static inline void FOC_runFluxObsEstimator(MOTOR_Vars_t *obj)
+{
+    /* Step A — Feed speed reference back into observer BEFORE run.
+     * Used to compute adaptive bemfFiltConst inside the library. */
+    FLUX_OBS_setFilteredRefSpeed(obj->fluxObsHandle, obj->inputCtrl.speedRef_Hz);
+
+    /* Step B — Compute unfiltered Vab from PWM duty cycles x VdcBus.
+     * Va = Vdc/3 * (2*da - db - dc),  Vb = Vdc/3 * (2*db - da - dc)
+     * Va = Va,  Vb = (Va + 2*Vb) / sqrt(3)
+     * This matches PHVOLC_run() exactly but avoids the VOLREC biquad filter. */
+    {
+        float32_t Vdc_third = obj->adcData->VdcBus_V * MATH_ONE_OVER_THREE;
+        float32_t da        = obj->pwmVabc_pu->value[0];
+        float32_t db        = obj->pwmVabc_pu->value[1];
+        float32_t dc        = obj->pwmVabc_pu->value[2];
+
+        float32_t Va = Vdc_third * (da * 2.0f - db - dc);
+        float32_t Vb = Vdc_third * (db * 2.0f - da - dc);
+
+        obj->estInputData.Vab_V.value[0] = Va;
+        obj->estInputData.Vab_V.value[1] = (Va + Vb * 2.0f) * MATH_ONE_OVER_SQRT_THREE;
+    }
+
+    /* Step C — Run Flux Observer via public API.
+     * Vab_V: unfiltered ab voltage (V) computed above.
+     * Iab_A: ab current in physical amperes from Clarke transform.
+     * Second-stage LPF (speedEst) is computed inside the library. */
+    {
+        FLUX_OBS_VoltageInput_t vabIn;
+        vabIn.alpha_V = obj->estInputData.Vab_V.value[0];
+        vabIn.beta_V  = obj->estInputData.Vab_V.value[1];
+
+        FLUX_OBS_CurrentInput_t iabIn;
+        iabIn.alpha_A = obj->estInputData.Iab_A.value[0];
+        iabIn.beta_A  = obj->estInputData.Iab_A.value[1];
+
+        FLUX_OBS_Output_t fluxObsOut;
+        FLUX_OBS_run(obj->fluxObsHandle, &vabIn, &iabIn, &fluxObsOut);
+
+        /* Step D — Export speed (Hz) and angle (rad) from observer output */
+        obj->outVars.speed_Hz        = fluxObsOut.speed_Hz;
+        obj->statusVars.angleObs_rad = fluxObsOut.angle_rad;
+    }
+}
+// #TAG_FLUX_OBS_END#
 
 /* Runs both estimators (FAST and ESMO) and manages speed references */
 static inline void FOC_runObservers(MOTOR_Vars_t *obj)
@@ -167,12 +230,18 @@ static inline void FOC_runObservers(MOTOR_Vars_t *obj)
         // End Tag used to identify FAST - Observer Code
         // #TAG_FAST_OBS_END#   End Tag used to identify FAST - Observer Code
     }
-    else
+    // #TAG_ESMO_START#
+    else if (obj->inputCtrl.estimatorMode == ESTIMATOR_MODE_ESMO)
     {
-        // #TAG_ESMO_START#
         FOC_runESMOEstimator(obj);
-        // #TAG_ESMO_END#
     }
+    // #TAG_ESMO_END#
+    // #TAG_FLUX_OBS_START#
+    else if (obj->inputCtrl.estimatorMode == ESTIMATOR_MODE_FLUX_OBS)
+    {
+        FOC_runFluxObsEstimator(obj);
+    }
+    // #TAG_FLUX_OBS_END#
 }
 
 /* ============================================================================

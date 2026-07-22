@@ -22,6 +22,7 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/dcl/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
@@ -93,17 +94,17 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/dcl_pi_example.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/dcl_pi_example.c</path>
-        <path reference="$PROJ_DIR$/dcl_pi_example.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/dcl_pi_example.h</path>
-        <path reference="$PROJ_DIR$/data/PI_ctl-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-1.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_rk-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-1.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_yk-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-1.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_ctl-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-2.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_rk-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-2.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_yk-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-2.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_ctl-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-3.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_rk-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-3.dat</path>
-        <path reference="$PROJ_DIR$/data/PI_yk-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-3.dat</path>
+        <path copyTo="$PROJ_DIR$/dcl_pi_example.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/dcl_pi_example.c</path>
+        <path copyTo="$PROJ_DIR$/dcl_pi_example.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/dcl_pi_example.h</path>
+        <path copyTo="$PROJ_DIR$/data/PI_ctl-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-1.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_rk-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-1.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_yk-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-1.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_ctl-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-2.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_rk-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-2.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_yk-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-2.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_ctl-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_ctl-3.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_rk-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_rk-3.dat</path>
+        <path copyTo="$PROJ_DIR$/data/PI_yk-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/data/PI_yk-3.dat</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/PI/am13e230x_lp/m33_nortos/example.syscfg</path>

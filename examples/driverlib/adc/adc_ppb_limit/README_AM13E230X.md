@@ -38,7 +38,7 @@ Validation:
     CMPSSLITE
         Used to generate test voltages for the ADC input.
     GPIO
-        PASS LED (PB0), FAIL LED (PA5).
+        2 GPIOs connected to LEDs.
     VREF
         Internal reference voltage. 3.3V reference range.
     SoC
@@ -51,3 +51,13 @@ Validation:
 DAC Out pin to ADC input pin loopback
 
 - Connect: BoosterPack header J3 pin 30 to BoosterPack header J3 pin 23
+
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)

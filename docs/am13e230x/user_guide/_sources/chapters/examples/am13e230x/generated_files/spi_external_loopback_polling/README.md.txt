@@ -26,9 +26,20 @@ This example demonstrates:
 
 ## External Connections
 
+AM13x SOM connections:
+
 | Controller (UC3) | Peripheral (UC1) |
 |------------------|------------------|
-| SCLK (PB5)       | SCLK (PA9)       |
+| SCLK (PA25) (HSECDOCK-71)   | SCLK (PB22)  (HSECDOCK-72)  |
+| MOSI (PC4)  (HSECDOCK-86)   | MOSI (PB20) (HSECDOCK-70)   |
+| MISO (PA24) (HSECDOCK-67)   | MISO (PB21) (HSECDOCK-68)   |
+| CS0 (PA21)  (HSECDOCK-73)   | CS0 (PB19)  (HSECDOCK-74)   |
+
+AM13x LP Connections:
+
+| Controller (UC3) | Peripheral (UC1) |
+|------------------|------------------|
+| SCLK (PB5)       | SCLK (PB4)       |
 | MOSI (PB10)      | MOSI (PA30)      |
 | MISO (PA20)      | MISO (PA28)      |
 | CS0 (PA21)       | CS0 (PA31)       |

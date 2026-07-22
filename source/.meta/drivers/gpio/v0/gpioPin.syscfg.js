@@ -337,7 +337,7 @@ Selecting the Upper or Lower Segment limits the possible values further.
             {
                 name: "eventInterruptEn",
                 displayName: "Enable Event Interrupts",
-                description: "Enables Event Interrupts",
+                description: "Pins 0-15 are routed GEN_EVENT0. Pins 16-31 are routed to GEN_EVENT1. Both events are routed as DMA triggers ",
                 longDescription: ``,
                 hidden: true,
                 default: false,
@@ -428,9 +428,33 @@ function pinmuxRequirements(inst)
     return ([gpio_pin]);
 }
 
+// Add GPIO only if GEN_EVENT or interrupts are enabled
+function updateDotDataBase(mod, dataBase) {
+    for(let inst of mod.$instances) {
+        let gpioName = inst.pin.$solution.devicePinName
+        let gpioPort = common.getGPIOPort(gpioName[1])
+
+        if(inst.direction == "INPUT" && (inst.interruptEn || inst.eventInterruptEn)) {
+            dataBase.addGPIO(gpioName)
+
+            if(inst.interruptEn) {
+                let intName = gpioPort + "_INT"
+                dataBase.addInterrupt(intName)
+                dataBase.addConnection(gpioName, intName)
+            }
+
+            if(inst.eventInterruptEn) {
+                let intName = gpioPort + ((common.getGPIONumber(gpioName) < 16) ? "_GEN_EVENT0" : "_GEN_EVENT1")
+                dataBase.addSignal(intName)
+                dataBase.addConnection(gpioName, intName)
+            }
+        }
+    }
+}
 exports = {
     config: config,
     pinmuxRequirements: pinmuxRequirements,
     // TBD: Add validate, validatePinmux,
     displayName: "GPIO Pin",
+    updateDotDataBase
 };

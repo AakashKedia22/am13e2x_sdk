@@ -164,6 +164,7 @@ typedef struct _HAL_PWM_Config_t_
     volatile uint32_t *pwmUpCountTriggerSourceB;   /**< \brief Up-count trigger B register */
     volatile uint32_t *pwmDownCountTriggerSourceA; /**< \brief Down-count trigger A register */
     volatile uint32_t *pwmDownCountTriggerSourceB; /**< \brief Down-count trigger B register */
+    volatile uint16_t  gateDriverDelay;
 } HAL_PWM_Config_t;
 
 /**
@@ -203,11 +204,11 @@ typedef struct _HAL_3S_CMP_Config_t_
  * zero-current operating point.
  */
 /** \brief DAC sweep lower bound (inclusive), raw 12-bit counts */
-#define HAL_COMP_DAC_SWEEP_LOW_COUNTS  (100)
+#define HAL_COMP_DAC_SWEEP_LOW_COUNTS  (0)
 /** \brief DAC sweep upper bound (inclusive), raw 12-bit counts */
-#define HAL_COMP_DAC_SWEEP_HIGH_COUNTS (4000)
+#define HAL_COMP_DAC_SWEEP_HIGH_COUNTS (4095)
 /** \brief DAC midpoint fallback value, raw 12-bit counts */
-#define HAL_COMP_DAC_SWEEP_MID_COUNTS  (2048U)
+#define HAL_COMP_DAC_SWEEP_MID_COUNTS  (2047U)
 /** \brief Comparator settle time in CPU cycles (2 ms at 200 MHz) */
 #define HAL_COMP_DAC_SETTLE_CYCLES     (400000U)
 
@@ -234,11 +235,10 @@ typedef struct
  */
 typedef struct
 {
-    uint16_t DacVal;     /**< \brief Last DAC midpoint written */
-    uint16_t Lo;         /**< \brief Binary search lower bound (inclusive) */
-    uint16_t Hi;         /**< \brief Binary search upper bound (inclusive) */
-    uint16_t InitStatus; /**< \brief Comparator filter-output status captured at cal start */
-    uint8_t  Done;       /**< \brief 1 = binary search converged */
+    uint16_t DacVal; /**< \brief Last DAC midpoint written */
+    uint16_t Lo;     /**< \brief Binary search lower bound (inclusive) */
+    uint16_t Hi;     /**< \brief Binary search upper bound (inclusive) */
+    uint8_t  Done;   /**< \brief 1 = binary search converged */
 } HAL_1S_CompCalCtx_t;
 
 /**
@@ -281,6 +281,104 @@ typedef struct _HAL_Obj_
  */
 typedef struct _HAL_Obj_ *HAL_Handle;
 
+/**
+ * \brief Hall sensor GPIO and timer configuration (read-only, placed in flash)
+ */
+typedef struct _HAL_Hall_Config_t_
+{
+    uint32_t hallAGpioPort; /**< \brief GPIO port base for Hall A inputs (e.g. MTR1_HALL_INP_PORT) */
+    uint32_t hallBGpioPort; /**< \brief GPIO port base for Hall B inputs (e.g. MTR1_HALL_INP_PORT) */
+    uint32_t hallCGpioPort; /**< \brief GPIO port base for Hall C inputs (e.g. MTR1_HALL_INP_PORT) */
+
+    uint32_t hallPinA; /**< \brief GPIO pin mask for Hall A (e.g. MTR1_HALL_INP_PIN_A_PIN) */
+    uint32_t hallPinB; /**< \brief GPIO pin mask for Hall B */
+    uint32_t hallPinC; /**< \brief GPIO pin mask for Hall C */
+    uint32_t ecapBase; /**< \brief ECAP peripheral base for speed capture (required, non-zero) */
+
+    /**
+     * \brief ECAP input mux values for Hall signals A, B, C.
+     *
+     * Indexed directly by the next-edge lookup tables:
+     *   ecapInputHall[0] = Hall A XBAR input
+     *   ecapInputHall[1] = Hall B XBAR input
+     *   ecapInputHall[2] = Hall C XBAR input
+     *
+     * Stored as uint32_t to keep this struct MCU-agnostic (no dl_ecap.h dependency).
+     * Cast to DL_ECAP_INPUT when calling DL_ECAP_selectECAPInput().
+     * Populated from SysConfig-generated HALL_SPEED_CAP_ECAP_INPUT_HALL_A/B/C defines.
+     */
+    uint32_t ecapInputHall[3U]; /**< \brief DL_ECAP_INPUT values: [0]=Hall A, [1]=Hall B, [2]=Hall C */
+
+    /**
+     * \brief ECAP capture event used for Hall speed measurement and polarity control.
+     *
+     * Stored as uint32_t (cast of DL_ECAP_EVENT enum) to keep this struct MCU-agnostic.
+     * Must match the event configured in SysConfig for HALL_SPEED_CAP (typically EVENT_1).
+     * Used in both DL_ECAP_setEventPolarity() and DL_ECAP_getEventTimeStamp() calls.
+     */
+    uint32_t ecapCaptureEvent; /**< \brief DL_ECAP_EVENT value for Hall speed capture (e.g. DL_ECAP_EVENT_1) */
+
+    /**
+     * \brief Pointer to the calibrated angle table for forward rotation.
+     *
+     * Points to `HallCal_Data_t.calAngleFwd_rad[8]` after a successful
+     * bidirectional calibration.  Set to NULL_PTR to use the default static
+     * `HAL_Hall_AngleTable_rad` table (30° sector-centre values).
+     * Indexed by 3-bit Hall state; valid states 1–6.
+     */
+    const float32_t *calAngleFwdTablePtr; /**< \brief Calibrated FWD angle table, or NULL_PTR for default */
+
+    /**
+     * \brief Pointer to the calibrated angle table for reverse rotation.
+     *
+     * Points to `HallCal_Data_t.calAngleRev_rad[8]` after a successful
+     * bidirectional calibration.  Set to NULL_PTR to use the default static
+     * `HAL_Hall_AngleTable_rad` table.
+     * Indexed by 3-bit Hall state; valid states 1–6.
+     */
+    const float32_t *calAngleRevTablePtr; /**< \brief Calibrated REV angle table, or NULL_PTR for default */
+
+    uint16_t  numPolePairs;    /**< \brief Motor pole pair count for speed scaling */
+    float32_t angleOffset_rad; /**< \brief Electrical angle offset for Hall mounting compensation */
+    float32_t sysclkFreq_MHz;  /**< \brief System clock frequency in MHz (e.g. USER_SYSTEM_FREQ_MHz) */
+    float32_t isrPeriod_usec;  /**< \brief ISR execution period in microseconds (e.g. USER_M1_ISR_PERIOD_usec) */
+} HAL_Hall_Config_t;
+
+/**
+ * \brief Hall sensor runtime data (mutable, placed in RAM)
+ */
+typedef struct _HAL_Hall_Data_t_
+{
+    uint8_t   hallState;         /**< \brief Current 3-bit Hall state (bits: HC=2, HB=1, HA=0) */
+    uint8_t   hallStatePrev;     /**< \brief Previous Hall state for transition detection */
+    float32_t angleHall_rad;     /**< \brief Decoded electrical angle in radians */
+    float32_t speedHall_Hz;      /**< \brief Filtered signed speed in Hz (positive = forward, negative = reverse) */
+    float32_t speedHall_raw_Hz;  /**< \brief Unfiltered speed magnitude in Hz (always >= 0) */
+    uint32_t  capturePeriod_cnt; /**< \brief ECAP capture period in timer counts */
+    uint32_t  noEdgeIsrCnt;      /**< \brief ISR cycles elapsed since last Hall edge (staleness counter) */
+    bool      flagHallFault;     /**< \brief TRUE if invalid Hall state (000 or 111) detected */
+    bool      flagNewEdge;       /**< \brief TRUE for one ISR cycle after a Hall transition */
+    /**
+     * \brief Motor rotation direction: 1.0f = forward, -1.0f = reverse.
+     *
+     * Written by the main (background) loop via FOC_runHallObserver() before
+     * HAL_Hall_readState() is called each ISR cycle.  Read by
+     * HAL_Hall_updateEcapInput_inline() to select the correct next-edge XBAR.
+     * Initialised to 1.0f (forward) in HAL_Hall_reset().
+     */
+    float32_t direction; /**< \brief Motor direction: 1.0f = forward, -1.0f = reverse */
+    float32_t
+        speedFilter_rps; /**< \brief First-order speed filter pole in rad/s (dynamic, updated by low-priority loop) */
+} HAL_Hall_Data_t;
+
+/**
+ * \brief Hall sensor interface — binds hardware config and runtime data
+ */
+typedef struct _HAL_Hall_Interface_t_
+{
+    const HAL_Hall_Config_t *const hallConfigHandle; /**< \brief Pointer to const config in flash */
+    HAL_Hall_Data_t *const         hallDataHandle;   /**< \brief Pointer to mutable data in RAM */
+} HAL_Hall_Interface_t;
 //*****************************************************************************
 //
 // Mark the end of the C bindings section for C++ compilers.

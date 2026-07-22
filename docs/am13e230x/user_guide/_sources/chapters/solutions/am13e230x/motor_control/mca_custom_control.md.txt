@@ -76,7 +76,7 @@ SysConfig generates the IRQ handler name in `ti_sdk_dl_config.h`:
 
 ### Step 2 — Add the ISR Handler in `isr.c`
 
-Add the new ISR handler in [`isr.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/isr.c):
+Add the new ISR handler in [`isr.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/isr.c):
 
 ```c
 /* isr.c */

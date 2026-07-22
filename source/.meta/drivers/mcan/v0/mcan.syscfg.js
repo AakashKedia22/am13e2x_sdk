@@ -43,6 +43,299 @@ let mcanConfigOptions = system.getScript("/driverlib/device_driverlib_peripheral
 
 let mcan_ram_max_size_bytes = 1024
 
+/* Element sizes in bytes for different configurations */
+const elemSizeMap = {
+    "DL_MCAN_ELEM_SIZE_8BYTES": 16,   /* 8 bytes header + 8 bytes data */
+    "DL_MCAN_ELEM_SIZE_12BYTES": 20,  /* 8 bytes header + 12 bytes data */
+    "DL_MCAN_ELEM_SIZE_16BYTES": 24,  /* 8 bytes header + 16 bytes data */
+    "DL_MCAN_ELEM_SIZE_20BYTES": 28,  /* 8 bytes header + 20 bytes data */
+    "DL_MCAN_ELEM_SIZE_24BYTES": 32,  /* 8 bytes header + 24 bytes data */
+    "DL_MCAN_ELEM_SIZE_32BYTES": 40,  /* 8 bytes header + 32 bytes data */
+    "DL_MCAN_ELEM_SIZE_48BYTES": 56,  /* 8 bytes header + 48 bytes data */
+    "DL_MCAN_ELEM_SIZE_64BYTES": 72,  /* 8 bytes header + 64 bytes data */
+};
+
+/* Standard filter element size: 4 bytes */
+const STD_FILTER_ELEM_SIZE = 4;
+/* Extended filter element size: 8 bytes */
+const EXT_FILTER_ELEM_SIZE = 8;
+/* TX Event FIFO element size: 8 bytes */
+const TX_EVENT_ELEM_SIZE = 8;
+
+/*
+ * Calculate the size of a message RAM section
+ */
+function calcSectionSize(inst, section) {
+    switch(section) {
+        case "stdFilter":
+            return inst.lss * STD_FILTER_ELEM_SIZE;
+        case "extFilter":
+            return inst.lse * EXT_FILTER_ELEM_SIZE;
+        case "txBuffer":
+            return (inst.txBufNum + inst.txFIFOSize) * (elemSizeMap[inst.txBufElemSize] || 72);
+        case "txEventFIFO":
+            return inst.txEventFIFOSize * TX_EVENT_ELEM_SIZE;
+        case "rxFIFO0":
+            return inst.rxFIFO0size * (elemSizeMap[inst.rxFIFO0ElemSize] || 72);
+        case "rxFIFO1":
+            return inst.rxFIFO1size * (elemSizeMap[inst.rxFIFO1ElemSize] || 72);
+        case "rxBuffer":
+            /* RX Buffer size depends on configuration - assume at least 1 element */
+            return elemSizeMap[inst.rxBufElemSize] || 72;
+        default:
+            return 0;
+    }
+}
+
+/*
+ * Get all message RAM sections with their addresses and sizes
+ */
+function getMsgRamSections(inst) {
+    let sections = [];
+
+    /* Standard ID Filter */
+    if (inst.lss > 0) {
+        sections.push({
+            name: "Std ID Filters",
+            shortName: "SID",
+            start: inst.flssa,
+            size: calcSectionSize(inst, "stdFilter"),
+            color: "#4CAF50"  /* Green */
+        });
+    }
+
+    /* Extended ID Filter */
+    if (inst.lse > 0) {
+        sections.push({
+            name: "Ext ID Filters",
+            shortName: "EID",
+            start: inst.flesa,
+            size: calcSectionSize(inst, "extFilter"),
+            color: "#2196F3"  /* Blue */
+        });
+    }
+
+    /* TX Buffers */
+    if (inst.txBufNum > 0 || inst.txFIFOSize > 0) {
+        sections.push({
+            name: "TX Buffers",
+            shortName: "TX",
+            start: inst.txStartAddr,
+            size: calcSectionSize(inst, "txBuffer"),
+            color: "#FF9800"  /* Orange */
+        });
+    }
+
+    /* TX Event FIFO */
+    if (inst.txEventFIFOSize > 0) {
+        sections.push({
+            name: "TX Event FIFO",
+            shortName: "TXE",
+            start: inst.txEventFIFOStartAddr,
+            size: calcSectionSize(inst, "txEventFIFO"),
+            color: "#FFC107"  /* Amber */
+        });
+    }
+
+    /* RX FIFO 0 */
+    if (inst.rxFIFO0size > 0) {
+        sections.push({
+            name: "RX FIFO 0",
+            shortName: "RXF0",
+            start: inst.rxFIFO0startAddr,
+            size: calcSectionSize(inst, "rxFIFO0"),
+            color: "#9C27B0"  /* Purple */
+        });
+    }
+
+    /* RX FIFO 1 */
+    if (inst.rxFIFO1size > 0) {
+        sections.push({
+            name: "RX FIFO 1",
+            shortName: "RXF1",
+            start: inst.rxFIFO1startAddr,
+            size: calcSectionSize(inst, "rxFIFO1"),
+            color: "#E91E63"  /* Pink */
+        });
+    }
+
+    /* RX Buffer - only add if filters are configured to use it */
+    /* Filter element config "111" means "Store into Rx Buffer or as debug message" */
+    let rxBufUsed = (inst.stdFiltElem === "111" || inst.extFiltElem === "111");
+    if (rxBufUsed) {
+        sections.push({
+            name: "RX Buffer",
+            shortName: "RXB",
+            start: inst.rxBufStartAddr,
+            size: calcSectionSize(inst, "rxBuffer"),
+            color: "#00BCD4"  /* Cyan */
+        });
+    }
+
+    /* Sort by start address */
+    sections.sort((a, b) => a.start - b.start);
+
+    return sections;
+}
+
+/*
+ * Check for overlapping sections
+ */
+function checkOverlaps(sections) {
+    let overlaps = [];
+    for (let i = 0; i < sections.length; i++) {
+        for (let j = i + 1; j < sections.length; j++) {
+            let a = sections[i];
+            let b = sections[j];
+            let aEnd = a.start + a.size;
+            let bEnd = b.start + b.size;
+
+            if (a.start < bEnd && b.start < aEnd) {
+                overlaps.push({
+                    section1: a.name,
+                    section2: b.name,
+                    overlapStart: Math.max(a.start, b.start),
+                    overlapEnd: Math.min(aEnd, bEnd)
+                });
+            }
+        }
+    }
+    return overlaps;
+}
+
+/*
+ * Generate Message RAM Summary text
+ */
+function generateMsgRamSummary(inst) {
+    let sections = getMsgRamSections(inst);
+    let overlaps = checkOverlaps(sections);
+    let totalUsed = 0;
+
+    let summary = "### Message RAM Layout Summary\n\n";
+    summary += "| Section | Start Addr | End Addr | Size (bytes) |\n";
+    summary += "|---------|------------|----------|-------------|\n";
+
+    for (let section of sections) {
+        let endAddr = section.start + section.size;
+        summary += `| ${section.name} | 0x${section.start.toString(16).toUpperCase().padStart(3, '0')} | 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} | ${section.size} |\n`;
+        totalUsed += section.size;
+    }
+
+    summary += `\n**Total RAM Used:** ${totalUsed} bytes / ${mcan_ram_max_size_bytes} bytes (${((totalUsed/mcan_ram_max_size_bytes)*100).toFixed(1)}%)\n\n`;
+
+    if (overlaps.length > 0) {
+        summary += "⚠️ **WARNING: Overlapping Sections Detected!**\n\n";
+        for (let overlap of overlaps) {
+            summary += `- **${overlap.section1}** overlaps with **${overlap.section2}** (0x${overlap.overlapStart.toString(16).toUpperCase()} - 0x${overlap.overlapEnd.toString(16).toUpperCase()})\n`;
+        }
+    } else {
+        summary += "✅ **No overlapping sections detected.**\n";
+    }
+
+    return summary;
+}
+
+/*
+ * Generate SVG visualization of Message RAM
+ */
+function generateMsgRamSVG(inst) {
+    let sections = getMsgRamSections(inst);
+    let overlaps = checkOverlaps(sections);
+
+    const svgWidth = 600;
+    const svgHeight = 400;
+    const ramBarX = 50;
+    const ramBarY = 60;
+    const ramBarWidth = 80;
+    const ramBarHeight = 300;
+    const legendX = 180;
+    const legendY = 60;
+
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgWidth} ${svgHeight}" style="max-width: 100%; height: auto;">`;
+
+    /* Background */
+    svg += `<rect x="0" y="0" width="${svgWidth}" height="${svgHeight}" fill="#f5f5f5"/>`;
+
+    /* Title */
+    svg += `<text x="${svgWidth/2}" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">MCAN Message RAM Layout (${mcan_ram_max_size_bytes} bytes)</text>`;
+
+    /* RAM Bar outline */
+    svg += `<rect x="${ramBarX}" y="${ramBarY}" width="${ramBarWidth}" height="${ramBarHeight}" fill="#e0e0e0" stroke="#333" stroke-width="2"/>`;
+
+    /* Address labels */
+    svg += `<text x="${ramBarX - 5}" y="${ramBarY + 10}" text-anchor="end" font-family="monospace" font-size="10" fill="#666">0x000</text>`;
+    svg += `<text x="${ramBarX - 5}" y="${ramBarY + ramBarHeight}" text-anchor="end" font-family="monospace" font-size="10" fill="#666">0x${mcan_ram_max_size_bytes.toString(16).toUpperCase()}</text>`;
+
+    /* Draw sections */
+    for (let section of sections) {
+        let yStart = ramBarY + (section.start / mcan_ram_max_size_bytes) * ramBarHeight;
+        let height = (section.size / mcan_ram_max_size_bytes) * ramBarHeight;
+
+        /* Clamp to RAM bounds */
+        if (yStart + height > ramBarY + ramBarHeight) {
+            height = ramBarY + ramBarHeight - yStart;
+        }
+
+        if (height > 0) {
+            svg += `<rect x="${ramBarX}" y="${yStart}" width="${ramBarWidth}" height="${height}" fill="${section.color}" stroke="#333" stroke-width="1" opacity="0.8"/>`;
+
+            /* Section label inside bar if enough space */
+            if (height > 15) {
+                svg += `<text x="${ramBarX + ramBarWidth/2}" y="${yStart + height/2 + 4}" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white" font-weight="bold">${section.shortName}</text>`;
+            }
+        }
+    }
+
+    /* Mark overlaps with red hatching */
+    for (let overlap of overlaps) {
+        let yStart = ramBarY + (overlap.overlapStart / mcan_ram_max_size_bytes) * ramBarHeight;
+        let height = ((overlap.overlapEnd - overlap.overlapStart) / mcan_ram_max_size_bytes) * ramBarHeight;
+
+        svg += `<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M-1,1 l2,-2 M0,4 l4,-4 M3,5 l2,-2" style="stroke:#ff0000; stroke-width:1"/></pattern></defs>`;
+        svg += `<rect x="${ramBarX}" y="${yStart}" width="${ramBarWidth}" height="${height}" fill="url(#hatch)" stroke="red" stroke-width="2"/>`;
+    }
+
+    /* Legend */
+    svg += `<text x="${legendX}" y="${legendY - 10}" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Legend:</text>`;
+
+    let legendItemY = legendY + 10;
+    for (let section of sections) {
+        svg += `<rect x="${legendX}" y="${legendItemY - 10}" width="15" height="15" fill="${section.color}" stroke="#333" stroke-width="1"/>`;
+        svg += `<text x="${legendX + 22}" y="${legendItemY + 2}" font-family="Arial, sans-serif" font-size="11" fill="#333">${section.name}</text>`;
+        svg += `<text x="${legendX + 150}" y="${legendItemY + 2}" font-family="monospace" font-size="10" fill="#666">0x${section.start.toString(16).toUpperCase().padStart(3, '0')} - 0x${(section.start + section.size).toString(16).toUpperCase().padStart(3, '0')} (${section.size}B)</text>`;
+        legendItemY += 22;
+    }
+
+    /* Free space indicator */
+    let totalUsed = sections.reduce((sum, s) => sum + s.size, 0);
+    let freeSpace = mcan_ram_max_size_bytes - totalUsed;
+    svg += `<rect x="${legendX}" y="${legendItemY - 10}" width="15" height="15" fill="#e0e0e0" stroke="#333" stroke-width="1"/>`;
+    svg += `<text x="${legendX + 22}" y="${legendItemY + 2}" font-family="Arial, sans-serif" font-size="11" fill="#333">Free Space</text>`;
+    svg += `<text x="${legendX + 150}" y="${legendItemY + 2}" font-family="monospace" font-size="10" fill="#666">${freeSpace} bytes remaining</text>`;
+    legendItemY += 30;
+
+    /* Usage bar */
+    let usageBarY = legendItemY + 10;
+    let usagePercent = (totalUsed / mcan_ram_max_size_bytes) * 100;
+    svg += `<text x="${legendX}" y="${usageBarY}" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">RAM Usage: ${usagePercent.toFixed(1)}%</text>`;
+    svg += `<rect x="${legendX}" y="${usageBarY + 8}" width="200" height="20" fill="#e0e0e0" stroke="#333" stroke-width="1"/>`;
+    svg += `<rect x="${legendX}" y="${usageBarY + 8}" width="${Math.min(usagePercent * 2, 200)}" height="20" fill="${usagePercent > 100 ? '#f44336' : '#4CAF50'}" stroke="none"/>`;
+
+    /* Warning for overflow */
+    if (totalUsed > mcan_ram_max_size_bytes) {
+        svg += `<text x="${legendX}" y="${usageBarY + 50}" font-family="Arial, sans-serif" font-size="12" fill="#f44336" font-weight="bold">⚠️ RAM OVERFLOW: ${totalUsed - mcan_ram_max_size_bytes} bytes over limit!</text>`;
+    }
+
+    /* Warning for overlaps */
+    if (overlaps.length > 0) {
+        svg += `<text x="${legendX}" y="${usageBarY + 70}" font-family="Arial, sans-serif" font-size="12" fill="#f44336" font-weight="bold">⚠️ OVERLAPPING SECTIONS DETECTED!</text>`;
+    }
+
+    svg += `</svg>`;
+
+    return svg;
+}
+
 var longDescriptionNomBitTimeParam = `
 Below Parameters define the length of individual segments of Arbitration Bit Time finally governing the arbitration bit rate.\n
 \n
@@ -909,6 +1202,172 @@ let config = [
                             hidden      : false,
                             default     : "DL_MCAN_ELEM_SIZE_64BYTES",
                             options     : mcanConfigOptions.DL_MCAN_ELEM_SIZE,
+                        },
+                    ]
+                },
+                {
+                    name: "GROUP_MSGRAM_SUMMARY",
+                    displayName: "Message RAM Summary",
+                    longDescription: `
+This section provides a visual summary of the MCAN Message RAM layout based on your current configuration.
+The visualization shows how the 1024-byte Message RAM is partitioned among different sections:
+
+- **Standard ID Filters (SID)**: 4 bytes per filter element
+- **Extended ID Filters (EID)**: 8 bytes per filter element
+- **TX Buffers (TX)**: Variable size based on element size configuration
+- **TX Event FIFO (TXE)**: 8 bytes per element
+- **RX FIFO 0 (RXF0)**: Variable size based on element size configuration
+- **RX FIFO 1 (RXF1)**: Variable size based on element size configuration
+- **RX Buffer (RXB)**: Variable size based on element size configuration
+
+**Important:** Ensure that no sections overlap by carefully setting start addresses and sizes.
+`,
+                    collapsed: false,
+                    config: [
+                        {
+                            name: "msgRamSummaryText",
+                            displayName: "RAM Layout Summary",
+                            description: "Summary of Message RAM allocation",
+                            longDescription: "",
+                            default: "",
+                            getValue: (inst) => {
+                                let sections = getMsgRamSections(inst);
+                                let totalUsed = sections.reduce((sum, s) => sum + s.size, 0);
+                                let usagePercent = ((totalUsed / mcan_ram_max_size_bytes) * 100).toFixed(1);
+                                return `${totalUsed} / ${mcan_ram_max_size_bytes} bytes (${usagePercent}%)`;
+                            }
+                        },
+                        {
+                            name: "msgRamHasOverlap",
+                            displayName: "Overlap Status",
+                            description: "Indicates if any RAM sections overlap",
+                            default: "",
+                            getValue: (inst) => {
+                                let sections = getMsgRamSections(inst);
+                                let overlaps = checkOverlaps(sections);
+                                if (overlaps.length > 0) {
+                                    return "⚠️ OVERLAP DETECTED";
+                                }
+                                return "✅ No overlaps";
+                            }
+                        },
+                        {
+                            name: "msgRamStdFilterInfo",
+                            displayName: "Std ID Filters",
+                            description: "Standard ID Filter section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let size = inst.lss * STD_FILTER_ELEM_SIZE;
+                                let endAddr = inst.flssa + size;
+                                return `0x${inst.flssa.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${inst.lss} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamExtFilterInfo",
+                            displayName: "Ext ID Filters",
+                            description: "Extended ID Filter section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let size = inst.lse * EXT_FILTER_ELEM_SIZE;
+                                let endAddr = inst.flesa + size;
+                                return `0x${inst.flesa.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${inst.lse} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamTxBufInfo",
+                            displayName: "TX Buffers",
+                            description: "TX Buffer section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let elemSize = elemSizeMap[inst.txBufElemSize] || 72;
+                                let numElems = inst.txBufNum + inst.txFIFOSize;
+                                let size = numElems * elemSize;
+                                let endAddr = inst.txStartAddr + size;
+                                return `0x${inst.txStartAddr.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${numElems} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamTxEventInfo",
+                            displayName: "TX Event FIFO",
+                            description: "TX Event FIFO section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let size = inst.txEventFIFOSize * TX_EVENT_ELEM_SIZE;
+                                let endAddr = inst.txEventFIFOStartAddr + size;
+                                return `0x${inst.txEventFIFOStartAddr.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${inst.txEventFIFOSize} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamRxFifo0Info",
+                            displayName: "RX FIFO 0",
+                            description: "RX FIFO 0 section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let elemSize = elemSizeMap[inst.rxFIFO0ElemSize] || 72;
+                                let size = inst.rxFIFO0size * elemSize;
+                                let endAddr = inst.rxFIFO0startAddr + size;
+                                return `0x${inst.rxFIFO0startAddr.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${inst.rxFIFO0size} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamRxFifo1Info",
+                            displayName: "RX FIFO 1",
+                            description: "RX FIFO 1 section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let elemSize = elemSizeMap[inst.rxFIFO1ElemSize] || 72;
+                                let size = inst.rxFIFO1size * elemSize;
+                                let endAddr = inst.rxFIFO1startAddr + size;
+                                return `0x${inst.rxFIFO1startAddr.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes, ${inst.rxFIFO1size} elements)`;
+                            }
+                        },
+                        {
+                            name: "msgRamRxBufInfo",
+                            displayName: "RX Buffer",
+                            description: "RX Buffer section info",
+                            default: "",
+                            getValue: (inst) => {
+                                let elemSize = elemSizeMap[inst.rxBufElemSize] || 72;
+                                let size = elemSize;  /* At least 1 element */
+                                let endAddr = inst.rxBufStartAddr + size;
+                                return `0x${inst.rxBufStartAddr.toString(16).toUpperCase().padStart(3, '0')} - 0x${endAddr.toString(16).toUpperCase().padStart(3, '0')} (${size} bytes)`;
+                            }
+                        },
+                        {
+                            name: "msgRamOverlapDetails",
+                            displayName: "Overlap Details",
+                            description: "Details of any overlapping sections",
+                            longDescription: "Shows which sections overlap and the overlap range",
+                            default: "",
+                            getValue: (inst) => {
+                                let sections = getMsgRamSections(inst);
+                                let overlaps = checkOverlaps(sections);
+
+                                if (overlaps.length === 0) {
+                                    return "None";
+                                }
+
+                                let details = [];
+                                for (let overlap of overlaps) {
+                                    details.push(`${overlap.section1} <-> ${overlap.section2} @ 0x${overlap.overlapStart.toString(16).toUpperCase()}-0x${overlap.overlapEnd.toString(16).toUpperCase()}`);
+                                }
+                                return details.join("; ");
+                            }
+                        },
+                        {
+                            name: "msgRamFreeSpace",
+                            displayName: "Free Space",
+                            description: "Remaining free space in Message RAM",
+                            default: "",
+                            getValue: (inst) => {
+                                let sections = getMsgRamSections(inst);
+                                let totalUsed = sections.reduce((sum, s) => sum + s.size, 0);
+                                let freeSpace = mcan_ram_max_size_bytes - totalUsed;
+                                if (freeSpace < 0) {
+                                    return `OVERFLOW by ${-freeSpace} bytes!`;
+                                }
+                                return `${freeSpace} bytes available`;
+                            }
                         },
                     ]
                 },

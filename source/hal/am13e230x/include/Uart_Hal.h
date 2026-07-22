@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2024, Texas Instruments Incorporated
+ * Copyright (c) 2025, Texas Instruments Incorporated
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -31,49 +31,6 @@
  * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-/**
- * \defgroup UART_HAL_AM13E230X UART HAL API
- * \ingroup HAL_AM13E230X
- *
- * For a given UART instance, the APIs to use depends on the TX or RX operation mode
- * selected during \ref Uart_Hal_Init. Only APIs valid in a operation mode should be used
- * by the application, else behaviour is undefined.
- *
- * \note All transfer APIs are non-blocking unless specified otherwise, i.e they
- *       dont wait for the RX/TX operation to complete.
- *
- * UART RX/TX APIs can be used in below operation modes
- * - Polling mode
- *   - APIs to use for data transfer \ref Uart_Hal_TxPolling, \ref Uart_Hal_RxPolling.
- *   - APIs to use to cancel or abort a data transfer \ref Uart_Hal_TxAbort, \ref Uart_Hal_RxAbort
- *   - APIs to use to check for transfer completion,
- *     - \ref Uart_Hal_TxContinuePolling or \ref Uart_Hal_RxContinuePolling is called in polling mode
- *       to wait for completion of the transaction
- *   - \ref Uart_Hal_InterruptHandler MUST not be registered to CPU interrupt line
- *   - \ref Uart_Hal_TxCompleteCallback, \ref Uart_Hal_RxCompleteCallback, are not called in this mode
- *
- * - Interrupt mode
- *   - APIs to use for data transfer \ref Uart_Hal_TxInterrupt, \ref Uart_Hal_RxInterrupt
- *   - APIs to use to cancel or abort a data transfer \ref Uart_Hal_TxAbort, \ref Uart_Hal_RxAbort
- *   - APIs to use to check for transfer completion,
- *     - \ref Uart_Hal_TxCompleteCallback or \ref Uart_Hal_RxCompleteCallback is called when the transfer
- *       completes
- *   - \ref Uart_Hal_InterruptHandler MUST be registered to CPU interrupt line
- *   - \ref Uart_Hal_TxContinuePolling, \ref Uart_Hal_RxContinuePolling should NOT be used
- *
- * - DMA
- *   - APIs to use for data transfer \ref Uart_Hal_TxDma, \ref Uart_Hal_RxDma
- *   - APIs to use to cancel or abort a data transfer \ref Uart_Hal_TxAbortDma, \ref Uart_Hal_RxAbortDma
- *   - APIs to use to check for transfer completion,
- *     - \ref Uart_Hal_TxCompleteCallback or \ref Uart_Hal_RxCompleteCallback is called when the transfer
- *       completes
- *   - \ref Uart_Hal_InterruptHandler MUST be registered to CPU interrupt line. In addition DMA interrupt
- *     handler MUST also be registered
- *   - \ref Uart_Hal_TxContinuePolling, \ref Uart_Hal_RxContinuePolling should NOT be used
- *
- * @{
- */
-
 #ifndef UART_HAL_H
 #define UART_HAL_H
 
@@ -81,9 +38,53 @@
 extern "C" {
 #endif
 
+/**
+ * \defgroup UART_HAL_AM13E230X UART HAL API
+ * \ingroup HAL_AM13E230X
+ *
+ * For a given UART instance, the APIs to use depends on the TX or RX operation mode
+ * selected during Uart_Hal_Init(). Only APIs valid in a operation mode should be used
+ * by the application, else behaviour is undefined.
+ *
+ * \note All transfer APIs are non-blocking unless specified otherwise, i.e they
+ *       dont wait for the RX/TX operation to complete.
+ *
+ * UART RX/TX APIs can be used in below operation modes
+ * - Polling mode
+ *   - APIs to use for data transfer Uart_Hal_TxPolling(), Uart_Hal_RxPolling().
+ *   - APIs to use to cancel or abort a data transfer Uart_Hal_TxAbort(), Uart_Hal_RxAbort()
+ *   - APIs to use to check for transfer completion,
+ *     - Uart_Hal_TxContinuePolling() or Uart_Hal_RxContinuePolling() is called in polling mode
+ *       to wait for completion of the transaction
+ *   - Uart_Hal_InterruptHandler() MUST not be registered to CPU interrupt line
+ *   - Uart_Hal_TxCompleteCallback(), Uart_Hal_RxCompleteCallback(), are not called in this mode
+ *
+ * - Interrupt mode
+ *   - APIs to use for data transfer Uart_Hal_TxInterrupt(), Uart_Hal_RxInterrupt()
+ *   - APIs to use to cancel or abort a data transfer Uart_Hal_TxAbort(), Uart_Hal_RxAbort()
+ *   - APIs to use to check for transfer completion,
+ *     - Uart_Hal_TxCompleteCallback() or Uart_Hal_RxCompleteCallback() is called when the transfer
+ *       completes
+ *   - Uart_Hal_InterruptHandler() MUST be registered to CPU interrupt line
+ *   - Uart_Hal_TxContinuePolling(), Uart_Hal_RxContinuePolling() should NOT be used
+ *
+ * - DMA
+ *   - APIs to use for data transfer Uart_Hal_TxDma(), Uart_Hal_RxDma()
+ *   - APIs to use to cancel or abort a data transfer Uart_Hal_TxAbortDma(), Uart_Hal_RxAbortDma()
+ *   - APIs to use to check for transfer completion,
+ *     - Uart_Hal_TxCompleteCallback() or Uart_Hal_RxCompleteCallback() is called when the transfer
+ *       completes
+ *   - Uart_Hal_InterruptHandler() MUST be registered to CPU interrupt line. In addition DMA interrupt
+ *     handler MUST also be registered
+ *   - Uart_Hal_TxContinuePolling(), Uart_Hal_RxContinuePolling() should NOT be used
+ *
+ * @{
+ */
+
 #include "Uart_Hal_Cfg.h"
 #include "dl_unicomm.h"
 #include "dl_unicommuart.h"
+#include "dl_dma.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -115,17 +116,17 @@ extern "C" {
 /*                 Public Typedefs                                            */
 /* ========================================================================== */
 
-/*! @brief Hardware flow control */
+/** \brief Hardware flow control */
 typedef enum
 {
     UART_HAL_FLOWCONTROL_NONE,    /**< Selects no flow control */
     UART_HAL_FLOWCONTROL_RTS,     /**< Selects RTS for flow control */
     UART_HAL_FLOWCONTROL_CTS,     /**< Selects CTS for flow control */
     UART_HAL_FLOWCONTROL_RTS_CTS, /**< Selects RTS and CTS for flow control */
-    UART_HAL_FLOWCONTROL_MAX,     /**< Maximum enum value for bounds checking */
+    UART_HAL_FLOWCONTROL_COUNT,   /**< Maximum enum value for bounds checking */
 } Uart_Hal_FlowControlType;
 
-/*! @brief Parity type*/
+/** \brief Parity type*/
 typedef enum
 {
     UART_HAL_PARITY_NONE,       /**< Selects None Parity */
@@ -133,28 +134,28 @@ typedef enum
     UART_HAL_PARITY_ODD,        /**< Selects Odd Parity */
     UART_HAL_PARITY_STICK_ONE,  /**< Selects Sticky One Parity */
     UART_HAL_PARITY_STICK_ZERO, /**< Selects Sticky Zero Parity */
-    UART_HAL_PARITY_MAX,        /**< Maximum enum value for bounds checking */
+    UART_HAL_PARITY_COUNT,      /**< Maximum enum value for bounds checking */
 } Uart_Hal_ParityType;
 
-/*! @brief Size of data bits*/
+/** \brief Size of data bits*/
 typedef enum
 {
     UART_HAL_DATASIZE_5_BITS, /**< Selects 5 Data Bits*/
     UART_HAL_DATASIZE_6_BITS, /**< Selects 6 Data Bits*/
     UART_HAL_DATASIZE_7_BITS, /**< Selects 7 Data Bits*/
     UART_HAL_DATASIZE_8_BITS, /**< Selects 8 Data Bits*/
-    UART_HAL_DATASIZE_MAX,    /**< Maximum enum value for bounds checking */
+    UART_HAL_DATASIZE_COUNT,  /**< Maximum enum value for bounds checking */
 } Uart_Hal_DataSizeType;
 
-/*! @brief Number of stop bits*/
+/** \brief Number of stop bits*/
 typedef enum
 {
-    UART_HAL_STOPBITS_ONE, /**< Selects 1 Stop Bits*/
-    UART_HAL_STOPBITS_TWO, /**< Selects 2 Stop Bits*/
-    UART_HAL_STOPBITS_MAX, /**< Maximum enum value for bounds checking */
+    UART_HAL_STOPBITS_ONE,   /**< Selects 1 Stop Bits*/
+    UART_HAL_STOPBITS_TWO,   /**< Selects 2 Stop Bits*/
+    UART_HAL_STOPBITS_COUNT, /**< Maximum enum value for bounds checking */
 } Uart_Hal_StopBitsType;
 
-/*! @brief List of state of the module */
+/** \brief List of state of the module */
 typedef enum
 {
     UART_HAL_STATE_UNCONFIGURED, /**< UART Module is unconfigured*/
@@ -178,10 +179,20 @@ typedef struct
     Uart_Hal_DataSizeType      WordLength;
     /** \brief Stop bits */
     Uart_Hal_StopBitsType      StopBits;
+    /** \brief Select DMA instance for Rx*/
+    DMA_Regs                  *RxDmaInstance;
+    /** \brief Select DMA channel for RX */
+    uint32                     RxDmaChannel;
+    /** \brief Select DMA instance for TX*/
+    DMA_Regs                  *TxDmaInstance;
+    /** \brief Select DMA channel for TX */
+    uint32                     TxDmaChannel;
     /** \brief Selects the divide ratio */
     DL_UART_CLOCK_DIVIDE_RATIO DivideRatio;
     /** \brief wait for this amount before RX timeout */
     uint32                     RxInterruptTimeoutTicks;
+    /** \brief set to TRUE to enable internal loopback */
+    boolean                    LoopbackEnable;
     /** \brief Baudrate */
     uint32                     BaudRateBps;
     /** \brief Clock given to Uart Module */
@@ -211,6 +222,14 @@ typedef struct
     uint32                RxSizeInBytes;
     /** \brief Holds the remaining bytes to be sent of rx Buffer */
     uint32                RxRemainingSizeInBytes;
+    /** \brief Select DMA instance for Rx */
+    DMA_Regs             *RxDmaInstance;
+    /** \brief Select DMA channel For Rx */
+    uint32                RxDmaChannel;
+    /** \brief Select DMA instance for TX*/
+    DMA_Regs             *TxDmaInstance;
+    /** \brief Select DMA channel For Tx */
+    uint32                TxDmaChannel;
 } Uart_Hal_InstanceType;
 
 /** \brief TX status */
@@ -241,13 +260,16 @@ typedef struct
     boolean IsRxComplete;
     /** \brief Error code, this is a bit mask of errors, 0 means no error
      *
-     * If an error, it can have a bit mask of the following:
+     * In interrupt mode, it can have a bit mask of the following:
      * - DL_UART_INTERRUPT_OVERRUN_ERROR
      * - DL_UART_INTERRUPT_BREAK_ERROR
      * - DL_UART_INTERRUPT_PARITY_ERROR
      * - DL_UART_INTERRUPT_FRAMING_ERROR
      * - DL_UART_INTERRUPT_RX_TIMEOUT_ERROR
      * - DL_UART_INTERRUPT_NOISE_ERROR
+     *
+     * In DMA mode, it can additionally have a bit mask of the following:
+     * - DMA_IMASK_ADDRERR_SET
      */
     uint32  ErrorCodeMask;
 } Uart_Hal_RxStatusType;
@@ -321,8 +343,8 @@ sint32 Uart_Hal_RxAbortDma(Uart_Hal_InstanceType *instancePtr);
  *
  * This function transmits remaining bytes to the FIFO and updates the status.
  *
- * If TX state is not \ref UART_HAL_STATE_TRANSMIT, i.e transmit is not in progress then
- * \ref UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
+ * If TX state is not UART_HAL_STATE_TRANSMIT, i.e transmit is not in progress then
+ * UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
  *
  */
 sint32 Uart_Hal_TxContinuePolling(Uart_Hal_InstanceType *instancePtr, Uart_Hal_TxStatusType *statusPtr);
@@ -332,8 +354,8 @@ sint32 Uart_Hal_TxContinuePolling(Uart_Hal_InstanceType *instancePtr, Uart_Hal_T
  *
  * This function reads available data from the FIFO into the buffer and updates the status.
  *
- * If RX state is not \ref UART_HAL_STATE_RECEIVE, i.e receive is not in progress then
- * \ref UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
+ * If RX state is not UART_HAL_STATE_RECEIVE, i.e receive is not in progress then
+ * UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
  *
  */
 sint32 Uart_Hal_RxContinuePolling(Uart_Hal_InstanceType *instancePtr, Uart_Hal_RxStatusType *statusPtr);
@@ -349,6 +371,11 @@ sint32 Uart_Hal_GetTxCurrentState(const Uart_Hal_InstanceType *instancePtr, Uart
 sint32 Uart_Hal_GetRxCurrentState(const Uart_Hal_InstanceType *instancePtr, Uart_Hal_StateType *statePtr);
 
 /**
+ * \brief Get current status of the Rx
+ */
+sint32 Uart_Hal_GetRxStatus(const Uart_Hal_InstanceType *instancePtr, Uart_Hal_RxStatusType *statusPtr);
+
+/**
  * \brief Callback that is called when TX completes. Only valid in interrupt or DMA mode
  */
 void Uart_Hal_TxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_TxStatusType *statusPtr,
@@ -361,7 +388,7 @@ void Uart_Hal_RxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_Rx
                                  void *userArgsPtr);
 
 /**
- * \brief Clear Rx FiFo
+ * \brief Clear Rx FIFO
  */
 sint32 Uart_Hal_ClearRxFIFO(const Uart_Hal_InstanceType *instancePtr);
 
@@ -377,9 +404,9 @@ sint32 Uart_Hal_DeInit(Uart_Hal_InstanceType *instancePtr);
 /**
  * \brief Interrupt handler.
  *
- * After \ref Uart_Hal_Init, A function should be registerd in NVIC which would then call this
+ * After Uart_Hal_Init(), A function should be registerd in NVIC which would then call this
  * function. Do not register this function directly in NVIC. When polling is enabled as part of
- * \ref Uart_Hal_Init, the interrupt handler should not be registered.
+ * Uart_Hal_Init(), the interrupt handler should not be registered.
  *
  * The interrupt handler will call one of below callbacks, depending on the conditions detected
  * within the interrupt handler. The interrupt handler will also clear status and interrupt bits
@@ -391,10 +418,25 @@ sint32 Uart_Hal_DeInit(Uart_Hal_InstanceType *instancePtr);
  * The callbacks need to be implemented by the application else there will be a linker error.
  *
  * The supported callbacks are,
- * - \ref Uart_Hal_TxCompleteCallback
- * - \ref Uart_Hal_RxCompleteCallback
+ * - Uart_Hal_TxCompleteCallback()
+ * - Uart_Hal_RxCompleteCallback()
  */
 void Uart_Hal_InterruptHandler(Uart_Hal_InstanceType *instancePtr);
+
+/**
+ * \brief DMA interrupt handler.
+ *
+ * After Uart_Hal_Init(), a function should be registered in the DMA interrupt
+ * line in NVIC which would then call this function. Do not register this function
+ * directly in NVIC for the UART interrupt. This handler is specifically for DMA
+ * events related to UART.
+ *
+ * The handler will check the DMA status and call the appropriate UART HAL callback
+ * (Tx or Rx complete) if the DMA transfer was for UART data and has completed or
+ * encountered an error. The user arguments passed during Uart_Hal_Init() are
+ * passed back to the user in the callback.
+ */
+void Uart_Hal_DmaInterruptHandler(Uart_Hal_InstanceType *instancePtr);
 
 #ifdef __cplusplus
 }

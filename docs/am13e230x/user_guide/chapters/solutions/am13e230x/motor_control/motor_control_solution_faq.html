@@ -29,8 +29,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Control Algorithms" href="control_algorithms.html" />
-    <link rel="prev" title="Solutions - Motor Control" href="solutions_motor_control.html" /> 
+    <link rel="next" title="File Structure and Software Layers" href="mca_file_structure.html" />
+    <link rel="prev" title="Motor Control Architecture" href="motor_control_architecture.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,92 +54,36 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Motor Control — Frequently Asked Questions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#quick-navigation">Quick Navigation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#getting-started">Getting Started</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#understanding-the-software-architecture">Understanding the Software Architecture</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#motor-parameter-identification">Motor Parameter Identification</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#motor-startup-sequence">Motor Startup Sequence</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#porting-to-a-new-board">Porting to a New Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#adding-custom-code">Adding Custom Code</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#control-algorithms">Control Algorithms</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Control — Frequently Asked Questions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#id1">Getting Started</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#which-example-should-i-start-with">Which example should I start with?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-files-do-i-actually-need-to-edit-to-get-the-motor-spinning">What files do I actually need to edit to get the motor spinning?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-hardware-is-required-to-run-the-reference-examples">What hardware is required to run the reference examples?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-sysconfig-and-why-does-the-motor-control-solution-use-it">What is SysConfig and why does the motor control solution use it?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-are-the-peripherals-configured-in-sysconfig-for-the-motor-control-application">How are the peripherals configured in SysConfig for the motor control application?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">Understanding the Software Architecture</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-the-overall-file-structure-of-the-motor-control-solution">What is the overall file structure of the motor control solution?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-does-the-foc-algorithm-execute-what-calls-what">How does the FOC algorithm execute? What calls what?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-fast-does-the-isr-run-can-i-change-the-isr-frequency">How fast does the ISR run? Can I change the ISR frequency?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-are-the-motor-control-state-machines-and-how-do-they-interact">What are the motor control state machines and how do they interact?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-happens-during-startup-before-the-motor-runs">What happens during startup before the motor runs?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-motor-states-exist-and-what-do-they-mean">What motor states exist and what do they mean?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-data-structures-control-the-motor-at-runtime">What data structures control the motor at runtime?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-hal-foc-data-obj-and-what-does-it-carry-at-the-hardware-foc-boundary">What is HAL_FOC_Data_Obj and what does it carry at the hardware/FOC boundary?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-command-the-motor-to-start-stop-and-set-speed">How do I command the motor to start/stop and set speed?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Motor Parameter Identification</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-identify-my-motors-rs-ld-lq-and-flux-linkage-parameters">How do I identify my motor’s Rs, Ld, Lq, and flux linkage parameters?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-does-titune-identify-and-what-does-it-output">What does TiTune identify and what does it output?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Motor Startup Sequence</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#how-does-the-motor-start-from-standstill-motor-align-or-ipd">How does the motor start from standstill — Motor Align or IPD?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-tune-the-open-loop-ramp-and-closed-loop-transition">How do I tune the open-loop ramp and closed-loop transition?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-enable-flying-start-for-a-motor-that-may-already-be-spinning">How do I enable Flying Start for a motor that may already be spinning?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Porting to a New Board</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#my-pcb-uses-the-same-gate-driver-but-has-different-pin-assignments-what-needs-to-change">My PCB uses the same gate driver but has different pin assignments. What needs to change?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#my-design-uses-a-different-gate-driver-ic-how-do-i-add-support-for-it">My design uses a different gate driver IC. How do I add support for it?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-the-board-guard-macro-drv8329aevm-reva-bsxl8323rh-revb-and-where-is-it-defined">What is the board guard macro (<code class="docutils literal notranslate"><span class="pre">DRV8329AEVM_REVA</span></code>, <code class="docutils literal notranslate"><span class="pre">BSXL8323RH_REVB</span></code>) and where is it defined?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-the-difference-between-1-shunt-and-3-shunt-current-sensing">What is the difference between 1-shunt and 3-shunt current sensing?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#is-there-a-migration-checklist-i-can-follow-when-porting-to-a-new-board">Is there a migration checklist I can follow when porting to a new board?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-validate-the-signal-path-after-porting-to-a-new-board">How do I validate the signal path after porting to a new board?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id6">Adding Custom Code</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-a-new-interrupt-driven-peripheral-e-g-a-custom-uart-or-timer-isr">How do I add a new interrupt-driven peripheral (e.g., a custom UART or timer ISR)?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-at-the-same-rate">How do I add code that runs synchronously with the FOC ISR at the same rate?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-add-a-slow-background-task-e-g-a-status-report-or-outer-loop-controller">How do I add a slow background task (e.g., a status report or outer-loop controller)?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-much-isr-execution-time-is-available-for-custom-code">How much ISR execution time is available for custom code?</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id7">Control Algorithms</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#which-observer-should-i-use-fast-or-esmo">Which observer should I use — FAST or ESMO?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-enable-field-weakening-fwc-to-run-above-base-speed">How do I enable Field Weakening (FWC) to run above base speed?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-mtpa-and-when-should-i-use-it">What is MTPA and when should I use it?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-is-dead-time-compensation-and-when-should-i-enable-it">What is dead-time compensation and when should I enable it?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-should-i-tune-if-the-motor-vibrates-or-makes-noise-at-low-speed">What should I tune if the motor vibrates or makes noise at low speed?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-do-i-monitor-and-debug-motor-variables-on-an-oscilloscope-or-serial-plotter">How do I monitor and debug motor variables on an oscilloscope or serial plotter?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#where-are-all-the-tunable-parameters-and-what-do-they-control">Where are all the tunable parameters and what do they control?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
-<li class="toctree-l2"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -157,7 +101,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
       <li class="breadcrumb-item active">Motor Control — Frequently Asked Questions</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -254,9 +200,9 @@ Each question links directly to the relevant section of the documentation.</p>
 <p>Start with the example that matches your current sensing topology:</p>
 <ul class="simple">
 <li><p><strong>3-shunt</strong> (per-phase current sensing, DRV8323RH gate driver) →
-<a class="reference internal" href="../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.html"><span class="std std-doc">3-Shunt FOC README</span></a></p></li>
+<a class="reference internal" href="../../../examples/am13e230x/generated_files/3sh_sen_less_foc_drv8323rh/README.html"><span class="std std-doc">3-Shunt FOC README</span></a></p></li>
 <li><p><strong>1-shunt</strong> (DC-link current sensing, DRV8329A gate driver) →
-<a class="reference internal" href="../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.html"><span class="std std-doc">1-Shunt FOC README</span></a></p></li>
+<a class="reference internal" href="../../../examples/am13e230x/generated_files/1sh_sen_less_foc_drv8329a/README.html"><span class="std std-doc">1-Shunt FOC README</span></a></p></li>
 </ul>
 </section>
 <hr class="docutils" />
@@ -279,8 +225,8 @@ step-by-step list.</p>
 <h3>What hardware is required to run the reference examples?<a class="headerlink" href="#what-hardware-is-required-to-run-the-reference-examples" title="Link to this heading"></a></h3>
 <p>See the Hardware Requirements section in each example README:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.html#hardware-requirements"><span class="std std-ref">3-Shunt Hardware Requirements</span></a></p></li>
-<li><p><a class="reference internal" href="../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.html#hardware-requirements"><span class="std std-ref">1-Shunt Hardware Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="../../../examples/am13e230x/generated_files/3sh_sen_less_foc_drv8323rh/README.html#hardware-requirements"><span class="std std-ref">3-Shunt Hardware Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="../../../examples/am13e230x/generated_files/1sh_sen_less_foc_drv8329a/README.html#hardware-requirements"><span class="std std-ref">1-Shunt Hardware Requirements</span></a></p></li>
 </ul>
 </section>
 <hr class="docutils" />
@@ -332,8 +278,8 @@ configuration differs between the 1-shunt and 3-shunt topologies:</p>
 <p>For the complete pin mapping, ADC SOC sequencing, CMPSS DAC thresholds, crossbar
 routing, and software handle assignments, see the dedicated peripheral configuration pages:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../../../examples/am13e230x/3sh_sl_foc_drv8323rh_peripheral_config.html"><span class="std std-doc">3-Shunt Peripheral Configuration (DRV8323RH)</span></a></p></li>
-<li><p><a class="reference internal" href="../../../examples/am13e230x/1sh_sl_foc_drv8329a_peripheral_config.html"><span class="std std-doc">1-Shunt Peripheral Configuration (DRV8329A)</span></a></p></li>
+<li><p><a class="reference internal" href="../../../examples/am13e230x/3sh_sen_less_foc_drv8323rh_peripheral_config.html"><span class="std std-doc">3-Shunt Peripheral Configuration (DRV8323RH)</span></a></p></li>
+<li><p><a class="reference internal" href="../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_peripheral_config.html"><span class="std std-doc">1-Shunt Peripheral Configuration (DRV8329A)</span></a></p></li>
 </ul>
 </section>
 </section>
@@ -350,7 +296,7 @@ routing, and software handle assignments, see the dedicated peripheral configura
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ufoc_lp_bxl/3sh_sl_foc_drv8323rh/</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/</span></code></p></td>
 <td><p>Example entry point: <code class="docutils literal notranslate"><span class="pre">main.c</span></code>, <code class="docutils literal notranslate"><span class="pre">isr.c</span></code>, <code class="docutils literal notranslate"><span class="pre">main.h</span></code>, <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/app_lib/</span></code></p></td>
@@ -359,8 +305,11 @@ routing, and software handle assignments, see the dedicated peripheral configura
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/hal/</span></code></p></td>
 <td><p>Hardware abstraction: FOC interface, gate driver interface</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/motor_config/</span></code></p></td>
-<td><p>Board constants (<code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>), motor parameters</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ufoc_lp_bxl/&lt;solution&gt;/system_config/</span></code></p></td>
+<td><p>Board constants (<code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>), motor init (<code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>), hardware wiring (<code class="docutils literal notranslate"><span class="pre">system_config.c</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">common_files/app_lib/</span></code> (shared)</p></td>
+<td><p>Motor parameter tables (<code class="docutils literal notranslate"><span class="pre">motor_params.h/c</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -654,7 +603,7 @@ position must be established. Two methods are available:</p>
 </tr>
 </tbody>
 </table>
-<p>Select the method in <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>Select the method in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Motor Align (default) */</span>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">startupMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STARTUP_ALIGN</span><span class="p">;</span>
@@ -663,7 +612,7 @@ position must be established. Two methods are available:</p>
 <span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">startupMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STARTUP_IPD</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>Key parameters in <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<p>Key parameters in <a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -698,7 +647,7 @@ guide, watch window expressions, and troubleshooting tips.</p>
 <h3>How do I tune the open-loop ramp and closed-loop transition?<a class="headerlink" href="#how-do-i-tune-the-open-loop-ramp-and-closed-loop-transition" title="Link to this heading"></a></h3>
 <p>After initial position detection, the motor accelerates in open-loop (forced angle) until
 the sensorless observer locks on, then transitions to closed-loop FOC. The key parameters
-are in <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+are in <a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -741,7 +690,7 @@ parameter reference and watch window expressions.</p>
 <p>Flying Start (ISD — Initial Speed Detection) allows the drive to detect a spinning rotor
 and transition directly to closed-loop without a full restart sequence. It is designed for
 fan, blower, and high-inertia loads that coast after a stop command or power interruption.</p>
-<p>Enable it in <a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>:</p>
+<p>Enable it in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableFlyingStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 </pre></div>
 </div>
@@ -749,7 +698,7 @@ fan, blower, and high-inertia loads that coast after a stop command or power int
 runs passively for <code class="docutils literal notranslate"><span class="pre">FlyingStartDelay_sec</span></code> seconds. If the estimated speed exceeds
 <code class="docutils literal notranslate"><span class="pre">FlyingStartMinSpeed_Hz</span></code>, the drive transitions directly to closed-loop. Otherwise it falls
 through to the normal Motor Align → Open-Loop Ramp sequence.</p>
-<p>Key parameters in <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<p>Key parameters in <a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -956,7 +905,7 @@ preempt the FOC execution</p></li>
 <section id="how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-at-the-same-rate">
 <h3>How do I add code that runs synchronously with the FOC ISR at the same rate?<a class="headerlink" href="#how-do-i-add-code-that-runs-synchronously-with-the-foc-isr-at-the-same-rate" title="Link to this heading"></a></h3>
 <p>Add your code inside <code class="docutils literal notranslate"><span class="pre">application_run()</span></code> in
-<a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>,
+<a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>,
 after the five FOC sections. Keep execution time within the ISR budget
 (1000 / <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> µs — e.g. 66 µs at 15 kHz, 10 µs at 100 kHz).
 Place time-critical code in RAM using the <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RAMFUNC</span></code> attribute.</p>
@@ -1026,8 +975,7 @@ current split for a given torque. It is most beneficial for interior permanent m
 dead-time inserted between complementary switch transitions in each inverter leg. Without
 compensation, dead-time causes harmonic distortion in the output voltage, leading to torque
 ripple and reduced control accuracy — especially at low speeds and low modulation indices.</p>
-<p>DTC is disabled by default. Enable it in
-<a class="reference download internal" download="" href="../../../../_downloads/be0e51a23cb19776e41aa8ee1fdaf2cb/mtr1_init.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></span></a>
+<p>DTC is disabled by default. Enable it in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>
 or at runtime via the watch window:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In mtr1_init.c — enable DTC during initialisation */</span>
 <span class="n">DTC_InitParams_t</span><span class="w"> </span><span class="n">dtcParams</span><span class="p">;</span>
@@ -1226,8 +1174,8 @@ parameters and their locations. Key tuning parameters:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="solutions_motor_control.html" class="btn btn-neutral float-left" title="Solutions - Motor Control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="control_algorithms.html" class="btn btn-neutral float-right" title="Control Algorithms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="motor_control_architecture.html" class="btn btn-neutral float-left" title="Motor Control Architecture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mca_file_structure.html" class="btn btn-neutral float-right" title="File Structure and Software Layers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

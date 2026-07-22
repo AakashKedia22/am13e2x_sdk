@@ -1268,12 +1268,11 @@ typedef struct
     DL_MCPWM_LoadModeConfig        loadModeConfig;
 } DL_MCPWM_Config;
 
-//*****************************************************************************
+/* ========================================================================== */
 //
 // Prototypes for the APIs.
 //
-//*****************************************************************************
-//*****************************************************************************
+/* ========================================================================== */
 
 /**
  *  @brief      Sets the phase shift offset counter value
@@ -1525,7 +1524,7 @@ __STATIC_INLINE void DL_MCPWM_setTimeBasePeriodActive(MCPWM_Regs *mcpwm, uint16_
  */
 __STATIC_INLINE void DL_MCPWM_setTimeBasePeriodShadow(MCPWM_Regs *mcpwm, uint16_t periodCount)
 {
-    DL_Common_updateReg(&mcpwm->TBPRDS, ((uint32_t)periodCount << MCPWM_TBPHS_TBPHS_OFS), MCPWM_TBPRDS_TBPRDS_MASK);
+    DL_Common_updateReg(&mcpwm->TBPRDS, ((uint32_t)periodCount << MCPWM_TBPRDS_TBPRDS_OFS), MCPWM_TBPRDS_TBPRDS_MASK);
 }
 
 /**
@@ -2219,18 +2218,17 @@ __STATIC_INLINE void DL_MCPWM_setGlobalLoadOneShotLatch(MCPWM_Regs *mcpwm)
 }
 
 /**
- *  @brief      Clears One shot global shadow to active load pulse.
+ *  @brief      Clears the one shot global shadow to active load latch.
  *
- * This function sets a one time global shadow to active load pulse. The pulse
- * propagates to generate a load signal if any of the events set by
- * DL_MCPWM_setGlobalLoadTrigger() occur.
+ * This function clears the global load one shot latch.
+ * Use @ref DL_MCPWM_setGlobalLoadOneShotLatch to arm the latch.
  *
  *  @param[in]  mcpwm             Pointer to the register overlay for the peripheral.
  *
  */
 __STATIC_INLINE void DL_MCPWM_clearGlobalLoadOneShotLatch(MCPWM_Regs *mcpwm)
 {
-    mcpwm->GLDOSHTCTL &= ~MCPWM_GLDOSHTCTL_OSHTLD_MASK;
+    mcpwm->GLDOSHTCTL |= MCPWM_GLDOSHTCTL_OSHTCLR_MASK;
 }
 
 /**

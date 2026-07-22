@@ -11,10 +11,8 @@
 | typedef [DL_Timer_ClockConfig](structDL__Timer__ClockConfig.md) | **[DL_TimerG_ClockConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-clockconfig)** <br>Redirects to common [DL_Timer_ClockConfig](structDL__Timer__ClockConfig.md).  |
 | typedef [DL_Timer_TimerConfig](structDL__Timer__TimerConfig.md) | **[DL_TimerG_TimerConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-timerconfig)** <br>Redirects to common [DL_Timer_TimerConfig](structDL__Timer__TimerConfig.md).  |
 | typedef [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md) | **[DL_TimerG_CaptureConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-captureconfig)** <br>Redirects to common [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md).  |
-| typedef [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md) | **[DL_TimerG_CaptureTriggerConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-capturetriggerconfig)** <br>Redirects to common [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md).  |
 | typedef [DL_Timer_CaptureCombinedConfig](structDL__Timer__CaptureCombinedConfig.md) | **[DL_TimerG_CaptureCombinedConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-capturecombinedconfig)** <br>Redirects to common [DL_Timer_CaptureCombinedConfig](structDL__Timer__CaptureCombinedConfig.md).  |
 | typedef [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md) | **[DL_TimerG_CompareConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-compareconfig)** <br>Redirects to common [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md).  |
-| typedef [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md) | **[DL_TimerG_CompareTriggerConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-comparetriggerconfig)** <br>Redirects to common [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md).  |
 | typedef [DL_Timer_PWMConfig](structDL__Timer__PWMConfig.md) | **[DL_TimerG_PWMConfig](group__DL__TIMERG__AM13E230X.md#typedef-dl-timerg-pwmconfig)** <br>Redirects to common [DL_Timer_PWMConfig](structDL__Timer__PWMConfig.md).  |
 
 ## Defines
@@ -44,8 +42,8 @@
 |  | **[DL_TIMERG_IIDX_CC0_UP](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-iidx-cc0-up)** <br>Redirects to common [DL_TIMER_IIDX_CC0_UP](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-iidx-cc0-up).  |
 |  | **[DL_TIMERG_IIDX_CC1_UP](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-iidx-cc1-up)** <br>Redirects to common [DL_TIMER_IIDX_CC1_UP](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-iidx-cc1-up).  |
 |  | **[DL_TIMERG_IIDX_OVERFLOW](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-iidx-overflow)** <br>Redirects to common [DL_TIMER_IIDX_OVERFLOW](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-iidx-overflow).  |
-|  | **[DL_TIMERG_EVENT_ROUTE_1](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-event-route-1)** <br>Redirects to common [DL_TIMER_EVENT_ROUTE_1](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-event-route-1).  |
-|  | **[DL_TIMERG_EVENT_ROUTE_2](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-event-route-2)** <br>Redirects to common [DL_TIMER_EVENT_ROUTE_2](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-event-route-2).  |
+|  | **[DL_TIMERG_GEN_EVENT0](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-gen-event0)** <br>Redirects to common [DL_TIMERG_GEN_EVENT0]().  |
+|  | **[DL_TIMERG_GEN_EVENT1](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-gen-event1)** <br>Redirects to common [DL_TIMERG_GEN_EVENT1]().  |
 |  | **[DL_TimerG_enablePower](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-enablepower)** <br>Redirects to common [DL_Timer_enablePower](group__DL__TIMER__AM13E230X.md#function-dl-timer-enablepower).  |
 |  | **[DL_TimerG_disablePower](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-disablepower)** <br>Redirects to common [DL_Timer_disablePower](group__DL__TIMER__AM13E230X.md#function-dl-timer-disablepower).  |
 |  | **[DL_TimerG_isPowerEnabled](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-ispowerenabled)** <br>Redirects to common [DL_Timer_isPowerEnabled](group__DL__TIMER__AM13E230X.md#function-dl-timer-ispowerenabled).  |
@@ -59,15 +57,6 @@
 |  | **[DL_TimerG_enableClock](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-enableclock)** <br>Redirects to common [DL_Timer_enableClock](group__DL__TIMER__AM13E230X.md#function-dl-timer-enableclock).  |
 |  | **[DL_TimerG_disableClock](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-disableclock)** <br>Redirects to common [DL_Timer_disableClock](group__DL__TIMER__AM13E230X.md#function-dl-timer-disableclock).  |
 |  | **[DL_TimerG_isClockEnabled](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-isclockenabled)** <br>Redirects to common [DL_Timer_isClockEnabled](group__DL__TIMER__AM13E230X.md#function-dl-timer-isclockenabled).  |
-|  | **[DL_TimerG_configCrossTrigger](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-configcrosstrigger)** <br>Redirects to common [DL_Timer_configCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstrigger).  |
-|  | **[DL_TimerG_configCrossTriggerSrc](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-configcrosstriggersrc)** <br>Redirects to common [DL_Timer_configCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggersrc).  |
-|  | **[DL_TimerG_configCrossTriggerInputCond](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-configcrosstriggerinputcond)** <br>Redirects to common [DL_Timer_configCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerinputcond).  |
-|  | **[DL_TimerG_configCrossTriggerEnable](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-configcrosstriggerenable)** <br>Redirects to common [DL_Timer_configCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerenable).  |
-|  | **[DL_TimerG_getCrossTriggerConfig](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getcrosstriggerconfig)** <br>Redirects to common [DL_Timer_getCrossTriggerConfig](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerconfig).  |
-|  | **[DL_TimerG_getCrossTriggerSrc](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getcrosstriggersrc)** <br>Redirects to common [DL_Timer_getCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggersrc).  |
-|  | **[DL_TimerG_getCrossTriggerInputCond](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getcrosstriggerinputcond)** <br>Redirects to common [DL_Timer_getCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerinputcond).  |
-|  | **[DL_TimerG_getCrossTriggerEnable](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getcrosstriggerenable)** <br>Redirects to common [DL_Timer_getCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerenable).  |
-|  | **[DL_TimerG_generateCrossTrigger](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-generatecrosstrigger)** <br>Redirects to common [DL_Timer_generateCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-generatecrosstrigger).  |
 |  | **[DL_TimerG_setLoadValue](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-setloadvalue)** <br>Redirects to common [DL_Timer_setLoadValue](group__DL__TIMER__AM13E230X.md#function-dl-timer-setloadvalue).  |
 |  | **[DL_TimerG_getLoadValue](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getloadvalue)** <br>Redirects to common [DL_Timer_getLoadValue](group__DL__TIMER__AM13E230X.md#function-dl-timer-getloadvalue).  |
 |  | **[DL_TimerG_getTimerCount](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-gettimercount)** <br>Redirects to common [DL_Timer_getTimerCount](group__DL__TIMER__AM13E230X.md#function-dl-timer-gettimercount).  |
@@ -86,10 +75,8 @@
 |  | **[DL_TimerG_getCounterRepeatMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-getcounterrepeatmode)** <br>Redirects to common [DL_Timer_getCounterRepeatMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcounterrepeatmode).  |
 |  | **[DL_TimerG_initTimerMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-inittimermode)** <br>Redirects to common [DL_Timer_initTimerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-inittimermode).  |
 |  | **[DL_TimerG_initCaptureMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initcapturemode)** <br>Redirects to common [DL_Timer_initCaptureMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturemode).  |
-|  | **[DL_TimerG_initCaptureTriggerMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initcapturetriggermode)** <br>Redirects to common [DL_Timer_initCaptureTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturetriggermode).  |
 |  | **[DL_TimerG_initCaptureCombinedMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initcapturecombinedmode)** <br>Redirects to common [DL_Timer_initCaptureCombinedMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturecombinedmode).  |
 |  | **[DL_TimerG_initCompareMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initcomparemode)** <br>Redirects to common [DL_Timer_initCompareMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparemode).  |
-|  | **[DL_TimerG_initCompareTriggerMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initcomparetriggermode)** <br>Redirects to common [DL_Timer_initCompareTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparetriggermode).  |
 |  | **[DL_TimerG_initPWMMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-initpwmmode)** <br>Redirects to common [DL_Timer_initPWMMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initpwmmode).  |
 |  | **[DL_TimerG_resetCounterMode](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-resetcountermode)** <br>Redirects to common [DL_Timer_resetCounterMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-resetcountermode).  |
 |  | **[DL_TimerG_setCaptureCompareValue](group__DL__TIMERG__AM13E230X.md#define-dl-timerg-setcapturecomparevalue)** <br>Redirects to common [DL_Timer_setCaptureCompareValue](group__DL__TIMER__AM13E230X.md#function-dl-timer-setcapturecomparevalue).  |
@@ -173,14 +160,6 @@ typedef DL_Timer_CaptureConfig DL_TimerG_CaptureConfig;
 
 Redirects to common [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md). 
 
-### typedef DL_TimerG_CaptureTriggerConfig
-
-```
-typedef DL_Timer_CaptureTriggerConfig DL_TimerG_CaptureTriggerConfig;
-```
-
-Redirects to common [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md). 
-
 ### typedef DL_TimerG_CaptureCombinedConfig
 
 ```
@@ -196,14 +175,6 @@ typedef DL_Timer_CompareConfig DL_TimerG_CompareConfig;
 ```
 
 Redirects to common [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md). 
-
-### typedef DL_TimerG_CompareTriggerConfig
-
-```
-typedef DL_Timer_CompareTriggerConfig DL_TimerG_CompareTriggerConfig;
-```
-
-Redirects to common [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md). 
 
 ### typedef DL_TimerG_PWMConfig
 
@@ -402,21 +373,21 @@ Redirects to common [DL_TIMER_IIDX_CC1_UP](group__DL__TIMER__AM13E230X.md#enumva
 
 Redirects to common [DL_TIMER_IIDX_OVERFLOW](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-iidx-overflow). 
 
-### define DL_TIMERG_EVENT_ROUTE_1
+### define DL_TIMERG_GEN_EVENT0
 
 ```
-#define DL_TIMERG_EVENT_ROUTE_1 (DL_TIMER_EVENT_ROUTE_1)
+#define DL_TIMERG_GEN_EVENT0 (DL_TIMER_GEN_EVENT0)
 ```
 
-Redirects to common [DL_TIMER_EVENT_ROUTE_1](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-event-route-1). 
+Redirects to common [DL_TIMERG_GEN_EVENT0](). 
 
-### define DL_TIMERG_EVENT_ROUTE_2
+### define DL_TIMERG_GEN_EVENT1
 
 ```
-#define DL_TIMERG_EVENT_ROUTE_2 (DL_TIMER_EVENT_ROUTE_2)
+#define DL_TIMERG_GEN_EVENT1 (DL_TIMER_GEN_EVENT1)
 ```
 
-Redirects to common [DL_TIMER_EVENT_ROUTE_2](group__DL__TIMER__AM13E230X.md#enumvalue-dl-timer-event-route-2). 
+Redirects to common [DL_TIMERG_GEN_EVENT1](). 
 
 ### define DL_TimerG_enablePower
 
@@ -521,78 +492,6 @@ Redirects to common [DL_Timer_disableClock](group__DL__TIMER__AM13E230X.md#funct
 ```
 
 Redirects to common [DL_Timer_isClockEnabled](group__DL__TIMER__AM13E230X.md#function-dl-timer-isclockenabled). 
-
-### define DL_TimerG_configCrossTrigger
-
-```
-#define DL_TimerG_configCrossTrigger (DL_Timer_configCrossTrigger)
-```
-
-Redirects to common [DL_Timer_configCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstrigger). 
-
-### define DL_TimerG_configCrossTriggerSrc
-
-```
-#define DL_TimerG_configCrossTriggerSrc (DL_Timer_configCrossTriggerSrc)
-```
-
-Redirects to common [DL_Timer_configCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggersrc). 
-
-### define DL_TimerG_configCrossTriggerInputCond
-
-```
-#define DL_TimerG_configCrossTriggerInputCond (DL_Timer_configCrossTriggerInputCond)
-```
-
-Redirects to common [DL_Timer_configCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerinputcond). 
-
-### define DL_TimerG_configCrossTriggerEnable
-
-```
-#define DL_TimerG_configCrossTriggerEnable (DL_Timer_configCrossTriggerEnable)
-```
-
-Redirects to common [DL_Timer_configCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerenable). 
-
-### define DL_TimerG_getCrossTriggerConfig
-
-```
-#define DL_TimerG_getCrossTriggerConfig (DL_Timer_getCrossTriggerConfig)
-```
-
-Redirects to common [DL_Timer_getCrossTriggerConfig](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerconfig). 
-
-### define DL_TimerG_getCrossTriggerSrc
-
-```
-#define DL_TimerG_getCrossTriggerSrc (DL_Timer_getCrossTriggerSrc)
-```
-
-Redirects to common [DL_Timer_getCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggersrc). 
-
-### define DL_TimerG_getCrossTriggerInputCond
-
-```
-#define DL_TimerG_getCrossTriggerInputCond (DL_Timer_getCrossTriggerInputCond)
-```
-
-Redirects to common [DL_Timer_getCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerinputcond). 
-
-### define DL_TimerG_getCrossTriggerEnable
-
-```
-#define DL_TimerG_getCrossTriggerEnable (DL_Timer_getCrossTriggerEnable)
-```
-
-Redirects to common [DL_Timer_getCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerenable). 
-
-### define DL_TimerG_generateCrossTrigger
-
-```
-#define DL_TimerG_generateCrossTrigger (DL_Timer_generateCrossTrigger)
-```
-
-Redirects to common [DL_Timer_generateCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-generatecrosstrigger). 
 
 ### define DL_TimerG_setLoadValue
 
@@ -738,14 +637,6 @@ Redirects to common [DL_Timer_initTimerMode](group__DL__TIMER__AM13E230X.md#func
 
 Redirects to common [DL_Timer_initCaptureMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturemode). 
 
-### define DL_TimerG_initCaptureTriggerMode
-
-```
-#define DL_TimerG_initCaptureTriggerMode (DL_Timer_initCaptureTriggerMode)
-```
-
-Redirects to common [DL_Timer_initCaptureTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturetriggermode). 
-
 ### define DL_TimerG_initCaptureCombinedMode
 
 ```
@@ -761,14 +652,6 @@ Redirects to common [DL_Timer_initCaptureCombinedMode](group__DL__TIMER__AM13E23
 ```
 
 Redirects to common [DL_Timer_initCompareMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparemode). 
-
-### define DL_TimerG_initCompareTriggerMode
-
-```
-#define DL_TimerG_initCompareTriggerMode (DL_Timer_initCompareTriggerMode)
-```
-
-Redirects to common [DL_Timer_initCompareTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparetriggermode). 
 
 ### define DL_TimerG_initPWMMode
 

@@ -3,7 +3,7 @@
     <group name="TI_AM13E230X_SDK" active="true">
         <variable>
             <name>TI_AM13E230X_SYSCONFIG_ROOT</name>
-            <value>C:/ti/sysconfig_1.27.0</value>
+            <value>C:/ti/sysconfig_1.28.0</value>
         </variable>
         <variable>
             <name>TI_AM13E230X_SYSCONFIG_CLI_CMD</name>
@@ -11,7 +11,7 @@
         </variable>
         <variable>
             <name>TI_AM13E230X_SDK_INSTALL_DIR</name>
-            <value>C:/ti/am13e230x_sdk_26_00_00_00</value>
+            <value>C:/ti/am13e230x_sdk_26_01_00_03</value>
         </variable>
     </group>
 </iarUserArgVars>

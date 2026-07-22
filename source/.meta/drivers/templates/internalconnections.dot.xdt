@@ -105,7 +105,10 @@
     let peripheralList = []
     for (let i of dataBase.signalNames) {
         if(i.includes("_"))
-            peripheralList.push(i.split("_")[0])
+            if(i.startsWith("TIM")) // Special case fo TIM instances since it has _ in the instance name. Eg: TIMG4_0
+                peripheralList.push(i.split("_")[0] + "_" + i.split("_")[1])
+            else
+                peripheralList.push(i.split("_")[0])
     }
 
     // Remove duplicates
@@ -157,7 +160,7 @@ digraph {
 %   // group all the signals from the same peripheral
 %   // the outer cluster (kept invisible) is used to add some space between adjacent clusters using margin
 %   for (let i of peripheralList) {
-%       let signals = dataBase.signalNames.filter(x=>x.includes("_") && x.split("_")[0] == i)
+%       let signals = dataBase.signalNames.filter(x => x.startsWith(i + "_"))
 %       // remove label if any
 %       signals = signals.map(x=>x.split(" [")[0])
 %       let label = i;

@@ -165,18 +165,20 @@ SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
     DL_DMA_clearInterruptStatus(`dma_name`, DL_DMA_INTERRUPT_CHANNEL`inst.channelID`);
     DL_DMA_enableInterrupt(`dma_name`, DL_DMA_INTERRUPT_CHANNEL`inst.channelID`);
 %       }
-%       if(inst.enableEarlyInterrupt) {
-    DL_DMA_clearInterruptStatus(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
-    DL_DMA_Full_Ch_setEarlyInterruptThreshold(`dma_name`, `inst.channelID`, DL_DMA_EARLY_INTERRUPT_THRESHOLD_`inst.earlyIntThresh`);
-    DL_DMA_enableInterrupt(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
-%       }
 %       if(inst.configureTransferSize){
     DL_DMA_setTransferSize(`dma_name`, `inst.channelID`, `inst.transferSize`);
 %       }
-%       if(inst.automaticEnable != "AUTOEN_DISABLE") {
-    DL_DMA_enableAutoEnable(`dma_name`, `inst.automaticEnable`, `inst.channelID`);
+%       if(inst.enableEarlyInterrupt) {
+    DL_DMA_clearInterruptStatus(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
 %       }
     DL_DMA_initChannel(`dma_name`, `inst.channelID` , (DL_DMA_Config *) &g`instName`Config);
+%      if(inst.automaticEnable != "AUTOEN_DISABLE") {
+    DL_DMA_enableAutoEnable(`dma_name`, `inst.automaticEnable`, `inst.channelID`);
+%      }
+%       if(inst.enableEarlyInterrupt) {
+    DL_DMA_Full_Ch_setEarlyInterruptThreshold(`dma_name`, `inst.channelID`, DL_DMA_EARLY_INTERRUPT_THRESHOLD_`inst.earlyIntThresh`);
+    DL_DMA_enableInterrupt(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
+%       }
 }
 %   } //for (let i in ch_instances)
 %

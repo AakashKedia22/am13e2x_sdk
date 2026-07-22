@@ -1265,7 +1265,7 @@ DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_blankVerify(NVMNW_Regs *flashctl, uint32_
 {
     // Blank verify 128 main array bits and 16 ECC bits.
     // Flash words are always 128-bit aligned.
-    uint32_t u32AlignedAddress = address & 0xFFFFFFF0;
+    uint32_t u32AlignedAddress = address & 0xFFFFFFF0U;
 
     DL_FLASHCTL_COMMAND_STATUS result = DL_FLASHCTL_COMMAND_STATUS_FAILED;
 
@@ -1288,13 +1288,16 @@ DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_blankVerify(NVMNW_Regs *flashctl, uint32_
     // Blank verify 16 ECC bits
     uint32_t u32ECCAddress = 0x0U;
 
+    // ECC address space is compressed: every 8 bytes (64 bits) of flash data maps to 1 byte (8 bits)
+    // of ECC data. Therefore, divide the flash address offset by 8 to get the corresponding ECC address.
+
     if (region == DL_FLASHCTL_REGION_SELECT_MAIN)
     {  // Main array ECC
-        u32ECCAddress = NVMNW_MAIN_ECC_ADDRESS + ((u32AlignedAddress - NVMNW_BANK0_MAIN_ADDRESS) / 16U);
+        u32ECCAddress = NVMNW_MAIN_ECC_ADDRESS + ((u32AlignedAddress - NVMNW_BANK0_MAIN_ADDRESS) / 8U);
     }
     else
     {  // Nonmain array ECC
-        u32ECCAddress = NVMNW_NONMAIN_ECC_ADDRESS + ((u32AlignedAddress - NVMNW_BANK0_NONMAIN_ADDRESS) / 16U);
+        u32ECCAddress = NVMNW_NONMAIN_ECC_ADDRESS + ((u32AlignedAddress - NVMNW_BANK0_NONMAIN_ADDRESS) / 8U);
     }
 
     // If the ECC region is not blank, then return a failure

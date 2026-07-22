@@ -423,7 +423,7 @@ extern "C" {
 /*!
  * @brief Transmit FIFO Trigger when <= defined bytes for DMA trigger
  */
-#define DL_I2CC_DMA_INTERRUPT_TXFIFO_TRIGGER (UNICOMMI2CC_DMA_TRIG1_IMASK_TXTRG_SET)
+#define DL_I2CC_DMA_INTERRUPT_TXFIFO_TRIGGER (UNICOMMI2CC_DMA_TRIG0_IMASK_TXTRG_SET)
 
 /*!
  * @brief Receive FIFO Trigger when >= defined bytes for DMA trigger
@@ -1867,7 +1867,7 @@ __STATIC_INLINE void DL_I2CC_startFlushRXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
  */
 __STATIC_INLINE uint32_t DL_I2CC_getRXFIFOCounter(DL_UNICOMM_Inst_Regs *unicomm)
 {
-    return (unicomm->i2cc->SR & UNICOMMI2CC_SR_BCNT_MASK);
+    return (unicomm->i2cc->SR & UNICOMMI2CC_SR_BCNT_MASK) >> UNICOMMI2CC_SR_BCNT_OFS;
 }
 
 /**

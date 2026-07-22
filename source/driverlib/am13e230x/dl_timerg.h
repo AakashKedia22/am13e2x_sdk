@@ -81,12 +81,6 @@ typedef DL_Timer_TimerConfig DL_TimerG_TimerConfig;
 typedef DL_Timer_CaptureConfig DL_TimerG_CaptureConfig;
 
 /**
- * @brief Redirects to common @ref DL_Timer_CaptureTriggerConfig
- *
- */
-typedef DL_Timer_CaptureTriggerConfig DL_TimerG_CaptureTriggerConfig;
-
-/**
  * @brief Redirects to common @ref DL_Timer_CaptureCombinedConfig
  *
  */
@@ -97,12 +91,6 @@ typedef DL_Timer_CaptureCombinedConfig DL_TimerG_CaptureCombinedConfig;
  *
  */
 typedef DL_Timer_CompareConfig DL_TimerG_CompareConfig;
-
-/**
- * @brief Redirects to common @ref DL_Timer_CompareTriggerConfig
- *
- */
-typedef DL_Timer_CompareTriggerConfig DL_TimerG_CompareTriggerConfig;
 
 /**
  * @brief Redirects to common @ref DL_Timer_PWMConfig
@@ -261,13 +249,13 @@ typedef DL_Timer_PWMConfig DL_TimerG_PWMConfig;
  */
 
 /**
- * @brief Redirects to common @ref DL_TIMER_EVENT_ROUTE_1
+ * @brief Redirects to common @ref DL_TIMERG_GEN_EVENT0
  */
-#define DL_TIMERG_EVENT_ROUTE_1 (DL_TIMER_EVENT_ROUTE_1)
+#define DL_TIMERG_GEN_EVENT0 (DL_TIMER_GEN_EVENT0)
 /**
- * @brief Redirects to common @ref DL_TIMER_EVENT_ROUTE_2
+ * @brief Redirects to common @ref DL_TIMERG_GEN_EVENT1
  */
-#define DL_TIMERG_EVENT_ROUTE_2 (DL_TIMER_EVENT_ROUTE_2)
+#define DL_TIMERG_GEN_EVENT1 (DL_TIMER_GEN_EVENT1)
 
 /** @}*/
 
@@ -339,51 +327,6 @@ typedef DL_Timer_PWMConfig DL_TimerG_PWMConfig;
  * @brief Redirects to common @ref DL_Timer_isClockEnabled
  */
 #define DL_TimerG_isClockEnabled (DL_Timer_isClockEnabled)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_configCrossTrigger
- */
-#define DL_TimerG_configCrossTrigger (DL_Timer_configCrossTrigger)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_configCrossTriggerSrc
- */
-#define DL_TimerG_configCrossTriggerSrc (DL_Timer_configCrossTriggerSrc)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_configCrossTriggerInputCond
- */
-#define DL_TimerG_configCrossTriggerInputCond (DL_Timer_configCrossTriggerInputCond)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_configCrossTriggerEnable
- */
-#define DL_TimerG_configCrossTriggerEnable (DL_Timer_configCrossTriggerEnable)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_getCrossTriggerConfig
- */
-#define DL_TimerG_getCrossTriggerConfig (DL_Timer_getCrossTriggerConfig)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_getCrossTriggerSrc
- */
-#define DL_TimerG_getCrossTriggerSrc (DL_Timer_getCrossTriggerSrc)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_getCrossTriggerInputCond
- */
-#define DL_TimerG_getCrossTriggerInputCond (DL_Timer_getCrossTriggerInputCond)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_getCrossTriggerEnable
- */
-#define DL_TimerG_getCrossTriggerEnable (DL_Timer_getCrossTriggerEnable)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_generateCrossTrigger
- */
-#define DL_TimerG_generateCrossTrigger (DL_Timer_generateCrossTrigger)
 
 /*!
  * @brief Redirects to common @ref DL_Timer_setLoadValue
@@ -476,11 +419,6 @@ typedef DL_Timer_PWMConfig DL_TimerG_PWMConfig;
 #define DL_TimerG_initCaptureMode (DL_Timer_initCaptureMode)
 
 /*!
- * @brief Redirects to common @ref DL_Timer_initCaptureTriggerMode
- */
-#define DL_TimerG_initCaptureTriggerMode (DL_Timer_initCaptureTriggerMode)
-
-/*!
  * @brief Redirects to common @ref DL_Timer_initCaptureCombinedMode
  */
 #define DL_TimerG_initCaptureCombinedMode (DL_Timer_initCaptureCombinedMode)
@@ -489,11 +427,6 @@ typedef DL_Timer_PWMConfig DL_TimerG_PWMConfig;
  * @brief Redirects to common @ref DL_Timer_initCompareMode
  */
 #define DL_TimerG_initCompareMode (DL_Timer_initCompareMode)
-
-/*!
- * @brief Redirects to common @ref DL_Timer_initCompareTriggerMode
- */
-#define DL_TimerG_initCompareTriggerMode (DL_Timer_initCompareTriggerMode)
 
 /*!
  * @brief Redirects to common @ref DL_Timer_initPWMMode

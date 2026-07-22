@@ -22,6 +22,7 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/hal/am13e230x/include</path>
@@ -95,9 +96,9 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/main.c</path>
-        <path reference="$PROJ_DIR$/am13e230x_lp/app_log_uart.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/am13e230x_lp/app_log_uart.c</path>
-        <path reference="$PROJ_DIR$/am13e230x_lp/app_log_uart_cfg.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/am13e230x_lp/app_log_uart_cfg.h</path>
+        <path copyTo="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/main.c</path>
+        <path copyTo="$PROJ_DIR$/app_log_uart.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/app_log_uart.c</path>
+        <path copyTo="$PROJ_DIR$/am13e230x_lp/app_log_uart_cfg.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/am13e230x_lp/app_log_uart_cfg.h</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/uart/hal_uart_log/am13e230x_lp/m33_nortos/example.syscfg</path>

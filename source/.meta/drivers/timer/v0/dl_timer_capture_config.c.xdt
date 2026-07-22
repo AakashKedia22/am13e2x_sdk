@@ -106,7 +106,7 @@
  *   `inst.timerClockFreqNum` Hz = `inst.timerClockSourceCalculated` Hz / (`inst.timerClkDiv` * (`inst.timerClkPrescale-1` + 1))
  */
 static const DL_`flavorCat`_ClockConfig g`inst.$name`ClockConfig = {
-    .clockSel    = DL_TIMER_CLOCK_BUSCLK,
+    .clockSel    = DL_TIMER_CLOCK_`inst.timerClkSrc`,
     .divideRatio = `inst.timerClkDiv`,
 % if(flavorCat !== "TimerH") {
     .prescale = `inst.timerClkPrescale-1`U
@@ -118,20 +118,18 @@ static const DL_`flavorCat`_ClockConfig g`inst.$name`ClockConfig = {
  * `inst.$name`_INST_LOAD_VALUE = (`inst.timerPeriod` * `inst.timerClockFreqNum` Hz) - 1
  */
 %if(inst.captureInputMode == "single"){
-% let configModifier = ((inst.captSelect=="base")?((inst.captMode == "COMBINED") || (inst.captMode == "COMBINED_UP") ?"Combined":""):inst.captSelect);
+% let configModifier = (inst.captMode.includes("COMBINED") ? "Combined" : "")
+% let timerCommence = inst.timerStartTimer? "START" : "STOP";
+% let invMode = (inst.captInputInvMode) ? "INVERT" : "NOINVERT";
 static const DL_`flavorCat`_Capture`configModifier`Config g`inst.$name`CaptureConfig = {
     .captureMode    = `inst.captMode`,
     .period         = `inst.$name`_INST_LOAD_VALUE,
-%    let timerCommence = inst.timerStartTimer?"START":"STOP";
     .startTimer     = DL_TIMER_`timerCommence`,
-% if ((inst.captSelect == "base") && ((inst.captMode != "COMBINED") && (inst.captMode != "COMBINED_UP"))){
+% if (!inst.captMode.includes("COMBINED")) {
     .edgeCaptMode   = `inst.captEdgeDetection`,
 % }
-% if (inst.captSelect != "Trigger"){
     .inputChan      = DL_TIMER_INPUT_CHAN_`inst.ccIndex`,
-%   let invMode = (inst.captInputInvMode)?"INVERT":"NOINVERT";
     .inputInvMode   = DL_TIMER_CC_INPUT_INV_`invMode`,
-% }
 };
 %} //if(inst.captureInputMode == "single")
 
@@ -141,19 +139,11 @@ SYSCONFIG_WEAK void SYSCFG_DL_`inst.$name`_init(void) {
         (DL_`flavorCat`_ClockConfig *) &g`inst.$name`ClockConfig);
 
 %if(inst.captureInputMode == "single"){
-% let configModifier = ((inst.captSelect=="base")?(((inst.captMode == "COMBINED") || (inst.captMode == "COMBINED_UP"))?"Combined":""):inst.captSelect);
-%%{
-    /* Capture Configuration */
-    let configSelect = "";
-    let configParam = "";
-    if(inst.captSelect != "base"){
-        configSelect = inst.captSelect;
-    }
-%%}
+% let configModifier = (inst.captMode.includes("COMBINED") ? "Combined" : "")
     DL_`flavorCat`_initCapture`configModifier`Mode(`inst.$name`_INST,
         (DL_`flavorCat`_Capture`configModifier`Config *) &g`inst.$name`CaptureConfig);
 %    /* Input Filter Configuration */
-%    if(inst.captSelect != "Trigger" && inst.captFilter){
+%    if(inst.captFilter){
     DL_Timer_setCaptureCompareInputFilter(`inst.$name`_INST,
         DL_TIMER_CC_INPUT_FILT_CPV_`inst.filteringMode`, DL_TIMER_CC_INPUT_FILT_FP_`inst.filterPeriod`,
         DL_TIMER_CC_`inst.ccIndex`_INDEX);
@@ -226,15 +216,10 @@ SYSCONFIG_WEAK void SYSCFG_DL_`inst.$name`_init(void) {
 %   }
 %}
 %
-%    /* Interrupt generation */
-%    let interArgs = "";
-%    for (let inter of inst.interrupts) {
-%        interArgs += inter+" |\n\t\t";
-%    }
 %    if(inst.interrupts.length > 0){
-%        interArgs = interArgs.slice(0,-5); // remove last OR and whitespace
-%        let interFct = "DL_"+flavorCat+"_enableInterrupt("+inst.$name+"_INST , "+interArgs+");\n";
-    `interFct`
+%        var eventsToEnableOR = "(" + inst.interrupts.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableInterrupt(`inst.$name`_INST, `eventsToEnableOR`);
+
 %    }
 %
 %    /* Repeat Counter */
@@ -246,50 +231,19 @@ SYSCONFIG_WEAK void SYSCFG_DL_`inst.$name`_init(void) {
 %
     DL_`flavorCat`_enableClock(`inst.$name`_INST);
 
-%   /* Event Generation for Event Route 1 */
+%   /* Event Generation for GEN_EVENT0 */
 %
-%   if (inst.event1ControllerInterruptEn.length > 0) {
-%%{
-    /* Event bit mask to be used in DL_TimerX_enableEvent() */
-    var eventsToEnableOR = "(";
+%   if (inst.genEvent0.length > 0) {
+%       var eventsToEnableOR = "(" + inst.genEvent0.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_GEN_EVENT0, `eventsToEnableOR`);
 
-    for (let eventToEnable of inst.event1ControllerInterruptEn)
-    {
-        /* The last event should end with a closing parenthesis */
-        if (eventToEnable == inst.event1ControllerInterruptEn[inst.event1ControllerInterruptEn.length - 1])
-        {
-            eventsToEnableOR += (eventToEnable + ")");
-        }
-        else
-        {
-            eventsToEnableOR += (eventToEnable + " |");
-            eventsToEnableOR += "\n\t\t";
-        }
-    }
-%%}
-    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_EVENT_ROUTE_1, `eventsToEnableOR`);
 %   }
-%   /* Event Generation for Event Route 2 */
+%   /* Event Generation for GEN_EVENT1 */
 %
-%   if (inst.event2ControllerInterruptEn.length > 0) {
-%%{
-    /* Event bit mask to be used in DL_TimerX_enableEvent() */
-    var eventsToEnableOR = "(";
+%   if (inst.genEvent1.length > 0) {
+%       var eventsToEnableOR = "(" + inst.genEvent1.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_GEN_EVENT1, `eventsToEnableOR`);
 
-    for (let eventToEnable of inst.event2ControllerInterruptEn)
-    {
-        if (eventToEnable == inst.event2ControllerInterruptEn[inst.event2ControllerInterruptEn.length - 1])
-        {
-            eventsToEnableOR += (eventToEnable + ")");
-        }
-        else
-        {
-            eventsToEnableOR += (eventToEnable + " |");
-            eventsToEnableOR += "\n\t\t";
-        }
-    }
-%%}
-    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_EVENT_ROUTE_2, `eventsToEnableOR`);
 %   }
 }
 % } // for i < instances.length

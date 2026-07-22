@@ -87,6 +87,7 @@
 #define KEYSTORE_BASE        (0x401B6000U)     /*!< Base address of module KEYSTORE */
 #define ECAP0_BASE           (0x40440000U)     /*!< Base address of module ECAP0 */
 #define ECAP1_BASE           (0x40441000U)     /*!< Base address of module ECAP1 */
+#define EPI0_BASE            (0x4001A000U)     /*!< Base address of module EPI0 */
 #define EQEP0_BASE           (0x40448000U)     /*!< Base address of module EQEP0 */
 #define EQEP1_BASE           (0x40449000U)     /*!< Base address of module EQEP1 */
 #define EQEP2_BASE           (0x4044A000U)     /*!< Base address of module EQEP2 */
@@ -187,6 +188,10 @@ static CRCP_Regs            * const CRC             = ((CRCP_Regs *) CRC_BASE);
 static KEYSTORECTL_Regs     * const KEYSTORE        = ((KEYSTORECTL_Regs *) KEYSTORE_BASE);
 static ECAP_Regs            * const ECAP0           = ((ECAP_Regs *) ECAP0_BASE);
 static ECAP_Regs            * const ECAP1           = ((ECAP_Regs *) ECAP1_BASE);
+static EPI_GPCFG_Regs       * const EPI0            = ((EPI_GPCFG_Regs *) EPI0_BASE);
+static EPI_SDRAMCFG_Regs    * const EPI0SDRAM       = ((EPI_SDRAMCFG_Regs *) EPI0_BASE);
+static EPI_HB8CFG_Regs      * const EPI0HB8         = ((EPI_HB8CFG_Regs *) EPI0_BASE);
+static EPI_HB16CFG_Regs     * const EPI0HB16        = ((EPI_HB16CFG_Regs *) EPI0_BASE);
 static EQEP_Regs            * const EQEP0           = ((EQEP_Regs *) EQEP0_BASE);
 static EQEP_Regs            * const EQEP1           = ((EQEP_Regs *) EQEP1_BASE);
 static EQEP_Regs            * const EQEP2           = ((EQEP_Regs *) EQEP2_BASE);

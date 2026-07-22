@@ -41,6 +41,8 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 #define APP_TIMER_INTERRUPT_COUNT 10U
+#define APP_DELAY_MS              10U * 500U
+
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
 /* ========================================================================== */
@@ -66,12 +68,19 @@ int main()
 
     DL_TimerG_startCounter(APP_TIMER_0_INST);
 
-    while (App_TimerInterruptCount < APP_TIMER_INTERRUPT_COUNT)
-    {
-        // do nothing
-    }
+    /* Delay of 10 * 500ms */
+    DEVICE_DELAY_MS(APP_DELAY_MS);
 
-    LOG("All Timer interrupts Triggered. Test Passed \r\n");
+    DL_TimerG_disablePower(APP_TIMER_0_INST);
+
+    if (App_TimerInterruptCount >= APP_TIMER_INTERRUPT_COUNT)
+    {
+        LOG("Example PASS\n");
+    }
+    else
+    {
+        LOG("Example FAIL\n");
+    }
 
     return 0;
 }

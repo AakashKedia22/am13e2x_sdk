@@ -40,12 +40,14 @@
 #include <dl_crcp.h>
 #include <dl_dma.h>
 #include <dl_ecap.h>
+#include <dl_epi.h>
 #include <dl_eqep.h>
 #include <dl_factoryregion.h>
 #include <dl_flashctl.h>
 #include <dl_flash.h>
 #include <dl_fri.h>
 #include <dl_gpio.h>
+#include <dl_gsc.h>
 #include <dl_keystorectl.h>
 #include <dl_mcan.h>
 #include <dl_mcpwm.h>

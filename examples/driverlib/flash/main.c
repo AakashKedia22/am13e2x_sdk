@@ -148,6 +148,8 @@ int main(void)
     LOG_ASSERT(status == DL_FLASH_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
     LOG("Sector at address 0x%08X erased successfully\n\n", sectorAddr);
 
+    LOG("Example PASS\n");
+
     return 0;
 }
 

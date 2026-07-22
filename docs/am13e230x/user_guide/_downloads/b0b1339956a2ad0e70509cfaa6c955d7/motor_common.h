@@ -50,29 +50,26 @@ extern "C" {
 // Platform types for boolean and standard types (TRUE/FALSE definitions)
 #include "Platform_Types.h"
 
+#include "dl_common.h"
+
 /*
  * Motor Control RAM Function Placement Macro
  *
- * This macro places time-critical motor control functions in RAM for faster execution.
- * Functions are stored in FLASH and copied to RAM at boot time.
+ * TI ARM Clang / GCC: uses RAMFUNC from dl_common.h which places functions in
+ * the .TI.ramfunc section (RAM_C) via BINIT copy at startup.
  *
- * ARM Cortex-M33 Harvard Architecture Benefits:
- * - C-BUS (Code Bus): Single-cycle instruction fetch from RAM
- * - No FLASH wait states during ISR execution
- * - Deterministic timing for motor control loops
+ * IAR: expands to nothing (flash execution). IAR's __ramfunc enforces a
+ * transitive call restriction that is impractical for the motor control ISR
+ * call chain (which calls many static inline HAL/FOC functions). RAM execution
+ * for IAR requires adding .TI.ramfunc to the IAR .icf linker script and using
+ * _Pragma("location=\".TI.ramfunc\"") - not enabled by default.
  *
  * Usage: MOTOR_CTRL_RAMFUNC void myFunction(void) { ... }
  */
 #if defined(__IAR_SYSTEMS_ICC__)
-/* IAR Compiler - use #pragma for section placement */
-#define MOTOR_CTRL_RAMFUNC _Pragma("location=\".motor_ctrl_ramfunc\"")
-#elif defined(__TI_COMPILER_VERSION__) || defined(__clang__) || defined(__GNUC__)
-/* TI ARM Clang, GCC, or other GCC-compatible compilers */
-#define MOTOR_CTRL_RAMFUNC __attribute__((section(".motor_ctrl_ramfunc")))
-#else
-/* Fallback - no RAM placement, function will execute from FLASH */
-#warning "Unknown compiler - MOTOR_CTRL_RAMFUNC will not place functions in RAM"
 #define MOTOR_CTRL_RAMFUNC
+#else
+#define MOTOR_CTRL_RAMFUNC RAMFUNC
 #endif
 
 // ARM M33 math library with TMU support
@@ -80,7 +77,7 @@ extern "C" {
 
 // math_types.h internally includes <math.h> and fastrts_tmu.h for TMU acceleration
 #include "math_types.h"
-
+#include "motor.h"
 #include "userParams.h"
 #include "est.h"
 #include "dclink_ss.h"
@@ -94,6 +91,7 @@ extern "C" {
 #include "traj.h"
 #include "fwc.h"
 #include "mtpa.h"
+#include "ti_tune.h"
 #include "vsf.h"
 #include "vs_freq.h"
 #include "angle_gen.h"
@@ -102,10 +100,12 @@ extern "C" {
 #include "ipd.h"
 #include "esmo.h"
 #include "speedfr.h"
-#include "datalogIF.h"
-#include "ti_tune.h"
 #include "hal_foc_interface.h"
 #include "hal.h"
+#include "hal_sensor_interface.h"
+#include "app_sensor_interface.h"
+#include "system_config.h"
+#include "flux_obs.h"
 
 //*****************************************************************************
 //
@@ -192,8 +192,9 @@ extern "C" {
 //! \brief Enumeration for the estimator mode
 typedef enum
 {
-    ESTIMATOR_MODE_FAST = 0,  //!< FAST estimator mode
-    ESTIMATOR_MODE_ESMO = 1   //!< ESMO (Enhanced Sliding Mode Observer) mode
+    ESTIMATOR_MODE_FAST     = 0,  //!< FAST estimator mode
+    ESTIMATOR_MODE_ESMO     = 1,  //!< ESMO (Enhanced Sliding Mode Observer) mode
+    ESTIMATOR_MODE_FLUX_OBS = 2   //!< Flux Observer mode
 } ESTIMATOR_Mode_e;
 
 //! \brief Enumeration for the estimator algorithm type
@@ -278,16 +279,6 @@ typedef union _FAULT_MTR_REG_t
     FAULT_MTR_BITS bit;  //!< Access individual fault bits
 } FAULT_MTR_REG_t;
 //! @}
-
-//! \brief DAC control register structure for debug output
-typedef struct
-{
-    uint16_t   dacEn;             //!< DAC enable flag
-    int16_t    mode;              //!< Unipolar output left/right shift (used if dacScalingFactor is 0)
-    float32_t  dacScalingFactor;  //!< DAC scale factor in IQ27 format
-    float32_t *pDacOutAddr;       //!< Pointer to variable address for DAC output
-    uint32_t   dacData;           //!< DAC output data value
-} RAM_DAC_CNTRL_T;
 
 //*****************************************************************************
 //
@@ -388,6 +379,7 @@ typedef struct _MOTOR_SetVars_t_
     float32_t startCurrent_A;          //!< Open-loop torque current limit (A)
     float32_t alignCurrent_A;          //!< Alignment current limit (A)
     float32_t maxCurrent_A;            //!< Maximum current limit (A)
+    uint8_t   hallStartupCycles;  //!< Hall startup: electrical cycles in torque mode before closing loop (3, 6, or 12)
     //! @}
 
     //! \name Fault Detection Thresholds
@@ -471,6 +463,11 @@ typedef struct _MOTOR_InputCtrl_t_
     bool                        flagEnableLsUpdate;        //!< Enable Ls update
     //! @}
 
+    //! \name Hall Sensor Calibration
+    //! @{
+    bool flagStartHallCal;  //!< Pulse high to start Hall sensor bidirectional calibration
+    //! @}
+
     //! \name Debug Overrides
     //! @{
     bool flagEnableAlignment;       //!< Rotor alignment After IPD
@@ -533,7 +530,8 @@ typedef struct _MOTOR_OutVars_t_
 
     //! \name Current
     //! @{
-    float32_t Is_A;       //!< Stator current magnitude in Amperes
+    float32_t Is_A;       //!< Stator current magnitude sqrt(Id^2+Iq^2) in Amperes (AC phasor)
+    float32_t Idc_A;      //!< DC bus source current Da*Ia+Db*Ib+Dc*Ic in Amperes (supply current)
     MATH_Vec2 Idq_in_A;   //!< Measured d/q currents in Amperes
     MATH_Vec2 IdqRef_A;   //!< D/Q current reference in Amperes
     MATH_Vec2 Idq_out_A;  //!< D/Q current output in Amperes
@@ -646,6 +644,7 @@ typedef struct _MOTOR_StatusVars_t_
     uint16_t lostPhaseTimeCnt;     //!< Lost phase time counter
     uint32_t stateRunTimeCnt;      //!< State run time counter
     uint32_t offsetCalibTimeCnt;   //!< Offset calibration ISR tick counter
+    uint16_t hallStartupEdgeCnt;   //!< Hall edges counted during MOTOR_HALL_STARTUP torque-mode phase
     //! @}
 
     //! \name Speed — All Sources (Hz)
@@ -705,9 +704,9 @@ typedef struct _MOTOR_StatusVars_t_
 
     //! \name Online Calibration Timing
     //! @{
-    uint16_t RsOnlineTimeCnt;  //!< Rs online measurement time counter
+    uint16_t      RsOnlineTimeCnt;  //!< Rs online measurement time counter
     //! @}
-
+    volatile bool flagOffsetCalibDone;
 } MOTOR_StatusVars_t;
 //! @}
 
@@ -723,7 +722,6 @@ typedef struct _MOTOR_StatusVars_t_ *MOTORSTATUS_Handle;
 //
 //*****************************************************************************
 
-//! \brief Motor control runtime variables structure
 typedef struct _MOTOR_Vars_t_
 {
     //! \name Embedded Sub-Structs (zero indirection — same cost as direct field access)
@@ -740,6 +738,8 @@ typedef struct _MOTOR_Vars_t_
     MOTORSETS_Handle                 motorSetsHandle;  //!< Configuration → MOTOR_SetVars_t (pointer — slow path)
     const HAL_FOC_Interface_t *const halInterface;     //!< HAL FOC interface handle
     const HAL_GD_Interface_t        *gateDriveHandle;  //!< Gate driver interface handle
+    HAL_Sensor_Interface_t *halSensorInterface;        //!< Generic HAL sensor interface (NULL in sensorless projects)
+    APP_Sensor_Interface_t *appSensorInterface;        //!< Generic app sensor interface (NULL in sensorless projects)
     //! @}
 
     //! \name Internal Control State (not for application access)
@@ -827,6 +827,10 @@ typedef struct _MOTOR_Vars_t_
     ESMO_Handle esmoHandle;  //!< Enhanced Sliding Mode Observer (ESMO) handle
     // #TAG_ESMO_END#
 
+    // #TAG_FLUX_OBS_START#
+    FLUX_OBS_Handle fluxObsHandle;  //!< Flux Observer handle
+    // #TAG_FLUX_OBS_END#
+
     EST_InputData_t  estInputData;   //!< Estimator input data structure
     EST_OutputData_t estOutputData;  //!< Estimator output data structure
 
@@ -836,74 +840,17 @@ typedef struct _MOTOR_Vars_t_
     MATH_Vec3        *pwmVabc_pu;  //!< Pointer to PWM ABC values in per-unit
 
     // #TAG_TI_TUNE_START#
-    TiTune_Handle tiTuneHandle;  //!< TI Tune handle
+    struct _TiTune_Obj_ *tiTuneHandle;  //!< TI Tune handle (forward-declared)
     // #TAG_TI_TUNE_END#
 
     //! @}
 
 } MOTOR_Vars_t;
 //! @}
-
-//*****************************************************************************
-//
-//! \anchor SYSTEM_VARS
-//! \name System Variables Structure
-//! \brief System-level runtime variables
-//! @{
-//
-//*****************************************************************************
-
-//! \brief System-level variables structure
-typedef struct _SYSTEM_Vars_t_
-{
-    float32_t speedRef_Hz;  //!< System speed reference in Hz
-
-    /* Timer counters */
-    uint32_t mainLoopCnt;    //!< Main loop execution counter
-    uint32_t timerCnt_1min;  //!< 1 minute timer counter
-
-    uint16_t timerBase_1ms;  //!< 1 millisecond timer base
-    uint16_t timerCnt_5ms;   //!< 5 millisecond timer counter
-    uint16_t timerCnt_1s;    //!< 1 second timer counter
-
-    volatile uint16_t timerCntFOCCtrlISR;  //!< FOC control ISR timer counter
-
-    volatile uint16_t timerCntEdgeAIFnCtrlISR;  //!< Edge AI function control ISR counter
-
-    volatile bool aiTestDataReady;  //!< AI test data ready flag
-
-    uint16_t powerRelayWaitTime_ms;  //!< Power relay wait time in milliseconds
-
-    /* System flags */
-    bool flagInitializeDone;  //!< System initialization complete flag
-
-    volatile bool flagOffsetCalibDone;  //!< ADC offset calibration complete flag (set by ISR)
-
-    volatile bool flagEnableSystem;  //!< System enable flag (set by ISR on calib completion)
-
-    /* DAC control structures */
-    volatile RAM_DAC_CNTRL_T dacCtrl1;  //!< DAC channel 1 control structure
-
-    volatile RAM_DAC_CNTRL_T dacCtrl2;  //!< DAC channel 2 control structure
-
-    /* Debug variables */
-    uint8_t serialPlotBuffer[10];  //!< Serial plot buffer array
-
-    uint32_t data1;  //!< Debug data variable 1
-    uint32_t data2;  //!< Debug data variable 2
-
-    uint16_t idx;  //!< General purpose index
-
-    uint32_t dacInst;
-} SYSTEM_Vars_t;
-//! @}
-
-//! \brief Global system variables instance
-extern SYSTEM_Vars_t systemVars;
-
-//! \brief Defines the MOTOR_Vars_t handle
+/**
+ * \brief Handle (pointer) for the motor control variables structure.
+ */
 typedef struct _MOTOR_Vars_t_ *MOTOR_Handle;
-
 //*****************************************************************************
 //
 //! \anchor MOTOR_FUNCTIONS
@@ -1017,17 +964,7 @@ extern void updateMTPAParams(MOTOR_Handle handle);
 //!
 //! \param[in] motorHandle The motor control handle
 //! \param[in] isrFunc Pointer to the motor's interrupt service routine
-void initMotorControlSystem(MOTOR_Handle motorHandle, void (*isrFunc)(void));
-
-//! \brief Initializes datalogging and debug outputs
-//! \param[in] motorHandle The motor control handle
-//! \param[in] halHandle The HAL handle
-//! \param[out] datalogHandle Pointer to datalog handle to be initialized
-//! \param[in] datalog Pointer to datalog object
-//! \param[in] datalogBuff1 Pointer to datalog buffer 1
-//! \param[in] datalogBuff2 Pointer to datalog buffer 2
-extern void initDatalogging(MOTOR_Handle motorHandle, HAL_Handle halHandle, DATALOG_Handle *datalogHandle,
-                            DATALOG_Obj *datalog, float32_t *datalogBuff1, float32_t *datalogBuff2);
+void initMotorControlSystem(MOTOR_Handle motorHandle);
 
 //! \brief Monitors motor for over load condition
 //! \param[in] motorHandle The motor control handle
@@ -1053,13 +990,6 @@ extern void monitorOverSpeed(MOTOR_Handle motorHandle);
 //! \param[in] motorHandle The motor control handle
 extern void monitorStartupFailure(MOTOR_Handle motorHandle);
 
-//! \brief Initializes DAC outputs for real-time debugging
-//! \param[in] sysVarsPtr Pointer to the system variables structure
-//! \param[in] motorHandle The motor control handle
-extern void initDACOutputs(SYSTEM_Vars_t *sysVarsPtr, MOTOR_Handle motorHandle);
-
-//! \brief Runs motor data logging
-extern void runMotorDataLogging(void);
 //! @}
 #ifdef __cplusplus
 }

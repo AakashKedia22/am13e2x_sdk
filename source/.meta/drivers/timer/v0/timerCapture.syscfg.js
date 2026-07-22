@@ -41,32 +41,36 @@ let common = system.getScript("/common");
 let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
 let timerConfigOptions = system.getScript("/driverlib/device_driverlib_peripherals/"+common.getSocName()+"/dl_timer.js");
 
+let {
+  clockConfig,
+  interruptConfig,
+  genEventConfig,
+  isHighResolutionCapable,
+  getScaledPeriod,
+  getTimerClockFreq,
+  getTimerCountBitRes
+} = system.getScript("timerCommon.js");
+
 const EmptyTimerProfile = {
     timerClkDiv: "DL_TIMER_CLOCK_DIVIDE_1",
     timerClkPrescale: 1,
     timerPeriod: "0 ms",
     timerStartTimer: false,
-    // crossTriggerEn: false,
-    // crossTriggerAuthority: "Main",
-    // mainCrossTriggerSource: "SW",
-    // secondaryCrossTriggerSource: "Timer_0",
     interrupts: [],
-    event1ControllerInterruptEn: [],
-    event2ControllerInterruptEn: [],
+    genEvent0: [],
+    genEvent1: [],
 };
 
 const TimerProfiles = [
     {
         name                : "duty_cycle_period",
-        // timerClkSrc         : "BUSCLK", TODO: Revert after adding this config
+        timerClkSrc         : "BUSCLK",
         timerClkPrescale    : 1,
         // Period = 2000
         timerPeriod         : "62.52 us",
         captureInputMode    : "single",
-        captSelect          : "base",
-        captMode            : "DL_TIMER_CAPTURE_MODE_EDGE_TIME",
-        captEdgeDetection   : "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING",
-        ccIndex       : 0,
+        captMode            : "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD",
+        ccIndex             : 0,
         captInputInvMode    : false,
         timerStartTimer     : false,
         interrupts          : ["DL_TIMER_INTERRUPT_CC0_DN_EVENT"],
@@ -131,9 +135,6 @@ The Quick Profile Options are:
     * Uses BUSCLK/1/1
     * Timer period 62.52 us
     * Input capture mode set to single
-    * Capture trigger configuration set to external pin
-    * Capture mode set to edge time
-    * Capture edge detection mode set to rising edge detection
     * Input channel set to capture channel 0
     * Channel 0 compare down event interrupt enabled
 * **Custom**:
@@ -161,89 +162,7 @@ The Quick Profile Options are:
                 description: "",
                 longDescription: "Configures Timer clock source, divider and prescaler",
                 collapsed: false,
-                config: [
-                    {
-                        name        : "timerClkDiv",
-                        displayName : 'Timer Clock Divider',
-                        description : 'Timer Clock Divider',
-                        hidden      : false,
-                        default     : "DL_TIMER_CLOCK_DIVIDE_1",
-                        options     : timerConfigOptions.DL_TIMER_CLOCK_DIVIDE,
-                        onChange    : onChangeSetCustomProfile
-                    },
-                    {
-                        name        : "timerClockSourceCalculated",
-                        displayName : "Calculated Timer Clock Source",
-                        description : 'Calculated Timer Clock Source in Hz',
-                        hidden      : false,
-                        getValue    : (inst) => getTimerClockSourceFreq(inst),
-                        default     : 0
-                    },
-                    {
-                        name        : "timerClkPrescale",
-                        displayName : 'Timer Clock Prescaler',
-                        description : 'Timer Clock Prescaler',
-                        hidden      : false,
-                        isInteger   : true,
-                        default     : 1,
-                        range       : [1, 256],
-                        onChange    : onChangeSetCustomProfile
-                    },
-                    {
-                        name: "GROUP_CLOCK_CAL",
-                        displayName: "Calculated Timer Clock Values",
-                        description: "",
-                        collapsed: false,
-                        config:
-                        [
-                            {
-                                name: "timerClockFreqNum",
-                                displayName : 'Timer Clock Frequency',
-                                description : 'Timer Clock Frequency',
-                                hidden: true,
-                                default: 0,
-                                getValue: getTimerClockFreq,
-                            },
-                            {
-                                name: "timerClockFreqStr",
-                                displayName : 'Timer Clock Frequency',
-                                description : 'Timer Clock Frequency',
-                                longDescription:
-`
-This is the clock frequency that is seen by the timer count register. It is after the input clock has been
-divided and prescaled.\n
-Timer Clock Frequency calculation: timerClkFreq = (timerClkSrc / (timerClkDiv \* timerClkPrescale))\n
-ex.\n
-Timer clock sourced by BUSCLK running at 32000000 Hz\n
-Timer clock source divider set to 2\n
-Timer clock prescale set to 4\n
-        timerClkFreq = (timerClkSrc / (timerClkDivRatio * timerClkPrescale))\n
-        4000000 Hz = 16000000 Hz / (2 * 4)\n
-`,
-                                readOnly: true,
-                                hidden: false,
-                                default: "0 Hz",
-                                getValue: getTimerClockFreqStr,
-                            },
-                            {
-                                name: "timerPeriodRangeStr",
-                                displayName : 'Timer Period Range And Resolution',
-                                description : 'Range and Resolution of currently selected Timer instance',
-                                longDescription: 'Take into account if selected Timer instance has a 16-bit or 32-bit counter.',
-                                readOnly: true,
-                                hidden: false,
-                                default: "0 Hz",
-                                getValue: getTimerPeriodRangeStr,
-                            },
-                        ]
-                    },
-                    {
-                        name: "timerClockFreq",
-                        hidden: true,
-                        default: 0,
-                        getValue: getTimerClockFreq,
-                    },
-                ]
+                config: clockConfig
             },
         ]
     },
@@ -323,35 +242,6 @@ Timer clock prescale set to 4\n
                 longDescription: "",
                 collapsed: false,
                 config: [
-                    // initCaptureMode / initCaptureTriggerMode
-                    {
-                        name        : "captSelect",
-                        displayName : "Capture Trigger Configuration",
-                        description : '',
-                        longDescription: `
-The Capture Mode Options are:
-* **External Pin:**  Configure timer in period capture, edge time or
-pulse-width capture mode using the trigger as input source.
-* **Event Trigger:** Configure timer in period capture, edge time or
-pulse-width capture mode using the trigger as input source.`,
-                        hidden      : false,
-                        default     : "base",
-                        options     : [
-                            {name: "base", displayName: "External Pin"},
-                            {name: "Trigger", displayName: "Event Trigger"},
-                        ],
-                        onChange    : (inst,ui) => {
-                            ui.captEdgeDetection.hidden = (inst.captSelect != "base");
-                            /* Trigger Capture does not support input channel or filtering */
-                            ui.ccIndex.hidden     = (inst.captSelect == "Trigger");
-                            ui.captInputInvMode.hidden     = (inst.captSelect == "Trigger");
-                            ui.captFilter.hidden = (inst.captSelect == "Trigger");
-                            ui.filteringMode.hidden = (inst.captSelect == "Trigger" || !inst.captFilter);
-                            ui.filterPeriod.hidden = (inst.captSelect == "Trigger" || !inst.captFilter);
-
-                            onChangeSetCustomProfile(inst,ui);
-                        }
-                    },
                     // DL_Timer_setCaptureCompareInputFilter / enableCaptureCompareInputFilter
                     {
                         name        : "captFilter",
@@ -406,8 +296,10 @@ Up/down counting mode is currently not supported in capture mode.\n
 Users can still override the default counting mode by calling
 DL_Timer_setCounterMode API after SYSCFG_DL_init in the application to configure
 custom capture mode.\n`,
-                        options     : timerConfigOptions.DL_TIMER_CAPTURE_MODE,
+                        options     : timerConfigOptions.DL_TIMER_CAPTURE_MODE.concat(timerConfigOptions.DL_TIMER_CAPTURE_COMBINED_MODE),
                         onChange    : (inst,ui) => {
+                            /* Capture Edge Detection Mode selection not available for combined mode */
+                            ui.captEdgeDetection.hidden = inst.captMode.includes("COMBINED");
                             onChangeSetCustomProfile(inst,ui);
                         }
                     },
@@ -828,54 +720,8 @@ be set to zero.`,
             },
         ]
     },
-    {
-        name: "interruptsConfig",
-        displayName: "Interrupts Configuration",
-        collapsed: true,
-        config: [
-            {
-                name: "interrupts",
-                displayName: "Enable Interrupts",
-                description: "Specifies which interrupts are to be enabled",
-                longDescription: `Specifies the timer interrupts will be triggered`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_INTERRUPT,
-                minSelections: 0,
-                onChange: onChangeInterrupts,
-            },
-            {
-                name        : "registerInterrupt",
-                displayName : "Register Interrupt In The Core",
-                default     : false
-            }
-        ]
-    },
-    {
-        name: "eventConfig",
-        displayName: "Event Configuration",
-        longDescription: `Specifies the Timer Events that are to trigger an Event Condition and where the events are to be published`,
-        collapsed: true,
-        config: [
-            {
-                name: "event1ControllerInterruptEn",
-                displayName: "Event 1 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 1 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 1 condition`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                minSelections: 0,
-            },
-            {
-                name: "event2ControllerInterruptEn",
-                displayName: "Event 2 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 2 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 2 condition`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                minSelections: 0,
-            },
-        ]
-    },
+    interruptConfig,
+    genEventConfig
 ]
 
 /* Add Pinmux Peripheral Configuration group */
@@ -908,12 +754,11 @@ function onChangeSetInputMode(inst,ui){
     let isFilteringDisabled = (inst.captFilter == false);
 
     // Single channel options
-    ui.captSelect.hidden = isMultiInput;
     ui.captFilter.hidden = isMultiInput;
     ui.filteringMode.hidden = (isMultiInput || isFilteringDisabled);
     ui.filterPeriod.hidden = (isMultiInput || isFilteringDisabled);
     ui.captMode.hidden = isMultiInput;
-    ui.captEdgeDetection.hidden = isMultiInput;
+    ui.captEdgeDetection.hidden = isMultiInput || inst.captMode.includes("COMBINED");
     ui.ccIndex.hidden = isMultiInput;
     ui.captInputInvMode.hidden = isMultiInput;
 
@@ -972,115 +817,22 @@ function onChangeInterrupts(inst,ui)
 /************************* General functions **********************************/
 function getTimerClockSourceFreq(inst) {
 
-    let timerClockFreq = common.getBUSCLKFreq("TIMER");
+    let timerClockFreq = 0
+
+    switch (inst.timerClkSrc){
+        case "BUSCLK":
+            timerClockFreq = common.getBUSCLKFreq("TIMER");
+            break;
+
+        case "LFCLK":
+            timerClockFreq = common.getLFCLKFreq()
+            break;
+
+    }
 
     timerClockFreq = timerClockFreq / inst.timerClkDiv.slice(-1);
 
     return timerClockFreq;
-}
-
-function getTimerClockFreq(inst,ui)
-{
-    let timerClkFreq = common.getBUSCLKFreq("TIMER");;
-    let timerDivider = inst.timerClkDiv.slice(-1);
-    let timerPrescaler;
-
-    if(isHighResolutionCapable(inst)){
-        timerPrescaler = 1;
-    }else{
-        timerPrescaler = (inst.timerClkPrescale);
-    }
-
-    timerClkFreq = (timerClkFreq / (timerDivider * timerPrescaler));
-
-    return timerClkFreq;
-
-}
-
-function isHighResolutionCapable(inst)
-{
-    try{
-        return (inst.peripheral.$solution.peripheralName.match("TIMG12") !==  null);
-    }catch (e) {
-        return false
-    }
-}
-
-function getTimerClockFreqStr(inst,ui)
-{
-    let freq = getTimerClockFreq(inst,ui);
-    let freqStr = common.getUnitPrefix(freq);
-
-    return freqStr.str + "Hz";
-}
-
-function getTimerPeriodRangeStr(inst,ui)
-{
-    let bitRes;
-    let minPeriod;
-    let maxPeriod;
-    let maxPeriodScaled;
-    let maxPeriodVal;
-    let maxPeriodUnits;
-    let resolution;
-    let timerFreq;
-
-    timerFreq = getTimerClockFreq(inst,ui);
-
-    bitRes = getTimerCountBitRes(inst,ui);
-
-    resolution = minPeriod = common.getUnitPrefix( 1 / timerFreq);
-    maxPeriod  = Math.pow(2,bitRes) / timerFreq;
-
-    maxPeriodScaled = getScaledPeriod(maxPeriod);
-    maxPeriodVal = maxPeriodScaled[0];
-    maxPeriodUnits = maxPeriodScaled[1];
-
-    let str = minPeriod.str + "s to " + maxPeriodVal + maxPeriodUnits + "w/ resolution of " + resolution.str + "s";
-    return str;
-}
-
-function getTimerCountBitRes(inst,ui)
-{
-    let bitRes;
-
-    if(isHighResolutionCapable(inst))
-    {
-        bitRes = 32;
-    }else{
-        bitRes = 16;
-    }
-
-    return bitRes;
-}
-
-function getScaledPeriod(valueInSec)
-{
-    let value;
-    let maxPerUnits;
-    let maxPeriodStr;
-
-    /* Avoid ks notation */
-    if((valueInSec / 1000) > 1)
-    {
-        value = (valueInSec / 60);
-        /* Avoid kmin notation */
-        if((value / 1000) > 1)
-        {
-            value = (value / 60);
-            maxPerUnits = "hrs ";
-        }else
-        {
-            maxPerUnits = "min ";
-        }
-    }else{
-       value = valueInSec;
-       maxPerUnits = "s ";
-    }
-
-     maxPeriodStr = common.getUnitPrefix(value).str;
-
-     return [maxPeriodStr , maxPerUnits]
 }
 
 function getActualTimerPeriodTicks(inst)
@@ -1140,7 +892,6 @@ function moduleInstances(inst)
     /*
      * Gets a Peripheral GPIO Configuration submodule
      */
-    if(inst.captSelect != "Trigger"){
         if(inst.captureInputMode == "multi")
         {
             for (let cc of inst.ccIndexMulti) {
@@ -1176,7 +927,6 @@ function moduleInstances(inst)
         {
             timerConfig[inst.ccIndex] = true;
         }
-    }
 
     /* CCP0 */
     common.pushGPIOConfigInstAlt(inst, components,   timerConfig[0],    "ccp0Pin",
@@ -1205,6 +955,18 @@ function validate(inst, validation)
     }
 }
 
+function validatePinmux(inst, validation)
+{
+    let solution = inst.peripheral.$solution.peripheralName;
+
+    if(inst.timerPeriodActual == 'Desired Timer Period is out of range')
+        validation.logError("Desired Timer Period is out of range", inst, "timerPeriodActual")
+
+    /* timerClkPrescale validation */
+    if(isHighResolutionCapable(inst) && (inst.timerClkPrescale !== 1))
+        validation.logError("Prescaler is not available for 32-bit Timers. Select a prescale value of 1, or a different peripheral in PinMux section", inst, "timerClkPrescale");
+
+}
 
 /*  ======== pinmuxRequirements ========
  *  Returns peripheral pin requirements of the specified instance
@@ -1230,7 +992,7 @@ function pinmuxRequirements(inst)
 
     let timer = {
         name: "peripheral",
-        displayName: "Compare Timer Peripheral",
+        displayName: "Capture Timer Peripheral",
         interfaceName: "TIMER",
         resources: [],
         signalTypes: {
@@ -1239,7 +1001,6 @@ function pinmuxRequirements(inst)
         },
     };
 
-    if(inst.captSelect != "Trigger"){
         if(inst.captureInputMode == "multi")
         {
             for (let cc of inst.ccIndexMulti) {
@@ -1247,8 +1008,8 @@ function pinmuxRequirements(inst)
                 switch (inst[multiCCName] ) {
                     case "DL_TIMER_CC_IN_SEL_CCPX":
                     case "DL_TIMER_CC_IN_SEL_CCP_XOR":
-                        if(timer.resources)
-                        timer.resources.push(allResources[cc]);
+                        if(!timer.resources.includes(allResources[cc]))
+                            timer.resources.push(allResources[cc]);
                         break;
                     case "DL_TIMER_CC_IN_SEL_CCPX_PAIR":
                         let pairCh;
@@ -1262,10 +1023,12 @@ function pinmuxRequirements(inst)
                             default:
                                 break;
                         }
-                        timer.resources.push(allResources[pairCh]);
+                        if(!timer.resources.includes(allResources[pairCh]))
+                            timer.resources.push(allResources[pairCh]);
                         break;
                     case "DL_TIMER_CC_IN_SEL_CCP0":
-                        timer.resources.push(allResources[0]);
+                        if(!timer.resources.includes(allResources[0]))
+                            timer.resources.push(allResources[0]);
                         break;
                     default:
                         break;
@@ -1274,9 +1037,119 @@ function pinmuxRequirements(inst)
         }else{
             timer.resources.push(allResources[inst.ccIndex]);
         }
-    }
 
     return ([timer]);
+}
+
+
+function updateDotDataBase(mod, dataBase) {
+    for(let inst of mod.$instances) {
+        let timerName   = inst.peripheral.$solution.peripheralName
+        let syscfgName  = inst.$name
+        let counterName = timerName + "_CTR"
+        let timerMode   = "UP"
+        let period      = inst.timerPeriodActual
+
+        if (inst.captureInputMode == "single")
+            timerMode = inst.captMode.includes("UP") ? "UP" : "DOWN"
+        else
+            timerMode = inst.multi_countMode.replace("DL_TIMER_COUNT_MODE_", "")
+
+        dataBase.addPeripheralName(timerName, syscfgName)
+
+        // Counter block, INT and GEN_EVENT blocks
+        dataBase.addSignal(counterName, timerMode + " Counter,\nPeriod = " + period.trim())
+        if(inst.interrupts.length > 0) {
+            let intName   = timerName + "_INT"
+            let intEvents = inst.interrupts.map(x => x.replace("DL_TIMER_INTERRUPT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addInterrupt(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+        if(inst.genEvent0.length > 0) {
+            let intName = timerName + "_GEN_EVENT0"
+            let intEvents = inst.genEvent0.map(x => x.replace("DL_TIMER_EVENT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addSignal(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+        if(inst.genEvent1.length > 0) {
+            let intName = timerName + "_GEN_EVENT1"
+            let intEvents = inst.genEvent1.map(x => x.replace("DL_TIMER_EVENT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addSignal(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+
+        // CC blocks
+        if (inst.captureInputMode == "single")
+        {
+            let gpioName = ""
+            let cc0Name  = timerName + "_CC0"
+            let cc1Name  = timerName + "_CC1"
+            let invert   = inst.captInputInvMode ? "Invert" : ""
+            if(inst.ccIndex == 0) {
+                gpioName = inst.peripheral["ccp0Pin"].$solution.devicePinName
+            }
+            else {
+                gpioName = inst.peripheral["ccp1Pin"].$solution.devicePinName
+            }
+
+            dataBase.addGPIO(gpioName)
+
+            if(inst.captMode.includes("COMBINED"))
+            {
+                if(inst.ccIndex == 0) {
+                    dataBase.addSignal(cc0Name, "falling edge")
+                    dataBase.addSignal(cc1Name, "rising edge")
+                }
+                else {
+                    dataBase.addSignal(cc0Name, "rising edge")
+                    dataBase.addSignal(cc1Name, "falling edge")
+                }
+                dataBase.addConnection(gpioName, cc0Name, invert)
+                dataBase.addConnection(gpioName, cc1Name, invert)
+            }
+            else
+            {
+                let edgeCaptMode = inst.captEdgeDetection.replace("DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_", "").toLowerCase()
+
+                if(inst.captMode.includes("EDGE_TIME")) {
+                    dataBase.addSignal(cc0Name, edgeCaptMode)
+                }
+                else if(inst.captMode.includes("PERIOD_CAPTURE")) {
+                    dataBase.addConnection(gpioName, counterName, "Load on " + edgeCaptMode)
+                    dataBase.addSignal(cc0Name, edgeCaptMode)
+                }
+                else if (inst.captMode.includes("PULSE_WIDTH")) {
+                    dataBase.addConnection(gpioName, counterName, "Load on " + edgeCaptMode)
+                    dataBase.addSignal(cc0Name, edgeCaptMode == "rising" ? "falling" : "rising")
+                }
+                dataBase.addConnection(gpioName, cc0Name, invert)
+            }
+        }
+        else
+        {
+            for(let ccIndex of inst.ccIndexMulti) {
+                let ccName       = timerName + "_CC" + ccIndex
+                let input        = inst["multi_ch" + ccIndex + "_input_mode"]
+                let invert       = inst["multi_ch" + ccIndex + "_InputInvMode"]
+                let edgeCaptMode = inst["multi_ch" + ccIndex + "_captEdgeDetection"].replace("DL_TIMER_CC_CCOND_TRIG_", "").toLowerCase()
+                let gpioName     = ""
+                if(input == "DL_TIMER_CC_IN_SEL_CCPX")
+                    gpioName = inst.peripheral["ccp" + ccIndex + "Pin"].$solution.devicePinName
+                else if(input == "DL_TIMER_CC_IN_SEL_CCPX")
+                    gpioName = inst.peripheral["ccp" + (1-ccIndex) + "Pin"].$solution.devicePinName
+                else if(input == "DL_TIMER_CC_IN_SEL_CCP0")
+                    gpioName = gpioName = inst.peripheral["ccp0Pin"].$solution.devicePinName
+
+                dataBase.addGPIO(gpioName)
+                dataBase.addSignal(ccName, edgeCaptMode)
+                dataBase.addConnection(gpioName, ccName, invert)
+            }
+        }
+
+    }
 }
 
 /*
@@ -1293,6 +1166,7 @@ let timer_capture_module = {
     pinmuxRequirements: pinmuxRequirements,
 
     validate: validate,
+    validatePinmux: validatePinmux,
 
     modules: common.autoForceModules(["config", "sysctl"]),
 
@@ -1307,7 +1181,9 @@ let timer_capture_module = {
         Function: true,
     },
 
-    moduleInstances
+    moduleInstances,
+    updateDotDataBase,
+    maxInstances: common.getInstanceList("TIM").length
 };
 
 exports = timer_capture_module;

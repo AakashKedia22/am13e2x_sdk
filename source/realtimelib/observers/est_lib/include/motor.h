@@ -191,7 +191,8 @@ typedef enum
     STARTUP_ALIGN = 0,  //!< Direct rotor alignment — apply DC current to a known angle
     STARTUP_IPD   = 1,  //!< Initial Position Detection before alignment
     STARTUP_FREE  = 2,  //!< Open-loop forced-angle startup (no alignment pulse)
-    STARTUP_HFI   = 3   //!< High-Frequency Injection startup (reserved)
+    STARTUP_HFI   = 3,  //!< High-Frequency Injection startup (reserved)
+    STARTUP_HALL  = 4   //!< Hall sensor torque-mode startup
 } Startup_Mode_e;
 
 typedef Startup_Mode_e STARTUP_Mode_e;
@@ -232,7 +233,9 @@ typedef enum
     MOTOR_RS_DONE      = 20,  // 0x14, Rs Calibration Done (renumbered)
     MOTOR_PRMS_STORE   = 21,  // 0x15, Parameters Store (renumbered, only do this at motor stop)
     MOTOR_CODE_UPDATE  = 22,  // 0x16, Code Update (renumbered, only do this at motor stop)
-    MOTOR_OFFSET_CALIB = 23   // 0x17, Current/voltage offset calibration state
+    MOTOR_OFFSET_CALIB = 23,  // 0x17, Current/voltage offset calibration state
+    MOTOR_HALL_CAL     = 24,  // 0x18, Hall sensor calibration state
+    MOTOR_HALL_STARTUP = 25   // 0x19, Hall sensor torque-mode startup state
 } MOTOR_Status_e;
 
 //! \brief Enumeration for the motor drive control state

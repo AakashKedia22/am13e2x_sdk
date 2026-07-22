@@ -156,15 +156,6 @@ typedef enum
     DL_GPIO_RESISTOR_PULL_DOWN = (IOMUX_PINCM_PIPU_DISABLE | IOMUX_PINCM_PIPD_ENABLE)
 } DL_GPIO_RESISTOR;
 
-/*! @brief DL_GPIO_HYSTERESIS */
-typedef enum
-{
-    /*! Enable Hysteresis on pin */
-    DL_GPIO_HYSTERESIS_ENABLE  = IOMUX_PINCM_HYSTEN_ENABLE,
-    /*! Disable Hysteresis on pin */
-    DL_GPIO_HYSTERESIS_DISABLE = IOMUX_PINCM_HYSTEN_DISABLE,
-} DL_GPIO_HYSTERESIS;
-
 /*! @brief DL_GPIO_INPUTENABLE */
 typedef enum
 {
@@ -208,109 +199,11 @@ typedef enum
 /** @brief DL_GPIO_EVENT_ROUTE */
 typedef enum
 {
-    /*! GPIO event route 1 */
-    DL_GPIO_EVENT_ROUTE_1 = 0,
-    /*! GPIO event route 2 */
-    DL_GPIO_EVENT_ROUTE_2 = 1
+    /*! GPIO GEN_EVENT0 */
+    DL_GPIO_GEN_EVENT0 = 0,
+    /*! GPIO GEN_EVENT1 */
+    DL_GPIO_GEN_EVENT1 = 1
 } DL_GPIO_EVENT_ROUTE;
-
-/** @brief DL_GPIO_PUBLISHER_INDEX */
-typedef enum
-{
-    /*! GPIO Publisher index 0 */
-    DL_GPIO_PUBLISHER_INDEX_0 = 0,
-    /*! GPIO Publisher index 1 */
-    DL_GPIO_PUBLISHER_INDEX_1 = 1
-} DL_GPIO_PUBLISHER_INDEX;
-
-/** @brief DL_GPIO_SUBSCRIBER_INDEX */
-typedef enum
-{
-    /*! GPIO Subscriber index 0 */
-    DL_GPIO_SUBSCRIBER_INDEX_0 = 0,
-    /*! GPIO Subscriber index 1 */
-    DL_GPIO_SUBSCRIBER_INDEX_1 = 1
-} DL_GPIO_SUBSCRIBER_INDEX;
-
-/** @brief DL_GPIO_SUBSCRIBER_OUT_POLICY */
-typedef enum
-{
-    /*! GPIO is set */
-    DL_GPIO_SUBSCRIBER_OUT_POLICY_SET    = GPIO_SUB0CFG_OUTPOLICY_SET,
-    /*! GPIO is cleared */
-    DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR  = GPIO_SUB0CFG_OUTPOLICY_CLR,
-    /*! GPIO is toggled */
-    DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE = GPIO_SUB0CFG_OUTPOLICY_TOGGLE
-} DL_GPIO_SUBSCRIBER_OUT_POLICY;
-
-/** @brief DL_GPIO_SUBSCRIBERx_PIN */
-typedef enum
-{
-    /*! Selects DIO 0 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_0  = 0x00000000,
-    /*! Selects DIO 1 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_1  = 0x00010000,
-    /*! Selects DIO 2 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_2  = 0x00020000,
-    /*! Selects DIO 3 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_3  = 0x00030000,
-    /*! Selects DIO 4 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_4  = 0x00040000,
-    /*! Selects DIO 5 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_5  = 0x00050000,
-    /*! Selects DIO 6 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_6  = 0x00060000,
-    /*! Selects DIO 7 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_7  = 0x00070000,
-    /*! Selects DIO 8 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_8  = 0x00080000,
-    /*! Selects DIO 9 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_9  = 0x00090000,
-    /*! Selects DIO 10 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_10 = 0x000A0000,
-    /*! Selects DIO 11 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_11 = 0x000B0000,
-    /*! Selects DIO 12 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_12 = 0x000C0000,
-    /*! Selects DIO 13 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_13 = 0x000D0000,
-    /*! Selects DIO 14 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_14 = 0x000E0000,
-    /*! Selects DIO 15 when Subscriber index 0 is selected */
-    DL_GPIO_SUBSCRIBER0_PIN_15 = 0x000F0000,
-    /*! Selects DIO 16 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_16 = 0x00000000,
-    /*! Selects DIO 17 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_17 = 0x00010000,
-    /*! Selects DIO 18 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_18 = 0x00020000,
-    /*! Selects DIO 19 when Subscriber index 1  is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_19 = 0x00030000,
-    /*! Selects DIO 20 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_20 = 0x00040000,
-    /*! Selects DIO 21 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_21 = 0x00050000,
-    /*! Selects DIO 22 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_22 = 0x00060000,
-    /*! Selects DIO 23 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_23 = 0x00070000,
-    /*! Selects DIO 24 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_24 = 0x00080000,
-    /*! Selects DIO 25 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_25 = 0x00090000,
-    /*! Selects DIO 26 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_26 = 0x000A0000,
-    /*! Selects DIO 27 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_27 = 0x000B0000,
-    /*! Selects DIO 28 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_28 = 0x000C0000,
-    /*! Selects DIO 29 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_29 = 0x000D0000,
-    /*! Selects DIO 30 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_30 = 0x000E0000,
-    /*! Selects DIO 31 when Subscriber index 1 is selected */
-    DL_GPIO_SUBSCRIBER1_PIN_31 = 0x000F0000
-} DL_GPIO_SUBSCRIBERx_PIN;
 
 /*! @brief DL_GPIO_IIDX */
 typedef enum
@@ -473,19 +366,15 @@ __STATIC_INLINE void DL_GPIO_initDigitalInput(uint32_t pincmIndex)
  *                                DL_GPIO_INVERSION.
  *  @param[in]  internalResistor  Internal resistor to use. One of @ref
  *                                DL_GPIO_RESISTOR.
- *  @param[in]  hysteresis        Enable/disable Hysteresis on the pin. One of
- *                                @ref DL_GPIO_HYSTERESIS.
  *  @param[in]  wakeup            Configure wakeup behavior for the pin. One of
  *                                @ref DL_GPIO_WAKEUP.
  */
 __STATIC_INLINE void DL_GPIO_initDigitalInputFeatures(uint32_t pincmIndex, DL_GPIO_INVERSION inversion,
-                                                      DL_GPIO_RESISTOR internalResistor, DL_GPIO_HYSTERESIS hysteresis,
-                                                      DL_GPIO_WAKEUP wakeup)
+                                                      DL_GPIO_RESISTOR internalResistor, DL_GPIO_WAKEUP wakeup)
 {
     /* GPIO functionality is always a pin function of 0x00000001 */
     IOMUX->SECCFG.PINCM[pincmIndex] = IOMUX_PINCM_INENA_ENABLE | IOMUX_PINCM_PC_CONNECTED | ((uint32_t)0x00000001) |
-                                      (uint32_t)inversion | (uint32_t)internalResistor | (uint32_t)hysteresis |
-                                      (uint32_t)wakeup;
+                                      (uint32_t)inversion | (uint32_t)internalResistor | (uint32_t)wakeup;
 }
 
 /**
@@ -551,19 +440,16 @@ __STATIC_INLINE void DL_GPIO_initPeripheralInputFunction(uint32_t pincmIndex, ui
  *                                DL_GPIO_INVERSION.
  *  @param[in]  internalResistor  Internal resistor to use. One of @ref
  *                                DL_GPIO_RESISTOR.
- *  @param[in]  hysteresis        Enable/disable Hystersis on the pin. One of
- *                                @ref DL_GPIO_HYSTERESIS.
  *  @param[in]  wakeup            Configure wakeup behavior for the pin. One of
  *                                @ref DL_GPIO_WAKEUP.
  */
 __STATIC_INLINE void DL_GPIO_initPeripheralInputFunctionFeatures(uint32_t pincmIndex, uint32_t function,
-                                                                 DL_GPIO_INVERSION  inversion,
-                                                                 DL_GPIO_RESISTOR   internalResistor,
-                                                                 DL_GPIO_HYSTERESIS hysteresis, DL_GPIO_WAKEUP wakeup)
+                                                                 DL_GPIO_INVERSION inversion,
+                                                                 DL_GPIO_RESISTOR  internalResistor,
+                                                                 DL_GPIO_WAKEUP    wakeup)
 {
     IOMUX->SECCFG.PINCM[pincmIndex] = function | IOMUX_PINCM_PC_CONNECTED | IOMUX_PINCM_INENA_ENABLE |
-                                      (uint32_t)inversion | (uint32_t)internalResistor | (uint32_t)hysteresis |
-                                      (uint32_t)wakeup;
+                                      (uint32_t)inversion | (uint32_t)internalResistor | (uint32_t)wakeup;
 }
 
 /**
@@ -1173,86 +1059,14 @@ __STATIC_INLINE void DL_GPIO_clearInterruptStatus(GPIO_Regs* gpio, uint32_t pins
 }
 
 /**
- * @brief Configures GPIO subscriber. This API preserves enable/disbale status
- *        of subscriber.
- *
- * @param[in] gpio     Pointer to the register overlay for the peripheral
- * @param[in] index    Specifies the subscriber event index to be configured
- * @param[in] policy   Specifies the the GPIO behavior when the subscriber
- *                     receives publisher event.
- * @param[in] pinIndex Specifies the GPIO bit number which will be targeted by
- *                     the subscriber action.
- *
- */
-__STATIC_INLINE void DL_GPIO_configSubscriber(GPIO_Regs* gpio, DL_GPIO_SUBSCRIBER_INDEX index,
-                                              DL_GPIO_SUBSCRIBER_OUT_POLICY policy, DL_GPIO_SUBSCRIBERx_PIN pinIndex)
-
-{
-    volatile uint32_t* pReg = &gpio->SUB0CFG;
-
-    pReg += ((uint32_t)index << 3);
-
-    DL_Common_updateReg(pReg, ((uint32_t)pinIndex | (uint32_t)policy),
-                        (GPIO_SUB0CFG_INDEX_MASK | GPIO_SUB1CFG_OUTPOLICY_MASK));
-}
-
-/**
- * @brief Enables GPIO subscriber
- *
- * @param[in] gpio     Pointer to the register overlay for the peripheral
- * @param[in] index    Specifies the subscriber event index to be configured
- *
- */
-__STATIC_INLINE void DL_GPIO_enableSubscriber(GPIO_Regs* gpio, DL_GPIO_SUBSCRIBER_INDEX index)
-{
-    volatile uint32_t* pReg = &gpio->SUB0CFG;
-
-    pReg    += ((uint32_t)index << 3);
-    *(pReg) |= (GPIO_SUB1CFG_ENABLE_SET);
-}
-
-/**
- * @brief Disables GPIO subscriber
- *
- * @param[in] gpio     Pointer to the register overlay for the peripheral
- * @param[in] index    Specifies the subscriber event index to be configured
- *
- */
-__STATIC_INLINE void DL_GPIO_disableSubscriber(GPIO_Regs* gpio, DL_GPIO_SUBSCRIBER_INDEX index)
-{
-    volatile uint32_t* pReg = &gpio->SUB0CFG;
-
-    pReg    += ((uint32_t)index << 3);
-    *(pReg) &= ~(GPIO_SUB1CFG_ENABLE_SET);
-}
-
-/**
- * @brief Returns if GPIO subscriber is enabled
- *
- * @param[in] gpio     Pointer to the register overlay for the peripheral
- * @param[in] index    Specifies the subscriber event index to be configured
- *
- * @return true if GPIO subscriber is enabled
- * @return false if GPIO subscriber is disabled
- *
- */
-__STATIC_INLINE bool DL_GPIO_isSubscriberEnabled(GPIO_Regs* gpio, DL_GPIO_SUBSCRIBER_INDEX index)
-{
-    volatile uint32_t* pReg = &gpio->SUB0CFG;
-
-    pReg += ((uint32_t)index << 3);
-    return (GPIO_SUB1CFG_ENABLE_SET == (*(pReg)&GPIO_SUB1CFG_ENABLE_MASK));
-}
-
-/**
  *  @brief Enables GPIO events
  *
  *  @param[in]  gpio  Pointer to the register overlay for the peripheral
  *  @param[in]  index Specifies the register event index to be configured
  *  @param[in]  pins  Valid options will depend on index argument. When
- *               index == @ref DL_GPIO_EVENT_ROUTE_1, valid pins values are
+ *               index == @ref DL_GPIO_GEN_EVENT0, valid pins values are
  *               bitwise OR of @ref DL_GPIO_PIN (0-15). When
- *               index == @ref DL_GPIO_EVENT_ROUTE_2, valid pins Bitwise OR of
+ *               index == @ref DL_GPIO_GEN_EVENT1, valid pins Bitwise OR of
  *               @ref DL_GPIO_PIN (16-31).
  *
  */
@@ -1260,10 +1074,10 @@ __STATIC_INLINE void DL_GPIO_enableEvents(GPIO_Regs* gpio, DL_GPIO_EVENT_ROUTE i
 {
     switch (index)
     {
-        case DL_GPIO_EVENT_ROUTE_1:
+        case DL_GPIO_GEN_EVENT0:
             gpio->GEN_EVENT0.IMASK |= (pins & 0x0000FFFFU);
             break;
-        case DL_GPIO_EVENT_ROUTE_2:
+        case DL_GPIO_GEN_EVENT1:
             gpio->GEN_EVENT1.IMASK |= (pins & 0xFFFF0000U);
             break;
         default:
@@ -1277,9 +1091,9 @@ __STATIC_INLINE void DL_GPIO_enableEvents(GPIO_Regs* gpio, DL_GPIO_EVENT_ROUTE i
  *  @param[in]  gpio  Pointer to the register overlay for the peripheral
  *  @param[in]  index Specifies the register event index to be disabled
  *  @param[in]  pins  Valid options will depend on index argument. When
- *               index == @ref DL_GPIO_EVENT_ROUTE_1, valid pins values are
+ *               index == @ref DL_GPIO_GEN_EVENT0, valid pins values are
  *               bitwise OR of @ref DL_GPIO_PIN (0-15). When
- *               index == @ref DL_GPIO_EVENT_ROUTE_2, valid pins Bitwise OR of
+ *               index == @ref DL_GPIO_GEN_EVENT1, valid pins Bitwise OR of
  *               @ref DL_GPIO_PIN (16-31).
  *
  */
@@ -1287,10 +1101,10 @@ __STATIC_INLINE void DL_GPIO_disableEvents(GPIO_Regs* gpio, DL_GPIO_EVENT_ROUTE 
 {
     switch (index)
     {
-        case DL_GPIO_EVENT_ROUTE_1:
+        case DL_GPIO_GEN_EVENT0:
             gpio->GEN_EVENT0.IMASK &= ~(pins & 0x0000FFFFU);
             break;
-        case DL_GPIO_EVENT_ROUTE_2:
+        case DL_GPIO_GEN_EVENT1:
             gpio->GEN_EVENT1.IMASK &= ~(pins & 0xFFFF0000U);
             break;
         default:
@@ -1305,9 +1119,9 @@ __STATIC_INLINE void DL_GPIO_disableEvents(GPIO_Regs* gpio, DL_GPIO_EVENT_ROUTE 
  *  @param[in]  gpio  Pointer to the register overlay for the peripheral
  *  @param[in]  index Specifies the register event index to be checked
  *  @param[in]  pins  Valid options will depend on index argument. When
- *               index == @ref DL_GPIO_EVENT_ROUTE_1, valid pins values are
+ *               index == @ref DL_GPIO_GEN_EVENT0, valid pins values are
  *               bitwise OR of @ref DL_GPIO_PIN (0-15). When
- *               index == @ref DL_GPIO_EVENT_ROUTE_2, valid pins Bitwise OR of
+ *               index == @ref DL_GPIO_GEN_EVENT1, valid pins Bitwise OR of
  *               @ref DL_GPIO_PIN (16-31).
  *
  *  @return     Which of the requested GPIO events are enabled
@@ -1320,10 +1134,10 @@ __STATIC_INLINE uint32_t DL_GPIO_getEnabledEvents(GPIO_Regs* gpio, DL_GPIO_EVENT
 
     switch (index)
     {
-        case DL_GPIO_EVENT_ROUTE_1:
+        case DL_GPIO_GEN_EVENT0:
             pReg = &gpio->GEN_EVENT0.IMASK;
             break;
-        case DL_GPIO_EVENT_ROUTE_2:
+        case DL_GPIO_GEN_EVENT1:
             pReg = &gpio->GEN_EVENT1.IMASK;
             break;
         default:
@@ -1340,9 +1154,9 @@ __STATIC_INLINE uint32_t DL_GPIO_getEnabledEvents(GPIO_Regs* gpio, DL_GPIO_EVENT
  *  @param[in]  gpio  Pointer to the register overlay for the peripheral
  *  @param[in]  index Specifies the register event index to be checked
  *  @param[in]  pins  Valid options will depend on index argument. When
- *               index == @ref DL_GPIO_EVENT_ROUTE_1, valid pins values are
+ *               index == @ref DL_GPIO_GEN_EVENT0, valid pins values are
  *               bitwise OR of @ref DL_GPIO_PIN (0-15). When
- *               index == @ref DL_GPIO_EVENT_ROUTE_2, valid pins Bitwise OR of
+ *               index == @ref DL_GPIO_GEN_EVENT1, valid pins Bitwise OR of
  *               @ref DL_GPIO_PIN (16-31).
  *
  *  @return     Which of the requested GPIO events are pending
@@ -1357,10 +1171,10 @@ __STATIC_INLINE uint32_t DL_GPIO_getEnabledEventStatus(GPIO_Regs* gpio, DL_GPIO_
 
     switch (index)
     {
-        case DL_GPIO_EVENT_ROUTE_1:
+        case DL_GPIO_GEN_EVENT0:
             pReg = &gpio->GEN_EVENT0.MIS;
             break;
-        case DL_GPIO_EVENT_ROUTE_2:
+        case DL_GPIO_GEN_EVENT1:
             pReg = &gpio->GEN_EVENT1.MIS;
             break;
         default:
@@ -1376,9 +1190,9 @@ __STATIC_INLINE uint32_t DL_GPIO_getEnabledEventStatus(GPIO_Regs* gpio, DL_GPIO_
  *  @param[in]  gpio  Pointer to the register overlay for the peripheral
  *  @param[in]  index Specifies the register event index to be configured
  *  @param[in]  pins  Valid options will depend on index argument. When
- *               index == @ref DL_GPIO_EVENT_ROUTE_1, valid pins values are
+ *               index == @ref DL_GPIO_GEN_EVENT0, valid pins values are
  *               bitwise OR of @ref DL_GPIO_PIN (0-15). When
- *               index == @ref DL_GPIO_EVENT_ROUTE_2, valid pins Bitwise OR of
+ *               index == @ref DL_GPIO_GEN_EVENT1, valid pins Bitwise OR of
  *               @ref DL_GPIO_PIN (16-31).
  *
  */
@@ -1386,10 +1200,10 @@ __STATIC_INLINE void DL_GPIO_clearEventStatus(GPIO_Regs* gpio, DL_GPIO_EVENT_ROU
 {
     switch (index)
     {
-        case DL_GPIO_EVENT_ROUTE_1:
+        case DL_GPIO_GEN_EVENT0:
             gpio->GEN_EVENT0.ICLR = (pins & 0x0000FFFFU);
             break;
-        case DL_GPIO_EVENT_ROUTE_2:
+        case DL_GPIO_GEN_EVENT1:
             gpio->GEN_EVENT1.ICLR = (pins & 0xFFFF0000U);
             break;
         default:
@@ -1530,36 +1344,6 @@ __STATIC_INLINE bool DL_GPIO_isInputEnabled(uint32_t pincmIndex)
     bool value = (IOMUX->SECCFG.PINCM[pincmIndex] & IOMUX_PINCM_INENA_MASK) != 0;
 
     return value;
-}
-
-/**
- *  @brief Get Hysteresis enable status
- *
- *  @param[in]  pincmIndex  The PINCM register index that maps to the target
- *                          GPIO pin.
- *
- *  @return     true if Hysteresis is enabled else false.
- *
- */
-__STATIC_INLINE bool DL_GPIO_isHystersisEnabled(uint32_t pincmIndex)
-{
-    bool value = (IOMUX->SECCFG.PINCM[pincmIndex] & IOMUX_PINCM_HYSTEN_MASK) != 0;
-
-    return value;
-}
-
-/**
- *  @brief Enable or disable hysteresis
- *
- *  @param[in]  pincmIndex  The PINCM register index that maps to the target
- *                          GPIO pin.
- *
- *  @param[in]  value       hysteresis enable/disable value.
- *                          One of @ref DL_GPIO_HYSTERESIS
- */
-__STATIC_INLINE void DL_GPIO_setHysteresis(uint32_t pincmIndex, DL_GPIO_HYSTERESIS value)
-{
-    DL_Common_updateReg(&IOMUX->SECCFG.PINCM[pincmIndex], (uint32_t)value, IOMUX_PINCM_HYSTEN_MASK);
 }
 
 /**

@@ -80,6 +80,7 @@ int main(void)
     uint8_t  rxBuff[APP_MCAN_BUFF_LEN];
     bool     isRxComplete;
     bool     isRxError;
+    bool     overallPass = true;
 
     Device_Init();
 
@@ -103,8 +104,12 @@ int main(void)
         timeoutCount = APP_MCAN_TIMEOUT_MAX;
 
         apiStatus = App_Mcan_SendCanTxFrame(txBuff, APP_MCAN_BUFF_LEN);
-        LOG_ASSERT(APP_API_PASS == apiStatus, "Error: TX FIFO full or invalid parameters for message %d\r\n",
-                   msgCount + 1);
+        if (APP_API_PASS != apiStatus)
+        {
+            LOG("Error: TX FIFO full or invalid parameters for message %d\r\n", msgCount + 1);
+            overallPass = false;
+            break;
+        }
 
         /* Wait for RX interrupt to set the received message flag. */
         while ((false == isRxComplete) && (false == isRxError) && (timeoutCount > 0U) && (APP_API_PASS == apiStatus))
@@ -113,24 +118,54 @@ int main(void)
             timeoutCount--;
         }
 
-        LOG_ASSERT(0U != timeoutCount, "Error: Timeout waiting for RX message %d\r\n", msgCount + 1);
+        if (0U == timeoutCount)
+        {
+            LOG("Error: Timeout waiting for RX message %d\r\n", msgCount + 1);
+            overallPass = false;
+            break;
+        }
 
-        LOG_ASSERT(APP_API_PASS == apiStatus, "Error: API failure during RX polling\r\n");
+        if (APP_API_PASS != apiStatus)
+        {
+            LOG("Error: API failure during RX polling\r\n");
+            overallPass = false;
+            break;
+        }
 
-        LOG_ASSERT(false == isRxError, "Error: RX error detected for message %d\r\n", msgCount + 1);
+        if (true == isRxError)
+        {
+            LOG("Error: RX error detected for message %d\r\n", msgCount + 1);
+            overallPass = false;
+            break;
+        }
 
         apiStatus = App_Mcan_GetRxFrameData(rxBuff, APP_MCAN_BUFF_LEN);
-        LOG_ASSERT(APP_API_PASS == apiStatus, "Error: Failed to get RX frame data for message %d\r\n", msgCount + 1);
+        if (APP_API_PASS != apiStatus)
+        {
+            LOG("Error: Failed to get RX frame data for message %d\r\n", msgCount + 1);
+            overallPass = false;
+            break;
+        }
 
         /*
          * Check that received data matches sent data.
-         * Device will halt here during debug if data doesn't match.
          */
-        LOG_ASSERT(memcmp(rxBuff, txBuff, APP_MCAN_BUFF_LEN) == 0, "Error: RX data mismatch for message %d\r\n",
-                   msgCount + 1);
+        if (0 != memcmp(rxBuff, txBuff, APP_MCAN_BUFF_LEN))
+        {
+            LOG("Error: RX data mismatch for message %d\r\n", msgCount + 1);
+            overallPass = false;
+            break;
+        }
     }
 
-    LOG("All tests passed! \r\n");
+    if (overallPass)
+    {
+        LOG("\r\n [SUMMARY] Example PASS !");
+    }
+    else
+    {
+        LOG("\r\n [SUMMARY] Example FAIL !");
+    }
 
     return 0;
 }

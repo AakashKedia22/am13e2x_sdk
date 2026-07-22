@@ -36,6 +36,8 @@
 
 void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
 {
+    uint8_t i;
+
     if (config == NULL)
     {
         ASSERT(false);
@@ -47,14 +49,14 @@ void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
         config->coreConfig.clkPrescale        = DL_ADC_CLOCK_DIVIDE_1_0;
 
         // Initialize SOC configuration
-        for (uint8_t i = 0; i < 16; i++)
+        for (i = 0; i < 16; i++)
         {
             config->socConfig[i].channel          = DL_ADC_CH_ADCIN0;
             config->socConfig[i].enableComparator = false;
         }
 
         // Initialize sequencer configuration
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             config->seqConfig.seqNConfig[i].enableSequencer      = false;
             config->seqConfig.seqNConfig[i].sampleWindow         = DL_SAMPLEWINDOW_MIN;
@@ -67,7 +69,7 @@ void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
         config->seqConfig.seqPreemptMode = DL_ADC_SEQ_PREEMPT_DISABLE;
 
         // Initialize PPB configuration
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             config->ppbConfig[i].evtFlags          = 0x0;
             config->ppbConfig[i].evtIntFlags       = 0x0;
@@ -83,13 +85,13 @@ void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
         // Initialize interrupt configuration
         config->intConfig.interruptCycleDelay = 0;
         config->intConfig.pulseMode           = DL_ADC_PULSE_END_OF_ACQ_WIN;
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             config->intConfig.intNConfig[i].enableContinuousMode = false;
             config->intConfig.intNConfig[i].enableInterrupt      = false;
             config->intConfig.intNConfig[i].trigger              = DL_ADC_SOC_NUMBER0;
         }
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             config->intConfig.dmaIntNConfig[i].enableContinuousMode = false;
             config->intConfig.dmaIntNConfig[i].enableInterrupt      = false;
@@ -100,6 +102,7 @@ void DL_ADC_initParamsSetDefault(DL_ADC_Config *config)
 
 void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
 {
+    uint8_t i;
     if (adc == NULL || config == NULL)
     {
         ASSERT(false);
@@ -116,7 +119,7 @@ void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
             DL_ADC_SOC_NUMBER8,  DL_ADC_SOC_NUMBER9,  DL_ADC_SOC_NUMBER10, DL_ADC_SOC_NUMBER11,
             DL_ADC_SOC_NUMBER12, DL_ADC_SOC_NUMBER13, DL_ADC_SOC_NUMBER14, DL_ADC_SOC_NUMBER15};
 
-        for (uint8_t i = 0; i < 16; i++)
+        for (i = 0; i < 16; i++)
         {
             DL_ADC_socInit(adc, soc_map[i], &(config->socConfig[i]));
         }
@@ -124,7 +127,7 @@ void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
         // PPB configuration
         DL_ADC_PPB_NUMBER ppb_map[] = {DL_ADC_PPB_NUMBER1, DL_ADC_PPB_NUMBER2, DL_ADC_PPB_NUMBER3, DL_ADC_PPB_NUMBER4};
 
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             DL_ADC_ppbInit(adc, ppb_map[i], &(config->ppbConfig[i]));
         }
@@ -137,7 +140,7 @@ void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
 
         DL_ADC_DMAINT_NUMBER dmaint_map[] = {DL_ADC_DMAINT_NUMBER1, DL_ADC_DMAINT_NUMBER2, DL_ADC_DMAINT_NUMBER3,
                                              DL_ADC_DMAINT_NUMBER4};
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             DL_ADC_interruptInit(adc, int_map[i], &(config->intConfig.intNConfig[i]));
             DL_ADC_dmaInterruptInit(adc, dmaint_map[i], &(config->intConfig.dmaIntNConfig[i]));
@@ -150,7 +153,7 @@ void DL_ADC_init(ADC_Regs *adc, DL_ADC_Config *config)
         DL_ADC_setSeqPreemptMode(adc, config->seqConfig.seqPreemptMode);
 
         // Configuration specific to each sequencer block
-        for (uint8_t i = 0; i < 4; i++)
+        for (i = 0; i < 4; i++)
         {
             DL_ADC_sequencerInit(adc, seq_map[i], &(config->seqConfig.seqNConfig[i]));
         }

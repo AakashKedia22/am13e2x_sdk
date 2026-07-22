@@ -54,14 +54,15 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/security.html">Security</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../driverlib.html">Driverlib</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Flash</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#dl-flash-flash-recommended">dl_flash — Flash (Recommended)</a><ul>
@@ -83,7 +84,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -179,6 +182,24 @@ sector/bank protection.</p>
 <p>TI recommends using the higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs for most use cases.
 Use <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> only when you need fine-grained control that the high-level
 APIs do not provide.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Flash semaphore must be managed explicitly when using FlashCTL APIs.</strong></p>
+<ul class="simple">
+<li><p>The flash semaphore <strong>must be acquired</strong> before the first FlashCTL API call and
+<strong>released</strong> at the end of the flash code sequence.</p></li>
+<li><p>The higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs <strong>internally acquire and release</strong> the flash
+semaphore on every call.</p></li>
+<li><p><strong>FlashCTL only:</strong> When exclusively using <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> APIs, acquire the flash
+semaphore once at the start of the flash code sequence and release it at the end of
+the flash code sequence.</p></li>
+<li><p><strong>Intermixing <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> and <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>:</strong> Each <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> API call
+internally releases the flash semaphore upon return. When a <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call
+follows a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call, the flash semaphore <strong>must be re-acquired</strong> before the
+<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call. This rule applies at every point in the code sequence where a
+<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call is preceded by a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call.</p></li>
+</ul>
 </div>
 <hr class="docutils" />
 <section id="id1">

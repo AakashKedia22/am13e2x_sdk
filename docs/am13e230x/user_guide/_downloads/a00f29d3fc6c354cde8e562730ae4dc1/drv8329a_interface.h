@@ -147,6 +147,10 @@ extern "C" {
 
 #define DRV8329_DCLINKSS_SAMPLE_DELAY 490  //(280)      //
 
+//! \brief Defines the Propagation Delay of Gate Driver in uS
+//!
+#define DRV8329_GD_PROP_DELAY (0.25f)
+
 /* ADC Interrupt configurations for Single Shunt - To be Moved to the Common Interface*/
 
 typedef struct _HAL_MTR_Obj_ *HAL_MTR_Handle;

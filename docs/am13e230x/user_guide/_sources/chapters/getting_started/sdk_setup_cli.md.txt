@@ -25,21 +25,12 @@ See [](#install-sysconfig)
 ::::{tabs}
 :::{group-tab} Windows
 
-Option 1,
+- gmake for windows is already packaged within SDK root. Installation is not needed.
+- If powershell is being used, gmake will need to be invoked with ./
 
-- GNU Make is available as part of CCS installation.
-- Add below path to your
-  windows environment `PATH` variable to be able to access `gmake` from command line
-
-  ```bash
-  C:\ti\ccs{version}\ccs\utils\bin
+  ```powershell
+  ./gmake
   ```
-
-Option 2,
-
-- If you dont want to install CCS, because say you are using say IAR IDE, then download and install GNU Make
-  from [HERE](https://gnuwin32.sourceforge.net/packages/make.htm).
-- You may need to add the installation path to your `PATH` environment variables
 
 :::
 :::{group-tab} Linux
@@ -55,7 +46,7 @@ sudo apt-get install build-essential
 
 ## Install command line build tools using a script file
 
-A convenient script for Windows powershell and Linux bash shell are provided to install the tools with
+A convenient script for Windows powershell, Linux bash shell and MacOS zsh shell is provided to install the tools with
 a single command. If you face problems with these scripts then proceed to install manually one by one
 using the steps documented in next section
 
@@ -85,6 +76,18 @@ to download and install the required tools
   ```
 
 :::
+:::{group-tab} MacOS
+
+Run below script in a MacOS zsh command prompt to install required tools.
+Note, this uses [brew](https://brew.sh/)
+to download and install the required tools
+
+  ```bash
+  chmod +x ./install_dependancies_macos.sh
+  ./install_dependancies_macos.sh
+  ```
+
+:::
 ::::
 
 ## Install command line build tools manually
@@ -106,6 +109,15 @@ Do below to install `cmake` on Linux
   ```
 
 :::
+:::{group-tab} MacOS
+
+Do below to install `cmake` on MacOS
+
+  ```bash
+  brew install cmake
+  ```
+
+:::
 ::::
 
 ### Install Ninja build
@@ -115,10 +127,7 @@ Do below to install `cmake` on Linux
 ::::{tabs}
 :::{group-tab} Windows
 
-- Download `ninja` from https://github.com/ninja-build/ninja/releases
-- Download `ninja-win.zip` and extract
-- No need to run the `ninja.exe`. This is not an installer.
-- Use the extracted folder's path to add to your `PATH` variable
+- Ninja for windows is already packaged within SDK. Installation is not needed.
 
 :::
 :::{group-tab} Linux
@@ -130,6 +139,15 @@ Do below to install `ninja` on Linux
   ```
 
 :::
+:::{group-tab} MacOS
+
+Do below to install `ninja` on MacOS
+
+  ```bash
+  brew install ninja
+  ```
+
+:::
 ::::
 
 (confirm-cli-tools)=
@@ -138,11 +156,26 @@ Do below to install `ninja` on Linux
 
 Confirm tools are installed by doing below on a command prompt
 
+::::{tabs}
+:::{group-tab} Windows
+
+  ```powershell
+  cmake --version
+  ./gmake --version
+  ./tools/ninja --version
+  ```
+
+:::
+:::{group-tab} Linux/Mac
+
 ```bash
 cmake --version
 ninja --version
-make --version # or gmake if using GNU make from CCS
+make --version
 ```
+
+:::
+::::
 
 If the system is not able to find these tools, check your environment `PATH` variable to make
 sure path to these tools are specified correctly. Sometimes you need to open a new

@@ -26,7 +26,7 @@ Validation:
     DMA
         1 instance in repeated single transfer mode.
     GPIO
-        PASS LED (PB0), FAIL LED (PA5).
+        2 GPIOs connected to LEDs.
     VREF
         Internal reference voltage. 3.3V reference range.
     SoC
@@ -39,3 +39,13 @@ Validation:
 Analog signal input to ADC pin
 
 - Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 21 (PA16) to Analog signal from an external source
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)

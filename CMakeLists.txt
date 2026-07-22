@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
 
+# For avoiding cmake define the  mcpu or march flags based on CMAKE_SYSTEM_PROCESSOR
+cmake_policy(SET CMP0123 NEW)
+
 project(ti_sdk)
 
 #

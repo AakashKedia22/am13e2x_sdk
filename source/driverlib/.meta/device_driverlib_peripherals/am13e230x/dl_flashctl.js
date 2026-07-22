@@ -15,9 +15,6 @@ let DL_FLASHCTL_REGION_SELECT = [
 let DL_FLASHCTL_BANK_SELECT = [
     {name: "DL_FLASHCTL_BANK_SELECT_0", displayName: "Bank 0"},
     {name: "DL_FLASHCTL_BANK_SELECT_1", displayName: "Bank 1"},
-    {name: "DL_FLASHCTL_BANK_SELECT_2", displayName: "Bank 2"},
-    {name: "DL_FLASHCTL_BANK_SELECT_3", displayName: "Bank 3"},
-    {name: "DL_FLASHCTL_BANK_SELECT_4", displayName: "Bank 4"},
 ]
 let DL_FLASHCTL_FAIL_TYPE = [
     {name: "DL_FLASHCTL_FAIL_TYPE_NO_FAILURE", displayName: "Flash Command did not fail during execution"},

@@ -90,6 +90,9 @@ void TiTune_setParams(TiTune_Handle handle)
     /* Initialize speed output for ESMO */
     obj->Status.Speed_out_Hz = 0.0f;
 
+    /* Initialize fault flag */
+    obj->Status.faultObserverTimeout = false;
+
     obj->TiTune_LDQ_handler = TiTune_LDQ_init(&obj->TiTune_LDQ, sizeof(obj->TiTune_LDQ));
     TiTune_LDQ_setParams(obj->TiTune_LDQ_handler);
 
@@ -98,6 +101,9 @@ void TiTune_setParams(TiTune_Handle handle)
 
     obj->TiTune_Rs_handler = TiTune_Rs_init(&obj->TiTune_Rs, sizeof(obj->TiTune_Rs));
     TiTune_Rs_setParams(obj->TiTune_Rs_handler);
+
+    obj->TiTune_OL_handler = TiTune_OL_init(&obj->TiTune_OL, sizeof(obj->TiTune_OL));
+    TiTune_OL_setParams(obj->TiTune_OL_handler, obj->RatedCurrent_A, obj->RatedSpeed_Hz, 0.0f, USER_M1_CTRL_PERIOD_sec);
 
     return;
 }  // end of TiTune_setParams() function
@@ -117,12 +123,10 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
 
     /* Run the Park Transform on Alpha beta Currents */
 
-    // if ((obj->Status.state == TiTune_STATE_INERTIA_EST)  ||
-    //     (obj->Status.state == TiTune_STATE_CL_TORQUE_SETTLE))
-    if (obj->Status.state >= TiTune_STATE_OBSERVER_SETUP)
+    if (obj->Status.state >= TiTune_STATE_CL_TORQUE_SETTLE)
     {
-        /* Compute the Estimated Rotor Angle */
-        // Set the Phasor Values
+        /* From CL_TORQUE_SETTLE onward the observer angle is the FOC angle.
+         * Pre-compute the phasor here so the Park transform uses the latest value. */
         obj->Status.phasor.value[0] = __cos(obj->Config.Observer_Angle_rad);
         obj->Status.phasor.value[1] = __sin(obj->Config.Observer_Angle_rad);
     }
@@ -148,8 +152,10 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             TiTune_LDQ_setParams(obj->TiTune_LDQ_handler);
             TiTune_Rs_setParams(obj->TiTune_Rs_handler);
             TiTune_J_Coast_setParams(obj->TiTune_J_Coast_handler);
+            TiTune_OL_setParams(obj->TiTune_OL_handler, obj->RatedCurrent_A, obj->RatedSpeed_Hz, 0.0f,
+                                USER_M1_CTRL_PERIOD_sec);
 
-            /* Clear PI integrators — not reset by sub-module setParams */
+            /* Clear PI integrators -- not reset by sub-module setParams */
             PI_setUi(&obj->TiTune_PI_Id, 0.0f);
             PI_setUi(&obj->TiTune_PI_Iq, 0.0f);
             PI_setUi(&obj->TiTune_PI_Speed, 0.0f);
@@ -202,6 +208,10 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             obj->Status.Out_Vdq_V.value[0] = 0.0f;
             obj->Status.Out_Vdq_V.value[1] = 0.0f;
 
+            /* Publish Ld/Lq immediately so GUI shows results as soon as available */
+            obj->Results.Ld_H = obj_ldq->ld_Final;
+            obj->Results.Lq_H = obj_ldq->lq_Final;
+
             obj->Status.state = TiTune_STATE_RS_SETUP;
             break;
 
@@ -238,7 +248,14 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
                                      MATH_abs(cosf(obj->Status.Rs_IPD_Angle - (2.0f / 3.0f) * MATH_TWO_PI)));
 
                 obj->TiTune_Rs_handler->VariableInit = true;
-                obj->Status.state                    = TiTune_STATE_RS_EST;
+
+                /* Publish current PI gains as soon as they are computed */
+                obj->Results.Id_Kp = obj->TiTune_PI_Id.Kp;
+                obj->Results.Id_Ki = obj->TiTune_PI_Id.Ki;
+                obj->Results.Iq_Kp = obj->TiTune_PI_Iq.Kp;
+                obj->Results.Iq_Ki = obj->TiTune_PI_Iq.Ki;
+
+                obj->Status.state = TiTune_STATE_RS_EST;
             }
             break;
         case TiTune_STATE_RS_EST:
@@ -255,7 +272,7 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
 
             obj->Config.FOC_Angle_rad = obj->Status.Rs_IPD_Angle;
 
-            /* When Rs Estimastion is completed Switch to Rs Done State */
+            /* When Rs Estimation is completed Switch to Rs Done State */
             if (obj->TiTune_Rs_handler->Finish == true)
             {
                 obj->Status.state                = TiTune_STATE_RS_DONE;
@@ -263,6 +280,9 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             }
             break;
         case TiTune_STATE_RS_DONE:
+
+            /* Publish Rs immediately so GUI shows result as soon as available */
+            obj->Results.Rs_Ohm = obj->TiTune_Rs_handler->Rs_Final;
 
             obj->Status.state = TiTune_STATE_OL_SETUP;
             TiTune_Run_Current_Control(handle);
@@ -272,32 +292,20 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
 
             /**************************Start of Open-Loop Startup********************************************/
         case TiTune_STATE_OL_SETUP:
-            /* Initialize open-loop startup parameters */
-            obj->OL.count          = 0;
-            obj->OL.Speed_Hz       = 0.0f;
-            obj->OL.SpeedTarget_Hz = TI_TUNE_OL_SPEED_TARGET_FRACTION * obj->RatedSpeed_Hz;
-            obj->OL.SpeedRamp_Hz   = TI_TUNE_OL_SPEED_RAMP_HZ_PER_SEC * USER_M1_CTRL_PERIOD_sec;
-            obj->OL.Current_A      = TI_TUNE_OL_CURRENT_FRACTION * obj->RatedCurrent_A;
-
-            obj->OL.angleDeltaStep_rad = TI_TUNE_OL_ANGLE_DELTA_STEP_FACTOR * MATH_TWO_PI * USER_M1_CTRL_PERIOD_sec;
-            /* Initialize angle from Rs estimation angle */
-            obj->OL.Angle_rad          = obj->Status.Rs_IPD_Angle;
-
             /* Setup current controller gains using estimated Rs and Ld/Lq */
             obj->TiTune_PI_Id.Kp = obj->TiTune_LDQ_handler->ld_Final * TI_TUNE_TORQUE_LOOP_BW_RADPS;
-
             obj->TiTune_PI_Iq.Kp = obj->TiTune_LDQ_handler->lq_Final * TI_TUNE_TORQUE_LOOP_BW_RADPS;
 
             /* Setup current controller Ki using pole-zero cancellation: Ki = (Rs/L) * Ts * factor */
-
             RbyLd = (obj->TiTune_Rs_handler->Rs_Final) / (obj->TiTune_LDQ_handler->ld_Final);
             RbyLq = (obj->TiTune_Rs_handler->Rs_Final) / (obj->TiTune_LDQ_handler->lq_Final);
 
             obj->TiTune_PI_Id.Ki = TI_TUNE_CURRENT_CTRL_KI_FACTOR * RbyLd * USER_M1_CTRL_PERIOD_sec;
             obj->TiTune_PI_Iq.Ki = TI_TUNE_CURRENT_CTRL_KI_FACTOR * RbyLq * USER_M1_CTRL_PERIOD_sec;
 
-            /* Output open-loop speed reference for ESMO */
-            obj->Status.Speed_out_Hz = obj->OL.Speed_Hz;
+            /* Initialize OL module with Rs IPD angle as starting angle */
+            TiTune_OL_setParams(obj->TiTune_OL_handler, obj->RatedCurrent_A, obj->RatedSpeed_Hz,
+                                obj->Status.Rs_IPD_Angle, USER_M1_CTRL_PERIOD_sec);
 
             obj->Status.state = TiTune_STATE_OL_RUN;
 
@@ -306,154 +314,60 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             break;
 
         case TiTune_STATE_OL_RUN:
-            /* Ramp up speed in open-loop till Motor Speed Reaches Target Speed */
+            /* Run OL startup library -- angle blending and current profiling are hidden */
+            TiTune_OL_run(obj->TiTune_OL_handler, obj->Config.Observer_Angle_rad);
 
-            if (obj->OL.Speed_Hz < obj->OL.SpeedTarget_Hz)
-            {
-                obj->OL.Speed_Hz += obj->OL.SpeedRamp_Hz;
+            obj->Config.FOC_Angle_rad     = TiTune_OL_getFOCAngle(obj->TiTune_OL_handler);
+            obj->Status.IdqRef_A.value[0] = TiTune_OL_getIdRef(obj->TiTune_OL_handler);
+            obj->Status.IdqRef_A.value[1] = TiTune_OL_getIqRef(obj->TiTune_OL_handler);
+            obj->Status.Speed_out_Hz      = TiTune_OL_getSpeed(obj->TiTune_OL_handler);
 
-                /* limit the maximum openloop speed to Threshold*/
-                if (obj->OL.Speed_Hz > obj->OL.SpeedTarget_Hz)
-                {
-                    obj->OL.Speed_Hz = obj->OL.SpeedTarget_Hz;
-
-                    /* Identify the Delta Angle at the Speed Threshold*/
-                    obj->OL.angleDelta_rad = MATH_incrAngle(obj->OL.Angle_rad, -obj->Config.Observer_Angle_rad);
-
-                    /* Identify the True torque component applied at Transition*/
-
-                    obj->OL.Torque_Comp_A = obj->OL.Current_A * __cos(obj->OL.angleDelta_rad);
-                }
-
-                /* Calculate angle step based on current speed */
-                obj->OL.AngleStep_rad = MATH_TWO_PI * obj->OL.Speed_Hz * USER_M1_CTRL_PERIOD_sec;
-
-                /* Identify the Delta Angle at the Speed Threshold*/
-                obj->OL.Angle_rad = MATH_incrAngle(obj->OL.Angle_rad, obj->OL.AngleStep_rad);
-
-                /* Set FOC angle for transforms */
-                obj->Config.FOC_Angle_rad = obj->OL.Angle_rad;
-            }
-            /* OL Speed is greater than Threshold*/
-            else
-            {
-                float32_t sineAngleOffset = __sin(obj->OL.angleDelta_rad);
-                /* If angle difference is more than transition angle (Identify the right current)*/
-                /* if Observer speed is above the target and the angle delta is greater than Threshold degrees Maintain
-                 * Torque current*/
-                if ((fabsf(sineAngleOffset) > __sin(obj->OL.angleDeltaStep_rad * 1.0f)))
-                {
-                    /* Apply the Same Torque at the Intermediate point while blending the angle*/
-
-                    /* Gradually reduce angle offset toward zero */
-
-                    if (sineAngleOffset > 0)
-                    {
-                        obj->OL.angleDelta_rad = obj->OL.angleDelta_rad - obj->OL.angleDeltaStep_rad;
-                    }
-                    else
-                    {
-                        obj->OL.angleDelta_rad = obj->OL.angleDelta_rad + obj->OL.angleDeltaStep_rad;
-                    }
-
-                    obj->OL.Angle_rad = MATH_incrAngle(obj->Config.Observer_Angle_rad, obj->OL.angleDelta_rad);
-
-                    /* Reduce the Torque current slowly by delta Angle blend the angle slowly */
-
-                    obj->OL.Current_A = obj->OL.Torque_Comp_A / (__cos(obj->OL.angleDelta_rad));
-
-                    /* Set FOC angle for transforms */
-                    obj->Config.FOC_Angle_rad = obj->OL.Angle_rad;
-                }
-                /* Motor to be transitioned to closed loop*/
-                else
-                {
-                    /* Increment counter and check if open-loop phase is complete */
-                    obj->OL.count++;
-
-                    /* Run open-loop for ~2 seconds (30000 samples at 15kHz) after reaching target speed */
-                    if (obj->OL.count > (uint32_t)(TI_TUNE_OL_SETTLE_TIME_SEC / USER_M1_CTRL_PERIOD_sec))
-                    {
-                        obj->Status.state = TiTune_STATE_OBSERVER_SETUP;
-                        obj->OL.count     = 0;
-                    }
-
-                    /* Set FOC Observer angle for Settling  */
-                    obj->Config.FOC_Angle_rad = obj->Config.Observer_Angle_rad;
-                }
-            }
-
-            /* Set current references for open-loop torque control */
-            obj->Status.IdqRef_A.value[0] = 0.0f;
-            obj->Status.IdqRef_A.value[1] = obj->OL.Current_A;
-
-            /* Output open-loop speed reference for ESMO */
-            obj->Status.Speed_out_Hz = obj->OL.Speed_Hz;
-
-            /* Run current control */
-            TiTune_Run_Current_Control(handle);
-
-            /* Pre-load integrators with current voltage output for bumpless transfer */
+            /* Pre-load integrators for bumpless transfer */
             PI_setUi(&obj->TiTune_PI_Id, obj->Status.Out_Vdq_V.value[0]);
             PI_setUi(&obj->TiTune_PI_Iq, obj->Status.Out_Vdq_V.value[1]);
 
-            break;
-            /**************************End of Open-Loop Startup********************************************/
-
-        case TiTune_STATE_OBSERVER_SETUP:
-            /**************************Switch to Closed-Loop Torque Control*****************************/
-            /* Initialize closed-loop torque settling:
-             * - Switch angle source to estimated angle (from observer)
-             * - Start ramping down Iq from open-loop current to a lower steady-state value
-             * - Wait for fixed time period for speed to settle before entering inertia estimation */
-
-            /* Start Iq at the open-loop current level */
-            obj->CL.IqRef_A = obj->OL.Current_A;
-
-            /* Target Iq: steady-state bias for frequency sweep (30% of max for better SNR) */
-            obj->CL.IqTarget_A = TI_TUNE_CL_IQ_TARGET_FRACTION * obj->RatedCurrent_A;
-
-            /* Ramp-down rate: frequency-agnostic A/sec expression */
-            obj->CL.IqRampDown_A = TI_TUNE_CL_IQ_RAMP_RATE_A_PER_SEC * obj->RatedCurrent_A * USER_M1_CTRL_PERIOD_sec;
-
-            /* Settling time: time-based, frequency-agnostic */
-            obj->CL.SettleCount  = 0U;
-            obj->CL.SettleTarget = (uint32_t)(TI_TUNE_CL_SETTLE_TIME_SEC / USER_M1_CTRL_PERIOD_sec);
-
-            /* Increment counter and check if open-loop phase is complete */
-            obj->OL.count++;
-
-            /* Run open-loop for OL_SETTLE_TIME_SEC after reaching target speed */
-            if (obj->OL.count > (uint32_t)(TI_TUNE_OL_SETTLE_TIME_SEC / USER_M1_CTRL_PERIOD_sec))
-            {
-                obj->Status.state = TiTune_STATE_CL_TORQUE_SETTLE;
-            }
-
-            obj->Config.FOC_Angle_rad = obj->Config.Observer_Angle_rad;
-
             TiTune_Run_Current_Control(handle);
 
+            if (TiTune_OL_isDone(obj->TiTune_OL_handler))
+            {
+                /* Initialize CL torque-settle variables from OL handoff values */
+                obj->CL.IqRef_A      = TiTune_OL_getHandoffIqRef(obj->TiTune_OL_handler);
+                obj->CL.IdRef_A      = TiTune_OL_getHandoffIdRef(obj->TiTune_OL_handler);
+                obj->CL.IdRampDown_A = obj->CL.IdRef_A / (TI_TUNE_CL_ID_RAMP_TIME_SEC / USER_M1_CTRL_PERIOD_sec);
+                obj->CL.SettleCount  = 0U;
+                obj->CL.SettleTarget = (uint32_t)(TI_TUNE_CL_ID_RAMP_TIME_SEC / USER_M1_CTRL_PERIOD_sec);
+                obj->Status.state    = TiTune_STATE_CL_TORQUE_SETTLE;
+            }
             break;
 
         case TiTune_STATE_CL_TORQUE_SETTLE:
             /**************************Closed-Loop Torque Settling*************************************/
-            /* Use estimated angle from observer (fed via Config.FOC_Angle_rad from application) */
-            /* Ramp down Iq gradually and wait for fixed time period for system to settle */
+            /* Use estimated angle from observer (fed via Config.FOC_Angle_rad from application).
+             * Iq is held constant at the OL handoff value -- no ramp.
+             * Id is ramped from OL injection level to zero over TI_TUNE_CL_ID_RAMP_TIME_SEC. */
 
-            /* Ramp down Iq toward target */
-            if (obj->CL.IqRef_A < obj->CL.IqTarget_A)
+            /* Ramp Id toward zero */
+            if (obj->CL.IdRef_A > 0.0f)
             {
-                obj->CL.IqRef_A += obj->CL.IqRampDown_A;
-                if (obj->CL.IqRef_A > obj->CL.IqTarget_A)
+                obj->CL.IdRef_A -= obj->CL.IdRampDown_A;
+                if (obj->CL.IdRef_A < 0.0f)
                 {
-                    obj->CL.IqRef_A = obj->CL.IqTarget_A;
+                    obj->CL.IdRef_A = 0.0f;
                 }
+                else
+                {
+                    /* IdRef_A still positive -- ramp continues next cycle */
+                }
+            }
+            else
+            {
+                /* Id already at zero -- no ramp needed */
             }
 
             obj->Config.FOC_Angle_rad = obj->Config.Observer_Angle_rad;
 
-            /* Set current references */
-            obj->Status.IdqRef_A.value[0] = 0.0f;
+            /* Set current references: Id ramps to zero, Iq stays constant */
+            obj->Status.IdqRef_A.value[0] = obj->CL.IdRef_A;
             obj->Status.IdqRef_A.value[1] = obj->CL.IqRef_A;
 
             /* Feed back estimated speed for ESMO speed reference */
@@ -465,10 +379,9 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             /* Increment settling counter */
             obj->CL.SettleCount++;
 
-            /* Wait for fixed settling time (5 seconds) */
+            /* Wait for fixed settling time before transitioning to inertia estimation */
             if (obj->CL.SettleCount >= obj->CL.SettleTarget)
             {
-                /* Settling time complete - transition to inertia estimation */
                 obj->Status.state = TiTune_STATE_INERTIA_SETUP;
             }
             break;
@@ -491,7 +404,7 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
 
             /* Keep running current control during setup delay */
             obj->Status.IdqRef_A.value[0] = 0.0f;
-            obj->Status.IdqRef_A.value[1] = obj->CL.IqTarget_A;
+            obj->Status.IdqRef_A.value[1] = obj->CL.IqRef_A;
 
             /* Feed back estimated speed for ESMO speed reference */
             obj->Status.Speed_out_Hz = obj->Config.Speed_Hz;
@@ -515,7 +428,7 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
              * Pass settled current for bumpless transfer
              * Convert speed from Hz to per-unit: speed_pu = speed_Hz / F_Base */
             TiTune_J_Coast_run(obj->TiTune_J_Coast_handler, obj->Config.Speed_Hz / obj->RatedSpeed_Hz,
-                               obj->CL.IqTarget_A / obj->RatedCurrent_A,
+                               obj->CL.IqRef_A / obj->RatedCurrent_A,
                                obj->Status.Out_Vdq_V.value[1] / (TI_TUNE_ADC_FULL_SCALE_VOLTAGE_V / MATH_SQRT_THREE));
 
             /* Get Iq reference from coast-down algorithm and convert to Amperes */
@@ -543,29 +456,26 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
             obj->TiTune_PI_Speed.Kp = TiTune_J_Coast_getKp(obj->TiTune_J_Coast_handler);
             obj->TiTune_PI_Speed.Ki = TiTune_J_Coast_getKi(obj->TiTune_J_Coast_handler);
 
-            /* Snapshot all identified parameters into Results for GUI/debugger access.
+            /* Publish remaining results: Ke, J, and speed PI gains.
+             * Rs, Ld, Lq, and current PI gains were already published at their
+             * respective phase-completion states (LDQ_DONE, RS_SETUP, RS_DONE).
              *
-             * Ke [V/Hz] = λ_PM [V·s/rad_e] × 2π  (matches USER_MOTOR1_RATED_FLUX_VpHz)
+             * Ke [V/Hz] = lambda_PM [V*s/rad_e] * 2*pi  (matches USER_MOTOR1_RATED_FLUX_VpHz)
              *
-             * J [kg·m²] = τ × (3/2) × P² × λ_PM / G_DC
-             *   where τ = coast-down time constant (s)
+             * J [kg*m^2] = tau * (3/2) * P^2 * lambda_PM / G_DC
+             *   where tau = coast-down time constant (s)
              *         P = motor pole pairs
-             *         G_DC = DC plant gain Δωe/ΔIq (rad_e/s per A) */
-            float32_t lambdaPM  = TiTune_J_Coast_getLambdaPM(obj->TiTune_J_Coast_handler);
-            float32_t polePairs = (float32_t)motorParams_M1->NumPolePairs;
+             *         G_DC = DC plant gain delta_we/delta_Iq (rad_e/s per A) */
+            {
+                float32_t lambdaPM  = TiTune_J_Coast_getLambdaPM(obj->TiTune_J_Coast_handler);
+                float32_t polePairs = (float32_t)motorParams_M1->NumPolePairs;
 
-            obj->Results.Ke_VpHz = lambdaPM * MATH_TWO_PI;
-            obj->Results.J_Kgm2  = obj->TiTune_J_Coast_handler->tau_estimated *
-                                  (1.5f * polePairs * polePairs * lambdaPM) / obj->TiTune_J_Coast_handler->G_DC;
-            obj->Results.Rs_Ohm = obj->TiTune_Rs_handler->Rs_Final;
-            obj->Results.Ld_H   = obj->TiTune_LDQ_handler->ld_Final;
-            obj->Results.Lq_H   = obj->TiTune_LDQ_handler->lq_Final;
-            obj->Results.Id_Kp  = obj->TiTune_PI_Id.Kp;
-            obj->Results.Id_Ki  = obj->TiTune_PI_Id.Ki;
-            obj->Results.Iq_Kp  = obj->TiTune_PI_Iq.Kp;
-            obj->Results.Iq_Ki  = obj->TiTune_PI_Iq.Ki;
-            obj->Results.Spd_Kp = obj->TiTune_PI_Speed.Kp;
-            obj->Results.Spd_Ki = obj->TiTune_PI_Speed.Ki;
+                obj->Results.Ke_VpHz = lambdaPM * MATH_TWO_PI;
+                obj->Results.J_Kgm2  = obj->TiTune_J_Coast_handler->tau_estimated *
+                                      (1.5f * polePairs * polePairs * lambdaPM) / obj->TiTune_J_Coast_handler->G_DC;
+                obj->Results.Spd_Kp = obj->TiTune_PI_Speed.Kp;
+                obj->Results.Spd_Ki = obj->TiTune_PI_Speed.Ki;
+            }
 
             obj->Status.Out_Vdq_V.value[1] = 0.0;
             obj->Status.Out_Vdq_V.value[0] = 0.0;
@@ -580,6 +490,16 @@ void TiTune_Run_stateMachine(TiTune_Handle handle)
         }
 
         case TiTune_STATE_DONE:
+
+            obj->Status.Out_Vdq_V.value[1] = 0.0;
+            obj->Status.Out_Vdq_V.value[0] = 0.0;
+
+            /* Stop outputting speed reference */
+            obj->Status.Speed_out_Hz = 0.0f;
+            break;
+
+        case TiTune_STATE_FAULT:
+            /* Observer failed to stabilize within timeout */
 
             obj->Status.Out_Vdq_V.value[1] = 0.0;
             obj->Status.Out_Vdq_V.value[0] = 0.0;
@@ -707,17 +627,17 @@ void TiTune_J_Coast_setParams(TiTune_J_Coast_Handle handle)
     /* Configurable tuning parameters - fed from user macros in ti_tune.h */
     obj->crossoverFreqFactor   = TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR;
     obj->currentRampRate_pu    = TI_TUNE_J_COAST_CURRENT_RAMP_RATE;
-    obj->currentDecrementStep  = TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP;
-    obj->minCurrentPercent     = TI_TUNE_J_COAST_MIN_CURRENT_PERCENT;
-    obj->speedChangeThreshold  = TI_TUNE_J_COAST_SPEED_CHANGE_THRESHOLD;
     obj->coastdownStopFraction = TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION;
-    obj->maxSteadyStatePoints  = TI_TUNE_J_COAST_MAX_SS_POINTS;
+    obj->maxSteadyStatePoints  = (uint32_t)(TI_TUNE_J_COAST_NUM_STEPS) + 1U; /* point 0 + numSteps ramp captures */
 
-    /* Current limits */
-    obj->minCurrent_pu = TI_TUNE_J_COAST_MIN_CURRENT_PU;
+    /* Upward ramp parameters */
+    obj->targetSpeed_pu = TI_TUNE_J_COAST_TARGET_SPEED_FRACTION;
+    obj->maxCurrent_pu  = TI_TUNE_J_COAST_MAX_CURRENT_FRACTION;
+    obj->numSteps       = TI_TUNE_J_COAST_NUM_STEPS;
+    /* speedStepThreshold_pu is computed at variableInit time (depends on initialSpeed_pu) */
 
-    /* IIR filter coefficients for SS_SETTLE phase
-     * α = ωc·Ts / (1 + ωc·Ts)  where ωc = 2π·fc
+    /* IIR filter coefficients for INITIAL_SETTLE and SPEED_STEP_SETTLE phases
+     * alpha = wc*Ts / (1 + wc*Ts)  where wc = 2*pi*fc
      * Iq/Vq: fc = TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ  (electrical domain, ~10 Hz)
      * Speed: fc = TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ (mechanical domain, ~2 Hz) */
     {

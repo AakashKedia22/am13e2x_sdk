@@ -59,3 +59,7 @@ Validation:
 DAC Out pin to PGA input pin loopback
 
 - Connect: BoosterPack header J3 pin 30 to BoosterPack header J3 pin 23
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)

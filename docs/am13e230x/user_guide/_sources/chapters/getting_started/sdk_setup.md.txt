@@ -23,6 +23,11 @@ Windows 11 is recommended
 Ubuntu 22.04 and above is recommended
 
 :::
+:::{group-tab} MacOS
+
+MacOS Ventura and above is recommended
+
+:::
 ::::
 
 ## Download and Install the SDK
@@ -38,6 +43,11 @@ SDK is installed by default at `C:\ti\`
 :::{group-tab} Linux
 
 SDK is installed by default at `/home/{user}/ti`
+
+:::
+:::{group-tab} MacOS
+
+SDK is installed by default at `/Users/{user}/ti`
 
 :::
 ::::

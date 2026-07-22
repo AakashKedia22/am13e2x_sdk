@@ -241,8 +241,7 @@ sint32 Dap_Link_StartReceive(Dap_Link_InstanceType *instancePtr)
     {
         rxInstancePtr->State = DAP_LINK_RX_STATE_BUFFERING;
 
-        halRetVal =
-            Uart_Hal_RxInterrupt(instancePtr->UartInstancePtr, rxInstancePtr->Frame.Buffer, DAP_LINK_BUFFER_SIZE_BYTES);
+        halRetVal = Uart_Hal_RxInterrupt(instancePtr->UartInstancePtr, rxInstancePtr->Frame.Buffer, 1U);
 
         if (halRetVal != UART_HAL_ERROR_NONE)
         {
@@ -460,19 +459,21 @@ void Dap_Link_ContinueReceive(Dap_Link_InstanceType *instancePtr, Uart_Hal_Insta
                 /* Frame complete - ready for processing */
                 rxInstancePtr->State = DAP_LINK_RX_STATE_FRAME_READY;
             }
-            else if ((status == DAP_ERROR_NONE) && (currentFrameLength < DAP_LINK_BUFFER_SIZE_BYTES))
+            else if (status == DAP_ERROR_NONE)
             {
-                /* Continue receiving if no error and frame not complete yet */
-                (void)Uart_Hal_RxInterrupt(instancePtr->UartInstancePtr,
-                                           (rxInstancePtr->Frame.Buffer + currentFrameLength),
-                                           (DAP_LINK_BUFFER_SIZE_BYTES - currentFrameLength));
-            }
-            else
-            {
-                if (currentFrameLength >= DAP_LINK_BUFFER_SIZE_BYTES)
+                uint32 bytesToReceive;
+                if (rxInstancePtr->HeaderDecoded == TRUE)
                 {
-                    status = DAP_ERROR_BUFFER_OVERFLOW;
+                    /* Header decoded — Exact # remaining bytes now known */
+                    bytesToReceive = rxInstancePtr->ExpectedFrameLen - currentFrameLength;
                 }
+                else
+                {
+                    /* Header not decoded — Receive 1 byte at a time */
+                    bytesToReceive = 1U;
+                }
+                (void)Uart_Hal_RxInterrupt(instancePtr->UartInstancePtr,
+                                           (rxInstancePtr->Frame.Buffer + currentFrameLength), bytesToReceive);
             }
         }
 

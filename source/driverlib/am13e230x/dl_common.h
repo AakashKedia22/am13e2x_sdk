@@ -79,6 +79,8 @@ extern "C" {
 #define RAMFUNC __attribute__((section(".TI.ramfunc"))) __attribute__((noinline))
 #elif defined(__IAR_SYSTEMS_ICC__)
 #define RAMFUNC __ramfunc __attribute__((noinline))
+#elif defined(__ARMCC_VERSION)
+#define RAMFUNC __attribute__((section(".TI.ramfunc"))) __attribute__((noinline))
 #else
 #error "Compiler not supported for this function"
 #endif

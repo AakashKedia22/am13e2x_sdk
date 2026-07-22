@@ -317,9 +317,10 @@ let DL_SYSCTL_SRAM_BUS = [
     {name: "DL_SYSCTL_SRAM_SBUS", displayName: "SRAM is connected to SBUS (Optimized for data access)"},
 ]
 let DL_SYSCTL_VREF_MODE = [
-    {name: "DL_SYSCTL_VREF_EXTERNAL", displayName: "External VREF"},
-    {name: "DL_SYSCTL_VREF_INTERNAL_3_3_V", displayName: "Internal 3.3V VREF"},
-    {name: "DL_SYSCTL_VREF_INTERNAL_2_5_V", displayName: "Internal 2.5V VREF"},
+    {name: "DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE", displayName: "External VREF, full-scale (2.5V/3.3V range, no ADC scaling)"},
+    {name: "DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE", displayName: "External VREF, half-scale (3.3V range, ADC scales 2x)"},
+    {name: "DL_SYSCTL_VREF_INTERNAL_3_3_V", displayName: "Internal VREF, 3.3V range (1.65V generated, ADC scales 2x)"},
+    {name: "DL_SYSCTL_VREF_INTERNAL_2_5_V", displayName: "Internal VREF, 2.5V range (2.5V generated, no ADC scaling)"},
 ]
 let DL_SYSCTL_INTERRUPT = [
     {name: "DL_SYSCTL_INTERRUPT_LFOSCGOOD", displayName: "Low Frequency Oscillator is stabilized and ready to use"},

@@ -46,3 +46,41 @@ function(ti_sdk_get_sys_config_generated_files
         PARENT_SCOPE)
 
 endfunction()
+
+# ~~~
+# Sign's the executable represented by the target using CyberShield Toolkit
+# Workflow:
+# 1. Extract clean binary from ELF (removes .header and .trailer sections)
+# 2. Sign binary with ti-cst-sign-binary to generate header, signed binary, and trailer
+# 3. Update .header section in original ELF with signed header
+# 4. Update .trailer section in original ELF with signed trailer
+# ~~~
+function(ti_sdk_sign_executable TARGET)
+    if(NOT
+       TI_SDK_CGT
+       STREQUAL
+       "ti_arm_clang")
+        return()
+    endif()
+
+    set(ELF_FILE $<TARGET_FILE:${TARGET}>)
+    set(TARGET_DIR $<TARGET_FILE_DIR:${TARGET}>)
+
+    set(BIN ${TARGET_DIR}/${TARGET}_temp.bin)
+    set(SIGNED_BIN ${TARGET_DIR}/${TARGET}.bin)
+    set(HEADER_BIN ${TARGET_DIR}/mcuboot_header.bin)
+    set(TRAILER_BIN ${TARGET_DIR}/mcuboot_trailer.bin)
+    set(SIGNING_KEY ${CMAKE_SOURCE_DIR}/tools/am13e230x/signing_key.bin)
+
+    find_program(TI_CST_SIGN_BINARY NAMES ti-cst-sign-binary)
+    if(TI_CST_SIGN_BINARY)
+        add_custom_command(TARGET ${TARGET}
+                           POST_BUILD
+                           COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
+                           COMMAND ti-cst-sign-binary --binary ${BIN} --key ${SIGNING_KEY}
+                           COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
+                           COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}
+                           COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
+                           COMMENT "Signing ${TARGET}" DEPENDS ${SIGNING_KEY})
+    endif()
+endfunction()

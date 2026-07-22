@@ -115,21 +115,40 @@ int32_t Device_InitSetupSw(void)
     return retVal;
 }
 
+// Called as part of Keil startup code
+void SystemInit(void)
+{
+    /* Enable FPU and TMU */
+    SCB->CPACR = 0x00300003;
+}
+
 /* ========================================================================== */
 /*                 Private Functions                                          */
 /* ========================================================================== */
+
 void Device_LogStringPrintf(const char* str)
 {
+// Semihosting is not supported in Keil uVision IDE. Avoid the usage of printf
+// to prevent runtime issues. The #ifdef can be removed if a different IDE is
+// used, or if printf output is redirected to UART or other interfaces
+#if !defined(__ARMCC_VERSION)
     (void)printf("%s", str);
+#endif
 }
 
 void Device_LogCharPutchar(const char ch)
 {
+#if !defined(__ARMCC_VERSION)
     (void)putchar(ch);
+#endif
 }
 
 /* ========================================================================== */
 /*                 Private Callback Handlers                                  */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Weak Callbacks                                             */
 /* ========================================================================== */
 
 /* ========================================================================== */

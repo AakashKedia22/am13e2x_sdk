@@ -508,9 +508,7 @@ calculation for the expected transaction time.\n
             description : 'Calculated timeout for the RX Timeout Interrupt',
             hidden      : false,
             default     : "0s",
-            getValue    : (inst) => (common.getUnitPrefix((getRXTimeoutCalc(inst))).str+'s'),
-
-
+            getValue    : (inst) => (common.getUnitPrefix(getRXTimeoutCalc(inst)).str + 's'),
         },
         /* DL_UART_enableLoopbackMode */
         {
@@ -965,17 +963,18 @@ function getValueUARTdigitalGlitchFilterCalc(inst) {
 }
 
 /*
- *  ======== getValueUARTdigitalGlitchFilterCalc ========
- *  Calculate the actual UART digital glitch filter based on UART clock source
+ *  ======== getRXTimeoutCalc ========
+ *  Calculate the RX timeout based on the calculated baud rate.
+ *  Each rxTimeoutValue count represents one baud period (1 / calculatedBaudRate seconds).
  *
  */
 function getRXTimeoutCalc(inst) {
-    let sourceClkFreq;
-    let timeout;
+    let calcBaudRate = getSelectedBaudRateCalc(inst);
+    let timeout = 0;
 
-    sourceClkFreq = getUARTClockSourceFreq(inst);
-
-    timeout = (inst.rxTimeoutValue) / sourceClkFreq;
+    if (calcBaudRate > 0) {
+        timeout = (inst.rxTimeoutValue) / calcBaudRate;
+    }
 
     return timeout;
 }

@@ -324,23 +324,30 @@ __STATIC_INLINE DL_KEYSTORECTL_KEY_SIZE DL_KEYSTORECTL_getDestinationKeySize(KEY
 }
 
 /**
- *  @brief Sets the intended destination key slot size for next write
+ *  @brief Loads key data directly into the KEYSTORECTL KEYIN register
  *
- *  Loads a key of the provided size into the KEYSTORECTL provided there is a
- *  valid bit set. The specific intended slot and size should already be set by
- *  the user before using this.
- *      Refer to the device datasheet for the specific number of key slots.
+ *  Writes the key words sequentially to the KEYIN register. The destination
+ *  slot and key size must already be configured in KEYWR before calling this
+ *  function (e.g. via @ref DL_KEYSTORECTL_setDestinationKeySlot and
+ *  @ref DL_KEYSTORECTL_setDestinationKeySize), or by using
+ *  @ref DL_KEYSTORECTL_writeKey which handles the full sequence.
+ *
+ *  The number of words written is determined by @p keySize:
+ *  - @ref DL_KEYSTORECTL_KEY_SIZE_128_BITS : 4 words (16 bytes)
+ *  - @ref DL_KEYSTORECTL_KEY_SIZE_256_BITS : 8 words (32 bytes)
  *
  *  @param[in] keystorectl  Pointer to the register overlay for the peripheral
- *  @param[in] key          Pointer to an uint32_t array containing the key.
+ *  @param[in] key          Pointer to a uint32_t array containing the key data
+ *  @param[in] keySize      Size of the key. One of @ref DL_KEYSTORECTL_KEY_SIZE
  *
- *  @note this function can only be written in a secure operating state before
- *        the INITDONE signal is asserted.
+ *  @note The KEYWR slot and size must be configured before calling this.
+ *  @note Can only be called in a secure operating state before INITDONE.
  *
+ *  @sa DL_KEYSTORECTL_writeKey
  *  @sa DL_KEYSTORECTL_setDestinationKeySlot
  *  @sa DL_KEYSTORECTL_setDestinationKeySize
  */
-void DL_KEYSTORECTL_loadKey(KEYSTORECTL_Regs *keystorectl, uint32_t *key);
+void DL_KEYSTORECTL_loadKey(KEYSTORECTL_Regs *keystorectl, uint32_t *key, DL_KEYSTORECTL_KEY_SIZE keySize);
 
 /**
  *  @brief Gets the intended source key slot for the next transfer
@@ -469,56 +476,63 @@ __STATIC_INLINE DL_KEYSTORECTL_NUM_SLOTS DL_KEYSTORECTL_getNumSlots(KEYSTORECTL_
 }
 
 /**
- *  @brief Writes a key into the KEYSTORE
+ *  @brief Initiates a key write into the KEYSTORE (non-blocking)
  *
- *  The sequence this function will follow:
+ *  Configures the key write (size and slot), confirms the configuration is
+ *  valid, then loads the key data into the KEYIN buffer. The hardware asserts
+ *  BUSY_RX while it programs the key. This function returns immediately after
+ *  loading the data — it does NOT wait for BUSY_RX to clear.
  *
- *  1. Confirm valid status on the KEYSTORECTL
- *  2. Configure the key write by writing size and slot to the key that is to be
- *          written. Passed in via @ref DL_KEYSTORECTL_KeyWrConfig
- *  3. Confirm a valid write configuration
- *  4. Write key to the input buffer
- *  5. Loop until status is back to valid
- *  6. Confirm key slots are successfully written
+ *  The caller is responsible for:
+ *  1. Polling @ref DL_KEYSTORECTL_getStatus until no longer BUSY_RX
+ *  2. Calling @ref DL_KEYSTORECTL_validSlot to verify the slot VALID bits
  *
  *  @param[in] keystorectl  Pointer to the register overlay for the peripheral
- *
  *  @param[in] keyWrConfig  Pointer to the write key configuration struct
  *                          @ref DL_KEYSTORECTL_KeyWrConfig
  *
- *  @return    Status of the operation of type @ref DL_KEYSTORECTL_STATUS. Type
- *             will be DL_KEYSTORECTL_STATUS_VALID if successful, or return the
- *             error status.
+ *  @return    Status immediately after loading key data.
  *
- *  @note The function @ref DL_KEYSTORECTL_setNumberOf256Keys must be run
- *        before this can be executed.
- *  @note It is not possible to overwrite a previously configured key. A full
- *        BOOTRST must be executed before the KEYSTORECTL is erased and can be
- *        re-initialized and written.
- *  @note this function can only be written in a secure operating state before
- *        the INITDONE signal is asserted.
+ *  @note @ref DL_KEYSTORECTL_setNumberOf256Keys must be called before this.
+ *  @note Keys cannot be overwritten. A BOOTRST is required to re-initialize.
+ *  @note Can only be called in a secure operating state before INITDONE.
+ *
+ *  @sa DL_KEYSTORECTL_validSlot
  */
 DL_KEYSTORECTL_STATUS DL_KEYSTORECTL_writeKey(KEYSTORECTL_Regs *keystorectl, DL_KEYSTORECTL_KeyWrConfig *keyWrConfig);
 
 /**
- *  @brief Transfers key loaded in KEYSTORE into intended crypto
+ *  @brief Checks whether the expected key slot VALID bits are set
  *
- *  Combination of previous functions in order to give the entire operation.
- *  Expected runtime sequence:
+ *  After calling @ref DL_KEYSTORECTL_writeKey and polling until no longer
+ *  BUSY_RX, call this function to confirm the key was successfully programmed.
  *
- *  1. Confirm valid status on the KEYSTORECTL
- *  2. Configure the read transfer by writing size, slot, and recipient
- *        This is passed in via the struct @ref DL_KEYSTORECTL_Config
- *  3. Confirm a valid status and transfer configuration of the KEYSTORECTL
- *  4. Loop until status is back to valid
+ *  @param[in] keystorectl  Pointer to the register overlay for the peripheral
+ *  @param[in] keyWrConfig  Pointer to the same write key configuration struct
+ *                          used in @ref DL_KEYSTORECTL_writeKey
+ *
+ *  @retval true   The expected slot VALID bits are set — key was written
+ *  @retval false  The expected slot VALID bits are not set — write failed
+ *
+ *  @sa DL_KEYSTORECTL_writeKey
+ */
+bool DL_KEYSTORECTL_validSlot(KEYSTORECTL_Regs *keystorectl, const DL_KEYSTORECTL_KeyWrConfig *keyWrConfig);
+
+/**
+ *  @brief Initiates a key transfer from KEYSTORE to a crypto engine (non-blocking)
+ *
+ *  Configures the read transfer (size, crypto destination, slot) and triggers
+ *  the hardware transfer by writing to KEYRD. Returns the status immediately
+ *  after triggering — it does NOT wait for BUSY_TX to clear.
+ *
+ *  The caller is responsible for polling @ref DL_KEYSTORECTL_getStatus until
+ *  no longer BUSY_TX, using an application-level timeout.
  *
  *  @param[in] keystorectl  Pointer to the register overlay for the peripheral
  *  @param[in] config       Pointer to a filled out config struct of type
  *                          @ref DL_KEYSTORECTL_Config
  *
- *  @return    Status of the operation of type @ref DL_KEYSTORECTL_STATUS. Type
- *             will be DL_KEYSTORECTL_STATUS_VALID if successful, or return the
- *             error status.
+ *  @return    Status immediately after triggering the transfer.
  */
 DL_KEYSTORECTL_STATUS DL_KEYSTORECTL_transferKey(KEYSTORECTL_Regs *keystorectl, DL_KEYSTORECTL_Config *config);
 

@@ -35,7 +35,7 @@ digraph what_needs_change {
 
     { rank=same; J; K; }
     J  [label="Add entry to motor_params.c\nUpdate motorParams_M1 pointer", fillcolor="#d4e6f1", color="#2980b9"];
-    K  [label="Switch example folder\n1sh_sl_foc_drv8329a ↔ 3sh_sl_foc_drv8323rh", fillcolor="#fdebd0", color="#e67e22"];
+    K  [label="Switch example folder\n1sh_sen_less_foc_drv8329a ↔ 3sh_sen_less_foc_drv8323rh", fillcolor="#fdebd0", color="#e67e22"];
 
     A -> B; A -> C; A -> D; A -> E;
     B -> F; B -> G;
@@ -55,10 +55,10 @@ Start from the example that most closely matches your topology:
 
 ```text
 # For 3-shunt topology
-solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/
+solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/
 
 # For 1-shunt topology
-solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/
+solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/
 ```
 
 Copy the entire example folder and rename it for your board. The `main.c`, `isr.c`, and
@@ -96,8 +96,7 @@ ensure `ti_sdk_dl_config.h` is up to date before building.
 
 ### Step 3 — Update `user_mtr1.h`
 
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
-contains **board-level constants** that must match your hardware. These are not generated
+`user_mtr1.h` contains **board-level constants** that must match your hardware. These are not generated
 by SysConfig — they must be set manually.
 
 **Critical parameters to review:**
@@ -135,7 +134,7 @@ values against your board schematic before running the motor.
 ### Step 4 — Update the Motor Parameters
 
 If connecting a different motor, add its parameters to
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c)
 and update the active motor pointer:
 
 ```c
@@ -358,10 +357,8 @@ MY_NEW_DRIVER_BOARD_REV
 
 ### Step 6 — Update the Motor Config Wiring File
 
-The file
-[`drv8323_3sh_config.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.c)
-(and its header
-[`drv8323_3sh_config.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.h))
+The file `system_config.c` (3-shunt)
+(and its header `system_config.h`)
 is the **primary hardware wiring file** for the 3-shunt example. It instantiates and
 links together all hardware-specific objects that the application layer uses at runtime.
 
@@ -434,8 +431,7 @@ MOTOR_Vars_t motorVars_M1 = {
 ```
 
 ```{note}
-For the 1-shunt topology, the equivalent file is
-[`drv8329_1sh_config.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8329_1sh_config/drv8329_1sh_config.c).
+For the 1-shunt topology, the equivalent file is `system_config.c` (1-shunt).
 The same update procedure applies.
 ```
 

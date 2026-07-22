@@ -76,6 +76,7 @@ extern "C" {
 #endif
 
 #include "Spi_Hal_Cfg.h"
+
 #include "Std_Types.h"
 #include "dl_unicommspi.h"
 

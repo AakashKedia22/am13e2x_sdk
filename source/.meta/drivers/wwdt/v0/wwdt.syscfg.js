@@ -85,7 +85,18 @@ const profilesWWDT = [
 ];
 
 
-let longDescription = ""
+let longDescription =
+`The Window Watchdog Timer (WWDT) monitors correct software execution by requiring the application to \
+periodically restart the timer within a defined time window. If the timer is not restarted in time — or \
+is restarted too early during the closed window — the WWDT issues a system reset (SYSRST).
+
+The WWDT supports two operating modes:
+- **Watchdog Mode:** The application must restart the counter within the open window period. Restarting \
+too early, too late, or not at all triggers a system reset.
+- **Interval Timer Mode:** The WWDT acts as a periodic interval timer, triggering an interrupt at each \
+expiration. No restart is required.
+
+The source clock is fixed to LFCLK.`
 
 let longDescriptionProfiles = `
 The primary function of the window watchdog timer (WWDT) is to initiate a system restart (SYSRST) when

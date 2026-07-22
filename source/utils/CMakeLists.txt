@@ -5,7 +5,7 @@ set(TARGET utils_api_${TI_SDK_CONFIG})
 
 add_library(${TARGET} INTERFACE)
 
-target_include_directories(${TARGET} INTERFACE log/include)
+target_include_directories(${TARGET} INTERFACE log/include utils_delay/include)
 
 target_link_libraries(${TARGET} INTERFACE ${TI_SDK_CONFIG})
 
@@ -19,6 +19,7 @@ add_library(${TARGET})
 include(utils_nortos.cmake)
 
 target_link_libraries(${TARGET} PUBLIC ${TI_SDK_CONFIG})
+target_link_libraries(${TARGET} PUBLIC arch_${TI_SDK_CONFIG})
 
 ti_sdk_copy_library_to_libs_folder(${TARGET})
 
@@ -34,6 +35,7 @@ if(${TI_SDK_INCLUDE_FREERTOS})
     include(utils_freertos.cmake)
 
     target_link_libraries(${TARGET} PUBLIC freertos_${TI_SDK_CONFIG})
+    target_link_libraries(${TARGET} PUBLIC arch_${TI_SDK_CONFIG})
 
     ti_sdk_copy_library_to_libs_folder(${TARGET})
 endif()

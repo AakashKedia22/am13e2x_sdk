@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="group__DL__COMMON__AM13E230X" kind="group">
+    <compoundname>DL_COMMON_AM13E230X</compoundname>
+    <title>Driverlib common API</title>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__DL__COMMON__AM13E230X_1gad3489db107760a81e8a1382fe6ed6d61" prot="public" static="no" extern="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void __error__</definition>
+        <argsstring>(const char *filename, uint32_t line)</argsstring>
+        <name>__error__</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>line</declname>
+        </param>
+        <briefdescription>
+<para>RAMFUNC macro is added before a function to execute the function from RAM. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Error function that is called when an invalid argument is passed to an API</para>
+<para>It is the application&apos;s responsibility to define the <bold>error</bold> function. A weak definition of the function is available in dl_common.c file</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">filename</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>File Name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Line number </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="99" column="13" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.c" bodystart="38" bodyend="43" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" declline="99" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="group__DL__COMMON__AM13E230X_1ga37cb77ac2e81fdb12f6a95ad02cbb0e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__STATIC_INLINE void</type>
+        <definition>__STATIC_INLINE void DL_Common_updateReg</definition>
+        <argsstring>(volatile uint32_t *reg, uint32_t val, uint32_t mask)</argsstring>
+        <name>DL_Common_updateReg</name>
+        <param>
+          <type>volatile uint32_t *</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>val</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+<para>Writes value to specified register - retaining bits unaffected by mask. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">reg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the register overlay for the peripheral. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">val</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value to be written to the register. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mask defines which bits will be altered. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="108" column="22" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="108" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="group__DL__COMMON__AM13E230X_1ga947f15555603c54b9b7334a51b9d6132" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DL_Common_delayCycles</definition>
+        <argsstring>(uint32_t cycles)</argsstring>
+        <name>DL_Common_delayCycles</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>cycles</declname>
+        </param>
+        <briefdescription>
+<para>Consumes the number of CPU cycles specified. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">cycles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Floor number of cycles to delay. Specifying zero will result in the maximum possible delay. Note that guarantees at least this number of cycles will be delayed, not that exactly this number of cycles will be delayed. If a more precise number of cycle delay value is needed, GPTimer is recommended.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+Typical variance from this function is 10 cycles or less assuming that the function is located in flash and that caching is enabled. Disabling caching may result in wait-states when fetching from flash. Other variance occurs due:<itemizedlist>
+<listitem><para>Amount of register stacking/unstacking around API entry/exit</para>
+</listitem><listitem><para>Value of cycles relative to 4-cycle loop counter</para>
+</listitem><listitem><para>Placement of code on a 2- or 4-byte aligned boundary </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="137" column="6" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" declline="137" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1gac01ff1d2060da5a99c0a08378e9f43cc" prot="public" static="no">
+        <name>DL_STATUS_OK</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+<para>STATUS OK. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="55" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1gaae1b0e5aee89665f834b2e92029a1373" prot="public" static="no">
+        <name>DL_STATUS_FAIL</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+<para>STATUS FAIL. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="59" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1gac9660181819fceac0b5abcd67d76ca6e" prot="public" static="no">
+        <name>HWREG</name>
+        <param><defname>x</defname></param>
+        <initializer>(*((volatile uint32_t *)(x)))</initializer>
+        <briefdescription>
+<para>Reads a register as uint32_t. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="62" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1gac664ac49fa3d7c414f67572e522a74fb" prot="public" static="no">
+        <name>HWREGH</name>
+        <param><defname>x</defname></param>
+        <initializer>(*((volatile uint16_t *)(x)))</initializer>
+        <briefdescription>
+<para>Reads a register as uint16_t. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="64" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1ga084083ee12e5262f8e54bb56c15ac8c7" prot="public" static="no">
+        <name>HWREGB</name>
+        <param><defname>x</defname></param>
+        <initializer>(*((volatile uint8_t *)(x)))</initializer>
+        <briefdescription>
+<para>Reads a register as uint8_t. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="66" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DL__COMMON__AM13E230X_1ga28301f76c53b643912da7c538f74e2c6" prot="public" static="no">
+        <name>ASSERT</name>
+        <param><defname>expr</defname></param>
+        <initializer>    if (!(expr))                       \
+    {                                  \
+        <ref refid="group__DL__COMMON__AM13E230X_1gad3489db107760a81e8a1382fe6ed6d61" kindref="member">__error__</ref>(__FILE__, __LINE__); \
+    }</initializer>
+        <briefdescription>
+<para>Assertion macro. <bold>error</bold> should be defined by application. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" line="69" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_common.h" bodystart="69" bodyend="73"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>APIs used across multiple DriverLib modules </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

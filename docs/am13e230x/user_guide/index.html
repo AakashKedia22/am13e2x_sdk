@@ -53,17 +53,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -92,7 +95,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="introduction">
 <h1>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
-<p>Welcome to AM13E2X SDK 26.00.00. This SDK contains examples, libraries and tools to
+<p>Welcome to AM13E2X SDK 26.01.00. This SDK contains examples, libraries and tools to
 develop RTOS and non-RTOS based applications for AM13E230X device peripherals and CPU(s).</p>
 <section id="getting-started">
 <h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
@@ -158,13 +161,16 @@ develop RTOS and non-RTOS based applications for AM13E230X device peripherals an
 <tr class="row-odd"><td><p>install_dependancies_linux_x64.sh</p></td>
 <td><p>Utility script to install command line build tools in Linux</p></td>
 </tr>
-<tr class="row-even"><td><p>install_dependancies_win11.ps1</p></td>
+<tr class="row-even"><td><p>install_dependancies_macos.sh</p></td>
+<td><p>Utility script to install command line build tools in MacOS</p></td>
+</tr>
+<tr class="row-odd"><td><p>install_dependancies_win11.ps1</p></td>
 <td><p>Utility script to install command line build tools in Windows</p></td>
 </tr>
-<tr class="row-odd"><td><p>makefile</p></td>
+<tr class="row-even"><td><p>makefile</p></td>
 <td><p>Command line build (Make+CMake) entry point, do <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> to get started</p></td>
 </tr>
-<tr class="row-even"><td><p>TI_AM13E230X_USER_GUIDE.html</p></td>
+<tr class="row-odd"><td><p>TI_AM13E230X_USER_GUIDE.html</p></td>
 <td><p>User guide entry point, <code class="docutils literal notranslate"><span class="pre">double</span> <span class="pre">click</span></code> this file to get started with the SDK</p></td>
 </tr>
 </tbody>
@@ -174,14 +180,55 @@ develop RTOS and non-RTOS based applications for AM13E230X device peripherals an
 <h2>Licenses<a class="headerlink" href="#licenses" title="Link to this heading"></a></h2>
 <p>The licensing information of this SDK, as well as any third-party components included which are made available under a
 number of other open-source licenses are enumerated as part of the manifest.</p>
-<p>A complete manifest along with export control information is detailed in <a class="reference download internal" download="" href="_downloads/897883c1bc8cbecc854c0bc4f15b9893/am13e230x_sdk_manifest.html"><span class="xref download myst">SDK Manifest</span></a>.</p>
+<p>A complete manifest along with export control information is detailed in <a class="reference download internal" download="" href="_downloads/21552dff2fd7c07ff8690e46a2de5e9a/am13e230x_sdk_manifest.html"><span class="xref download myst">SDK Manifest</span></a>.</p>
 </section>
 <section id="help-and-support">
 <h2>Help and Support<a class="headerlink" href="#help-and-support" title="Link to this heading"></a></h2>
 <p>Contact TI local field support engineers (FAE) for help</p>
 </section>
+<section id="versioning-convention">
+<h2>Versioning Convention<a class="headerlink" href="#versioning-convention" title="Link to this heading"></a></h2>
+<p>Each package version is composed of 4 period-delimited numbers - represented here by the letters
+M, m, p and b [<a class="reference external" href="http://MM.mm.pp.bb">MM.mm.pp.bb</a>].
+The table below provides a descriptive reference regarding package version numbering.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Digit</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MM</p></td>
+<td><p>Major Revision</p></td>
+<td><p>This represent the two digit year of the release</p></td>
+</tr>
+<tr class="row-odd"><td><p>mm</p></td>
+<td><p>Minor Revision</p></td>
+<td><p>Incremented when the new version has changed but not in a major way.
+For example, some minor changes in the API or feature set or bug fixes.
+Resets to 00 for any change to MM revisions.</p></td>
+</tr>
+<tr class="row-even"><td><p>pp</p></td>
+<td><p>Patch Revision</p></td>
+<td><p>Incremented for patch/bug fix releases from any Major or Minor releases.
+Resets to 00 for any change to MM or mm revisions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bb</p></td>
+<td><p>Build Revision</p></td>
+<td><p>Incremented for each release delivery build.
+Resets to 01 for any change to MM, mm or pp revisions.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="documentation-credits">
-<h2>Documentation credits<a class="headerlink" href="#documentation-credits" title="Link to this heading"></a></h2>
+<h2>Documentation Credits<a class="headerlink" href="#documentation-credits" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html">Sphinx</a> is used to generate this documentation</p></li>
 <li><p><a class="reference external" href="https://github.com/MrDogeBro/sphinx_rtd_dark_mode">Dark theme for Sphinx</a> is used for dark mode.

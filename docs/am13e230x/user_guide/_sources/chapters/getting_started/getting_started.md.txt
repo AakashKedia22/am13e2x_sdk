@@ -4,10 +4,11 @@
 
 Term     | Description
 ---------|------------
-SDK      | Software Development Kit
-IDE      | Integrated Development Environment
 CCS      | Code Composer Studio
 ELF      | Executable and Linkable Format
+GCC      | GNU Compiler Collection
+IDE      | Integrated Development Environment
+SDK      | Software Development Kit
 
 ## Getting Started Goals
 
@@ -15,11 +16,13 @@ On successful completion of below steps, you would have achieved the following
 
 - All tools needed for development are installed
 - CCS IDE setup needed for development is verified
-- One SDK example has been built and run using CCS
+  - One SDK example has been built and run using CCS
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 - IAR IDE setup needed for development is verified
-- One SDK example has been built and run using IAR
+  - One SDK example has been built and run using IAR
+- GCC toolchain setup needed for development is verified
+  - One SDK example has been built and run using GCC
 ```
 
 ## Getting Started Steps
@@ -32,6 +35,8 @@ On successful completion of below steps, you would have achieved the following
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 - IAR IDE, see [](iar_setup.md)
+- GCC, see [](gcc_setup.md)
+- Keil, see [](keil_setup.md)
 ```
 
 **Step 3:** Build, load and run SDK examples,
@@ -40,6 +45,8 @@ On successful completion of below steps, you would have achieved the following
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 - IAR IDE, see [](iar_build.md)
+- GCC, see [](sdk_build_cli_advanced.md)
+- Keil, see [](keil_build.md)
 ```
 
 **Step 4: Regenerate SDK libraries [OPTIONAL]**
@@ -52,17 +59,40 @@ On successful completion of below steps, you would have achieved the following
 - This is needed only if you want to build from command line and use IDE only as a debugger
 - See [](./sdk_build_cli_advanced.md)
 
-````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 ```{toctree}
 :hidden:
 
 sdk_setup.md
 ccs_setup.md
-iar_setup.md
 ccs_build.md
-iar_build.md
 sdk_build_cli.md
 sdk_build_cli_advanced.md
-ccs_debug_tips.md
+
+```
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+```{toctree}
+:hidden:
+
+iar_setup.md
+iar_build.md
+gcc_setup.md
+keil_setup.md
+keil_build.md
+```
+````
+
+## Additional information, tips, FAQs
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+- [](./ccs_debug_tips_am13e230x)
+
+```
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+```{toctree}
+:hidden:
+
+ccs_debug_tips_am13e230x.md
 ```
 ````

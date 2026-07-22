@@ -16,6 +16,8 @@ limitations under the License.
 Original Author: Shay Gal-on
 */
 
+#include "app_cfg.h"
+
 /* Topic : Description
         This file contains configuration constants required to execute on
    different platforms
@@ -71,9 +73,6 @@ typedef unsigned long CORE_TICKS;
 /* Definitions : COMPILER_VERSION, COMPILER_FLAGS, MEM_LOCATION
         Initialize these strings per platform
 */
-#ifndef ITERATIONS
-#define ITERATIONS 1000
-#endif
 #ifndef COMPILER_VERSION
 #ifdef __clang__
 #define COMPILER_VERSION "TI ARM Clang " __clang_version__
@@ -85,9 +84,6 @@ typedef unsigned long CORE_TICKS;
 #endif
 #ifndef COMPILER_FLAGS
 #define COMPILER_FLAGS FLAGS_STR
-#endif
-#ifndef FLAGS_STR
-#define FLAGS_STR "-mcpu=cortex-m33 -mthumb -mfpu=fpv5-sp-d16 -mfloat-abi=hard"
 #endif
 #ifndef MEM_LOCATION
 #define MEM_LOCATION "STATIC"
@@ -112,10 +108,6 @@ typedef uint8_t  ee_u8;
 typedef uint32_t ee_u32;
 typedef ee_u32   ee_ptr_int;
 typedef size_t   ee_size_t;
-
-/* CLOCKS_PER_SEC : CPU clock frequency used to convert cycle counts to seconds.
-   Set to the AM13E230X default CPU clock of 200 MHz. */
-#define CLOCKS_PER_SEC 200000000U
 
 /* align_mem :
         This macro is used to align an offset to point to a 32b value. It is

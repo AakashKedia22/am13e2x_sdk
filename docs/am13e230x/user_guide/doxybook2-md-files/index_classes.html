@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Arch_MpuArmv8_RegionType" href="structArch__MpuArmv8__RegionType.html" />
-    <link rel="prev" title="Logging API" href="group__UTILS__LOG.html" /> 
+    <link rel="prev" title="Delay API" href="group__UTILS__DELAY.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -115,6 +118,9 @@
 <li class="toctree-l3"><a class="reference internal" href="structDL__ECAP__Config.html">DL_ECAP_Config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__ECAP__InterruptsConfig.html">DL_ECAP_InterruptsConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__ECAP__SyncConfig.html">DL_ECAP_SyncConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDL__EPI__AddrMapConfig.html">DL_EPI_AddrMapConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDL__EPI__GPConfig.html">DL_EPI_GPConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDL__EPI__SDRAM__Config.html">DL_EPI_SDRAM_Config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__EQEP__Config.html">DL_EQEP_Config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__EQEP__InputConfig.html">DL_EQEP_InputConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__EQEP__InterruptConfig.html">DL_EQEP_InterruptConfig</a></li>
@@ -183,10 +189,8 @@
 <li class="toctree-l3"><a class="reference internal" href="structDL__SYSCTL__SYSPLLConfig.html">DL_SYSCTL_SYSPLLConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html">DL_Timer_CaptureCombinedConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__CaptureConfig.html">DL_Timer_CaptureConfig</a></li>
-<li class="toctree-l3"><a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html">DL_Timer_CaptureTriggerConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__ClockConfig.html">DL_Timer_ClockConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__CompareConfig.html">DL_Timer_CompareConfig</a></li>
-<li class="toctree-l3"><a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html">DL_Timer_CompareTriggerConfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__Input__Chan__Config.html">DL_Timer_Input_Chan_Config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__Input__Pair__Chan__Config.html">DL_Timer_Input_Pair_Chan_Config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDL__Timer__PWMConfig.html">DL_Timer_PWMConfig</a></li>
@@ -300,6 +304,9 @@
 <li><p><a class="reference internal" href="structDL__ECAP__Config.html"><span class="std std-doc">DL_ECAP_Config</span></a> <br>ECAP configuration structure.</p></li>
 <li><p><a class="reference internal" href="structDL__ECAP__InterruptsConfig.html"><span class="std std-doc">DL_ECAP_InterruptsConfig</span></a> <br>ECAP interrupt configuration structure.</p></li>
 <li><p><a class="reference internal" href="structDL__ECAP__SyncConfig.html"><span class="std std-doc">DL_ECAP_SyncConfig</span></a> <br>ECAP sync configuration structure.</p></li>
+<li><p><a class="reference internal" href="structDL__EPI__AddrMapConfig.html"><span class="std std-doc">DL_EPI_AddrMapConfig</span></a> <br>EPI address mapping configuration.</p></li>
+<li><p><a class="reference internal" href="structDL__EPI__GPConfig.html"><span class="std std-doc">DL_EPI_GPConfig</span></a> <br>EPI General-Purpose mode configuration.</p></li>
+<li><p><a class="reference internal" href="structDL__EPI__SDRAM__Config.html"><span class="std std-doc">DL_EPI_SDRAM_Config</span></a> <br>EPI SDRAM mode configuration.</p></li>
 <li><p><a class="reference internal" href="structDL__EQEP__Config.html"><span class="std std-doc">DL_EQEP_Config</span></a> <br>EQEP configuration structure.</p></li>
 <li><p><a class="reference internal" href="structDL__EQEP__InputConfig.html"><span class="std std-doc">DL_EQEP_InputConfig</span></a> <br>EQEP Input configuration structure.</p></li>
 <li><p><a class="reference internal" href="structDL__EQEP__InterruptConfig.html"><span class="std std-doc">DL_EQEP_InterruptConfig</span></a> <br>EQEP Interrupt configuration structure.</p></li>
@@ -368,10 +375,8 @@
 <li><p><a class="reference internal" href="structDL__SYSCTL__SYSPLLConfig.html"><span class="std std-doc">DL_SYSCTL_SYSPLLConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_configSYSPLL</span></a>.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureCombinedMode</span></a>.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureMode</span></a>.</p></li>
-<li><p><a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureTriggerMode</span></a>.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__ClockConfig.html"><span class="std std-doc">DL_Timer_ClockConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_setClockConfig</span></a>.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCompareMode</span></a>.</p></li>
-<li><p><a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCompareTriggerMode</span></a>.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__Input__Chan__Config.html"><span class="std std-doc">DL_Timer_Input_Chan_Config</span></a> <br>Configuration struct to store Input channel configuration.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__Input__Pair__Chan__Config.html"><span class="std std-doc">DL_Timer_Input_Pair_Chan_Config</span></a> <br>Configuration struct to store Input Pair channel configuration.</p></li>
 <li><p><a class="reference internal" href="structDL__Timer__PWMConfig.html"><span class="std std-doc">DL_Timer_PWMConfig</span></a> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initPWMMode</span></a>.</p></li>
@@ -422,7 +427,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="group__UTILS__LOG.html" class="btn btn-neutral float-left" title="Logging API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__UTILS__DELAY.html" class="btn btn-neutral float-left" title="Delay API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="structArch__MpuArmv8__RegionType.html" class="btn btn-neutral float-right" title="Arch_MpuArmv8_RegionType" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

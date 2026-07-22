@@ -29,7 +29,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="1-Shunt Sensorless FOC — DRV8329" href="../../../examples/am13e230x/1sh_sl_foc_drv8329a_index.html" />
+    <link rel="next" title="1-Shunt Sensorless FOC — DRV8329" href="../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_index.html" />
     <link rel="prev" title="Migration to a New Board" href="mca_board_migration.html" /> 
 </head>
 
@@ -54,38 +54,36 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Adding Custom Control Functions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#execution-context-summary">Execution Context Summary</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#adding-an-interrupt-based-routine">1. Adding an Interrupt-Based Routine</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#adding-synchronous-routines-same-rate-as-foc-isr">2. Adding Synchronous Routines (Same Rate as FOC ISR)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#adding-asynchronous-low-priority-routines">3. Adding Asynchronous Low-Priority Routines</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Adding Custom Control Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -103,6 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
           <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
       <li class="breadcrumb-item active">Adding Custom Control Functions</li>
@@ -187,7 +186,7 @@ edge, SPI completion, etc.) at a rate independent of the FOC ISR.</p>
 </section>
 <section id="step-2-add-the-isr-handler-in-isr-c">
 <h3>Step 2 — Add the ISR Handler in <code class="docutils literal notranslate"><span class="pre">isr.c</span></code><a class="headerlink" href="#step-2-add-the-isr-handler-in-isr-c" title="Link to this heading"></a></h3>
-<p>Add the new ISR handler in <a class="reference download internal" download="" href="../../../../_downloads/252d90adfd34fe89e6fdfdd9b581cf3c/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a>:</p>
+<p>Add the new ISR handler in <a class="reference download internal" download="" href="../../../../_downloads/22142dd8095a810e99776d31b9cae810/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* isr.c */</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;application.h&quot;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mtr_config.h&quot;</span>
@@ -280,7 +279,7 @@ among motor control interrupts. Any custom ISR must be assigned a <strong>lower<
 a custom current feedforward, a custom observer, or a data capture buffer.</p>
 <section id="where-to-add-code">
 <h3>Where to Add Code<a class="headerlink" href="#where-to-add-code" title="Link to this heading"></a></h3>
-<p>Add custom code in <a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>
+<p>Add custom code in <a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>
 inside <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>, <strong>after</strong> <code class="docutils literal notranslate"><span class="pre">FOC_runFeedforward()</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
 <span class="n">MOTOR_CTRL_RAMFUNC</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">application_run</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
@@ -400,7 +399,7 @@ protocols, LED control, fault logging, host interface updates, or slow outer-loo
 <h3>Option B — Add Inside <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code><a class="headerlink" href="#option-b-add-inside-foc-runlowprioritystatemachine" title="Link to this heading"></a></h3>
 <p>For tasks that need access to the motor state machine context, add them inside
 <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code> in
-<a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>:</p>
+<a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">FOC_runLowPriorityStateMachine</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
 <span class="p">{</span>
@@ -525,7 +524,7 @@ execution budget (1000 / <code class="docutils literal notranslate"><span class=
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="mca_board_migration.html" class="btn btn-neutral float-left" title="Migration to a New Board" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../../examples/am13e230x/1sh_sl_foc_drv8329a_index.html" class="btn btn-neutral float-right" title="1-Shunt Sensorless FOC — DRV8329" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_index.html" class="btn btn-neutral float-right" title="1-Shunt Sensorless FOC — DRV8329" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

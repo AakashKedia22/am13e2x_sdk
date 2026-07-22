@@ -130,6 +130,15 @@ let config = [
                     { name: "NonInvertingFilterMode",  displayName: "Non-Inverting Mode with Low pass filtering" },
                     { name: "SubtractorMode",    displayName: "Subtractor Mode" }
                 ],
+                onChange    : (inst, ui) => {
+                    if(["BufferMode", "NonInvertingMode"].includes(inst.modeSelection)) {
+                        inst.nMuxSel = "None"
+                        ui.nMuxSel.hidden = true
+                    }
+                    else {
+                        ui.nMuxSel.hidden = false
+                    }
+                }
             },
             {
                 name            : "pMuxSel",
@@ -145,12 +154,13 @@ let config = [
                         }
                     }
                     return options
-                }
+                },
             },
             {
                 name            : "nMuxSel",
                 displayName     : "Negative Input Source",
                 default         : "None",
+                hidden          : true, // hidden by default since default mode is NonInvertingMode
                 options         : (inst) => {
                     var options = [{name:"None"}]
                     var count   = 0

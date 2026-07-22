@@ -6,7 +6,7 @@ The steps on this page need to be done once on a given host machine
 
 ## Download CCS
 
-- Download CCS {{VAR_CCS_VERSION}} for your host OS (Windows/Linux) from https://www.ti.com/tool/CCSTUDIO
+- Download CCS {{VAR_CCS_VERSION}} for your host OS (Windows/Linux/MacOS) from https://www.ti.com/tool/CCSTUDIO
 - Unzip the file at any location on your host PC
 
 ## Install CCS

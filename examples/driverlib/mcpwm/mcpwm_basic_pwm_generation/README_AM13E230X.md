@@ -14,6 +14,7 @@ modulates the duty cycle and measures one of the output using
 ECAP (Enhanced Capture module) to verify accuracy.
 
 <img src="./images/block_diagram.svg" alt="Block diagram" width="100%">
+Block diagram (pins applicable for LaunchPad)
 
 Sequence
 
@@ -125,3 +126,12 @@ Monitor 6 channels of MCPWM4 on scope/logic analyzer
 - Connect: BoosterPack header J4 pin 37 (MCPWM4_2B) to Scope/Logic analyzer
 - Connect: BoosterPack header J4 pin 36 (MCPWM4_3A) to Scope/Logic analyzer
 - Connect: BoosterPack header J4 pin 35 (MCPWM4_3B) to Scope/Logic analyzer
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 30 (PA8)  (MCPWM4_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 34 (PA9)  (MCPWM4_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 53 (PB2)  (MCPWM4_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 71 (PA25) (MCPWM4_3B) to Scope/Logic analyzer

@@ -27,6 +27,15 @@ Key features demonstrated:
 
 ## External Connections
 
+AM13x SOM connections:
+
+| Transmitter               | Receiver              |
+|--------------------------------|---------------------------|
+| UC5 TX (PA22) (HSECDOCK-85)       | UC0 RX (PC19) (HSECDOCK-99)  |
+| UC5 RX (PA23) (HSECDOCK-88)       | UC0 TX (PC20) (HSECDOCK-107) |
+
+AM13x LP Connections:
+
 | Transmitter | Receiver |
 |-------------|----------|
 | UC0 TX (PA22) | UC1 RX (PA9)|

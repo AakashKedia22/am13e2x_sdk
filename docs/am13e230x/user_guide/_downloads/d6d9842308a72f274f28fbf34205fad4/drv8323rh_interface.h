@@ -112,25 +112,6 @@ extern "C" {
 //! \brief DC bus under voltage threshold
 #define DRV8323_UNDER_VOLTAGE_NORM_V (10)
 
-//------------------------------------------------------------------------------
-//! \brief ADC current offsets checking value for A, B, and C phases
-#define DRV8323_IA_OFFSET_AD_MAX (2195.4001)
-#define DRV8323_IB_OFFSET_AD_MAX (2162.8669)
-#define DRV8323_IC_OFFSET_AD_MAX (2181.5974)
-
-#define DRV8323_IA_OFFSET_AD_MIN (1895.4001)
-#define DRV8323_IB_OFFSET_AD_MIN (1862.8669)
-#define DRV8323_IC_OFFSET_AD_MIN (1881.5974)
-
-//! \brief ADC voltage offsets for A, B, and C phases
-#define DRV8323_VA_OFFSET_SF_MAX (0.557)
-#define DRV8323_VB_OFFSET_SF_MAX (0.5554)
-#define DRV8323_VC_OFFSET_SF_MAX (0.5577)
-
-#define DRV8323_VA_OFFSET_SF_MIN (0.457)
-#define DRV8323_VB_OFFSET_SF_MIN (0.4554)
-#define DRV8323_VC_OFFSET_SF_MIN (0.4577)
-
 //! \brief Defines the number of current sensors
 //!
 #define DRV8323_NUM_CURRENT_SENSORS (3)
@@ -146,6 +127,10 @@ extern "C" {
 //! \brief Defines the number of voltage sensors Including DC Bus
 //!
 #define DRV8323_NUM_VOLTAGE_SENSORS (4)  // 1 , IF Phase Voltage Sensing is not critical
+
+//! \brief Defines the Propagation Delay of Gate Driver in uS
+//!
+#define DRV8323_GD_PROP_DELAY (0.25f)
 
 /**
  * \brief HAL Gate Driver object for DRV8323RH

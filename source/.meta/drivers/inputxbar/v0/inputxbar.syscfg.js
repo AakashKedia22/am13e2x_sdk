@@ -40,9 +40,6 @@ let Common = system.getScript("/common");
 let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let xbar_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_xbar.js`);
 
-/* Intro splash on GUI */
-let longDescription = "The Input X-BAR is used to route signals from a GPIO to many different IP blocks such as the ADC(s), ECAP(s), MCPWM(s), EQEP(s) "
-
 let extraInputOptions = [
 	{name: "DL_XBAR_DRIVE_HIGH", displayName : "LOGIC HIGH ('1' selected input)"},
 	{name: "DL_XBAR_DRIVE_LOW",  displayName : "LOGIC LOW ('0' selected input)"}
@@ -56,6 +53,18 @@ for (let inputNum of xbar_options.DL_XBAR_InputNum)
 {
     connectedPeripherals.set(inputNum.name, inputNum.displayName)
 }
+
+/* Intro splash on GUI */
+let longDescription =
+`The Input X-BAR routes any GPIO signal to downstream IP blocks (ADC, eCAP, MCPWM etc). \
+Each instance (INPUTx) takes a GPIO as its source and forwards the pad's input buffer signal to the connected peripherals. \
+The table below lists which IP blocks each channel drives.
+
+| X-BAR Channel | Connected Peripherals |
+| --- | --- |
+` + xbar_options.DL_XBAR_InputNum.map(x =>
+    `| ${x.name.replace("DL_", "")} | ${x.displayName.split(" - ").slice(1).join(" - ")} |`
+).join('\n')
 
 
 function checkIfPinUsed(pinmuxReqs, modInstance, modName, inputxbarGpio)
@@ -90,8 +99,8 @@ function checkIfPinUsed(pinmuxReqs, modInstance, modName, inputxbarGpio)
 let config = [
     {
         name        : "inputxbarInput",
-        displayName : "Input",
-        description : 'The Input number for Input X-Bar',
+        displayName : "XBAR Channel",
+        longDescription : 'Selects the X-BAR channel slot that routes the chosen GPIO signal to downstream peripherals. The annotation below each choice lists the IP blocks connected to that slot.',
         hidden      : false,
         default     : inputNumOptions[0].name,
         options     : inputNumOptions,
@@ -99,15 +108,15 @@ let config = [
     {
         name        : "inputxbarGpio",
         displayName : "Input Source",
-        description : 'GPIO for this Input X-Bar',
+        longDescription : 'The signal source for this X-BAR input. Select a GPIO pin to route a physical signal, or select LOGIC HIGH/LOW to force a constant logic level on the crossbar input.',
         hidden      : false,
         default     : inputSourceOptions[0].name,
         options     : inputSourceOptions
     },
     {
         name        : "inputxbarSelectedSource",
-        displayName : "Selected Source Of GPIO",
-        description : 'Selected GPIO is connected to this signal in the application',
+        displayName : "Used By",
+        longDescription : 'Shows the peripheral or module that is consuming this X-BAR input. If no module in the current configuration references the selected GPIO source, this field indicates that the input is unused.',
         hidden      : false,
         default     : "",
         getValue    : (inst) => {
@@ -140,7 +149,7 @@ let config = [
     {
         name        : "inputxbarLock",
         displayName : "Input Lock",
-        description : 'Lock this Input X-Bar',
+        longDescription : 'When enabled, writes to the input source mux register for this channel are ignored. This is a hardware write-protect that cannot be cleared without a device reset.',
         hidden      : false,
         default     : false
     }

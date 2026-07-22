@@ -41,7 +41,18 @@ let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let xbar_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_xbar.js`);
 
 /* Intro splash on GUI */
-let longDescription = "The GPIO Output X-BAR takes signals from inside the device and brings them out to a GPIO"
+let longDescription =
+`The GPIO Output X-BAR routes internal device signals to a GPIO pin. Each instance OR-combines one or more \
+input source signals, then passes the result through a configurable signal-conditioning pipeline before driving the output pin:
+
+1. **OR gate** — all selected source signals are OR'd together.
+2. **Pre-latch inversion** (Invert Output Before Latch) — optionally inverts the OR'd signal before it reaches the latch.
+3. **Latch** (Select Latched Signal As Output) — optionally holds the signal high until cleared by software, useful for capturing brief pulses.
+4. **Output inversion** (Invert XBAR Output) — optionally inverts the final signal before it drives the GPIO pin.
+
+Enabling both pre-latch inversion and output inversion results in double-inversion — the net signal at the GPIO has the same polarity as the original OR'd source.
+
+![an offline image](.meta/drivers/outputxbar/v0/images/outputxbar_pipeline.svg "Output X-BAR Signal Pipeline")`
 
 let noPrefixOptions = xbar_options.DL_XBAR_OutputXBARSource.map(x=> ({name: x.name, displayName: x.name.replace("DL_XBAR_OUT_", "")}));
 
@@ -49,8 +60,7 @@ let config = [
     {
         name        : "outputNum",
         displayName : "XBAR Output",
-        description : 'The output number for Output X-Bar',
-        longDescription : "Configure this in the Pinmux section.",
+        longDescription : 'Read-only. Shows the hardware output mux slot assigned to this instance (e.g., XBAR_OUTPUT1). The XBAR instance and the GPIO pin it drives can be configured in the Pinmux section.',
         hidden      : false,
         default     : "N/A",
         getValue: (inst) => {
@@ -70,25 +80,32 @@ let config = [
         default      : [],
         minSelections: 0,
         options      : noPrefixOptions,
-        description  : "This determines the output of the xbar. If multiple sources are selected, they are OR'ed together",
+        longDescription  : "Selects the internal device signals to route to this XBAR output. If multiple sources are selected, they are OR'd together.",
     },
     {
-        name        : "invertOutputBeforeLatch",
-        displayName : "Invert Output Before Latch",
-        description : "Inverts the Xbar output before it is latched.",
-        default     : false,
-    },
-    {
-        name        : "latchMode",
-        displayName : "Select Latched Signal As Output",
-        description : "Selects the latched signal as output.",
-        default     : false,
-    },
-    {
-        name        : "invertMode",
-        displayName : "Invert XBAR Output",
-        description : "Inverts the Xbar output",
-        default     : false,
+        name        : "GROUP_SIGNAL_CONDITIONING",
+        displayName : "Signal Conditioning",
+        collapsed   : false,
+        config      : [
+            {
+                name        : "invertOutputBeforeLatch",
+                displayName : "Invert Output Before Latch",
+                longDescription : "Inverts the XBAR signal after the OR gate and before it reaches the latch. When used together with Invert XBAR Output, both inversions are applied independently, resulting in double-inversion at the GPIO pin.",
+                default     : false,
+            },
+            {
+                name        : "latchMode",
+                displayName : "Select Latched Signal As Output",
+                longDescription : "When enabled, the output is latched on the rising edge of the OR'd (and optionally pre-inverted) input signal and held until cleared by software. Use this to capture brief pulses that must remain visible until read.",
+                default     : false,
+            },
+            {
+                name        : "invertMode",
+                displayName : "Invert XBAR Output",
+                longDescription : "Inverts the XBAR output after the latch stage before driving the GPIO pin. When used together with Invert Output Before Latch, both inversions are applied independently, resulting in double-inversion at the GPIO pin.",
+                default     : false,
+            },
+        ]
     }
 ]
 
@@ -96,7 +113,7 @@ let globalConfig = [
     {
         name        : "lockConfiguration",
         displayName : "Lock XBAR Configuration",
-        description : "Locks the configuration of the XBAR",
+        description : "When enabled, locks all Output XBAR configuration registers after initialization, preventing further software writes until the next device reset.",
         default     : false,
     }
 ]

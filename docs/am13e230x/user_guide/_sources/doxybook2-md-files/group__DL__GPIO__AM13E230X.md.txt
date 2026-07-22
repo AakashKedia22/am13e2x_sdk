@@ -11,16 +11,11 @@
 | enum| **[DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion)** { DL_GPIO_INVERSION_ENABLE = IOMUX_PINCM_INV_ENABLE, DL_GPIO_INVERSION_DISABLE = IOMUX_PINCM_INV_DISABLE}<br>[DL_GPIO_INVERSION]().  |
 | enum| **[DL_GPIO_DRIVE_STRENGTH](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-drive-strength)** { DL_GPIO_DRIVE_STRENGTH_LOW = IOMUX_PINCM_DRV_DRVVAL0, DL_GPIO_DRIVE_STRENGTH_HIGH = IOMUX_PINCM_DRV_DRVVAL1}<br>[DL_GPIO_DRIVE_STRENGTH]().  |
 | enum| **[DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor)** { DL_GPIO_RESISTOR_NONE = (IOMUX_PINCM_PIPU_DISABLE | IOMUX_PINCM_PIPD_DISABLE), DL_GPIO_RESISTOR_PULL_UP = (IOMUX_PINCM_PIPU_ENABLE | IOMUX_PINCM_PIPD_DISABLE), DL_GPIO_RESISTOR_PULL_DOWN = (IOMUX_PINCM_PIPU_DISABLE | IOMUX_PINCM_PIPD_ENABLE)}<br>[DL_GPIO_RESISTOR]().  |
-| enum| **[DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis)** { DL_GPIO_HYSTERESIS_ENABLE = IOMUX_PINCM_HYSTEN_ENABLE, DL_GPIO_HYSTERESIS_DISABLE = IOMUX_PINCM_HYSTEN_DISABLE}<br>[DL_GPIO_HYSTERESIS]().  |
 | enum| **[DL_GPIO_INPUTENABLE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inputenable)** { DL_GPIO_INPUT_ENABLE = IOMUX_PINCM_INENA_ENABLE, DL_GPIO_INPUT_DISABLE = IOMUX_PINCM_INENA_DISABLE}<br>[DL_GPIO_INPUTENABLE]().  |
 | enum| **[DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup)** { DL_GPIO_WAKEUP_ENABLE = IOMUX_PINCM_WUEN_ENABLE, DL_GPIO_WAKEUP_DISABLE = IOMUX_PINCM_WUEN_DISABLE, DL_GPIO_WAKEUP_ON_0 = (IOMUX_PINCM_WUEN_ENABLE | IOMUX_PINCM_WCOMP_MATCH0), DL_GPIO_WAKEUP_ON_1 = (IOMUX_PINCM_WUEN_ENABLE | IOMUX_PINCM_WCOMP_MATCH1)}<br>[DL_GPIO_WAKEUP]().  |
 | enum| **[DL_GPIO_WAKEUP_COMPARE_VALUE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup-compare-value)** { DL_GPIO_WAKEUP_COMPARE_VALUE_0 = IOMUX_PINCM_WCOMP_MATCH0, DL_GPIO_WAKEUP_COMPARE_VALUE_1 = IOMUX_PINCM_WCOMP_MATCH1}<br>[DL_GPIO_WAKEUP_COMPARE_VALUE]().  |
 | enum| **[DL_GPIO_HIZ](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hiz)** { DL_GPIO_HIZ_ENABLE = IOMUX_PINCM_HIZ1_ENABLE, DL_GPIO_HIZ_DISABLE = IOMUX_PINCM_HIZ1_DISABLE}<br>[DL_GPIO_HIZ]().  |
-| enum| **[DL_GPIO_EVENT_ROUTE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-event-route)** { DL_GPIO_EVENT_ROUTE_1 = 0, DL_GPIO_EVENT_ROUTE_2 = 1}<br>[DL_GPIO_EVENT_ROUTE]().  |
-| enum| **[DL_GPIO_PUBLISHER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-publisher-index)** { DL_GPIO_PUBLISHER_INDEX_0 = 0, DL_GPIO_PUBLISHER_INDEX_1 = 1}<br>[DL_GPIO_PUBLISHER_INDEX]().  |
-| enum| **[DL_GPIO_SUBSCRIBER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-index)** { DL_GPIO_SUBSCRIBER_INDEX_0 = 0, DL_GPIO_SUBSCRIBER_INDEX_1 = 1}<br>[DL_GPIO_SUBSCRIBER_INDEX]().  |
-| enum| **[DL_GPIO_SUBSCRIBER_OUT_POLICY](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-out-policy)** { DL_GPIO_SUBSCRIBER_OUT_POLICY_SET = GPIO_SUB0CFG_OUTPOLICY_SET, DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR = GPIO_SUB0CFG_OUTPOLICY_CLR, DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE = GPIO_SUB0CFG_OUTPOLICY_TOGGLE}<br>[DL_GPIO_SUBSCRIBER_OUT_POLICY]().  |
-| enum| **[DL_GPIO_SUBSCRIBERx_PIN](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriberx-pin)** { DL_GPIO_SUBSCRIBER0_PIN_0 = 0x00000000, DL_GPIO_SUBSCRIBER0_PIN_1 = 0x00010000, DL_GPIO_SUBSCRIBER0_PIN_2 = 0x00020000, DL_GPIO_SUBSCRIBER0_PIN_3 = 0x00030000, DL_GPIO_SUBSCRIBER0_PIN_4 = 0x00040000, DL_GPIO_SUBSCRIBER0_PIN_5 = 0x00050000, DL_GPIO_SUBSCRIBER0_PIN_6 = 0x00060000, DL_GPIO_SUBSCRIBER0_PIN_7 = 0x00070000, DL_GPIO_SUBSCRIBER0_PIN_8 = 0x00080000, DL_GPIO_SUBSCRIBER0_PIN_9 = 0x00090000, DL_GPIO_SUBSCRIBER0_PIN_10 = 0x000A0000, DL_GPIO_SUBSCRIBER0_PIN_11 = 0x000B0000, DL_GPIO_SUBSCRIBER0_PIN_12 = 0x000C0000, DL_GPIO_SUBSCRIBER0_PIN_13 = 0x000D0000, DL_GPIO_SUBSCRIBER0_PIN_14 = 0x000E0000, DL_GPIO_SUBSCRIBER0_PIN_15 = 0x000F0000, DL_GPIO_SUBSCRIBER1_PIN_16 = 0x00000000, DL_GPIO_SUBSCRIBER1_PIN_17 = 0x00010000, DL_GPIO_SUBSCRIBER1_PIN_18 = 0x00020000, DL_GPIO_SUBSCRIBER1_PIN_19 = 0x00030000, DL_GPIO_SUBSCRIBER1_PIN_20 = 0x00040000, DL_GPIO_SUBSCRIBER1_PIN_21 = 0x00050000, DL_GPIO_SUBSCRIBER1_PIN_22 = 0x00060000, DL_GPIO_SUBSCRIBER1_PIN_23 = 0x00070000, DL_GPIO_SUBSCRIBER1_PIN_24 = 0x00080000, DL_GPIO_SUBSCRIBER1_PIN_25 = 0x00090000, DL_GPIO_SUBSCRIBER1_PIN_26 = 0x000A0000, DL_GPIO_SUBSCRIBER1_PIN_27 = 0x000B0000, DL_GPIO_SUBSCRIBER1_PIN_28 = 0x000C0000, DL_GPIO_SUBSCRIBER1_PIN_29 = 0x000D0000, DL_GPIO_SUBSCRIBER1_PIN_30 = 0x000E0000, DL_GPIO_SUBSCRIBER1_PIN_31 = 0x000F0000}<br>[DL_GPIO_SUBSCRIBERx_PIN]().  |
+| enum| **[DL_GPIO_EVENT_ROUTE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-event-route)** { DL_GPIO_GEN_EVENT0 = 0, DL_GPIO_GEN_EVENT1 = 1}<br>[DL_GPIO_EVENT_ROUTE]().  |
 | enum| **[DL_GPIO_IIDX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-iidx)** { DL_GPIO_IIDX_NO_INTR = GPIO_CPU_INT_IIDX_STAT_NO_INTR, DL_GPIO_IIDX_DIO0 = GPIO_CPU_INT_IIDX_STAT_DIO0, DL_GPIO_IIDX_DIO1 = GPIO_CPU_INT_IIDX_STAT_DIO1, DL_GPIO_IIDX_DIO2 = GPIO_CPU_INT_IIDX_STAT_DIO2, DL_GPIO_IIDX_DIO3 = GPIO_CPU_INT_IIDX_STAT_DIO3, DL_GPIO_IIDX_DIO4 = GPIO_CPU_INT_IIDX_STAT_DIO4, DL_GPIO_IIDX_DIO5 = GPIO_CPU_INT_IIDX_STAT_DIO5, DL_GPIO_IIDX_DIO6 = GPIO_CPU_INT_IIDX_STAT_DIO6, DL_GPIO_IIDX_DIO7 = GPIO_CPU_INT_IIDX_STAT_DIO7, DL_GPIO_IIDX_DIO8 = GPIO_CPU_INT_IIDX_STAT_DIO8, DL_GPIO_IIDX_DIO9 = GPIO_CPU_INT_IIDX_STAT_DIO9, DL_GPIO_IIDX_DIO10 = GPIO_CPU_INT_IIDX_STAT_DIO10, DL_GPIO_IIDX_DIO11 = GPIO_CPU_INT_IIDX_STAT_DIO11, DL_GPIO_IIDX_DIO12 = GPIO_CPU_INT_IIDX_STAT_DIO12, DL_GPIO_IIDX_DIO13 = GPIO_CPU_INT_IIDX_STAT_DIO13, DL_GPIO_IIDX_DIO14 = GPIO_CPU_INT_IIDX_STAT_DIO14, DL_GPIO_IIDX_DIO15 = GPIO_CPU_INT_IIDX_STAT_DIO15, DL_GPIO_IIDX_DIO16 = GPIO_CPU_INT_IIDX_STAT_DIO16, DL_GPIO_IIDX_DIO17 = GPIO_CPU_INT_IIDX_STAT_DIO17, DL_GPIO_IIDX_DIO18 = GPIO_CPU_INT_IIDX_STAT_DIO18, DL_GPIO_IIDX_DIO19 = GPIO_CPU_INT_IIDX_STAT_DIO19, DL_GPIO_IIDX_DIO20 = GPIO_CPU_INT_IIDX_STAT_DIO20, DL_GPIO_IIDX_DIO21 = GPIO_CPU_INT_IIDX_STAT_DIO21, DL_GPIO_IIDX_DIO22 = GPIO_CPU_INT_IIDX_STAT_DIO22, DL_GPIO_IIDX_DIO23 = GPIO_CPU_INT_IIDX_STAT_DIO23, DL_GPIO_IIDX_DIO24 = GPIO_CPU_INT_IIDX_STAT_DIO24, DL_GPIO_IIDX_DIO25 = GPIO_CPU_INT_IIDX_STAT_DIO25, DL_GPIO_IIDX_DIO26 = GPIO_CPU_INT_IIDX_STAT_DIO26, DL_GPIO_IIDX_DIO27 = GPIO_CPU_INT_IIDX_STAT_DIO27, DL_GPIO_IIDX_DIO28 = GPIO_CPU_INT_IIDX_STAT_DIO28, DL_GPIO_IIDX_DIO29 = GPIO_CPU_INT_IIDX_STAT_DIO29, DL_GPIO_IIDX_DIO30 = GPIO_CPU_INT_IIDX_STAT_DIO30, DL_GPIO_IIDX_DIO31 = GPIO_CPU_INT_IIDX_STAT_DIO31}<br>[DL_GPIO_IIDX]().  |
 | enum| **[DL_GPIO_PERIPHERAL_CONNECTION_VALUE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-peripheral-connection-value)** { DL_GPIO_PERIPHERAL_CONNECTED = IOMUX_PINCM_PC_CONNECTED, DL_GPIO_PERIPHERAL_UNCONNECTED = IOMUX_PINCM_PC_UNCONNECTED}<br>[DL_GPIO_PERIPHERAL_CONNECTION_VALUE]().  |
 | enum| **[DL_GPIO_PULLUP_VALUE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-pullup-value)** { DL_GPIO_PULLUP_ENABLE = IOMUX_PINCM_PIPU_ENABLE, DL_GPIO_PULLUP_DISABLE = IOMUX_PINCM_PIPU_DISABLE}<br>[DL_GPIO_PULLUP_VALUE]().  |
@@ -33,11 +28,11 @@
 | __STATIC_INLINE void | **[DL_GPIO_initDigitalOutput](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initdigitaloutput)**(uint32_t pincmIndex)<br>Configures a pin as a basic GPIO output.  |
 | __STATIC_INLINE void | **[DL_GPIO_initDigitalOutputFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initdigitaloutputfeatures)**(uint32_t pincmIndex, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_DRIVE_STRENGTH](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-drive-strength) driveStrength, [DL_GPIO_HIZ](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hiz) hiZ)<br>Configures a pin as a GPIO output and configures additional functionalities.  |
 | __STATIC_INLINE void | **[DL_GPIO_initDigitalInput](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initdigitalinput)**(uint32_t pincmIndex)<br>Configures a pin as a basic GPIO input.  |
-| __STATIC_INLINE void | **[DL_GPIO_initDigitalInputFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initdigitalinputfeatures)**(uint32_t pincmIndex, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis) hysteresis, [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup) wakeup)<br>Configures a pin as a GPIO input.  |
+| __STATIC_INLINE void | **[DL_GPIO_initDigitalInputFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initdigitalinputfeatures)**(uint32_t pincmIndex, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup) wakeup)<br>Configures a pin as a GPIO input.  |
 | __STATIC_INLINE void | **[DL_GPIO_initPeripheralOutputFunction](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheraloutputfunction)**(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral output functionality.  |
 | __STATIC_INLINE void | **[DL_GPIO_initPeripheralOutputFunctionFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheraloutputfunctionfeatures)**(uint32_t pincmIndex, uint32_t function, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_DRIVE_STRENGTH](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-drive-strength) driveStrength, [DL_GPIO_HIZ](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hiz) hiZ)<br>Configure a pin to operate with peripheral output functionality with optional features.  |
 | __STATIC_INLINE void | **[DL_GPIO_initPeripheralInputFunction](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheralinputfunction)**(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral input functionality.  |
-| __STATIC_INLINE void | **[DL_GPIO_initPeripheralInputFunctionFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheralinputfunctionfeatures)**(uint32_t pincmIndex, uint32_t function, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis) hysteresis, [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup) wakeup)<br>Configure a pin to operate with peripheral input functionality with optional features.  |
+| __STATIC_INLINE void | **[DL_GPIO_initPeripheralInputFunctionFeatures](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheralinputfunctionfeatures)**(uint32_t pincmIndex, uint32_t function, [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion) inversion, [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor) internalResistor, [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup) wakeup)<br>Configure a pin to operate with peripheral input functionality with optional features.  |
 | __STATIC_INLINE void | **[DL_GPIO_initPeripheralAnalogFunction](group__DL__GPIO__AM13E230X.md#function-dl-gpio-initperipheralanalogfunction)**(uint32_t pincmIndex)<br>Configure a pin to operate with analog functionality.  |
 | __STATIC_INLINE void | **[DL_GPIO_enableWakeUp](group__DL__GPIO__AM13E230X.md#function-dl-gpio-enablewakeup)**(uint32_t pincmIndex)<br>Set GPIO pin's wakeup enable bit.  |
 | __STATIC_INLINE void | **[DL_GPIO_disableWakeUp](group__DL__GPIO__AM13E230X.md#function-dl-gpio-disablewakeup)**(uint32_t pincmIndex)<br>Clear GPIO pin's wakeup enable bit.  |
@@ -82,10 +77,6 @@
 | __STATIC_INLINE uint32_t | **[DL_GPIO_getRawInterruptStatus](group__DL__GPIO__AM13E230X.md#function-dl-gpio-getrawinterruptstatus)**(GPIO_Regs * gpio, uint32_t pins)<br>Check interrupt flag of any GPIO interrupt.  |
 | __STATIC_INLINE [DL_GPIO_IIDX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-iidx) | **[DL_GPIO_getPendingInterrupt](group__DL__GPIO__AM13E230X.md#function-dl-gpio-getpendinginterrupt)**(GPIO_Regs * gpio)<br>Get highest priority pending GPIO interrupt.  |
 | __STATIC_INLINE void | **[DL_GPIO_clearInterruptStatus](group__DL__GPIO__AM13E230X.md#function-dl-gpio-clearinterruptstatus)**(GPIO_Regs * gpio, uint32_t pins)<br>Clear pending GPIO interrupts.  |
-| __STATIC_INLINE void | **[DL_GPIO_configSubscriber](group__DL__GPIO__AM13E230X.md#function-dl-gpio-configsubscriber)**(GPIO_Regs * gpio, [DL_GPIO_SUBSCRIBER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-index) index, [DL_GPIO_SUBSCRIBER_OUT_POLICY](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-out-policy) policy, [DL_GPIO_SUBSCRIBERx_PIN](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriberx-pin) pinIndex)<br>Configures GPIO subscriber. This API preserves enable/disbale status of subscriber.  |
-| __STATIC_INLINE void | **[DL_GPIO_enableSubscriber](group__DL__GPIO__AM13E230X.md#function-dl-gpio-enablesubscriber)**(GPIO_Regs * gpio, [DL_GPIO_SUBSCRIBER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-index) index)<br>Enables GPIO subscriber.  |
-| __STATIC_INLINE void | **[DL_GPIO_disableSubscriber](group__DL__GPIO__AM13E230X.md#function-dl-gpio-disablesubscriber)**(GPIO_Regs * gpio, [DL_GPIO_SUBSCRIBER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-index) index)<br>Disables GPIO subscriber.  |
-| __STATIC_INLINE bool | **[DL_GPIO_isSubscriberEnabled](group__DL__GPIO__AM13E230X.md#function-dl-gpio-issubscriberenabled)**(GPIO_Regs * gpio, [DL_GPIO_SUBSCRIBER_INDEX](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-subscriber-index) index)<br>Returns if GPIO subscriber is enabled.  |
 | __STATIC_INLINE void | **[DL_GPIO_enableEvents](group__DL__GPIO__AM13E230X.md#function-dl-gpio-enableevents)**(GPIO_Regs * gpio, [DL_GPIO_EVENT_ROUTE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-event-route) index, uint32_t pins)<br>Enables GPIO events.  |
 | __STATIC_INLINE void | **[DL_GPIO_disableEvents](group__DL__GPIO__AM13E230X.md#function-dl-gpio-disableevents)**(GPIO_Regs * gpio, [DL_GPIO_EVENT_ROUTE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-event-route) index, uint32_t pins)<br>Disable GPIO events.  |
 | __STATIC_INLINE uint32_t | **[DL_GPIO_getEnabledEvents](group__DL__GPIO__AM13E230X.md#function-dl-gpio-getenabledevents)**(GPIO_Regs * gpio, [DL_GPIO_EVENT_ROUTE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-event-route) index, uint32_t pins)<br>Check which GPIO events are enabled.  |
@@ -100,8 +91,6 @@
 | __STATIC_INLINE bool | **[DL_GPIO_isPullDown](group__DL__GPIO__AM13E230X.md#function-dl-gpio-ispulldown)**(uint32_t pincmIndex)<br>Get Pulldown bit value.  |
 | __STATIC_INLINE void | **[DL_GPIO_setPullDownBit](group__DL__GPIO__AM13E230X.md#function-dl-gpio-setpulldownbit)**(uint32_t pincmIndex, [DL_GPIO_PULLDOWN_VALUE](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-pulldown-value) value)<br>set pulldown value  |
 | __STATIC_INLINE bool | **[DL_GPIO_isInputEnabled](group__DL__GPIO__AM13E230X.md#function-dl-gpio-isinputenabled)**(uint32_t pincmIndex)<br>Get Input Enable value.  |
-| __STATIC_INLINE bool | **[DL_GPIO_isHystersisEnabled](group__DL__GPIO__AM13E230X.md#function-dl-gpio-ishystersisenabled)**(uint32_t pincmIndex)<br>Get Hysteresis enable status.  |
-| __STATIC_INLINE void | **[DL_GPIO_setHysteresis](group__DL__GPIO__AM13E230X.md#function-dl-gpio-sethysteresis)**(uint32_t pincmIndex, [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis) value)<br>Enable or disable hysteresis.  |
 | __STATIC_INLINE bool | **[DL_GPIO_isHighDriveEnabled](group__DL__GPIO__AM13E230X.md#function-dl-gpio-ishighdriveenabled)**(uint32_t pincmIndex)<br>Is Hi-Drive enable.  |
 | __STATIC_INLINE void | **[DL_GPIO_setDriveStrength](group__DL__GPIO__AM13E230X.md#function-dl-gpio-setdrivestrength)**(uint32_t pincmIndex, [DL_GPIO_DRIVE_STRENGTH](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-drive-strength) value)<br>Set the drive strength.  |
 | __STATIC_INLINE bool | **[DL_GPIO_isdataInverted](group__DL__GPIO__AM13E230X.md#function-dl-gpio-isdatainverted)**(uint32_t pincmIndex)<br>Get Data Inversion bit value.  |
@@ -168,17 +157,6 @@ The GPIO Driver Library allows full configuration of the GPIO module. The GPIO p
 
 [DL_GPIO_RESISTOR](). 
 
-### enum DL_GPIO_HYSTERESIS
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_GPIO_HYSTERESIS_ENABLE | IOMUX_PINCM_HYSTEN_ENABLE|  Enable Hysteresis on pin  |
-| DL_GPIO_HYSTERESIS_DISABLE | IOMUX_PINCM_HYSTEN_DISABLE|  Disable Hysteresis on pin  |
-
-
-
-[DL_GPIO_HYSTERESIS](). 
-
 ### enum DL_GPIO_INPUTENABLE
 
 | Enumerator | Value | Description |
@@ -229,87 +207,12 @@ The GPIO Driver Library allows full configuration of the GPIO module. The GPIO p
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_GPIO_EVENT_ROUTE_1 | 0|  GPIO event route 1  |
-| DL_GPIO_EVENT_ROUTE_2 | 1|  GPIO event route 2  |
+| DL_GPIO_GEN_EVENT0 | 0|  GPIO GEN_EVENT0  |
+| DL_GPIO_GEN_EVENT1 | 1|  GPIO GEN_EVENT1  |
 
 
 
 [DL_GPIO_EVENT_ROUTE](). 
-
-### enum DL_GPIO_PUBLISHER_INDEX
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_GPIO_PUBLISHER_INDEX_0 | 0|  GPIO Publisher index 0  |
-| DL_GPIO_PUBLISHER_INDEX_1 | 1|  GPIO Publisher index 1  |
-
-
-
-[DL_GPIO_PUBLISHER_INDEX](). 
-
-### enum DL_GPIO_SUBSCRIBER_INDEX
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_GPIO_SUBSCRIBER_INDEX_0 | 0|  GPIO Subscriber index 0  |
-| DL_GPIO_SUBSCRIBER_INDEX_1 | 1|  GPIO Subscriber index 1  |
-
-
-
-[DL_GPIO_SUBSCRIBER_INDEX](). 
-
-### enum DL_GPIO_SUBSCRIBER_OUT_POLICY
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_GPIO_SUBSCRIBER_OUT_POLICY_SET | GPIO_SUB0CFG_OUTPOLICY_SET|  GPIO is set  |
-| DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR | GPIO_SUB0CFG_OUTPOLICY_CLR|  GPIO is cleared  |
-| DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE | GPIO_SUB0CFG_OUTPOLICY_TOGGLE|  GPIO is toggled  |
-
-
-
-[DL_GPIO_SUBSCRIBER_OUT_POLICY](). 
-
-### enum DL_GPIO_SUBSCRIBERx_PIN
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_GPIO_SUBSCRIBER0_PIN_0 | 0x00000000|  Selects DIO 0 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_1 | 0x00010000|  Selects DIO 1 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_2 | 0x00020000|  Selects DIO 2 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_3 | 0x00030000|  Selects DIO 3 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_4 | 0x00040000|  Selects DIO 4 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_5 | 0x00050000|  Selects DIO 5 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_6 | 0x00060000|  Selects DIO 6 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_7 | 0x00070000|  Selects DIO 7 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_8 | 0x00080000|  Selects DIO 8 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_9 | 0x00090000|  Selects DIO 9 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_10 | 0x000A0000|  Selects DIO 10 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_11 | 0x000B0000|  Selects DIO 11 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_12 | 0x000C0000|  Selects DIO 12 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_13 | 0x000D0000|  Selects DIO 13 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_14 | 0x000E0000|  Selects DIO 14 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER0_PIN_15 | 0x000F0000|  Selects DIO 15 when Subscriber index 0 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_16 | 0x00000000|  Selects DIO 16 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_17 | 0x00010000|  Selects DIO 17 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_18 | 0x00020000|  Selects DIO 18 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_19 | 0x00030000|  Selects DIO 19 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_20 | 0x00040000|  Selects DIO 20 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_21 | 0x00050000|  Selects DIO 21 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_22 | 0x00060000|  Selects DIO 22 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_23 | 0x00070000|  Selects DIO 23 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_24 | 0x00080000|  Selects DIO 24 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_25 | 0x00090000|  Selects DIO 25 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_26 | 0x000A0000|  Selects DIO 26 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_27 | 0x000B0000|  Selects DIO 27 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_28 | 0x000C0000|  Selects DIO 28 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_29 | 0x000D0000|  Selects DIO 29 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_30 | 0x000E0000|  Selects DIO 30 when Subscriber index 1 is selected  |
-| DL_GPIO_SUBSCRIBER1_PIN_31 | 0x000F0000|  Selects DIO 31 when Subscriber index 1 is selected  |
-
-
-
-[DL_GPIO_SUBSCRIBERx_PIN](). 
 
 ### enum DL_GPIO_IIDX
 
@@ -452,7 +355,6 @@ __STATIC_INLINE void DL_GPIO_initDigitalInputFeatures(
     uint32_t pincmIndex,
     DL_GPIO_INVERSION inversion,
     DL_GPIO_RESISTOR internalResistor,
-    DL_GPIO_HYSTERESIS hysteresis,
     DL_GPIO_WAKEUP wakeup
 )
 ```
@@ -464,7 +366,6 @@ Configures a pin as a GPIO input.
   * **pincmIndex** The PINCM register index that maps to the target GPIO pin. 
   * **inversion** Enable Inversion of the pin input. One of [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion). 
   * **internalResistor** Internal resistor to use. One of [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor). 
-  * **hysteresis** Enable/disable Hysteresis on the pin. One of [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis). 
   * **wakeup** Configure wakeup behavior for the pin. One of [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup). 
 
 
@@ -535,7 +436,6 @@ __STATIC_INLINE void DL_GPIO_initPeripheralInputFunctionFeatures(
     uint32_t function,
     DL_GPIO_INVERSION inversion,
     DL_GPIO_RESISTOR internalResistor,
-    DL_GPIO_HYSTERESIS hysteresis,
     DL_GPIO_WAKEUP wakeup
 )
 ```
@@ -548,7 +448,6 @@ Configure a pin to operate with peripheral input functionality with optional fea
   * **function** Function to configure the pin for. See definition of IOMUX_PINCMx_PF_xxx in the device header file. 
   * **inversion** Enable Inversion of the pin input. One of [DL_GPIO_INVERSION](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-inversion). 
   * **internalResistor** Internal resistor to use. One of [DL_GPIO_RESISTOR](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-resistor). 
-  * **hysteresis** Enable/disable Hystersis on the pin. One of [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis). 
   * **wakeup** Configure wakeup behavior for the pin. One of [DL_GPIO_WAKEUP](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-wakeup). 
 
 
@@ -1377,84 +1276,6 @@ Clear pending GPIO interrupts.
   * **pins** Bit mask of interrupts to clear. Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin). 
 
 
-### function DL_GPIO_configSubscriber
-
-```
-__STATIC_INLINE void DL_GPIO_configSubscriber(
-    GPIO_Regs * gpio,
-    DL_GPIO_SUBSCRIBER_INDEX index,
-    DL_GPIO_SUBSCRIBER_OUT_POLICY policy,
-    DL_GPIO_SUBSCRIBERx_PIN pinIndex
-)
-```
-
-Configures GPIO subscriber. This API preserves enable/disbale status of subscriber. 
-
-**Parameters**: 
-
-  * **gpio** Pointer to the register overlay for the peripheral 
-  * **index** Specifies the subscriber event index to be configured 
-  * **policy** Specifies the the GPIO behavior when the subscriber receives publisher event. 
-  * **pinIndex** Specifies the GPIO bit number which will be targeted by the subscriber action. 
-
-
-### function DL_GPIO_enableSubscriber
-
-```
-__STATIC_INLINE void DL_GPIO_enableSubscriber(
-    GPIO_Regs * gpio,
-    DL_GPIO_SUBSCRIBER_INDEX index
-)
-```
-
-Enables GPIO subscriber. 
-
-**Parameters**: 
-
-  * **gpio** Pointer to the register overlay for the peripheral 
-  * **index** Specifies the subscriber event index to be configured 
-
-
-### function DL_GPIO_disableSubscriber
-
-```
-__STATIC_INLINE void DL_GPIO_disableSubscriber(
-    GPIO_Regs * gpio,
-    DL_GPIO_SUBSCRIBER_INDEX index
-)
-```
-
-Disables GPIO subscriber. 
-
-**Parameters**: 
-
-  * **gpio** Pointer to the register overlay for the peripheral 
-  * **index** Specifies the subscriber event index to be configured 
-
-
-### function DL_GPIO_isSubscriberEnabled
-
-```
-__STATIC_INLINE bool DL_GPIO_isSubscriberEnabled(
-    GPIO_Regs * gpio,
-    DL_GPIO_SUBSCRIBER_INDEX index
-)
-```
-
-Returns if GPIO subscriber is enabled. 
-
-**Parameters**: 
-
-  * **gpio** Pointer to the register overlay for the peripheral 
-  * **index** Specifies the subscriber event index to be configured
-
-
-**Return**: 
-
-  * true if GPIO subscriber is enabled 
-  * false if GPIO subscriber is disabled 
-
-
 ### function DL_GPIO_enableEvents
 
 ```
@@ -1471,7 +1292,7 @@ Enables GPIO events.
 
   * **gpio** Pointer to the register overlay for the peripheral 
   * **index** Specifies the register event index to be configured 
-  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_EVENT_ROUTE_1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-1), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_EVENT_ROUTE_2](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-2), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
+  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_GEN_EVENT0](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event0), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_GEN_EVENT1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event1), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
 
 
 ### function DL_GPIO_disableEvents
@@ -1490,7 +1311,7 @@ Disable GPIO events.
 
   * **gpio** Pointer to the register overlay for the peripheral 
   * **index** Specifies the register event index to be disabled 
-  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_EVENT_ROUTE_1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-1), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_EVENT_ROUTE_2](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-2), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
+  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_GEN_EVENT0](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event0), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_GEN_EVENT1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event1), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
 
 
 ### function DL_GPIO_getEnabledEvents
@@ -1509,7 +1330,7 @@ Check which GPIO events are enabled.
 
   * **gpio** Pointer to the register overlay for the peripheral 
   * **index** Specifies the register event index to be checked 
-  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_EVENT_ROUTE_1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-1), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_EVENT_ROUTE_2](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-2), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31).
+  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_GEN_EVENT0](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event0), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_GEN_EVENT1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event1), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31).
 
 
 **Returns**: 
@@ -1535,7 +1356,7 @@ Checks if any of the GPIO events which were previously enabled are pending.
 
   * **gpio** Pointer to the register overlay for the peripheral 
   * **index** Specifies the register event index to be checked 
-  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_EVENT_ROUTE_1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-1), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_EVENT_ROUTE_2](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-2), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31).
+  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_GEN_EVENT0](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event0), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_GEN_EVENT1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event1), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31).
 
 
 **Returns**: 
@@ -1563,7 +1384,7 @@ Clear pending GPIO event.
 
   * **gpio** Pointer to the register overlay for the peripheral 
   * **index** Specifies the register event index to be configured 
-  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_EVENT_ROUTE_1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-1), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_EVENT_ROUTE_2](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-event-route-2), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
+  * **pins** Valid options will depend on index argument. When index == [DL_GPIO_GEN_EVENT0](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event0), valid pins values are bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (0-15). When index == [DL_GPIO_GEN_EVENT1](group__DL__GPIO__AM13E230X.md#enumvalue-dl-gpio-gen-event1), valid pins Bitwise OR of [DL_GPIO_PIN](group__DL__GPIO__AM13E230X.md#define-dl-gpio-pin) (16-31). 
 
 
 ### function DL_GPIO_getPeripheralFunctionBits
@@ -1718,40 +1539,6 @@ Get Input Enable value.
 
 
 **Return**: true if input is enabled else false. 
-
-### function DL_GPIO_isHystersisEnabled
-
-```
-__STATIC_INLINE bool DL_GPIO_isHystersisEnabled(
-    uint32_t pincmIndex
-)
-```
-
-Get Hysteresis enable status. 
-
-**Parameters**: 
-
-  * **pincmIndex** The PINCM register index that maps to the target GPIO pin.
-
-
-**Return**: true if Hysteresis is enabled else false. 
-
-### function DL_GPIO_setHysteresis
-
-```
-__STATIC_INLINE void DL_GPIO_setHysteresis(
-    uint32_t pincmIndex,
-    DL_GPIO_HYSTERESIS value
-)
-```
-
-Enable or disable hysteresis. 
-
-**Parameters**: 
-
-  * **pincmIndex** The PINCM register index that maps to the target GPIO pin.
-  * **value** hysteresis enable/disable value. One of [DL_GPIO_HYSTERESIS](group__DL__GPIO__AM13E230X.md#enum-dl-gpio-hysteresis)
-
 
 ### function DL_GPIO_isHighDriveEnabled
 

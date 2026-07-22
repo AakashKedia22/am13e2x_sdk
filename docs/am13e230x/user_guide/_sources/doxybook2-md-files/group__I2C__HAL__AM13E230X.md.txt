@@ -21,7 +21,7 @@
 |                | Name           |
 | -------------- | -------------- |
 | enum| **[I2c_Hal_StateType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-statetype)** { I2C_HAL_STATE_UNCONFIGURED = 0U, I2C_HAL_STATE_READY = 1U, I2C_HAL_STATE_TRANSFER = 2U}<br>I2C instance states.  |
-| enum| **[I2c_Hal_SpeedType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-speedtype)** { I2C_HAL_SPEED_STANDARD = 0U, I2C_HAL_SPEED_FAST = 1U, I2C_HAL_SPEED_FAST_PLUS = 2U, I2C_HAL_SPEED_MAX}<br>I2C speed modes.  |
+| enum| **[I2c_Hal_SpeedType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-speedtype)** { I2C_HAL_SPEED_STANDARD = 0U, I2C_HAL_SPEED_FAST = 1U, I2C_HAL_SPEED_FAST_PLUS = 2U}<br>I2C speed modes.  |
 | enum| **[I2c_Hal_AddressingModeType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-addressingmodetype)** { I2C_HAL_ADDRESSING_MODE_7BIT, I2C_HAL_ADDRESSING_MODE_10BIT}<br>I2C addressing modes.  |
 | enum| **[I2c_Hal_OperatingModeType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-operatingmodetype)** { I2C_HAL_OPERATING_MODE_TRANSMIT, I2C_HAL_OPERATING_MODE_RECEIVE}<br>I2C Operational Modes.  |
 
@@ -31,27 +31,27 @@
 | -------------- | -------------- |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerInitParamsSetDefault](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinitparamssetdefault)**([I2c_Hal_ControllerInitParamsType](structI2c__Hal__ControllerInitParamsType.md) * paramsPtr)<br>Initializes the I2C Controller Parameters with default values.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetInitParamsSetDefault](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinitparamssetdefault)**([I2c_Hal_TargetInitParamsType](structI2c__Hal__TargetInitParamsType.md) * paramsPtr)<br>Initializes the I2C Target Parameters with default values.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinit)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerInitParamsType](structI2c__Hal__ControllerInitParamsType.md) * controllerInitParams)<br>Initializes the I2C controller hardware.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinit)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerInitParamsType](structI2c__Hal__ControllerInitParamsType.md) * paramsPtr)<br>Initializes the I2C controller hardware.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferpolling)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerTransactionType](structI2c__Hal__ControllerTransactionType.md) * controllerTransactionPtr)<br>Performs a transfer operation in controller mode using polling.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferInterrupt](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferinterrupt)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerTransactionType](structI2c__Hal__ControllerTransactionType.md) * controllerTransactionPtr)<br>Performs a transfer operation in controller mode using interrupts.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercontinuepolling)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Get I2C Controller Transaction Status. Only valid in polling mode.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferInterrupt](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferinterrupt)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerTransactionType](structI2c__Hal__ControllerTransactionType.md) * controllerTransactionPtr)<br>Initiates a transfer operation in controller mode using interrupts.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercontinuepolling)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Continue I2C Controller transfer in polling mode.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_GetControllerCurrentState](group__I2C__HAL__AM13E230X.md#function-i2c-hal-getcontrollercurrentstate)**(const [I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_StateType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-statetype) * statePtr)<br>Get I2C Controller Current State.  |
-| void | **[I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>I2C Controller transmit complete callback. Only valid in interrupt mode.  |
-| void | **[I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>Callback for any error in controller mode. Only valid in interrupt mode.  |
+| void | **[I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>I2C Controller transfer complete callback (interrupt mode only)  |
+| void | **[I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>I2C Controller error callback (interrupt mode only)  |
 | void | **[I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr)<br>I2C Controller interrupt handler.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerDeInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerdeinit)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr)<br>De-initializes an I2C controller instance.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferAbort](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferabort)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * targetInstancePtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) timeoutCount, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Aborts an ongoing Controller transaction.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinit)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, const [I2c_Hal_TargetInitParamsType](structI2c__Hal__TargetInitParamsType.md) * targetInitParams)<br>Initializes the I2C target hardware.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinit)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, const [I2c_Hal_TargetInitParamsType](structI2c__Hal__TargetInitParamsType.md) * paramsPtr)<br>Initializes the I2C target hardware.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_GetTargetCurrentState](group__I2C__HAL__AM13E230X.md#function-i2c-hal-gettargetcurrentstate)**(const [I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_StateType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-statetype) * statePtr)<br>Get I2C Target Current State.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferpolling)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TargetTransactionType](structI2c__Hal__TargetTransactionType.md) * targetTransactionPtr)<br>Performs a transfer operation in target mode using polling.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetTransferInterrupt](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferinterrupt)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TargetTransactionType](structI2c__Hal__TargetTransactionType.md) * targetTransactionPtr)<br>Performs a transfer operation in target mode using interrupts.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercontinuepolling)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Get Target Transaction Status. Only valid in polling mode.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetAddressMatchCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetaddressmatchcallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) isTransferDirectionRead, [uint16](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint16) matchedAddress, void * userArgsPtr)<br>I2C Target address match callback handler.  |
-| void | **[I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>I2C Target transfer complete callback. Only valid in interrupt mode.  |
-| void | **[I2c_Hal_TargetErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targeterrorcallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>Callback for any error in target mode. Only valid in interrupt.  |
 | void | **[I2c_Hal_TargetInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinterrupthandler)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr)<br>I2C Target interrupt handler.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetDeInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetdeinit)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr)<br>De-initializes an I2C target instance.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetTransferAbort](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferabort)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Aborts an ongoing Target transaction.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetAddressMatchCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetaddressmatchcallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) isTransferDirectionRead, [uint16](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint16) matchedAddress, void * userArgsPtr)<br>I2C Target address match callback handler.  |
+| void | **[I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>I2C Target transfer complete callback. Only valid in interrupt mode.  |
+| void | **[I2c_Hal_TargetErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targeterrorcallback)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr, void * userArgsPtr)<br>Callback for any error in target mode. Only valid in interrupt.  |
 
 ## Defines
 
@@ -104,14 +104,14 @@ I2C transfer APIs can be used in below operation modes
     * APIs to use for data transfer [I2c_Hal_ControllerTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferpolling), [I2c_Hal_TargetTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferpolling).
     * APIs to use to check for transfer completion,
         * [I2c_Hal_ControllerTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercontinuepolling) or [I2c_Hal_TargetTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercontinuepolling) is called in polling mode to wait for completion of the transaction
-    * [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) MUST not be registered to CPU interrupt line
+    * [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) must not be registered to CPU interrupt line
     * [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback), [I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback) are not called in this mode
 * Interrupt mode
     * APIs to use for data transfer [I2c_Hal_ControllerTransferInterrupt](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferinterrupt), [I2c_Hal_TargetTransferInterrupt](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferinterrupt)
     * APIs to use to check for transfer completion,
         * [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback) or [I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback) is called when the transfer completes
-    * [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback) is called in case of any error during transfer
-    * [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) or [I2c_Hal_TargetInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinterrupthandler) MUST be called as part of the ISR registered to CPU interrupt line
+    * [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback), [I2c_Hal_TargetErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targeterrorcallback) are called in case of any error during transfer
+    * [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) or [I2c_Hal_TargetInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinterrupthandler) must be called as part of the ISR registered to CPU interrupt line
     * [I2c_Hal_ControllerTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercontinuepolling), [I2c_Hal_TargetTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercontinuepolling) should NOT be used 
 
 ## Types Documentation
@@ -135,7 +135,6 @@ I2C instance states.
 | I2C_HAL_SPEED_STANDARD | 0U|  Standard mode (100 kHz)  |
 | I2C_HAL_SPEED_FAST | 1U|  Fast mode (400 kHz)  |
 | I2C_HAL_SPEED_FAST_PLUS | 2U|  Fast mode plus (1 MHz)  |
-| I2C_HAL_SPEED_MAX | |   |
 
 
 
@@ -176,6 +175,11 @@ sint32 I2c_Hal_ControllerInitParamsSetDefault(
 
 Initializes the I2C Controller Parameters with default values. 
 
+**Parameters**: 
+
+  * **paramsPtr** Pointer to controller initialization parameters
+
+
 **Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
 
 ### function I2c_Hal_TargetInitParamsSetDefault
@@ -188,6 +192,11 @@ sint32 I2c_Hal_TargetInitParamsSetDefault(
 
 Initializes the I2C Target Parameters with default values. 
 
+**Parameters**: 
+
+  * **paramsPtr** Pointer to target initialization parameters
+
+
 **Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
 
 ### function I2c_Hal_ControllerInit
@@ -195,11 +204,17 @@ Initializes the I2C Target Parameters with default values.
 ```
 sint32 I2c_Hal_ControllerInit(
     I2c_Hal_ControllerInstanceType * controllerInstancePtr,
-    const I2c_Hal_ControllerInitParamsType * controllerInitParams
+    const I2c_Hal_ControllerInitParamsType * paramsPtr
 )
 ```
 
 Initializes the I2C controller hardware. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **paramsPtr** Pointer to controller initialization parameters
+
 
 **Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
 
@@ -217,9 +232,15 @@ sint32 I2c_Hal_ControllerTransferPolling(
 
 Performs a transfer operation in controller mode using polling. 
 
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance (must be initialized) 
+  * **controllerTransactionPtr** Pointer to transaction parameters (address, buffer, size, options)
+
+
 **Return**: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code 
 
-This function executes a transfer operation to an I2C target device in controller mode. Depending on the transfer options, it can perform:
+This function executes a transfer operation to an I2C target device in controller mode using polling. Depending on the transfer options, it can perform:
 
 * Writing data to the target
 * Reading data from the target
@@ -233,6 +254,9 @@ The function:
 * Optionally generates STOP condition
 
 
+For multi-byte transfers, call [I2c_Hal_ControllerTransferContinuePolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercontinuepolling) repeatedly until transfer is complete.
+
+
 ### function I2c_Hal_ControllerTransferInterrupt
 
 ```
@@ -242,11 +266,17 @@ sint32 I2c_Hal_ControllerTransferInterrupt(
 )
 ```
 
-Performs a transfer operation in controller mode using interrupts. 
+Initiates a transfer operation in controller mode using interrupts. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **controllerTransactionPtr** Pointer to transaction parameters
+
 
 **Return**: I2C_HAL_ERROR_NONE if operation initiated successfully, otherwise an appropriate error code 
 
-This function initiates a transfer operation to an I2C target device in controller mode. Depending on the transfer options, it can perform:
+This function initiates an asynchronous transfer operation to an I2C target device in controller mode. Depending on the transfer options, it can perform:
 
 * Writing data to the target
 * Reading data from the target
@@ -261,7 +291,7 @@ The function configures the controller to:
 
 The function returns immediately, and the transfer is handled asynchronously through interrupts. When the transfer is complete, the configured callback function will be invoked.
 
-See also [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback)
+See also [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback), [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback)
 
 
 ### function I2c_Hal_ControllerTransferContinuePolling
@@ -273,11 +303,17 @@ sint32 I2c_Hal_ControllerTransferContinuePolling(
 )
 ```
 
-Get I2C Controller Transaction Status. Only valid in polling mode. 
+Continue I2C Controller transfer in polling mode. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **transferStatusPtr** Pointer to status structure, updated with:
+
 
 **Return**: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code 
 
-This function retrieves the current status of an ongoing or completed Controller transfer operation.
+This function continues an ongoing controller transfer operation by checking hardware interrupt status flags and performing the appropriate actions. Call this function repeatedly in a loop after [I2c_Hal_ControllerTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferpolling) until the transfer is complete.
 
 
 ### function I2c_Hal_GetControllerCurrentState
@@ -291,7 +327,16 @@ sint32 I2c_Hal_GetControllerCurrentState(
 
 Get I2C Controller Current State. 
 
-**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **statePtr** Pointer to store the current state
+
+
+**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an appropriate error code 
+
+This function returns the current state of the controller state machine.
+
 
 ### function I2c_Hal_ControllerTransferCompleteCallback
 
@@ -303,7 +348,22 @@ void I2c_Hal_ControllerTransferCompleteCallback(
 )
 ```
 
-I2C Controller transmit complete callback. Only valid in interrupt mode. 
+I2C Controller transfer complete callback (interrupt mode only) 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **transferStatusPtr** Transfer status with completion details 
+  * **userArgsPtr** User-defined argument pointer 
+
+
+**Note**: This callback must be implemented by the application, otherwise a linker error will occur.
+
+This callback is invoked by [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) when a transfer completes successfully in interrupt mode. The callback is called when:
+
+* All data has been transmitted/received
+* STOP condition has been detected
+
 
 ### function I2c_Hal_ControllerErrorCallback
 
@@ -315,7 +375,19 @@ void I2c_Hal_ControllerErrorCallback(
 )
 ```
 
-Callback for any error in controller mode. Only valid in interrupt mode. 
+I2C Controller error callback (interrupt mode only) 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **transferStatusPtr** Transfer status with error details 
+  * **userArgsPtr** User-defined argument pointer (from init params) 
+
+
+**Note**: This callback must be implemented by the application, otherwise a linker error will occur.
+
+This callback is invoked by [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) when an error occurs during a transfer in interrupt mode. Error code bits can be checked using [I2c_Hal_TransferErrorType] masks. Multiple error bits may be set simultaneously.
+
 
 ### function I2c_Hal_ControllerInterruptHandler
 
@@ -327,19 +399,20 @@ void I2c_Hal_ControllerInterruptHandler(
 
 I2C Controller interrupt handler. 
 
-Interrupt handler. Needs to be called from the ISR registered in the device's interrupt controller Application MUST register an ISR against the appropriate CPU interrupt number after [I2c_Hal_ControllerInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinit)
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+
+
+Interrupt handler. Needs to be called from the ISR registered in the device's interrupt controller Application must register an ISR against the appropriate CPU interrupt number after [I2c_Hal_ControllerInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinit)
 
 In controller mode, if controller is initialized in polling mode, then interrupt handler should not be registered.
 
 The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
 
-In each of the callbacks, user arguments passed during initialization are passed back to the user.
-
-The callbacks need to be implemented by the application else there will be a linker error.
+In each of the callbacks, user arguments passed during initialization are passed back to the user. The callbacks need to be implemented by the application else there will be a linker error.
 
 The supported callbacks are,
-
-
 
 * [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback)
 * [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback)
@@ -384,11 +457,17 @@ Aborts an ongoing Controller transaction.
 ```
 sint32 I2c_Hal_TargetInit(
     I2c_Hal_TargetInstanceType * targetInstancePtr,
-    const I2c_Hal_TargetInitParamsType * targetInitParams
+    const I2c_Hal_TargetInitParamsType * paramsPtr
 )
 ```
 
 Initializes the I2C target hardware. 
+
+**Parameters**: 
+
+  * **targetInstancePtr** Pointer to the target instance 
+  * **paramsPtr** Pointer to target initialization parameters
+
 
 **Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
 
@@ -405,6 +484,12 @@ sint32 I2c_Hal_GetTargetCurrentState(
 ```
 
 Get I2C Target Current State. 
+
+**Parameters**: 
+
+  * **targetInstancePtr** Pointer to the target instance 
+  * **statePtr** Pointer to store the current state
+
 
 **Return**: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code 
 
@@ -468,6 +553,79 @@ Get Target Transaction Status. Only valid in polling mode.
 This function retrieves the current status of an ongoing or completed Target transfer operation.
 
 
+### function I2c_Hal_TargetInterruptHandler
+
+```
+void I2c_Hal_TargetInterruptHandler(
+    I2c_Hal_TargetInstanceType * targetInstancePtr
+)
+```
+
+I2C Target interrupt handler. 
+
+**Parameters**: 
+
+  * **targetInstancePtr** Pointer to the target instance 
+
+
+Interrupt handler. Needs to be called from the ISR registered in the device's interrupt controller Application must register an ISR against the appropriate CPU interrupt number after [I2c_Hal_TargetInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinit) This function must be called as part of the ISR with the right params
+
+In target mode, interrupt handler must always be registered.
+
+The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
+
+In each of the callbacks, user arguments passed during initialization are passed back to the user.
+
+The callbacks need to be implemented by the application else there will be a linker error.
+
+The Supported callbacks are,
+
+
+
+* [I2c_Hal_TargetAddressMatchCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetaddressmatchcallback)
+* [I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback)
+* [I2c_Hal_TargetErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targeterrorcallback)
+
+
+### function I2c_Hal_TargetDeInit
+
+```
+sint32 I2c_Hal_TargetDeInit(
+    I2c_Hal_TargetInstanceType * targetInstancePtr
+)
+```
+
+De-initializes an I2C target instance. 
+
+**Parameters**: 
+
+  * **targetInstancePtr** Pointer to the target instance
+
+
+**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
+
+This function disables the I2C target hardware and releases any resources associated with it. After this call, the I2C target hardware will be in a reset state and must be re-initialized before being used again.
+
+
+### function I2c_Hal_TargetTransferAbort
+
+```
+sint32 I2c_Hal_TargetTransferAbort(
+    I2c_Hal_TargetInstanceType * targetInstancePtr,
+    I2c_Hal_TransactionStatusType * transferStatusPtr
+)
+```
+
+Aborts an ongoing Target transaction. 
+
+**Parameters**: 
+
+  * **targetInstancePtr** Pointer to the target instance 
+  * **transferStatusPtr** Pointer to transfer status structure
+
+
+**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
+
 ### function I2c_Hal_TargetAddressMatchCallback
 
 ```
@@ -490,6 +648,9 @@ I2C Target address match callback handler.
 
 
 **Return**: I2C_HAL_ERROR_NONE if address match handled successfully, otherwise an appropriate error code 
+
+**Note**: These callbacks must be implemented by the application. Weak implementations are provided to avoid linker errors. 
+
 
 This function is called internally by the I2C HAL when the target receives an address match event. It handles the address match condition by determining the requested transfer direction and preparing the target hardware for the subsequent data transfer phase. This callback is essential for target mode operation as it initiates the appropriate response based on whether the controller wants to read from or write to the target.
 
@@ -517,63 +678,6 @@ void I2c_Hal_TargetErrorCallback(
 ```
 
 Callback for any error in target mode. Only valid in interrupt. 
-
-### function I2c_Hal_TargetInterruptHandler
-
-```
-void I2c_Hal_TargetInterruptHandler(
-    I2c_Hal_TargetInstanceType * targetInstancePtr
-)
-```
-
-I2C Target interrupt handler. 
-
-Interrupt handler. Needs to be called from the ISR registered in the device's interrupt controller Application MUST register an ISR against the appropriate CPU interrupt number after [I2c_Hal_TargetInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinit) This function must be called as part of the ISR with the right params
-
-In target mode, interrupt handler MUST always be registered.
-
-The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
-
-In each of the callbacks, user arguments passed during initialization are passed back to the user.
-
-The callbacks need to be implemented by the application else there will be a linker error.
-
-The Supported callbacks are,
-
-
-
-* [I2c_Hal_TargetAddressMatchCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetaddressmatchcallback)
-* [I2c_Hal_TargetTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransfercompletecallback)
-* [I2c_Hal_TargetErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targeterrorcallback)
-
-
-### function I2c_Hal_TargetDeInit
-
-```
-sint32 I2c_Hal_TargetDeInit(
-    I2c_Hal_TargetInstanceType * targetInstancePtr
-)
-```
-
-De-initializes an I2C target instance. 
-
-**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
-
-This function disables the I2C target hardware and releases any resources associated with it. After this call, the I2C target hardware will be in a reset state and must be re-initialized before being used again.
-
-
-### function I2c_Hal_TargetTransferAbort
-
-```
-sint32 I2c_Hal_TargetTransferAbort(
-    I2c_Hal_TargetInstanceType * targetInstancePtr,
-    I2c_Hal_TransactionStatusType * transferStatusPtr
-)
-```
-
-Aborts an ongoing Target transaction. 
-
-**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
 
 
 
@@ -726,7 +830,7 @@ Target Transmit FIFO Underflow Error.
 ### define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED
 
 ```
-#define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED (0x02000000U)
+#define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED (0x08000000U)
 ```
 
 Unspecified error. 

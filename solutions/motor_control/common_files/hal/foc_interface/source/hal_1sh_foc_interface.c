@@ -67,7 +67,7 @@ static inline void HAL_1S_ClearCompStatus(const HAL_3S_CMP_Config_t *cmpCfg)
 }
 
 /* Comparator DAC offset calibration context — type defined in hal_obj.h */
-static HAL_1S_CompCalCtx_t HAL_1S_CompCalCtx;
+HAL_1S_CompCalCtx_t HAL_1S_CompCalCtx;
 
 static inline void HAL_1S_setCompIlimConfig(float32_t currentLimit, const HAL_FOC_Config_t *configHandle,
                                             const HAL_FOC_Data_Obj *dataHandle)
@@ -313,21 +313,7 @@ uint8_t HAL_1S_IPDPulseDone(const HAL_FOC_Config_t *configHandle, HAL_FOC_Data_O
 
 void HAL_1S_CompOffsetCalInit(const HAL_FOC_Config_t *configHandle, HAL_FOC_Data_Obj *dataHandle)
 {
-    uint16_t initStatus = 0U;
-
-    /* Set DAC to sweep start value */
-    if (configHandle->cmpCfg.compType[0] == COMP_HIGH)
-    {
-        DL_CMPSSLITE_setDACValueHigh((CMPSS_LITE_Regs *)configHandle->cmpCfg.cmpssHandle[0],
-                                     HAL_COMP_DAC_SWEEP_LOW_COUNTS);
-    }
-    else
-    {
-        DL_CMPSSLITE_setDACValueLow((CMPSS_LITE_Regs *)configHandle->cmpCfg.cmpssHandle[0],
-                                    HAL_COMP_DAC_SWEEP_LOW_COUNTS);
-    }
-
-    /* Clear filter latch so status reflects the new DAC value */
+    /* Clear filter latch to flush any stale comparator state */
     if (configHandle->cmpCfg.compType[0] == COMP_HIGH)
     {
         DL_CMPSSLITE_clearFilterLatchHigh((CMPSS_LITE_Regs *)configHandle->cmpCfg.cmpssHandle[0]);
@@ -337,25 +323,9 @@ void HAL_1S_CompOffsetCalInit(const HAL_FOC_Config_t *configHandle, HAL_FOC_Data
         DL_CMPSSLITE_clearFilterLatchLow((CMPSS_LITE_Regs *)configHandle->cmpCfg.cmpssHandle[0]);
     }
 
-    /* Wait for comparator to settle at the start DAC value */
-    DL_Common_delayCycles(HAL_COMP_DAC_SETTLE_CYCLES);
-
-    /* Capture initial filter-output status */
-    initStatus = DL_CMPSSLITE_getStatus((CMPSS_LITE_Regs *)configHandle->cmpCfg.cmpssHandle[0]);
-
-    if (configHandle->cmpCfg.compType[0] == COMP_HIGH)
-    {
-        HAL_1S_CompCalCtx.InitStatus = (uint16_t)(initStatus & (uint16_t)DL_CMPSSLITE_STS_HI_FILOUT);
-    }
-    else
-    {
-        HAL_1S_CompCalCtx.InitStatus = (uint16_t)(initStatus & (uint16_t)DL_CMPSSLITE_STS_LO_FILOUT);
-    }
-
-    HAL_1S_CompCalCtx.DacVal = HAL_COMP_DAC_SWEEP_LOW_COUNTS;
-    HAL_1S_CompCalCtx.Lo     = HAL_COMP_DAC_SWEEP_LOW_COUNTS;
-    HAL_1S_CompCalCtx.Hi     = HAL_COMP_DAC_SWEEP_HIGH_COUNTS;
-    HAL_1S_CompCalCtx.Done   = 0U;
+    HAL_1S_CompCalCtx.Lo   = HAL_COMP_DAC_SWEEP_LOW_COUNTS;
+    HAL_1S_CompCalCtx.Hi   = HAL_COMP_DAC_SWEEP_HIGH_COUNTS;
+    HAL_1S_CompCalCtx.Done = 0U;
 
     /* Seed output with midpoint fallback; overwritten when binary search converges */
     dataHandle->compOffsetData[0] = HAL_COMP_DAC_SWEEP_MID_COUNTS;
@@ -376,7 +346,14 @@ uint8_t HAL_1S_CompOffsetCalStep(const HAL_FOC_Config_t *configHandle, HAL_FOC_D
         /* Binary search converged — record result */
         dataHandle->compOffsetData[0] = HAL_1S_CompCalCtx.Lo;
         HAL_1S_CompCalCtx.Done        = 1U;
-        retVal                        = 1U;
+
+        /* Calibration complete — reprogram OC limit using calibrated offset,
+         * then clear any comparator faults that tripped during the sweep. */
+        HAL_1S_setCompIlimConfig(*dataHandle->pOverCurLimA, configHandle, dataHandle);
+        HAL_1S_ClearCompStatus(&configHandle->cmpCfg);
+        HAL_1S_FOC_clearMtrFaultStatus(configHandle);
+
+        retVal = 1U;
     }
     else
     {
@@ -408,14 +385,14 @@ uint8_t HAL_1S_CompOffsetCalStep(const HAL_FOC_Config_t *configHandle, HAL_FOC_D
             maskedStatus = (uint16_t)(curStatus & (uint16_t)DL_CMPSSLITE_STS_LO_FILOUT);
         }
 
-        if (maskedStatus == HAL_1S_CompCalCtx.InitStatus)
+        if (maskedStatus != 0U)
         {
-            /* Trip point is above mid — search upper half */
+            /* Vin > DAC — offset is above mid, search upper half */
             HAL_1S_CompCalCtx.Lo = HAL_1S_CompCalCtx.DacVal + 1U;
         }
         else
         {
-            /* Trip point is at or below mid — search lower half */
+            /* Vin < DAC — offset is at or below mid, search lower half */
             HAL_1S_CompCalCtx.Hi = HAL_1S_CompCalCtx.DacVal;
         }
 

@@ -41,18 +41,31 @@
  *   - All individual PIPE interrupts are disabled and cleared
  *   - A default handler is setup for each PIPE interrupt
  *   - RTINT threshold is set to value defined in
- * `source/device/{device}/{config}/Arch_Cfg/Arch_Interrupt_C29_Cfg.h`
+ *     `source/device/{device}/{config}/Arch_Cfg/Arch_Interrupt_C29_Cfg.h`
  *   - Global interrupts, i.e RTINTs as well as INTs are enabled
- * - Interrupts use LINK2 by default, use CPU specific API to change this
+ *   - Priority mask is set to max value to allow all interrupts
+ *   - Use \ref Arch_Interrupt_SetPriorityMask to set the appropriate priority mask value
+ * - Interrupts use LINK2 by default, use Arch_Pipe_SetLinkOwner() to change link ownership.
  * - In \ref Arch_Interrupt_DisableAll, \ref Arch_Interrupt_EnableAll all INTs are disabled or enabled.
- *   - Note, RTINTs status remains unchanged. To enable or disable RTINTs use CPU specific API.
+ *   - Note: RTINTs status remains unchanged. To enable or disable RTINTs use Arch_Pipe_EnableGlobal()
+ *     and Arch_Pipe_DisableGlobal() respectively.
  * - In \ref Arch_Interrupt_SetPriority, lower the value of `priority` higher is the actual interrupt priority.
- *   - Valid priority values are from 0 to 255
- * - \ref Arch_Interrupt_SetPriorityMask & \ref Arch_Interrupt_RestorePriorityMask are not supported.
+ *   - Valid priority values are from ARCH_PIPE_HIGHEST_PRIORITY (0) to ARCH_PIPE_LOWEST_PRIORITY (255)
  * - All interrupts are always edge triggered and \ref Arch_Interrupt_SetTriggerType is not supported to change this.
  * - \ref Arch_Interrupt_SetType is not supported.
  * - \ref Arch_Interrupt_GetIrqNestingCnt is not supported.
- * - \ref Arch_Interrupt_GetActiveIrqNum is not supported.
+ * - The following APIs should be used only from LINK2 (SROOT_LINK) due to PIPE register access privileges:
+ *   - \ref Arch_Interrupt_Init
+ *   - \ref Arch_Interrupt_RegisterHandler
+ *   - \ref Arch_Interrupt_UnRegisterHandler
+ *   - \ref Arch_Interrupt_SetPriority
+ *   - \ref Arch_Interrupt_DisableAll
+ *   - \ref Arch_Interrupt_EnableAll
+ * - The following APIs should be used only from LINK2 or the configured owner link of the interrupt line:
+ *   - \ref Arch_Interrupt_Enable
+ *   - \ref Arch_Interrupt_Disable
+ *   - \ref Arch_Interrupt_Clear
+ *   - \ref Arch_Interrupt_Trigger
  *
  * **R52**,
  * - In \ref Arch_Interrupt_Init
@@ -73,6 +86,7 @@
  *     support both rising edge-triggered and level-sensitive(active-LOW) types
  *     - PPIs 6-11 and 14 are assigned to core peripherals that have a fixed level-sensitive configuration
  *   - SGIs are always edge-triggered
+ * - In \ref Arch_Interrupt_RegisterHandler, this also routes the SPI to the current core.
  * - Following APIs should be used only from a privileged mode.
  *   This is due to access restrictions in User mode to read/modify various system registers.
  *   - \ref Arch_Interrupt_Init
@@ -100,6 +114,10 @@
  * - The interrupt number parameter of APIs is compliant to CMSIS NVIC APIs `<IRQn_Type>`, where
  *   - negative numbers are the exceptions and system handlers
  *   - non-negative numbers are the external device peripheral interrupts
+ * - \ref Arch_Interrupt_GetActiveIrqNum returns active IRQ number:
+ *   - >= 0 for external device peripheral interrupts
+ *   - < 0 for exceptions and system handlers using CMSIS IRQn_Type convention
+ *   -  \ref ARCH_INTERRUPT_INVALID_INTR_NUM if called from thread mode (no active exception)
  * @{
  */
 
@@ -315,6 +333,9 @@ uint32_t Arch_Interrupt_GetIrqNestingCnt(void);
 /** \brief Get active IRQ number
  *
  * \note Some CPUs may not support this / will have access restrictions with the execution mode.
+ *       Refer CPU specific notes for details.
+ *
+ * \note Some CPUs return negative number for CPU exceptions, while non-negative numbers are for peripheral interrupts.
  *       Refer CPU specific notes for details.
  *
  * \return Active IRQ number or \ref ARCH_INTERRUPT_INVALID_INTR_NUM if no IRQ is active

@@ -69,9 +69,10 @@
  *
  * **CPU architecture specific notes,**
  *
- * - **C29**,
- *   - Not Supported.
- *     - Usage of the APIs will cause linking errors.
+ * - *C29*,
+ *   - Uses Embedded Real-time Analysis and Diagnostic (ERAD) - System Event Counter (SEC).
+ *   - \ref Arch_Counter_Init claims SEC unit ownership and enables the cycle counter in free-running mode.
+ *   - \ref Arch_Counter_Read64 is not supported.
  *
  * - **R52**,
  *   - Uses Performance Monitor Unit (PMU) - Cycle Counter
@@ -100,6 +101,9 @@ extern "C" {
 
 #include "stdint.h"
 #include "stdbool.h"
+
+#include "Compiler.h"
+#include "arch_cpu_cfg.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -157,7 +161,7 @@ uint64_t Arch_Counter_Read64(void);
  *
  * \return Difference between start and end counter values
  */
-static inline uint32_t Arch_Counter_CalcDiff32(uint32_t startCycles, uint32_t endCycles)
+LOCAL_INLINE uint32_t Arch_Counter_CalcDiff32(uint32_t startCycles, uint32_t endCycles)
 {
     uint32_t diffCycles = 0U;
 
@@ -172,6 +176,38 @@ static inline uint32_t Arch_Counter_CalcDiff32(uint32_t startCycles, uint32_t en
     }
 
     return diffCycles;
+}
+
+/**
+ * \brief Convert microseconds to CPU cycles
+ *
+ * This function converts a time value in microseconds to the equivalent number of
+ * CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.
+ *
+ * \param[in] usec  Time value in microseconds
+ *
+ * \return Number of CPU cycles equivalent to the given microseconds.
+ *         Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined.
+ */
+LOCAL_INLINE uint32_t Arch_Counter_UsecToCycles(uint32_t usec)
+{
+    return (uint32_t)((uint64_t)ARCH_CPU_CFG_FREQ_HZ * usec / 1000000U);
+}
+
+/**
+ * \brief Convert milliseconds to CPU cycles
+ *
+ * This function converts a time value in milliseconds to the equivalent number of
+ * CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.
+ *
+ * \param[in] msec  Time value in milliseconds
+ *
+ * \return Number of CPU cycles equivalent to the given milliseconds.
+ *         Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined.
+ */
+LOCAL_INLINE uint32_t Arch_Counter_MsecToCycles(uint32_t msec)
+{
+    return (uint32_t)((uint64_t)ARCH_CPU_CFG_FREQ_HZ * msec / 1000U);
 }
 
 #ifdef __cplusplus

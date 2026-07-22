@@ -3,7 +3,7 @@
 	"name":	"AM13E2X SDK",
 	"displayName":	"AM13E2X SDK SysConfig",
 	"documentationPath":	"../source",
-	"version":	"26.00.00",
+	"version":	"26.01.00",
 	"includePaths":[
 	"../source",
 	".."
@@ -19,6 +19,7 @@
 	],
 	"components":[
 	"/clocktree/clockTreeComponents.js",
-	"/drivers/drivers"
+	"/drivers/drivers",
+	"bootconfig/bootconfig"
 	]
 }

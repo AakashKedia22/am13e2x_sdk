@@ -4,6 +4,7 @@ ifeq ($(OS_NAME),WINDOWS)
 # CCS_PATH is defined in `imports_<device>.mk` which should be included before this makefile
     CYGWIN_PATH=$(CCS_PATH)/utils/cygwin
     export COPY=$(CYGWIN_PATH)/cp
+    export COPYDIR=$(CYGWIN_PATH)/cp -r
     export ECHO=$(CYGWIN_PATH)/echo
     export MKDIR=$(CYGWIN_PATH)/mkdir -p
     export PWD=cd
@@ -16,6 +17,7 @@ ifeq ($(OS_NAME),WINDOWS)
 endif
 ifeq ($(OS_NAME),LINUX)
     export COPY=cp
+    export COPYDIR=cp -r
     export ECHO=echo
     export MKDIR=mkdir -p
     export PWD=pwd

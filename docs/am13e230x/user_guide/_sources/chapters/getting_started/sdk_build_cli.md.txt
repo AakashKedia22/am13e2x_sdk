@@ -22,6 +22,7 @@ GNU Make from CCS is being used. See [](#install-make)
 :::{note}
 In Windows, make sure to run below commands on a powershell command prompt.
 In Linux, use a bash command prompt.
+In MacOS, use a zsh command prompt.
 :::
 
 :::{note}
@@ -48,9 +49,10 @@ By default non-TI toolchains are kept as `n` since they typically need additiona
 installation and some license setup.
 
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g for M33 CPU and IAR toolchain do below
+e.g for M33 CPU and IAR or GCC toolchain do below
 ```bash
 M33_IAR_ARM_BUILD_ENABLE?=y
+M33_GCC_ARM_BUILD_ENABLE?=y
 ```
 ````
 
@@ -73,3 +75,7 @@ Do below
 ```bash
 make clean
 ```
+
+## Build libaries and examples using CLI
+
+See [](./sdk_build_cli_advanced.md)

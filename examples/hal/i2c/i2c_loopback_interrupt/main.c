@@ -196,8 +196,9 @@ int main(void)
     /* Verify the data received matches the expected cipher-shifted data */
     transferSuccess = App_I2c_VerifyTransferData(App_I2c_ControllerTxBuffer, App_I2c_ControllerRxBuffer,
                                                  APP_I2C_BUFFER_SIZE_BYTES, APP_I2C_CIPHER_MODE_COMPARISON_TRUE);
-    LOG_ASSERT(transferSuccess, "Data verification failed!");
-    LOG("I2C Loopback Interrupt Example PASSED!\n");
+    LOG_ASSERT(transferSuccess, "Example FAIL \n");
+
+    LOG("Example PASS \n");
 
     return returnStatus;
 }

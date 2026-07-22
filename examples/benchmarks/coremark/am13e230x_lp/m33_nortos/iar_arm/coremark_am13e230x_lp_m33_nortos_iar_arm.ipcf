@@ -22,6 +22,7 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/utils/log/include</path>
@@ -92,14 +93,15 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/core_main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_main.c</path>
-        <path reference="$PROJ_DIR$/core_list_join.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_list_join.c</path>
-        <path reference="$PROJ_DIR$/core_matrix.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_matrix.c</path>
-        <path reference="$PROJ_DIR$/core_state.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_state.c</path>
-        <path reference="$PROJ_DIR$/core_util.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_util.c</path>
-        <path reference="$PROJ_DIR$/core_portme.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_portme.c</path>
-        <path reference="$PROJ_DIR$/core_portme.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_portme.h</path>
-        <path reference="$PROJ_DIR$/coremark.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/coremark.h</path>
+        <path copyTo="$PROJ_DIR$/core_main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_main.c</path>
+        <path copyTo="$PROJ_DIR$/core_list_join.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_list_join.c</path>
+        <path copyTo="$PROJ_DIR$/core_matrix.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_matrix.c</path>
+        <path copyTo="$PROJ_DIR$/core_state.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_state.c</path>
+        <path copyTo="$PROJ_DIR$/core_util.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_util.c</path>
+        <path copyTo="$PROJ_DIR$/core_portme.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_portme.c</path>
+        <path copyTo="$PROJ_DIR$/core_portme.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/core_portme.h</path>
+        <path copyTo="$PROJ_DIR$/coremark.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/coremark.h</path>
+        <path copyTo="$PROJ_DIR$/am13e230x_lp/m33_nortos/app_cfg.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/am13e230x_lp/m33_nortos/app_cfg.h</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/coremark/am13e230x_lp/m33_nortos/example.syscfg</path>

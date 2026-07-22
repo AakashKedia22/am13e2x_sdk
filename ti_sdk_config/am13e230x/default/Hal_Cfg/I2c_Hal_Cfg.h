@@ -37,11 +37,6 @@
 extern "C" {
 #endif
 
-/*
- * No need to use doxygen tags for this file, we dont include this
- * as part of the API guide. However use comments to document non obvious things
- */
-
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */

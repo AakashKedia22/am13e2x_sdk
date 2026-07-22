@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a><ul class="current">
@@ -254,24 +257,42 @@
 <li><p>A default handler is setup for each PIPE interrupt</p></li>
 <li><p>RTINT threshold is set to value defined in <code class="docutils literal notranslate"><span class="pre">source/device/{device}/{config}/Arch_Cfg/Arch_Interrupt_C29_Cfg.h</span></code></p></li>
 <li><p>Global interrupts, i.e RTINTs as well as INTs are enabled</p></li>
+<li><p>Priority mask is set to max value to allow all interrupts</p></li>
+<li><p>Use <a class="reference internal" href="#function-arch-interrupt-setprioritymask"><span class="std std-ref">Arch_Interrupt_SetPriorityMask</span></a> to set the appropriate priority mask value</p></li>
 </ul>
 </li>
-<li><p>Interrupts use LINK2 by default, use CPU specific API to change this</p></li>
+<li><p>Interrupts use LINK2 by default, use Arch_Pipe_SetLinkOwner() to change link ownership.</p></li>
 <li><p>In <a class="reference internal" href="#function-arch-interrupt-disableall"><span class="std std-ref">Arch_Interrupt_DisableAll</span></a>, <a class="reference internal" href="#function-arch-interrupt-enableall"><span class="std std-ref">Arch_Interrupt_EnableAll</span></a> all INTs are disabled or enabled.</p>
 <ul>
-<li><p>Note, RTINTs status remains unchanged. To enable or disable RTINTs use CPU specific API.</p></li>
+<li><p>Note: RTINTs status remains unchanged. To enable or disable RTINTs use Arch_Pipe_EnableGlobal() and Arch_Pipe_DisableGlobal() respectively.</p></li>
 </ul>
 </li>
 <li><p>In <a class="reference internal" href="#function-arch-interrupt-setpriority"><span class="std std-ref">Arch_Interrupt_SetPriority</span></a>, lower the value of <code class="docutils literal notranslate"><span class="pre">priority</span></code> higher is the actual interrupt priority.</p>
 <ul>
-<li><p>Valid priority values are from 0 to 255</p></li>
+<li><p>Valid priority values are from ARCH_PIPE_HIGHEST_PRIORITY (0) to ARCH_PIPE_LOWEST_PRIORITY (255)</p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#function-arch-interrupt-setprioritymask"><span class="std std-ref">Arch_Interrupt_SetPriorityMask</span></a> &amp; <a class="reference internal" href="#function-arch-interrupt-restoreprioritymask"><span class="std std-ref">Arch_Interrupt_RestorePriorityMask</span></a> are not supported.</p></li>
 <li><p>All interrupts are always edge triggered and <a class="reference internal" href="#function-arch-interrupt-settriggertype"><span class="std std-ref">Arch_Interrupt_SetTriggerType</span></a> is not supported to change this.</p></li>
 <li><p><a class="reference internal" href="#function-arch-interrupt-settype"><span class="std std-ref">Arch_Interrupt_SetType</span></a> is not supported.</p></li>
 <li><p><a class="reference internal" href="#function-arch-interrupt-getirqnestingcnt"><span class="std std-ref">Arch_Interrupt_GetIrqNestingCnt</span></a> is not supported.</p></li>
-<li><p><a class="reference internal" href="#function-arch-interrupt-getactiveirqnum"><span class="std std-ref">Arch_Interrupt_GetActiveIrqNum</span></a> is not supported.</p></li>
+<li><p>The following APIs should be used only from LINK2 (SROOT_LINK) due to PIPE register access privileges:</p>
+<ul>
+<li><p><a class="reference internal" href="#function-arch-interrupt-init"><span class="std std-ref">Arch_Interrupt_Init</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-registerhandler"><span class="std std-ref">Arch_Interrupt_RegisterHandler</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-unregisterhandler"><span class="std std-ref">Arch_Interrupt_UnRegisterHandler</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-setpriority"><span class="std std-ref">Arch_Interrupt_SetPriority</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-disableall"><span class="std std-ref">Arch_Interrupt_DisableAll</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-enableall"><span class="std std-ref">Arch_Interrupt_EnableAll</span></a></p></li>
+</ul>
+</li>
+<li><p>The following APIs should be used only from LINK2 or the configured owner link of the interrupt line:</p>
+<ul>
+<li><p><a class="reference internal" href="#function-arch-interrupt-enable"><span class="std std-ref">Arch_Interrupt_Enable</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-disable"><span class="std std-ref">Arch_Interrupt_Disable</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-clear"><span class="std std-ref">Arch_Interrupt_Clear</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-trigger"><span class="std std-ref">Arch_Interrupt_Trigger</span></a></p></li>
+</ul>
+</li>
 </ul>
 <p><strong>R52</strong>,</p>
 <ul class="simple">
@@ -307,6 +328,7 @@
 <li><p>SGIs are always edge-triggered</p></li>
 </ul>
 </li>
+<li><p>In <a class="reference internal" href="#function-arch-interrupt-registerhandler"><span class="std std-ref">Arch_Interrupt_RegisterHandler</span></a>, this also routes the SPI to the current core.</p></li>
 <li><p>Following APIs should be used only from a privileged mode. This is due to access restrictions in User mode to read/modify various system registers.</p>
 <ul>
 <li><p><a class="reference internal" href="#function-arch-interrupt-init"><span class="std std-ref">Arch_Interrupt_Init</span></a></p></li>
@@ -319,9 +341,9 @@
 </li>
 </ul>
 <p><strong>M33</strong>,</p>
-<ul class="simple">
-<li><p>In <a class="reference internal" href="#function-arch-interrupt-init"><span class="std std-ref">Arch_Interrupt_Init</span></a></p>
 <ul>
+<li><p>In <a class="reference internal" href="#function-arch-interrupt-init"><span class="std std-ref">Arch_Interrupt_Init</span></a></p>
+<ul class="simple">
 <li><p>All external interrupts are disabled and cleared</p></li>
 <li><p>Base priority mask is set to 0 to disable masking and allow all interrupts</p></li>
 <li><p>Interrupts are enabled</p></li>
@@ -330,7 +352,7 @@
 </li>
 <li><p>In <a class="reference internal" href="#function-arch-interrupt-disableall"><span class="std std-ref">Arch_Interrupt_DisableAll</span></a>, <a class="reference internal" href="#function-arch-interrupt-enableall"><span class="std std-ref">Arch_Interrupt_EnableAll</span></a> all interrupts are disabled or enabled.</p></li>
 <li><p>In <a class="reference internal" href="#function-arch-interrupt-setpriority"><span class="std std-ref">Arch_Interrupt_SetPriority</span></a>, lower the value of <code class="docutils literal notranslate"><span class="pre">priority</span></code> higher is the actual interrupt priority.</p>
-<ul>
+<ul class="simple">
 <li><p>Valid priority values are device specific based on number of priority bits implemented. Refer <code class="docutils literal notranslate"><span class="pre">__NVIC_PRIO_BITS</span></code> in device specific header file.</p></li>
 </ul>
 </li>
@@ -338,14 +360,24 @@
 <li><p><a class="reference internal" href="#function-arch-interrupt-settype"><span class="std std-ref">Arch_Interrupt_SetType</span></a> is not supported.</p></li>
 <li><p><a class="reference internal" href="#function-arch-interrupt-getirqnestingcnt"><span class="std std-ref">Arch_Interrupt_GetIrqNestingCnt</span></a> is not supported.</p></li>
 <li><p>All APIs should be used only from privileged mode.</p>
-<ul>
+<ul class="simple">
 <li><p>This is due to NVIC and other system registers usage constraints - Privileged access only.</p></li>
 </ul>
 </li>
 <li><p>The interrupt number parameter of APIs is compliant to CMSIS NVIC APIs <code class="docutils literal notranslate"><span class="pre">&lt;IRQn_Type&gt;</span></code>, where</p>
-<ul>
+<ul class="simple">
 <li><p>negative numbers are the exceptions and system handlers</p></li>
 <li><p>non-negative numbers are the external device peripheral interrupts</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function-arch-interrupt-getactiveirqnum"><span class="std std-ref">Arch_Interrupt_GetActiveIrqNum</span></a> returns active IRQ number:</p>
+<ul>
+<li><blockquote>
+<div><p>= 0 for external device peripheral interrupts</p>
+</div></blockquote>
+</li>
+<li><p>&lt; 0 for exceptions and system handlers using CMSIS IRQn_Type convention</p></li>
+<li><p><a class="reference internal" href="#define-arch-interrupt-invalid-intr-num"><span class="std std-ref">ARCH_INTERRUPT_INVALID_INTR_NUM</span></a> if called from thread mode (no active exception)</p></li>
 </ul>
 </li>
 </ul>
@@ -586,7 +618,11 @@
 </div>
 <p>Get active IRQ number.</p>
 <p><strong>Return</strong>: Active IRQ number or <a class="reference internal" href="#define-arch-interrupt-invalid-intr-num"><span class="std std-ref">ARCH_INTERRUPT_INVALID_INTR_NUM</span></a> if no IRQ is active</p>
-<p><strong>Note</strong>: Some CPUs may not support this / will have access restrictions with the execution mode. Refer CPU specific notes for details.</p>
+<p><strong>Note</strong>:</p>
+<ul class="simple">
+<li><p>Some CPUs may not support this / will have access restrictions with the execution mode. Refer CPU specific notes for details.</p></li>
+<li><p>Some CPUs return negative number for CPU exceptions, while non-negative numbers are for peripheral interrupts. Refer CPU specific notes for details.</p></li>
+</ul>
 </section>
 </section>
 <section id="macros-documentation">

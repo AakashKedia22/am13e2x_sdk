@@ -41,7 +41,13 @@ let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let xbar_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_xbar.js`);
 
 /* Intro splash on GUI */
-let longDescription = "The PWM X-BAR brings signals to the MCPWM modules. Specifically, the PWM X-BAR is connected to the Trip Zone module (TZ) of each MCPWM module for actions such as tripping of PWMs"
+let longDescription =
+`The PWM X-BAR routes device signals to the Trip Zone (TZ) inputs of the MCPWM module, enabling hardware-level PWM tripping \
+based on events such as comparator outputs, ADC events, or fault signals. Each instance of this module configures one Trip Zone \
+channel (TZ1-TZ8); the selected source signals are OR-combined and the result drives the corresponding TZ input (TZ1-TZ8) \
+of the MCPWM peripheral. An optional output inversion allows the trip polarity to be adjusted without modifying the source signal.
+
+![an offline image](.meta/drivers/pwmxbar/v0/images/pwmxbar_pipeline.svg "PWM X-BAR Signal Pipeline")`
 
 let noPrefixOptions = xbar_options.DL_XBAR_PWMXBARSource.map(x=> ({name: x.name, displayName: x.name.replace("DL_XBAR_PWM_", "")}));
 
@@ -49,15 +55,14 @@ let config = [
     {
         name        : "tripInput",
         displayName : "Trip Input",
-        description : 'Which Trip input is configured to be sourced from the muxes.',
-        hidden      : false,
+        longDescription : "Selects the PWM X-BAR channel to configure. The Trip Zone signal (TZn) driven by this channel is automatically derived from this selection and shown in the read-only TZ Signal Connected field.",
         default     : xbar_options.DL_XBAR_TripNum[0].name,
         options     : xbar_options.DL_XBAR_TripNum,
     },
     {
         name        : "tzNum",
         displayName : "TZ Signal Connected",
-        description : "TZ Signals are used in MCPWM Trip Zone",
+        longDescription : "Read-only. Shows the Trip Zone signal number (TZn) that corresponds to the selected tripInput — for example, if tripInput is TRIP3, this field displays TZ3.",
         default     : "",
         getValue    : (inst) => {
             return inst.tripInput.replace("DL_XBAR_TRIP","TZ")
@@ -69,12 +74,12 @@ let config = [
         default      : [],
         minSelections: 0,
         options      : noPrefixOptions,
-        description  : "This determines the output of the xbar",
+        longDescription  : "Selects one or more input signals that are OR-combined to form the XBAR output. Multiple signals can be selected; the output is asserted if any selected signal is active.",
     },
     {
         name        : "invertMode",
         displayName : "Invert XBAR Output",
-        description : "Inverts the Xbar output",
+        longDescription : "When enabled, inverts the polarity of the XBAR output signal before it drives the Trip Zone input.",
         default     : false,
     }
 ]
@@ -83,7 +88,7 @@ let globalConfig = [
     {
         name        : "lockConfiguration",
         displayName : "Lock XBAR Configuration",
-        description : "Locks the configuration of the XBAR",
+        description : "When enabled, locks all PWM XBAR configuration registers after initialization, preventing further software writes until the next device reset.",
         default     : false,
     }
 ]

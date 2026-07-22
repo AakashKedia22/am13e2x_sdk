@@ -54,37 +54,36 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Migration to a New Board</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#what-needs-to-change">What Needs to Change</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-by-step-migration-guide">Step-by-Step Migration Guide</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#migration-checklist">Migration Checklist</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#signal-path-diagnostics">Signal Path Diagnostics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Migration to a New Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -102,6 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
           <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
       <li class="breadcrumb-item active">Migration to a New Board</li>
@@ -121,7 +121,7 @@ IC, or a different motor. The changes are localized to a small set of files.</p>
 <hr class="docutils" />
 <section id="what-needs-to-change">
 <h2>What Needs to Change<a class="headerlink" href="#what-needs-to-change" title="Link to this heading"></a></h2>
-<div class="graphviz"><object data="../../../../_images/graphviz-90a281628251e80747cb80b8167bda52301ab7c3.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../../../../_images/graphviz-f450a1f53243e01e4446c07348f85469f3010729.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph what_needs_change {
     rankdir=TB;
     size=&quot;7,10&quot;;
@@ -148,7 +148,7 @@ IC, or a different motor. The changes are localized to a small set of files.</p>
 
     { rank=same; J; K; }
     J  [label=&quot;Add entry to motor_params.c\nUpdate motorParams_M1 pointer&quot;, fillcolor=&quot;#d4e6f1&quot;, color=&quot;#2980b9&quot;];
-    K  [label=&quot;Switch example folder\n1sh_sl_foc_drv8329a ↔ 3sh_sl_foc_drv8323rh&quot;, fillcolor=&quot;#fdebd0&quot;, color=&quot;#e67e22&quot;];
+    K  [label=&quot;Switch example folder\n1sh_sen_less_foc_drv8329a ↔ 3sh_sen_less_foc_drv8323rh&quot;, fillcolor=&quot;#fdebd0&quot;, color=&quot;#e67e22&quot;];
 
     A -&gt; B; A -&gt; C; A -&gt; D; A -&gt; E;
     B -&gt; F; B -&gt; G;
@@ -164,10 +164,10 @@ IC, or a different motor. The changes are localized to a small set of files.</p>
 <h3>Step 1 — Copy an Existing Example<a class="headerlink" href="#step-1-copy-an-existing-example" title="Link to this heading"></a></h3>
 <p>Start from the example that most closely matches your topology:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># For 3-shunt topology
-solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/
+solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/
 
 # For 1-shunt topology
-solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/
+solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/
 </pre></div>
 </div>
 <p>Copy the entire example folder and rename it for your board. The <code class="docutils literal notranslate"><span class="pre">main.c</span></code>, <code class="docutils literal notranslate"><span class="pre">isr.c</span></code>, and
@@ -229,8 +229,7 @@ ensure <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_co
 <hr class="docutils" />
 <section id="step-3-update-user-mtr1-h">
 <h3>Step 3 — Update <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code><a class="headerlink" href="#step-3-update-user-mtr1-h" title="Link to this heading"></a></h3>
-<p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
-contains <strong>board-level constants</strong> that must match your hardware. These are not generated
+<p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code> contains <strong>board-level constants</strong> that must match your hardware. These are not generated
 by SysConfig — they must be set manually.</p>
 <p><strong>Critical parameters to review:</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* PWM frequency — must match MCPWM configuration in SysConfig */</span>
@@ -265,7 +264,7 @@ values against your board schematic before running the motor.</p>
 <section id="step-4-update-the-motor-parameters">
 <h3>Step 4 — Update the Motor Parameters<a class="headerlink" href="#step-4-update-the-motor-parameters" title="Link to this heading"></a></h3>
 <p>If connecting a different motor, add its parameters to
-<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 and update the active motor pointer:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_params.c — add new motor entry */</span>
 <span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="n">Motor_myMotor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -631,10 +630,8 @@ the project’s compile-time defines (CCS project settings or SysConfig):</p>
 <hr class="docutils" />
 <section id="step-6-update-the-motor-config-wiring-file">
 <h3>Step 6 — Update the Motor Config Wiring File<a class="headerlink" href="#step-6-update-the-motor-config-wiring-file" title="Link to this heading"></a></h3>
-<p>The file
-<a class="reference download internal" download="" href="../../../../_downloads/90e625f3a8021085161af1d91926c48c/drv8323_3sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code></span></a>
-(and its header
-<a class="reference download internal" download="" href="../../../../_downloads/1ebf530bc7f66530eacb018366945b90/drv8323_3sh_config.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.h</span></code></span></a>)
+<p>The file <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (3-shunt)
+(and its header <code class="docutils literal notranslate"><span class="pre">system_config.h</span></code>)
 is the <strong>primary hardware wiring file</strong> for the 3-shunt example. It instantiates and
 links together all hardware-specific objects that the application layer uses at runtime.</p>
 <p>When migrating to a new board or gate driver, copy this file pair into your new example
@@ -701,8 +698,7 @@ typically does not need to change when migrating boards:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For the 1-shunt topology, the equivalent file is
-<a class="reference download internal" download="" href="../../../../_downloads/240e66c7fafb78809b7bd7d320f15bcf/drv8329_1sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.c</span></code></span></a>.
+<p>For the 1-shunt topology, the equivalent file is <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (1-shunt).
 The same update procedure applies.</p>
 </div>
 </section>

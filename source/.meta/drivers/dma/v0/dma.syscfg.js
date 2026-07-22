@@ -578,7 +578,7 @@ function onValidate(inst, validation)
     }
 
     // Check for full channel features
-    if(inst.channelID > fullChannelCount[device]) {
+    if(inst.channelID >= fullChannelCount[device]) {
         if(["FULL_CH_REPEAT_BLOCK","FULL_CH_REPEAT_SINGLE"].includes(inst.transferMode)){
             validation.logError("Repeat Mode only available on Full DMA Channels.", inst, ["transferMode", "chanInstName"]);
         }

@@ -13,9 +13,13 @@ let DL_FRI_ECC_TEST_MODE = [
     {name: "DL_FRI_ECC_TEST_MODE_ENABLE_1_BIT", displayName: "Enables TEST MODE FOR ECC with 1 bit error"},
     {name: "DL_FRI_ECC_TEST_MODE_ENABLE_2_BIT", displayName: "Enables TEST MODE FOR ECC with 2 bits error"},
 ]
+let DL_FRI_ZERO_WAIT_STATES = [
+    {name: "DL_FRI_ZERO_WAIT_STATES", displayName: "Set zero Wait State"},
+]
 module.exports = {
     DL_FRI_DLB,
     DL_FRI_CACHE,
     DL_FRI_ECC_TEST_MODE,
+    DL_FRI_ZERO_WAIT_STATES,
 }
 /* beautify ignore:end */

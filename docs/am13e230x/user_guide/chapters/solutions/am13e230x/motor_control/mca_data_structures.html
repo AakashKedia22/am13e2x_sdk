@@ -54,37 +54,36 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Motor Data Structures</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#data-flow-overview">Data Flow Overview</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#primary-structures">Primary Structures</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#structure-initialization-flow">Structure Initialization Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#hal-foc-data-object">HAL FOC Data Object</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_file_structure.html">File Structure and Software Layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -102,6 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
           <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
       <li class="breadcrumb-item active">Motor Data Structures</li>
@@ -155,8 +155,8 @@ essential for tuning, debugging, and extending the application.</p>
 <h2>Primary Structures<a class="headerlink" href="#primary-structures" title="Link to this heading"></a></h2>
 <section id="motor-paramstype-motor-nameplate-data">
 <h3><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> — Motor Nameplate Data<a class="headerlink" href="#motor-paramstype-motor-nameplate-data" title="Link to this heading"></a></h3>
-<p><strong>File</strong>: <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>,
-<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a></p>
+<p><strong>File</strong>: <a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>,
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a></p>
 <p>This is the <strong>source of truth</strong> for motor electrical and mechanical parameters. It is a
 <code class="docutils literal notranslate"><span class="pre">const</span></code> table — one entry per supported motor. The active motor is selected by the
 <code class="docutils literal notranslate"><span class="pre">motorParams_M1</span></code> pointer in <code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code>.</p>
@@ -246,7 +246,7 @@ the <code class="docutils literal notranslate"><span class="pre">motorParams_M1<
 <hr class="docutils" />
 <section id="user-params-algorithm-configuration">
 <h3><code class="docutils literal notranslate"><span class="pre">USER_Params</span></code> — Algorithm Configuration<a class="headerlink" href="#user-params-algorithm-configuration" title="Link to this heading"></a></h3>
-<p><strong>File</strong>: <code class="docutils literal notranslate"><span class="pre">userParams.h</span></code> (SDK), populated from <a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p>
+<p><strong>File</strong>: <code class="docutils literal notranslate"><span class="pre">userParams.h</span></code> (SDK), populated from <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">USER_Params</span></code> holds the algorithm-level configuration derived from board constants in
 <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>. It is computed once at init by <code class="docutils literal notranslate"><span class="pre">initMotor1CtrlParameters()</span></code> and is
 <strong>read-only during operation</strong>.</p>

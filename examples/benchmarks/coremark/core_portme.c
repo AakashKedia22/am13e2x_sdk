@@ -24,9 +24,8 @@ Original Author: Shay Gal-on
 #include "core_portme.h"
 
 /* SDK includes */
-#include "device.h"
 #include "arch_counter.h"
-#include "ti_sdk_dl_config.h"
+#include "app_cfg.h"
 
 #if (MEM_METHOD == MEM_MALLOC)
 /* Function: portable_malloc
@@ -51,6 +50,8 @@ void *portable_malloc(size_t size)
 void portable_free(void *p)
 {
     p = NULL;
+
+    (void)p;
 }
 #endif
 
@@ -137,8 +138,7 @@ ee_u32 default_num_contexts = 1;
 */
 void portable_init(core_portable *p, int *argc, char *argv[])
 {
-    Device_Init();
-    SYSCFG_DL_init();
+    App_Init();
 
     if (sizeof(ee_ptr_int) != sizeof(ee_u8 *))
     {

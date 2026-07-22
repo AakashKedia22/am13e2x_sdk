@@ -23,6 +23,10 @@ UART HW instance structure. Should not be modified by application directly.
 | [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) * | **[RxBufferPtr](structUart__Hal__InstanceType.md#variable-rxbufferptr)** <br>Holds pointer to the rx buffer.  |
 | [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[RxSizeInBytes](structUart__Hal__InstanceType.md#variable-rxsizeinbytes)** <br>Size of data that needs to be RX'ed.  |
 | [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[RxRemainingSizeInBytes](structUart__Hal__InstanceType.md#variable-rxremainingsizeinbytes)** <br>Holds the remaining bytes to be sent of rx Buffer.  |
+| DMA_Regs * | **[RxDmaInstance](structUart__Hal__InstanceType.md#variable-rxdmainstance)** <br>Select DMA instance for Rx.  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[RxDmaChannel](structUart__Hal__InstanceType.md#variable-rxdmachannel)** <br>Select DMA channel For Rx.  |
+| DMA_Regs * | **[TxDmaInstance](structUart__Hal__InstanceType.md#variable-txdmainstance)** <br>Select DMA instance for TX.  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TxDmaChannel](structUart__Hal__InstanceType.md#variable-txdmachannel)** <br>Select DMA channel For Tx.  |
 
 ## Public Attributes Documentation
 
@@ -105,4 +109,36 @@ uint32 RxRemainingSizeInBytes;
 ```
 
 Holds the remaining bytes to be sent of rx Buffer. 
+
+### variable RxDmaInstance
+
+```cpp
+DMA_Regs * RxDmaInstance;
+```
+
+Select DMA instance for Rx. 
+
+### variable RxDmaChannel
+
+```cpp
+uint32 RxDmaChannel;
+```
+
+Select DMA channel For Rx. 
+
+### variable TxDmaInstance
+
+```cpp
+DMA_Regs * TxDmaInstance;
+```
+
+Select DMA instance for TX. 
+
+### variable TxDmaChannel
+
+```cpp
+uint32 TxDmaChannel;
+```
+
+Select DMA channel For Tx. 
 

@@ -171,8 +171,7 @@ clocked by MCLK, which can be used for system time keeping.
 The SysTick timer is a simple 24-bit down counter, which can be used in
 several different ways. Examples include:
 
-As an RTOS timer which fires at a programmable rate (for example, 100Hz)
-and invokes a SysTick routine
+- As an RTOS timer which fires at a programmable rate (for example, 100 Hz) and invokes a SysTick routine
 - A high-speed alarm timer
 - A simple counter used to measure time to completion and time used in an application
 - A timeout counter to check that a routine has not timed out within a specified period

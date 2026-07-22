@@ -3,7 +3,7 @@
         name="i2c_external_loopback_polling_am13e230x_lp_m33_nortos_ti_arm_clang"
         device="AM13E23019"
         deviceCore="CORTEX_M33"
-        cgtVersion="4.0.4.LTS"
+        cgtVersion="5.1.1.LTS"
         toolChain="TICLANG"
         products="sysconfig;AM13E2X-SDK"
         connection="TIXDS110_Connection.xml"
@@ -32,6 +32,7 @@
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/arch/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/arch/m33/include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/arch_cfg
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/arch_cfg/m33
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/cmsis/Core/Include
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/driverlib/am13e230x
             -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include

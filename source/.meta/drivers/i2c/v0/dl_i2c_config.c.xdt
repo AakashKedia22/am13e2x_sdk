@@ -69,16 +69,14 @@
 %           if(!inst["sdaPinConfig"].enableConfig){
     DL_GPIO_initPeripheralInputFunctionFeatures(`gpioStr`_IOMUX_SDA,
         `gpioStr`_IOMUX_SDA_FUNC, DL_GPIO_INVERSION_DISABLE,
-        DL_GPIO_RESISTOR_NONE, DL_GPIO_HYSTERESIS_DISABLE,
-        DL_GPIO_WAKEUP_DISABLE);
+        DL_GPIO_RESISTOR_NONE, DL_GPIO_WAKEUP_DISABLE);
 %           }
 %       } catch (x){/* ignore any exception */}
 %       try {
 %           if(!inst["sclPinConfig"].enableConfig){
     DL_GPIO_initPeripheralInputFunctionFeatures(`gpioStr`_IOMUX_SCL,
         `gpioStr`_IOMUX_SCL_FUNC, DL_GPIO_INVERSION_DISABLE,
-        DL_GPIO_RESISTOR_NONE, DL_GPIO_HYSTERESIS_DISABLE,
-        DL_GPIO_WAKEUP_DISABLE);
+        DL_GPIO_RESISTOR_NONE, DL_GPIO_WAKEUP_DISABLE);
 %           }
 %       } catch (x){/* ignore any exception */}
     DL_GPIO_enableHiZ(`gpioStr`_IOMUX_SDA);

@@ -13,10 +13,6 @@ let DL_GPIO_RESISTOR = [
     {name: "DL_GPIO_RESISTOR_PULL_UP", displayName: "Use a pull up resistor on the pin"},
     {name: "DL_GPIO_RESISTOR_PULL_DOWN", displayName: "Use a pull down resistor on the pin"},
 ]
-let DL_GPIO_HYSTERESIS = [
-    {name: "DL_GPIO_HYSTERESIS_ENABLE", displayName: "Enable Hysteresis on pin"},
-    {name: "DL_GPIO_HYSTERESIS_DISABLE", displayName: "Disable Hysteresis on pin"},
-]
 let DL_GPIO_INPUTENABLE = [
     {name: "DL_GPIO_INPUT_ENABLE", displayName: "Enable Input block on pin"},
     {name: "DL_GPIO_INPUT_DISABLE", displayName: "Disable Input block on pin"},
@@ -36,55 +32,8 @@ let DL_GPIO_HIZ = [
     {name: "DL_GPIO_HIZ_DISABLE", displayName: "Disable Hi-Z on pin"},
 ]
 let DL_GPIO_EVENT_ROUTE = [
-    {name: "DL_GPIO_EVENT_ROUTE_1", displayName: "GPIO event route 1"},
-    {name: "DL_GPIO_EVENT_ROUTE_2", displayName: "GPIO event route 2"},
-]
-let DL_GPIO_PUBLISHER_INDEX = [
-    {name: "DL_GPIO_PUBLISHER_INDEX_0", displayName: "GPIO Publisher index 0"},
-    {name: "DL_GPIO_PUBLISHER_INDEX_1", displayName: "GPIO Publisher index 1"},
-]
-let DL_GPIO_SUBSCRIBER_INDEX = [
-    {name: "DL_GPIO_SUBSCRIBER_INDEX_0", displayName: "GPIO Subscriber index 0"},
-    {name: "DL_GPIO_SUBSCRIBER_INDEX_1", displayName: "GPIO Subscriber index 1"},
-]
-let DL_GPIO_SUBSCRIBER_OUT_POLICY = [
-    {name: "DL_GPIO_SUBSCRIBER_OUT_POLICY_SET", displayName: "GPIO is set"},
-    {name: "DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR", displayName: "GPIO is cleared"},
-    {name: "DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE", displayName: "GPIO is toggled"},
-]
-let DL_GPIO_SUBSCRIBERx_PIN = [
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_0", displayName: "Selects DIO 0 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_1", displayName: "Selects DIO 1 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_2", displayName: "Selects DIO 2 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_3", displayName: "Selects DIO 3 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_4", displayName: "Selects DIO 4 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_5", displayName: "Selects DIO 5 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_6", displayName: "Selects DIO 6 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_7", displayName: "Selects DIO 7 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_8", displayName: "Selects DIO 8 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_9", displayName: "Selects DIO 9 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_10", displayName: "Selects DIO 10 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_11", displayName: "Selects DIO 11 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_12", displayName: "Selects DIO 12 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_13", displayName: "Selects DIO 13 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_14", displayName: "Selects DIO 14 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER0_PIN_15", displayName: "Selects DIO 15 when Subscriber index 0 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_16", displayName: "Selects DIO 16 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_17", displayName: "Selects DIO 17 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_18", displayName: "Selects DIO 18 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_19", displayName: "Selects DIO 19 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_20", displayName: "Selects DIO 20 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_21", displayName: "Selects DIO 21 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_22", displayName: "Selects DIO 22 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_23", displayName: "Selects DIO 23 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_24", displayName: "Selects DIO 24 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_25", displayName: "Selects DIO 25 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_26", displayName: "Selects DIO 26 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_27", displayName: "Selects DIO 27 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_28", displayName: "Selects DIO 28 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_29", displayName: "Selects DIO 29 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_30", displayName: "Selects DIO 30 when Subscriber index 1 is selected"},
-    {name: "DL_GPIO_SUBSCRIBER1_PIN_31", displayName: "Selects DIO 31 when Subscriber index 1 is selected"},
+    {name: "DL_GPIO_GEN_EVENT0", displayName: "GPIO GEN_EVENT0"},
+    {name: "DL_GPIO_GEN_EVENT1", displayName: "GPIO GEN_EVENT1"},
 ]
 let DL_GPIO_IIDX = [
     {name: "DL_GPIO_IIDX_NO_INTR", displayName: "Interrupt index for no interrupt"},
@@ -149,16 +98,11 @@ module.exports = {
     DL_GPIO_INVERSION,
     DL_GPIO_DRIVE_STRENGTH,
     DL_GPIO_RESISTOR,
-    DL_GPIO_HYSTERESIS,
     DL_GPIO_INPUTENABLE,
     DL_GPIO_WAKEUP,
     DL_GPIO_WAKEUP_COMPARE_VALUE,
     DL_GPIO_HIZ,
     DL_GPIO_EVENT_ROUTE,
-    DL_GPIO_PUBLISHER_INDEX,
-    DL_GPIO_SUBSCRIBER_INDEX,
-    DL_GPIO_SUBSCRIBER_OUT_POLICY,
-    DL_GPIO_SUBSCRIBERx_PIN,
     DL_GPIO_IIDX,
     DL_GPIO_PERIPHERAL_CONNECTION_VALUE,
     DL_GPIO_PULLUP_VALUE,

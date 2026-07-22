@@ -295,7 +295,6 @@ function getSemiMCLKConfig() {
                 options : [
                     {name: "1"},
                     {name: "2"},
-                    {name: "4"}
                 ]
             },
             {
@@ -312,8 +311,6 @@ function getSemiMCLKConfig() {
                                 return inst.MCLK_Freq;
                             case "2":
                                 return inst.MCLK_Freq / 2;
-                            case "4":
-                                return inst.MCLK_Freq / 4;
                             default:
                                 return 0;
                         }
@@ -836,8 +833,8 @@ fVCO = 160MHz \n
             description: "Enables SYSPLL output clock SYSPLLCLK0",
             longDescription:
 `
-The VCO output sources three separate SYSPLL outputs (SYSPLLCLK0, SYSPLLCLK1).
-Each output has its own divider unit to enable generation of up to 3 different output frequencies for use by
+The VCO output sources two separate SYSPLL outputs (SYSPLLCLK0, SYSPLLCLK1).
+Each output has its own divider unit to enable generation of up to 2 different output frequencies for use by
 different modules in the device.
 `,
             default: true,
@@ -882,8 +879,8 @@ The SYSPLL output clock frequencies are thus set by the combination of fVCO and 
             description: "Enables SYSPLL output clock SYSPLLCLK1",
             longDescription:
 `
-The VCO output sources three separate SYSPLL outputs (SYSPLLCLK0, SYSPLLCLK1).
-Each output has its own divider unit to enable generation of up to 3 different output frequencies for use by
+The VCO output sources two separate SYSPLL outputs (SYSPLLCLK0, SYSPLLCLK1).
+Each output has its own divider unit to enable generation of up to 2 different output frequencies for use by
 different modules in the device.
 `,
             default: true,
@@ -1065,7 +1062,7 @@ The run power policy of the device is set by the clocks that are enabled and how
 This configurable cannot be set but rather is a product of the clock configuration.
 There is no ULPCLK in RUN mode.
 
-* **RUN**: MCLK and CPUCLK can fun from a fast clock source (SYSOSC, HFCLK or SYSPLL)
+* **RUN**: MCLK and CPUCLK can run from a fast clock source (SYSOSC, HFCLK or SYSPLL)
 
                 `,
             default: "RUN",
@@ -1159,14 +1156,24 @@ Additionally, higher numbers save more power by disabling more features`,
             name: "VREFSource",
             displayName: "Analog Voltage Reference (VREF)",
             description: 'Set the analog voltage reference selection to external / internal',
+            longDescription:
+`
+External VREF, full-scale (2.5V/3.3V range, no ADC scaling). Apply 2.5V or 3.3V to VREFHI; whatever voltage applied will be used as reference.
+
+External VREF, half-scale (3.3V range, ADC scales 2x). Apply 1.65V to VREFHI.
+
+Internal VREF, 3.3V range (1.65V generated, ADC scales 2x). Internal reference voltage of 1.65V gets generated.
+
+Internal VREF, 2.5V range (2.5V generated, no ADC scaling). Internal reference voltage of 2.5V gets generated.
+`,
             default: sysctl_options.DL_SYSCTL_VREF_MODE[0].name,
             options: sysctl_options.DL_SYSCTL_VREF_MODE
         },
         // DL_SYSCTL_enableTempSensor
         {
             name: "enableTempSensor",
-            displayName: "Enable Temperator Sensor",
-            description: 'Enable the internal Temperatire Sensor connected to the ADC',
+            displayName: "Enable Temperature Sensor",
+            description: 'Enable the internal Temperature Sensor connected to the ADC',
             default: false
         },
         {

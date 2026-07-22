@@ -17,11 +17,15 @@ list(APPEND
      CMAKE_MODULE_PATH
      ${CMAKE_SOURCE_DIR}/source/arch
      ${CMAKE_SOURCE_DIR}/source/driverlib
+     ${CMAKE_SOURCE_DIR}/source/hal
      ${CMAKE_SOURCE_DIR}/source/kernel/freertos
      ${CMAKE_SOURCE_DIR}/source/utils
      ${CMAKE_SOURCE_DIR}/ti_sdk_config/${TI_SDK_DEVICE})
 
 include(${CMAKE_SOURCE_DIR}/source/device/${TI_SDK_DEVICE}/cmake/${TI_SDK_DEVICE}_ti_sdk.cmake)
+
+# Define a variable with the upper case version of TI_SDK_CPU to be used in other cmake files
+string(TOUPPER "${TI_SDK_CPU}" TI_SDK_CPU_UPPER)
 
 # This function displays common variable values used by all cmake files
 function(ti_sdk_show_config)
@@ -38,6 +42,7 @@ function(ti_sdk_show_config)
     ti_sdk_show_variable(TI_SDK_CPU_FPU_SUPPORT)
     ti_sdk_show_variable(TI_SDK_CGT)
     ti_sdk_show_variable(TI_SDK_KW_BUILD)
+    ti_sdk_show_variable(TI_SDK_CODE_COVERAGE)
     message(STATUS "")
 
     message(STATUS "TOOLCHAIN configuration values,")
@@ -74,6 +79,7 @@ function(ti_sdk_show_config)
     ti_sdk_show_variable(TI_SDK_INCLUDE_FREERTOS)
     ti_sdk_show_variable(TI_SDK_INCLUDE_HAL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_MATHLIB_FASTRTS)
+    ti_sdk_show_variable(TI_SDK_INCLUDE_MCAL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_REALTIMELIB)
     ti_sdk_show_variable(TI_SDK_INCLUDE_SOLUTION_MOTOR_CONTROL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_TEMPLATES)
@@ -118,6 +124,20 @@ function(ti_sdk_copy_library_to_libs_folder TARGET)
     add_custom_command(TARGET ${TARGET}
                        POST_BUILD
                        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${TARGET}> "${CMAKE_BINARY_DIR}/../lib/${CMAKE_BUILD_TYPE}/lib${TARGET}_${TI_SDK_CPU}_${TI_SDK_CGT}.a")
+endfunction()
+
+# ~~~
+# This function registers the linker script variables as target properties for the given target
+#
+# Parameters,
+# TARGET   target to register the properties on
+# LIST_VAR name of the variable that holds the list of linker script variable names
+# ~~~
+function(ti_sdk_register_linker_scripts TARGET LIST_VAR)
+    foreach(LINKER_SCRIPT_VAR IN LISTS ${LIST_VAR})
+        message(DEBUG "${LINKER_SCRIPT_VAR} = ${${LINKER_SCRIPT_VAR}}")
+        set_target_properties(${TARGET} PROPERTIES ${LINKER_SCRIPT_VAR} ${${LINKER_SCRIPT_VAR}})
+    endforeach()
 endfunction()
 
 # ~~~
@@ -176,3 +196,11 @@ function(ti_sdk_add_syscfg_file TARGET SYSCONFIG_INPUT_FILE)
     # Add dependency to make sure sysconfig tool is run before building the target
     add_dependencies(${TARGET} ${TARGET}_sysconfig_gen)
 endfunction()
+
+if(TI_SDK_CODE_COVERAGE)
+    # This include file is valid only in TI developer environment
+    include(${CMAKE_SOURCE_DIR}/cmake/ti_sdk_coverage.cmake)
+else()
+    # Explicitly define as empty so TI_SDK_COVERAGE_SUFFIX is always defined
+    set(TI_SDK_COVERAGE_SUFFIX "")
+endif()

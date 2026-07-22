@@ -36,6 +36,13 @@ Two methods are available depending on the motor type and application requiremen
   rotor angle without moving it. Preferred for IPM motors or applications where rotor movement
   at startup is not acceptable.
 
+```{note}
+**Hall Sensor Users**: If your motor uses Hall sensors for commutation feedback, see
+[Hall Sensor Calibration](hall_sensor_calibration.md) for automatic calibration of Hall
+transition angles. Hall calibration must be performed before the first motor startup to
+establish accurate forward and reverse angle tables.
+```
+
 ### Motor Align
 
 Motor alignment is the simplest startup method. A fixed DC voltage vector is applied to the
@@ -51,9 +58,9 @@ Once alignment is complete, the rotor angle is known and the open-loop ramp can 
 #### Configuration
 
 Motor Align parameters are defined as macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and stored in the `Motor_ParamsType` struct in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c).
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c).
 To configure for your motor, update the macro block for your motor and the struct initializer:
 
 ```c
@@ -73,7 +80,7 @@ To configure for your motor, update the macro block for your motor and the struc
 | `AlignCurrent_A` | DC current applied to hold the rotor in place | `1.0` A |
 | `AlignDelay_sec` | Duration the alignment current is held | `5.0` s |
 
-These are consumed by [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 objSets->alignCurrent_A     = motorParams->AlignCurrent_A;
@@ -124,9 +131,9 @@ the rotor position based on the inductance variation caused by magnetic saturati
 #### Configuration
 
 IPD parameters are defined as macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and stored in the `Motor_ParamsType` struct in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c):
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c):
 
 ```c
 /* In motor_params.h — define per-motor IPD macros */
@@ -148,7 +155,7 @@ and stored in the `Motor_ParamsType` struct in
 | `IpdCycleCountMax` | Number of injection cycles (repetitions per sector) | `2` |
 | `IpdTimeoutFault_sec` | Fault timeout if IPD does not complete | `5.0` s |
 
-These are consumed by [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 obj->inputCtrl.startupMode = STARTUP_IPD;
@@ -220,9 +227,9 @@ The open-loop ramp operates in two sub-states:
 ### Configuration
 
 Open-loop ramp parameters are defined as macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and stored in the `Motor_ParamsType` struct in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c):
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c):
 
 ```c
 /* In motor_params.h — define per-motor open-loop ramp macros */
@@ -250,7 +257,7 @@ and stored in the `Motor_ParamsType` struct in
 | `OlTorqueCurrent_A` | Torque current applied during open-loop ramp | `1.0` A |
 | `ForceRunDelay_sec` | Hold time in forced-angle mode after reaching threshold | `1.0` s |
 
-These are consumed by [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 objSets->olSpeedThr             = motorParams->OlSpeedThr_Hz;
@@ -322,8 +329,7 @@ acceleration rate, maximum current, and SVM modulation mode.
 ### Estimator Method
 
 The estimator used for closed-loop angle and speed estimation is selected at runtime via
-`inputCtrl.estimatorMode` in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+`inputCtrl.estimatorMode` in `mtr1_init.c`:
 
 ```c
 /* In mtr1_init.c — select the sensorless observer */
@@ -342,8 +348,8 @@ See [FAST Observer](control_advance_features.md#fast-observer-flux-angle-speed-t
 ### Configuration
 
 Closed-loop transition parameters are defined in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
-and [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h):
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
+and `user_mtr1.h`:
 
 ```c
 /* motor_params.h — per-motor closed-loop tuning macros */
@@ -355,8 +361,7 @@ and [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files
 #define USER_M1_VD_SF          (0.95f)    /* Vd scale factor (fraction of Vs budget reserved for d-axis) */
 ```
 
-These are consumed by
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 /* Closed-loop acceleration rate */
@@ -480,9 +485,9 @@ if (obj->statusVars.stateRunTimeCnt > obj->motorSetsHandle->flyingStartTimeDelay
 ### Configuration
 
 Flying Start parameters are defined as macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and stored in the `Motor_ParamsType` struct in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c):
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c):
 
 ```c
 /* In motor_params.h — define per-motor flying start macros */
@@ -501,7 +506,7 @@ and stored in the `Motor_ParamsType` struct in
 | `FlyingStartMinSpeed_Hz` | Minimum electrical speed to consider the rotor spinning | `3.0` Hz |
 | `FlyingStartDelay_sec` | Detection window — how long to observe before deciding | `0.5` s |
 
-These are consumed by [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 objSets->speedFlyingStart_Hz      = motorParams->FlyingStartMinSpeed_Hz;

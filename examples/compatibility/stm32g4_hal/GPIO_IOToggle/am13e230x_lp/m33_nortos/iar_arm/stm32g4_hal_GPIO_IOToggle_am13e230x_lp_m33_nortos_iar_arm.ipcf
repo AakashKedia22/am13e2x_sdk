@@ -22,9 +22,12 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/hal/am13e230x/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/Hal_Cfg</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
-        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/compatibility/stm32g4_hal/Inc</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/compatibility/stm32g4_hal/STM32G4xx_HAL_Driver/Inc</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/utils/log/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/utils_cfg</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/examples/compatibility/stm32g4_hal/GPIO_IOToggle/am13e230x_lp/m33_nortos</path>
@@ -60,6 +63,7 @@
             <arg>-L$TI_AM13E230X_SDK_INSTALL_DIR$/build/am13e230x/lib/$CONFIG_NAME$</arg>
             <arg>libti_sdk_cfg_default_m33_iar_arm.a</arg>
             <arg>libarch_ti_sdk_cfg_default_m33_iar_arm.a</arg>
+            <arg>libhal_ti_sdk_cfg_default_m33_iar_arm.a</arg>
             <arg>libdriverlib_ti_sdk_cfg_default_m33_iar_arm.a</arg>
             <arg>libstm32g4_hal_ti_sdk_cfg_default_m33_iar_arm.a</arg>
             <arg>libutils_nortos_ti_sdk_cfg_default_m33_iar_arm.a</arg>
@@ -94,7 +98,7 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/compatibility/stm32g4_hal/GPIO_IOToggle/main.c</path>
+        <path copyTo="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/compatibility/stm32g4_hal/GPIO_IOToggle/main.c</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/compatibility/stm32g4_hal/GPIO_IOToggle/am13e230x_lp/m33_nortos/example.syscfg</path>

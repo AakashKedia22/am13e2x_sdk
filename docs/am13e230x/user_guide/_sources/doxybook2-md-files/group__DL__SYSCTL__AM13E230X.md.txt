@@ -46,7 +46,7 @@
 | enum| **[DL_SYSCTL_CMP_LN](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-cmp-ln)** { DL_SYSCTL_CMP_LN0 = 0, DL_SYSCTL_CMP_LN1 = 1}<br>[DL_SYSCTL_CMP_LN]().  |
 | enum| **[DL_SYSCTL_InternalTestNode](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-internaltestnode)** { DL_SYSCTL_TEST_NODE_VDDCORE = 1, DL_SYSCTL_TEST_NODE_VDDA = 2, DL_SYSCTL_TEST_NODE_VSSA = 3, DL_SYSCTL_TEST_NODE_VREFLO = 4, DL_SYSCTL_TEST_NODE_CDAC0H = 5, DL_SYSCTL_TEST_NODE_CDAC0L = 6, DL_SYSCTL_TEST_NODE_CDAC1H = 7, DL_SYSCTL_TEST_NODE_CDAC1L = 8, DL_SYSCTL_TEST_NODE_CDAC2H = 9, DL_SYSCTL_TEST_NODE_CDAC2L = 10, DL_SYSCTL_TEST_NODE_CDAC3H = 11, DL_SYSCTL_TEST_NODE_CDAC3L = 12}<br>[DL_SYSCTL_InternalTestNode]().  |
 | enum| **[DL_SYSCTL_SRAM_BUS](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-sram-bus)** { DL_SYSCTL_SRAM_CBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_CBUS, DL_SYSCTL_SRAM_SBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_SBUS}<br>DL_SYSTCTL_SRAM_BUS.  |
-| enum| **[DL_SYSCTL_VREF_MODE](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-vref-mode)** { DL_SYSCTL_VREF_EXTERNAL = 0x001, DL_SYSCTL_VREF_INTERNAL_3_3_V = 0x000, DL_SYSCTL_VREF_INTERNAL_2_5_V = 0x100}<br>[DL_SYSCTL_VREF_MODE]().  |
+| enum| **[DL_SYSCTL_VREF_MODE](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-vref-mode)** { DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE = 0x101, DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE = 0x001, DL_SYSCTL_VREF_INTERNAL_3_3_V = 0x000, DL_SYSCTL_VREF_INTERNAL_2_5_V = 0x100}<br>[DL_SYSCTL_VREF_MODE]().  |
 
 ## Functions
 
@@ -63,6 +63,8 @@
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicyRUNSLEEP](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicyrunsleep)**(void )<br>Set the RUN/SLEEP mode power policy to RUN0/SLEEP0.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySTOP](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicystop)**(void )<br>Set the STOP mode power policy to STOP0.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySTANDBY0](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicystandby0)**(void )<br>Set the STANDBY mode power policy to STANDBY0.  |
+| __STATIC_INLINE bool | **[DL_SYSCTL_isINITDONEIssued](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-isinitdoneissued)**(void )<br>Checks if INITDONE has been issued by the CSC.  |
+| __STATIC_INLINE void | **[DL_SYSCTL_issueINITDONE](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-issueinitdone)**(void )<br>Indicate that INIT is done.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySTANDBY1](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicystandby1)**(void )<br>Set the STANDBY mode power policy to STANDBY1.  |
 | [DL_SYSCTL_POWER_POLICY_STANDBY](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-power-policy-standby) | **[DL_SYSCTL_getPowerPolicySTANDBY](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-getpowerpolicystandby)**(void )<br>Get the STANDBY mode power policy.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySHUTDOWN](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicyshutdown)**(void )<br>Set power policy to SHUTDOWN mode.  |
@@ -750,9 +752,10 @@ DL_SYSTCTL_SRAM_BUS.
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_SYSCTL_VREF_EXTERNAL | 0x001| External VREF.   |
-| DL_SYSCTL_VREF_INTERNAL_3_3_V | 0x000| Internal 3.3V VREF.   |
-| DL_SYSCTL_VREF_INTERNAL_2_5_V | 0x100| Internal 2.5V VREF.   |
+| DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE | 0x101| External VREF, full-scale (2.5V/3.3V range, no ADC scaling). Apply 2.5V or 3.3V to VREFHI; whatever voltage applied will be used as reference.   |
+| DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE | 0x001| External VREF, half-scale (3.3V range, ADC scales 2x). Apply 1.65V to VREFHI.   |
+| DL_SYSCTL_VREF_INTERNAL_3_3_V | 0x000| Internal VREF, 3.3V range (1.65V generated, ADC scales 2x). Internal reference voltage of 1.65V gets generated.   |
+| DL_SYSCTL_VREF_INTERNAL_2_5_V | 0x100| Internal VREF, 2.5V range (2.5V generated, no ADC scaling). Internal reference voltage of 2.5V gets generated.   |
 
 
 
@@ -921,6 +924,39 @@ Set the STANDBY mode power policy to STANDBY0.
 In STANDBY0, all PD0 peripherals receive the ULPCLK and LFOSCCLK/LFCLK
 
 There are two STANDBY mode policy options: STANDBY0 and STANDBY1.
+
+
+### function DL_SYSCTL_isINITDONEIssued
+
+```
+__STATIC_INLINE bool DL_SYSCTL_isINITDONEIssued(
+    void 
+)
+```
+
+Checks if INITDONE has been issued by the CSC. 
+
+**Returns**: 
+
+  * **true** If INITDONE has been issued 
+  * **false** If INITDONE has not been issued 
+
+
+**Return**: Whether INITDONE has been issued or not
+
+### function DL_SYSCTL_issueINITDONE
+
+```
+__STATIC_INLINE void DL_SYSCTL_issueINITDONE(
+    void 
+)
+```
+
+Indicate that INIT is done. 
+
+After INITDONE is issued, the security configuration is locked and enforced. A SYSRST will occur, restarting startup code execution, and the main application is launched.
+
+There is no hardware support to enforce a timeout if INITDONE is not issued in a reasonable period of time. It is recommended that the CSC use a watchdog to ensure that INITDONE is issued in a timely manner. 
 
 
 ### function DL_SYSCTL_setPowerPolicySTANDBY1

@@ -1,0 +1,160 @@
+\doxysubsection{Driverlib common API}
+\hypertarget{group__DL__COMMON__AM13E230X}{}\label{group__DL__COMMON__AM13E230X}\index{Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DL__COMMON__AM13E230X_gac01ff1d2060da5a99c0a08378e9f43cc}\label{group__DL__COMMON__AM13E230X_gac01ff1d2060da5a99c0a08378e9f43cc} 
+\#define {\bfseries DL\+\_\+\+STATUS\+\_\+\+OK}~(0)
+\begin{DoxyCompactList}\small\item\em STATUS OK. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__COMMON__AM13E230X_gaae1b0e5aee89665f834b2e92029a1373}\label{group__DL__COMMON__AM13E230X_gaae1b0e5aee89665f834b2e92029a1373} 
+\#define {\bfseries DL\+\_\+\+STATUS\+\_\+\+FAIL}~(1)
+\begin{DoxyCompactList}\small\item\em STATUS FAIL. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac9660181819fceac0b5abcd67d76ca6e}{HWREG}}(x)
+\begin{DoxyCompactList}\small\item\em Reads a register as uint32\+\_\+t. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac664ac49fa3d7c414f67572e522a74fb}{HWREGH}}(x)
+\begin{DoxyCompactList}\small\item\em Reads a register as uint16\+\_\+t. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}{HWREGB}}(x)
+\begin{DoxyCompactList}\small\item\em Reads a register as uint8\+\_\+t. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(expr)
+\begin{DoxyCompactList}\small\item\em Assertion macro. {\bfseries{error}} should be defined by application. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad3489db107760a81e8a1382fe6ed6d61}{\+\_\+\+\_\+error\+\_\+\+\_\+}} (const char \texorpdfstring{$\ast$}{*}filename, uint32\+\_\+t line)
+\begin{DoxyCompactList}\small\item\em RAMFUNC macro is added before a function to execute the function from RAM. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\+\_\+\+Common\+\_\+update\+Reg}} (volatile uint32\+\_\+t \texorpdfstring{$\ast$}{*}reg, uint32\+\_\+t val, uint32\+\_\+t mask)
+\begin{DoxyCompactList}\small\item\em Writes value to specified register -\/ retaining bits unaffected by mask. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132}{DL\+\_\+\+Common\+\_\+delay\+Cycles}} (uint32\+\_\+t cycles)
+\begin{DoxyCompactList}\small\item\em Consumes the number of CPU cycles specified. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+APIs used across multiple Driver\+Lib modules 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}\index{Driverlib common API@{Driverlib common API}!ASSERT@{ASSERT}}
+\index{ASSERT@{ASSERT}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{ASSERT}{ASSERT}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6} 
+\#define ASSERT(\begin{DoxyParamCaption}\item[{}]{expr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (!(expr))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \_\_error\_\_(\_\_FILE\_\_,\ \_\_LINE\_\_);\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Assertion macro. {\bfseries{error}} should be defined by application. 
+
+\Hypertarget{group__DL__COMMON__AM13E230X_gac9660181819fceac0b5abcd67d76ca6e}\index{Driverlib common API@{Driverlib common API}!HWREG@{HWREG}}
+\index{HWREG@{HWREG}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{HWREG}{HWREG}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_gac9660181819fceac0b5abcd67d76ca6e} 
+\#define HWREG(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(*((\textcolor{keyword}{volatile}\ uint32\_t\ *)(x)))}
+
+\end{DoxyCode}
+
+
+Reads a register as uint32\+\_\+t. 
+
+\Hypertarget{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}\index{Driverlib common API@{Driverlib common API}!HWREGB@{HWREGB}}
+\index{HWREGB@{HWREGB}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{HWREGB}{HWREGB}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7} 
+\#define HWREGB(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(*((\textcolor{keyword}{volatile}\ uint8\_t\ *)(x)))}
+
+\end{DoxyCode}
+
+
+Reads a register as uint8\+\_\+t. 
+
+\Hypertarget{group__DL__COMMON__AM13E230X_gac664ac49fa3d7c414f67572e522a74fb}\index{Driverlib common API@{Driverlib common API}!HWREGH@{HWREGH}}
+\index{HWREGH@{HWREGH}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{HWREGH}{HWREGH}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_gac664ac49fa3d7c414f67572e522a74fb} 
+\#define HWREGH(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(*((\textcolor{keyword}{volatile}\ uint16\_t\ *)(x)))}
+
+\end{DoxyCode}
+
+
+Reads a register as uint16\+\_\+t. 
+
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DL__COMMON__AM13E230X_gad3489db107760a81e8a1382fe6ed6d61}\index{Driverlib common API@{Driverlib common API}!\_\_error\_\_@{\_\_error\_\_}}
+\index{\_\_error\_\_@{\_\_error\_\_}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{\_\_error\_\_()}{\_\_error\_\_()}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_gad3489db107760a81e8a1382fe6ed6d61} 
+void \+\_\+\+\_\+error\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{uint32\+\_\+t}]{line}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+RAMFUNC macro is added before a function to execute the function from RAM. 
+
+Error function that is called when an invalid argument is passed to an API
+
+It is the application\textquotesingle{}s responsibility to define the {\bfseries{error}} function. A weak definition of the function is available in dl\+\_\+common.\+c file
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em filename} & File Name \\
+\hline
+\mbox{\texttt{ in}}  & {\em line} & Line number \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132}\index{Driverlib common API@{Driverlib common API}!DL\_Common\_delayCycles@{DL\_Common\_delayCycles}}
+\index{DL\_Common\_delayCycles@{DL\_Common\_delayCycles}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_Common\_delayCycles()}{DL\_Common\_delayCycles()}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132} 
+void DL\+\_\+\+Common\+\_\+delay\+Cycles (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{cycles}{}\end{DoxyParamCaption})}
+
+
+
+Consumes the number of CPU cycles specified. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em cycles} & Floor number of cycles to delay. Specifying zero will result in the maximum possible delay. Note that guarantees at least this number of cycles will be delayed, not that exactly this number of cycles will be delayed. If a more precise number of cycle delay value is needed, GPTimer is recommended.\\
+\hline
+\end{DoxyParams}
+Typical variance from this function is 10 cycles or less assuming that the function is located in flash and that caching is enabled. Disabling caching may result in wait-\/states when fetching from flash. Other variance occurs due\+:
+\begin{DoxyItemize}
+\item Amount of register stacking/unstacking around API entry/exit
+\item Value of cycles relative to 4-\/cycle loop counter
+\item Placement of code on a 2-\/ or 4-\/byte aligned boundary 
+\end{DoxyItemize}\Hypertarget{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}\index{Driverlib common API@{Driverlib common API}!DL\_Common\_updateReg@{DL\_Common\_updateReg}}
+\index{DL\_Common\_updateReg@{DL\_Common\_updateReg}!Driverlib common API@{Driverlib common API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_Common\_updateReg()}{DL\_Common\_updateReg()}}
+{\footnotesize\ttfamily \label{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+Common\+\_\+update\+Reg (\begin{DoxyParamCaption}\item[{volatile uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{reg}{, }\item[{uint32\+\_\+t}]{val}{, }\item[{uint32\+\_\+t}]{mask}{}\end{DoxyParamCaption})}
+
+
+
+Writes value to specified register -\/ retaining bits unaffected by mask. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em reg} & Pointer to the register overlay for the peripheral. \\
+\hline
+\mbox{\texttt{ in}}  & {\em val} & Value to be written to the register. \\
+\hline
+\mbox{\texttt{ in}}  & {\em mask} & Mask defines which bits will be altered. \\
+\hline
+\end{DoxyParams}

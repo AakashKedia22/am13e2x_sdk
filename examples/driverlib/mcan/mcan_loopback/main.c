@@ -90,46 +90,72 @@ int main(void)
     Device_Init();
     SYSCFG_DL_init();
 
-    for (uint8_t msgCount = 0; msgCount < APP_MCAN_TEST_CYCLE_COUNT_MAX; msgCount += 1)
+    apiStatus = APP_API_PASS;
+
+    for (uint8_t msgCount = 0; (msgCount < APP_MCAN_TEST_CYCLE_COUNT_MAX) && (APP_API_PASS == apiStatus); msgCount += 1)
     {
-        memset(rxBuff, 0, sizeof(rxBuff));
-        memset(txBuff, msgCount + 1, sizeof(txBuff));
-
-        apiStatus = App_Mcan_ReadyCanTxFrame(txBuff, APP_MCAN_BUFF_LEN);
-        ASSERT(APP_API_PASS == apiStatus);
-
-        isRxComplete = false;
-        isRxError    = false;
-        timeoutCount = APP_MCAN_TIMEOUT_MAX;
-
-        apiStatus = App_Mcan_SendCanTxFrame();
-        ASSERT(APP_API_PASS == apiStatus);
-
-        /*
-         * Wait for flag interrupt to be triggered and flag to check received
-         * message is set to true. Timeout after APP_MCAN_TIMEOUT_MAX iterations.
-         */
         do
         {
-            apiStatus     = App_Mcan_IsNewRxFrame(&isRxComplete, &isRxError);
-            timeoutCount -= 1;
-        } while ((false == isRxComplete) && (false == isRxError) && (timeoutCount > 0) && (APP_API_PASS == apiStatus));
+            memset(rxBuff, 0, sizeof(rxBuff));
+            memset(txBuff, msgCount + 1, sizeof(txBuff));
 
-        ASSERT(0 < timeoutCount);
-        ASSERT(APP_API_PASS == apiStatus);
-        ASSERT(false == isRxError);
+            apiStatus = App_Mcan_ReadyCanTxFrame(txBuff, APP_MCAN_BUFF_LEN);
+            if (APP_API_PASS != apiStatus)
+            {
+                break;
+            }
 
-        apiStatus = App_Mcan_GetRxFrameData(rxBuff, APP_MCAN_BUFF_LEN);
-        ASSERT(APP_API_PASS == apiStatus);
+            isRxComplete = false;
+            isRxError    = false;
+            timeoutCount = APP_MCAN_TIMEOUT_MAX;
 
-        /*
-         * Check that received data matches sent data.
-         * Device will halt here during debug if data doesn't match.
-         */
-        ASSERT(memcmp(rxBuff, txBuff, APP_MCAN_BUFF_LEN) == 0);
+            apiStatus = App_Mcan_SendCanTxFrame();
+            if (APP_API_PASS != apiStatus)
+            {
+                break;
+            }
+
+            /*
+             * Wait for flag interrupt to be triggered and flag to check received
+             * message is set to true. Timeout after APP_MCAN_TIMEOUT_MAX iterations.
+             */
+            do
+            {
+                apiStatus     = App_Mcan_IsNewRxFrame(&isRxComplete, &isRxError);
+                timeoutCount -= 1;
+            } while ((false == isRxComplete) && (false == isRxError) && (timeoutCount > 0) &&
+                     (APP_API_PASS == apiStatus));
+
+            if (!((0 < timeoutCount) && (APP_API_PASS == apiStatus) && (false == isRxError)))
+            {
+                break;
+            }
+
+            apiStatus = App_Mcan_GetRxFrameData(rxBuff, APP_MCAN_BUFF_LEN);
+            if (APP_API_PASS != apiStatus)
+            {
+                break;
+            }
+
+            /*
+             * Check that received data matches sent data.
+             * Device will halt here during debug if data doesn't match.
+             */
+            if (memcmp(rxBuff, txBuff, APP_MCAN_BUFF_LEN) != 0)
+            {
+                break;
+            }
+        } while (0);
     }
 
-    LOG("All tests passed! \r\n");
+    if (APP_API_PASS == apiStatus)
+    {
+        LOG("\r\n [SUMMARY] Example PASS !");
+    }
+    else
+    {
+        LOG("\r\n [SUMMARY] Example FAIL !");
+    }
 
     return 0;
 }

@@ -3,18 +3,16 @@
 
 /* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
 
-`common.getTag("LICENSE_TAG")`
+`common.getTag("LICENSE_TAG", "2024")`
 
 #ifndef ti_sdk_dl_config_h
 #define ti_sdk_dl_config_h
 
-#if defined(__ti_version__) || defined(__TI_COMPILER_VERSION__)
-#define SYSCONFIG_WEAK __attribute__((weak))
-#elif defined(__IAR_SYSTEMS_ICC__)
-#define SYSCONFIG_WEAK __weak
-#endif
-
 #include <driverlib.h>
+#include <cmsis_compiler.h>
+
+#define SYSCONFIG_WEAK __WEAK
+
 
 #ifdef __cplusplus
 extern "C" {

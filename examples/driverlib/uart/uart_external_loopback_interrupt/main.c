@@ -285,11 +285,11 @@ static void App_Uart_VerifyTransfer(void)
 
     if (App_Uart_TotalErrorCount == 0U)
     {
-        LOG("UART EXTERNAL LOOPBACK INTERRUPT : EXAMPLE PASS \n");
+        LOG("Example PASS \n");
     }
     else
     {
-        LOG("UART EXTERNAL LOOPBACK INTERRUPT : EXAMPLE FAIL \n");
+        LOG("Example FAIL \n");
     }
 }
 static void App_Uart_DeInit(void)

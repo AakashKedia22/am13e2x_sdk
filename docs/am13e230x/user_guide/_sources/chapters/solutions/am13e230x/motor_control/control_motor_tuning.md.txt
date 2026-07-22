@@ -40,12 +40,12 @@ estimator during the open-loop phase.
 ## Step 1 — Enter Nameplate Parameters
 
 All motor parameters are stored in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c).
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c).
 To add a new motor:
 
-1. Open [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+1. Open [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
    and add a macro block for your motor. Use an existing motor block as a template:
 
    ```c
@@ -69,7 +69,7 @@ To add a new motor:
    #define MOTOR_PH_Ls_q_H    MOTOR_MY_MOTOR_Ls_q_H
    ```
 
-1. Open [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+1. Open [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c)
    and add a `const Motor_ParamsType` entry for your motor:
 
    ```c
@@ -88,7 +88,7 @@ To add a new motor:
    ```
 
 1. Update the `motorParams_M1` pointer in
-   [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+   [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c)
    to point to your new entry:
 
    ```c
@@ -159,8 +159,7 @@ shaft is free to spin and the load is safe to move before triggering identificat
 
 ### Tuning the Estimation (user_mtr1.h INSTASPIN_EST_ parameters)
 
-The following parameters in
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+The following parameters in `user_mtr1.h`
 control the test signal levels used during identification. Review and adjust them for your
 motor before running InstaSPIN.
 
@@ -179,9 +178,9 @@ observer shows oscillation or poor tracking at high speed:
 
 | Parameter | Location | Default | Description |
 |-----------|----------|---------|-------------|
-| `USER_M1_EST_FLUX_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `0.25f` | Flux estimation scale factor (0.1–1.25) |
-| `USER_M1_EST_FREQ_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | Frequency estimation scale factor (0.5–1.5) |
-| `USER_M1_EST_BEMF_HF_SF` | [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | `1` | BEMF estimation scale factor (0.50–1.25) |
+| `USER_M1_EST_FLUX_HF_SF` | `user_mtr1.h` | `0.25f` | Flux estimation scale factor (0.1–1.25) |
+| `USER_M1_EST_FREQ_HF_SF` | `user_mtr1.h` | `1` | Frequency estimation scale factor (0.5–1.5) |
+| `USER_M1_EST_BEMF_HF_SF` | `user_mtr1.h` | `1` | BEMF estimation scale factor (0.50–1.25) |
 
 ### Watch Window — Monitoring Identification
 
@@ -210,7 +209,7 @@ After InstaSPIN completes, the identified values are written to `motorSetVars_M1
 | `motorSetVars_M1.Ki_spd` | Computed speed loop Ki |
 
 Copy these values into the macro block in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 to make them permanent. See [Applying Results to motor_params.h](#applying-results-to-motor_paramsh).
 
 ---
@@ -354,11 +353,11 @@ for this update.
 
 Set `TI_TUNE_TORQUE_LOOP_BW_RADPS` to match the motor's electrical bandwidth. For motors with
 low inductance (high electrical bandwidth), increase the value. For motors with high inductance,
-reduce it. Typical range is 200–1000 rad/s.
+reduce it. Typical range is 200–2000 rad/s.
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `MATH_TWO_PI * 100.0f` (≈ 628 rad/s, 100 Hz) | Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–1000 rad/s. |
+| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `MATH_TWO_PI * 200.0f` (≈ 1257 rad/s, 200 Hz) | Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–2000 rad/s. |
 
 ##### Rs Estimation Parameters
 
@@ -433,8 +432,9 @@ The parameters below are defined in Section B of
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to `0.4`–`0.5` if the observer fails to lock reliably at the default 30%. |
+| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to `0.4`–`0.5` if the observer fails to lock reliably at the default 20%. |
 | `TI_TUNE_OL_CURRENT_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Open-loop Iq current as a fraction of rated current. Increase for high-friction or high-inertia loads that require more torque to accelerate. Reduce if the motor oscillates during the ramp. |
+| `TI_TUNE_OL_ID_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.05f` | Open-loop d-axis current injection as a fraction of rated current. A small Id injection during OL startup improves angle convergence stability at low angle error. |
 | `TI_TUNE_OL_SETTLE_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `4.0f` | Time (seconds) to hold at the open-loop target speed before handing off to the observer. Increase if the observer needs more time to stabilize before the closed-loop transition. |
 
 ##### Watch Window — Open-Loop Ramp
@@ -461,10 +461,11 @@ The parameters below are defined in Section B of
 
 #### TiTune_STATE_CL_TORQUE_SETTLE — Closed-Loop Torque Settle
 
-In this state motor enters closed loop torque control.TiTune switches the Park/iPark transforms to use
-the observer angle and ramps the Iq reference down from the open-loop current level to a lower
-steady-state bias. The motor runs at a speed determined by the load and the applied Iq bias.
-This phase waits for the speed to stabilize before entering inertia estimation.
+In this state the motor enters closed-loop torque control. TiTune switches the Park/iPark
+transforms to use the observer angle. The Iq reference is held constant at the value inherited
+from the open-loop handoff. The Id reference is ramped from the open-loop injection level down
+to zero over `TI_TUNE_CL_ID_RAMP_TIME_SEC`. This phase waits for the Id ramp to complete
+before entering inertia estimation.
 
 ##### Closed-Loop Torque Settle Parameters
 
@@ -473,42 +474,42 @@ The parameters below are defined in Section B of
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_CL_IQ_TARGET_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.3f` | Steady-state Iq bias as a fraction of rated current. Higher values improve signal-to-noise ratio for inertia estimation but increase motor heating. Reduce to `0.2` for low-inertia motors; increase to `0.4` for high-inertia or high-friction loads. |
-| `TI_TUNE_CL_SETTLE_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Time (seconds) to wait after transitioning to closed-loop before entering inertia estimation. Increase if the motor speed takes longer to stabilize after the open-loop to closed-loop transition. |
+| `TI_TUNE_CL_ID_RAMP_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Time (seconds) to ramp Id from the open-loop injection level to zero after the OL-to-CL handoff. Increase if the motor oscillates during the Id ramp-down. |
 
 ##### Watch Window — Closed-Loop Torque Settle
 
 | Expression | Description |
 |------------|-------------|
-| `TiTune_M1.CL.IqRef_A` | Current Iq reference during settle (A) — ramps down toward `IqTarget_A` |
-| `TiTune_M1.CL.IqTarget_A` | Steady-state Iq target for inertia estimation bias (A) |
+| `TiTune_M1.CL.IqRef_A` | Iq reference held constant at OL handoff value (A) |
+| `TiTune_M1.CL.IdRef_A` | Id reference ramping from OL injection level to zero (A) |
 | `TiTune_M1.CL.SettleCount` | Elapsed settle time counter (samples) |
-| `TiTune_M1.CL.SettleTarget` | Required settle time in samples |
+| `TiTune_M1.CL.SettleTarget` | Required settle time in samples (derived from `TI_TUNE_CL_ID_RAMP_TIME_SEC`) |
 | `TiTune_M1.Config.Speed_Hz` | Observer estimated electrical speed (Hz) — should stabilize during this phase |
 | `TiTune_M1.Status.Idq_A.value[1]` | Measured Iq feedback (A) — should track `CL.IqRef_A` |
 
 ##### Troubleshooting Closed-Loop Torque Settle
 
-- If the motor speed oscillates and does not settle: increase `TI_TUNE_CL_SETTLE_TIME_SEC` to
-  allow more time for the speed to stabilize. Also verify that the current PI gains are
-  reasonable (check that LDQ and Rs estimation completed without errors).
-- If the motor decelerates to a stop during this phase: increase `TI_TUNE_CL_IQ_TARGET_FRACTION`
-  to provide more torque to overcome friction.
-- If the motor accelerates beyond a safe speed: reduce `TI_TUNE_CL_IQ_TARGET_FRACTION`.
+- If the motor oscillates during the Id ramp-down: increase `TI_TUNE_CL_ID_RAMP_TIME_SEC` to
+  slow the ramp. Also verify that the current PI gains are reasonable (check that LDQ and Rs
+  estimation completed without errors).
+- If the motor decelerates to a stop during this phase: the Iq inherited from OL handoff may
+  be too low. Increase `TI_TUNE_OL_CURRENT_FRACTION` so the OL phase runs at a higher current.
+- If the motor accelerates beyond a safe speed: reduce `TI_TUNE_OL_CURRENT_FRACTION`.
 
 #### TiTune_STATE_INERTIA_EST — Inertia and Damping Estimation
 
 TiTune estimates rotor inertia (`J`) and damping (`B`) using a two-phase process:
 
-1. **Steady-state torque-speed sweep**: The algorithm steps the Iq current down from the
-   initial level in configurable percentage decrements. At each step it waits for the speed to
-   settle, then records the torque-speed operating point. A linear regression over the collected
-   points estimates the DC plant gain (`G_DC`).
+1. **Upward current ramp with torque-speed capture**: The algorithm ramps Iq upward from the
+   CL handoff level toward a target speed (`TI_TUNE_J_COAST_TARGET_SPEED_FRACTION`). The speed
+   range is divided into `TI_TUNE_J_COAST_NUM_STEPS` equal steps. At each step it waits for
+   the speed to settle, then records the torque-speed operating point. A linear regression over
+   the collected points estimates the DC plant gain (`G_DC`).
 
-2. **Coast-down**: After the sweep, Iq is set to zero and the speed decay is recorded. An
-   exponential fit of the speed decay yields the mechanical time constant (`tau_estimated`).
-   Combined with `G_DC` and the identified Ke, the algorithm computes the speed PI gains
-   `Kp_spd` and `Ki_spd`.
+2. **Coast-down (freewheel)**: After the ramp, Iq is set to zero and the speed decay is
+   recorded. An exponential fit of the speed decay yields the mechanical time constant
+   (`tau_estimated`). Combined with `G_DC` and the identified Ke, the algorithm computes the
+   speed PI gains `Kp_spd` and `Ki_spd`.
 
 ##### Inertia Estimation Parameters
 
@@ -519,28 +520,23 @@ The user-tunable values are defined in Section B of
 
 | Parameter | Location | Default | Description / Tuning Guidance |
 |-----------|----------|---------|-------------------------------|
-| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Settling time per steady-state test point (seconds). The motor is held at each current step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state. |
-| `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.5f` | Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning. |
-| `TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Current decrement step for the downward steady-state sweep (percentage of initial current per step). Reduce for finer resolution on motors with a weak torque-speed relationship. |
-| `TI_TUNE_J_COAST_MIN_CURRENT_PERCENT` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | Minimum current percentage during the steady-state sweep. The sweep stops when this level is reached. Increase if the motor stalls at low current levels. |
+| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `5.0f` | Settling time per speed-step test point (seconds). The motor is held at each speed step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state. |
+| `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning. |
 | `TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `0.2f` | Coast-down stop threshold as a fraction of the initial coast-down speed. The coast-down recording stops when speed falls below this fraction. Reduce for high-damping systems where speed decays slowly. |
-| `TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | IIR low-pass filter cutoff frequency for Iq and Vq signals during steady-state settling (Hz). Reduce for noisy current measurements. |
-| `TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | IIR low-pass filter cutoff frequency for speed signal during steady-state settling (Hz). Reduce for noisy speed feedback. |
+| `TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `10.0f` | IIR low-pass filter cutoff frequency for Iq and Vq signals during speed-step settling (Hz). Reduce for noisy current measurements. |
+| `TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ` | [`ti_tune.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/ti_tune.h) Section B | `2.0f` | IIR low-pass filter cutoff frequency for speed signal during speed-step settling (Hz). Reduce for noisy speed feedback. |
 
 ##### Watch Window — Inertia Estimation
 
 | Expression | Description |
 |------------|-------------|
 | `TiTune_M1.TiTune_J_Coast.state` | Current sub-state of the inertia estimation state machine |
-| `TiTune_M1.TiTune_J_Coast.currentPercentage` | Current percentage being applied during the steady-state sweep |
-| `TiTune_M1.TiTune_J_Coast.numSteadyStatePoints` | Number of valid steady-state data points collected so far |
-| `TiTune_M1.TiTune_J_Coast.speedFiltered_pu` | IIR-filtered speed feedback during steady-state settling (per-unit) |
-| `TiTune_M1.TiTune_J_Coast.iqFiltered_pu` | IIR-filtered Iq reference during steady-state settling (per-unit) |
-| `TiTune_M1.TiTune_J_Coast.G_DC` | Estimated DC plant gain Δωe/ΔIq (rad/s per A) — available after steady-state sweep |
+| `TiTune_M1.TiTune_J_Coast.numSteadyStatePoints` | Number of valid torque-speed data points collected so far |
+| `TiTune_M1.TiTune_J_Coast.speedFiltered_pu` | IIR-filtered speed feedback during speed-step settling (per-unit) |
+| `TiTune_M1.TiTune_J_Coast.iqFiltered_pu` | IIR-filtered Iq reference during speed-step settling (per-unit) |
+| `TiTune_M1.TiTune_J_Coast.G_DC` | Estimated DC plant gain delta-we/delta-Iq (rad/s per A) — available after ramp |
 | `TiTune_M1.TiTune_J_Coast.tau_estimated` | Estimated mechanical time constant from coast-down (seconds) |
-| `TiTune_M1.TiTune_J_Coast.lambda_PM` | Estimated back-EMF constant λ\_PM (V·s/rad) — diagnostic cross-check against Ke |
-| `TiTune_M1.TiTune_J_Coast.Kp_spd` | Computed speed PI proportional gain |
-| `TiTune_M1.TiTune_J_Coast.Ki_spd` | Computed speed PI integral gain |
+| `TiTune_M1.TiTune_J_Coast.lambda_PM` | Estimated back-EMF constant lambda_PM (V*s/rad) — diagnostic cross-check against Ke |
 | `TiTune_M1.TiTune_J_Coast.finish` | `true` when inertia estimation is complete |
 | `TiTune_M1.TiTune_J_Coast.error` | `true` if estimation encountered an error |
 
@@ -548,7 +544,7 @@ The user-tunable values are defined in Section B of
 
 | Expression | Description |
 |------------|-------------|
-| `TiTune_M1.Results.J_Kgm2` | Identified rotor inertia (kg·m²) |
+| `TiTune_M1.Results.J_Kgm2` | Identified rotor inertia (kg*m^2) |
 | `TiTune_M1.Results.Ke_VpHz` | Identified back-EMF constant (V/Hz) |
 | `TiTune_M1.Results.Spd_Kp` | Computed speed loop proportional gain |
 | `TiTune_M1.Results.Spd_Ki` | Computed speed loop integral gain |
@@ -558,16 +554,16 @@ The user-tunable values are defined in Section B of
 - If `TiTune_M1.TiTune_J_Coast.error = true`: the estimation failed. Common causes are that
   the motor speed does not change when current changes (motor stalled or load too heavy), or
   that the coast-down speed decays too quickly to collect enough samples. Check that the motor
-  is spinning freely and that `TI_TUNE_CL_IQ_TARGET_FRACTION` is high enough to keep the motor
-  running.
-- If `numSteadyStatePoints` stays at zero: the speed is not changing between current steps.
-  Increase `TI_TUNE_CL_IQ_TARGET_FRACTION` so the motor runs at a higher initial speed, or
-  reduce `TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP` for finer current steps.
+  is spinning freely and that `TI_TUNE_OL_CURRENT_FRACTION` is high enough to keep the motor
+  running into the inertia phase.
+- If `numSteadyStatePoints` stays at zero: the speed is not reaching the first step threshold.
+  Increase `TI_TUNE_OL_CURRENT_FRACTION` so the motor enters the inertia phase at a higher
+  speed, or reduce `TI_TUNE_J_COAST_NUM_STEPS` for fewer, larger speed steps.
 - If the speed loop is too aggressive after applying the computed gains: reduce
-  `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` (for example, from `0.5` to `0.3`) to lower the
+  `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` (for example, from `0.2` to `0.1`) to lower the
   crossover frequency and increase phase margin.
 - If the speed loop is too slow: increase `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` (for
-  example, from `0.5` to `0.7`).
+  example, from `0.2` to `0.4`).
 - For noisy systems where `G_DC` or `tau_estimated` appear unreliable: increase
   `TI_TUNE_J_COAST_SETTLING_TIME_SEC` and reduce the filter cutoff frequencies
   `TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ` and `TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ`.
@@ -585,15 +581,16 @@ and are intended for user adjustment. Do not modify Section C parameters.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | `MATH_TWO_PI * 100.0f` | Current loop bandwidth (rad/s) — increase for low-inductance motors |
+| `TI_TUNE_TORQUE_LOOP_BW_RADPS` | `MATH_TWO_PI * 200.0f` | Current loop bandwidth (rad/s) — increase for low-inductance motors |
 | `TI_TUNE_RS_TEST_CURRENT1_FRACTION` | `0.4f` | Rs test current 1 (fraction of rated) |
 | `TI_TUNE_RS_TEST_CURRENT2_FRACTION` | `0.5f` | Rs test current 2 (fraction of rated) |
-| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | `0.5f` | Open-loop target speed (fraction of rated) |
+| `TI_TUNE_OL_SPEED_TARGET_FRACTION` | `0.2f` | Open-loop target speed (fraction of rated) |
 | `TI_TUNE_OL_CURRENT_FRACTION` | `0.2f` | Open-loop Iq current (fraction of rated) |
+| `TI_TUNE_OL_ID_FRACTION` | `0.05f` | Open-loop d-axis current injection (fraction of rated) |
 | `TI_TUNE_OL_SETTLE_TIME_SEC` | `4.0f` | Open-loop settle time before observer handoff (s) |
-| `TI_TUNE_CL_IQ_TARGET_FRACTION` | `0.3f` | Closed-loop Iq bias for inertia estimation (fraction of rated) |
-| `TI_TUNE_CL_SETTLE_TIME_SEC` | `5.0f` | Closed-loop settle time before inertia estimation (s) |
-| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | `5.0f` | Settling time per coast-down test point (s) |
+| `TI_TUNE_CL_ID_RAMP_TIME_SEC` | `5.0f` | CL Id ramp-down time from OL injection level to zero (s) |
+| `TI_TUNE_J_COAST_SETTLING_TIME_SEC` | `5.0f` | Settling time per speed-step test point (s) |
+| `TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR` | `0.2f` | Speed loop crossover frequency factor (fraction of plant pole) |
 
 ### Watch Window — Monitoring Identification
 
@@ -625,7 +622,7 @@ After TiTune completes, the identified values are in `TiTune_M1.Results`:
 | `TiTune_M1.Results.Spd_Ki` | Computed speed loop Ki |
 
 Copy these values into the macro block in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 to make them permanent. See [Applying Results to motor_params.h](#applying-results-to-motor_paramsh).
 
 ---
@@ -634,7 +631,7 @@ to make them permanent. See [Applying Results to motor_params.h](#applying-resul
 
 After a successful identification run (InstaSPIN or TiTune), copy the identified values back
 into the motor macro block in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 1. Read the identified values from the watch window (see Results sections above).
 
@@ -779,8 +776,8 @@ No additional hardware is required.
 | `SERIAL_DATA_PLOT` | `UC1` | `PA0` (TX only) | 4 000 000 |
 
 The UART is already configured in the reference `.syscfg` files
-([`3sh_sl_foc_drv8323rh.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/am13e230x_lp/m33_nortos/3sh_sl_foc_drv8323rh.syscfg),
-[`1sh_sl_foc_drv8329a.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/1sh_sl_foc_drv8329a/am13e230x_lp/m33_nortos/1sh_sl_foc_drv8329a.syscfg)).
+([`3sh_sen_less_foc_drv8323rh.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/am13e230x_lp/m33_nortos/3sh_sen_less_foc_drv8323rh.syscfg),
+[`1sh_sen_less_foc_drv8329a.syscfg`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/am13e230x_lp/m33_nortos/1sh_sen_less_foc_drv8329a.syscfg)).
 
 #### Packet Format
 

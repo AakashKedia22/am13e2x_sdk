@@ -90,15 +90,10 @@ void Arch_Interrupt_Init(void)
     /* Disable IRQs by setting PRIMASK - execution priority to 0 */
     __disable_irq();
 
-    /* Linker file exported symbol for start of .intvecs section where the interrupt vectors are placed */
-    extern uint32_t __INT_VECS_START;
-
-    /* Set Vector Table Offset Register */
-    SCB->VTOR = (uint32_t)&__INT_VECS_START;
-
     /* Initialize all interrupts
      * - disable all external interrupts, clears pending status and sets default priority */
-    for (int32_t intrNum = 0; intrNum < ARCH_INTERRUPT_M33_CFG_NUM_DEVICE_PERIPHERAL_INTERRUPTS; intrNum++)
+    int32_t intrNum;
+    for (intrNum = 0; intrNum < ARCH_INTERRUPT_M33_CFG_NUM_DEVICE_PERIPHERAL_INTERRUPTS; intrNum++)
     {
         IRQn_Type irqIdx = (IRQn_Type)(intrNum);
 
@@ -238,11 +233,26 @@ int32_t Arch_Interrupt_RestorePriorityMask(uint32_t oldIntrPriorityMask)
 
 int32_t Arch_Interrupt_GetActiveIrqNum(void)
 {
-    uint32_t irqNum;
-    /* IPSR bits [8:0] holds the exception number of the currently-executing exception (unsigned value).
-     * Convert the exception number to interrupt number */
-    irqNum = (__get_IPSR() & (uint32_t)0x1FFU) - (uint32_t)NVIC_USER_IRQ_OFFSET;
-    return ((int32_t)irqNum);
+    int32_t  retVal;
+    uint32_t exceptionNum;
+
+    /* IPSR bits [8:0] hold the exception number of the currently-executing exception. */
+    exceptionNum = __get_IPSR() & (uint32_t)0x1FFU;
+
+    if (exceptionNum == 0U)
+    {
+        /* A value of 0 indicates thread mode . */
+        retVal = ARCH_INTERRUPT_INVALID_INTR_NUM;
+    }
+    else
+    {
+        /* Convert the exception number to signed interrupt number (IRQn_Type - CMSIS convention):
+         * - CPU exceptions (IPSR 1-15)  -> negative values [-15, -1]
+         * - Peripheral IRQs (IPSR 16+)  -> non-negative values [0, ...] */
+        retVal = (int32_t)exceptionNum - (int32_t)NVIC_USER_IRQ_OFFSET;
+    }
+
+    return retVal;
 }
 
 /* ========================================================================== */
@@ -261,7 +271,8 @@ static void Arch_Interrupt_RelocateInterruptVectorTableToRAM(void)
         baseAddress = (void (**)(void))SCB->VTOR;
 
         /* Copy the vector table from Flash to RAM */
-        for (int32_t idx = 0; idx < ARCH_INTERRUPT_M33_NUM_INTERRUPTS; idx++)
+        int32_t idx;
+        for (idx = 0; idx < ARCH_INTERRUPT_M33_NUM_INTERRUPTS; idx++)
         {
             Arch_Interrupt_M33RAMVectors[idx] = baseAddress[idx];
         }

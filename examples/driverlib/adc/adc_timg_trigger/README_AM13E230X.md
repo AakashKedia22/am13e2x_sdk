@@ -27,7 +27,7 @@ that no timer interrupts are missed.
     TIMG
         1 instance.
     GPIO
-        PASS LED (PB0), FAIL LED (PA5).
+        2 GPIOs connected to LEDs.
     VREF
         Internal reference voltage. 3.3V reference range.
     SoC
@@ -40,3 +40,13 @@ that no timer interrupts are missed.
 Analog signal input to ADC pin
 
 - Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 21 (PA16) to Analog signal from an external source
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)

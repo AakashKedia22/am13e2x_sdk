@@ -42,6 +42,9 @@
 * [DL_ECAP_Config](structDL__ECAP__Config.md) <br>ECAP configuration structure. 
 * [DL_ECAP_InterruptsConfig](structDL__ECAP__InterruptsConfig.md) <br>ECAP interrupt configuration structure. 
 * [DL_ECAP_SyncConfig](structDL__ECAP__SyncConfig.md) <br>ECAP sync configuration structure. 
+* [DL_EPI_AddrMapConfig](structDL__EPI__AddrMapConfig.md) <br>EPI address mapping configuration. 
+* [DL_EPI_GPConfig](structDL__EPI__GPConfig.md) <br>EPI General-Purpose mode configuration. 
+* [DL_EPI_SDRAM_Config](structDL__EPI__SDRAM__Config.md) <br>EPI SDRAM mode configuration. 
 * [DL_EQEP_Config](structDL__EQEP__Config.md) <br>EQEP configuration structure. 
 * [DL_EQEP_InputConfig](structDL__EQEP__InputConfig.md) <br>EQEP Input configuration structure. 
 * [DL_EQEP_InterruptConfig](structDL__EQEP__InterruptConfig.md) <br>EQEP Interrupt configuration structure. 
@@ -110,10 +113,8 @@
 * [DL_SYSCTL_SYSPLLConfig](structDL__SYSCTL__SYSPLLConfig.md) <br>Configuration struct for [DL_SYSCTL_configSYSPLL](). 
 * [DL_Timer_CaptureCombinedConfig](structDL__Timer__CaptureCombinedConfig.md) <br>Configuration struct for [DL_Timer_initCaptureCombinedMode](). 
 * [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md) <br>Configuration struct for [DL_Timer_initCaptureMode](). 
-* [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md) <br>Configuration struct for [DL_Timer_initCaptureTriggerMode](). 
 * [DL_Timer_ClockConfig](structDL__Timer__ClockConfig.md) <br>Configuration struct for [DL_Timer_setClockConfig](). 
 * [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md) <br>Configuration struct for [DL_Timer_initCompareMode](). 
-* [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md) <br>Configuration struct for [DL_Timer_initCompareTriggerMode](). 
 * [DL_Timer_Input_Chan_Config](structDL__Timer__Input__Chan__Config.md) <br>Configuration struct to store Input channel configuration. 
 * [DL_Timer_Input_Pair_Chan_Config](structDL__Timer__Input__Pair__Chan__Config.md) <br>Configuration struct to store Input Pair channel configuration. 
 * [DL_Timer_PWMConfig](structDL__Timer__PWMConfig.md) <br>Configuration struct for [DL_Timer_initPWMMode](). 
@@ -199,6 +200,9 @@ structDL__ECAP__CaptureModeConfig.md
 structDL__ECAP__Config.md
 structDL__ECAP__InterruptsConfig.md
 structDL__ECAP__SyncConfig.md
+structDL__EPI__AddrMapConfig.md
+structDL__EPI__GPConfig.md
+structDL__EPI__SDRAM__Config.md
 structDL__EQEP__Config.md
 structDL__EQEP__InputConfig.md
 structDL__EQEP__InterruptConfig.md
@@ -267,10 +271,8 @@ structDL__SPI__backupConfig.md
 structDL__SYSCTL__SYSPLLConfig.md
 structDL__Timer__CaptureCombinedConfig.md
 structDL__Timer__CaptureConfig.md
-structDL__Timer__CaptureTriggerConfig.md
 structDL__Timer__ClockConfig.md
 structDL__Timer__CompareConfig.md
-structDL__Timer__CompareTriggerConfig.md
 structDL__Timer__Input__Chan__Config.md
 structDL__Timer__Input__Pair__Chan__Config.md
 structDL__Timer__PWMConfig.md

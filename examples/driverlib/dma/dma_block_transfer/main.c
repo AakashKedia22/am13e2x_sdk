@@ -108,12 +108,14 @@ int main()
     DL_DMA_clearInterruptStatus(DMACH_0_DMA_INST, DMACH_0_CHANNEL_INTERRUPT_MASK);
     DL_DMA_disableChannel(DMACH_0_DMA_INST, DMACH_0_CHANNEL_ID);
 
-    /* verify */
-    ASSERT(timeout > 0);
-
-    ASSERT(memcmp(App_SrcBuffer, App_DestBuffer, sizeof(App_SrcBuffer)) == 0);
-
-    LOG("All test passed!\r\n");
+    if ((timeout > 0) && (memcmp(App_SrcBuffer, App_DestBuffer, sizeof(App_SrcBuffer)) == 0))
+    {
+        LOG("\r\n [SUMMARY] Example PASS !");
+    }
+    else
+    {
+        LOG("\r\n [SUMMARY] Example FAIL !");
+    }
 
     return 0;
 }

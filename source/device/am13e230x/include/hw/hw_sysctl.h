@@ -1,6 +1,6 @@
 /*****************************************************************************
 
-  Copyright (C) 2025 Texas Instruments Incorporated - http://www.ti.com/
+  Copyright (C) 2026 Texas Instruments Incorporated - http://www.ti.com/
 
   Redistribution and use in source and binary forms, with or without
   modification, are permitted provided that the following conditions
@@ -65,8 +65,25 @@
 /******************************************************************************
 * SYSCTL Registers
 ******************************************************************************/
+#define SYSCTL_SECCFG_OFS                        ((uint32_t)0x00003000U)
 #define SYSCTL_SOCLOCK_OFS                       ((uint32_t)0x00001000U)
 
+
+/** @addtogroup SYSCTL_SECCFG
+  @{
+*/
+
+typedef struct {
+       uint32_t RESERVED0[14];
+  __O  uint32_t FLBANKSWPPOLICY;                   /* !< (@ 0x00003038) Flash Bank Swap Policy */
+  __O  uint32_t FLBANKSWP;                         /* !< (@ 0x0000303C) Flash MAIN bank address swap */
+       uint32_t RESERVED1[2];
+  __I  uint32_t SECSTATUS;                         /* !< (@ 0x00003048) Security Configuration  status */
+       uint32_t RESERVED2[5];
+  __O  uint32_t INITDONE;                          /* !< (@ 0x00003060) INITCODE PASS */
+} SYSCTL_SECCFG_Regs;
+
+/*@}*/ /* end of group SYSCTL_SECCFG */
 
 /** @addtogroup SYSCTL_SOCLOCK
   @{
@@ -203,6 +220,8 @@ typedef struct {
 typedef struct {
        uint32_t RESERVED0[1024];
   SYSCTL_SOCLOCK_Regs  SOCLOCK;                           /* !< (@ 0x00001000) SYSCTL SOCLOCK Region */
+       uint32_t RESERVED1[1748];
+  SYSCTL_SECCFG_Regs  SECCFG;                            /* !< (@ 0x00003000) SYSCTL SECCFG Region */
 } SYSCTL_Regs;
 
 /*@}*/ /* end of group SYSCTL */
@@ -301,6 +320,11 @@ typedef struct {
 #define SYSCTL_AM13SPARESOCLOCK3                 (0x000014A8U)
 #define SYSCTL_AM13SPARESOCLOCK4                 (0x000014ACU)
 
+#define SYSCTL_FLBANKSWPPOLICY                   (0x00003038U)
+#define SYSCTL_FLBANKSWP                         (0x0000303CU)
+#define SYSCTL_SECSTATUS                         (0x00003048U)
+#define SYSCTL_INITDONE                          (0x00003060U)
+
 
 
 #if defined ( __CC_ARM )
@@ -310,6 +334,66 @@ typedef struct {
 /******************************************************************************
 * SYSCTL Register Control Bits
 ******************************************************************************/
+
+/* SYSCTL_FLBANKSWPPOLICY Bits */
+/* SYSCTL_FLBANKSWPPOLICY[KEY] Bits */
+#define SYSCTL_FLBANKSWPPOLICY_KEY_OFS           (24)                            /* !< KEY Offset */
+#define SYSCTL_FLBANKSWPPOLICY_KEY_MASK          ((uint32_t)0xFF000000U)         /* !< Must have KEY==0xCA(202) for write */
+#define SYSCTL_FLBANKSWPPOLICY_KEY_VALUE         ((uint32_t)0xCA000000U)         /* !< Write Key */
+/* SYSCTL_FLBANKSWPPOLICY[DISABLE] Bits */
+#define SYSCTL_FLBANKSWPPOLICY_DISABLE_OFS       (0)                             /* !< DISABLE Offset */
+#define SYSCTL_FLBANKSWPPOLICY_DISABLE_MASK      ((uint32_t)0x00000001U)         /* !< 1: Disables Policy To Allow Flash
+                                                                                    Bank Swapping */
+#define SYSCTL_FLBANKSWPPOLICY_DISABLE_TRUE      ((uint32_t)0x00000001U)         /* !< Disallow Bank Swap */
+
+/* SYSCTL_FLBANKSWP Bits */
+/* SYSCTL_FLBANKSWP[KEY] Bits */
+#define SYSCTL_FLBANKSWP_KEY_OFS                 (24)                            /* !< KEY Offset */
+#define SYSCTL_FLBANKSWP_KEY_MASK                ((uint32_t)0xFF000000U)         /* !< The key value of 58h (88) must be
+                                                                                    written with USEUPPER to change the
+                                                                                    bank swap configuration. */
+#define SYSCTL_FLBANKSWP_KEY_VALUE               ((uint32_t)0x58000000U)         /* !< Issue write */
+/* SYSCTL_FLBANKSWP[USEUPPER] Bits */
+#define SYSCTL_FLBANKSWP_USEUPPER_OFS            (0)                             /* !< USEUPPER Offset */
+#define SYSCTL_FLBANKSWP_USEUPPER_MASK           ((uint32_t)0x00000001U)         /* !< 1: Use Upper Bank as Logical 0 */
+#define SYSCTL_FLBANKSWP_USEUPPER_DISABLE        ((uint32_t)0x00000000U)         /* !< Normal (default) memory map
+                                                                                    addressing scheme */
+#define SYSCTL_FLBANKSWP_USEUPPER_ENABLE         ((uint32_t)0x00000001U)         /* !< Flash upper region address space
+                                                                                    swapped with lower region */
+
+/* SYSCTL_SECSTATUS Bits */
+/* SYSCTL_SECSTATUS[FLBANKSWPPOLICY] Bits */
+#define SYSCTL_SECSTATUS_FLBANKSWPPOLICY_OFS     (10)                            /* !< FLBANKSWPPOLICY Offset */
+#define SYSCTL_SECSTATUS_FLBANKSWPPOLICY_MASK    ((uint32_t)0x00000400U)         /* !< 1: Upper and Lower Banks allowed to
+                                                                                    be swapped */
+#define SYSCTL_SECSTATUS_FLBANKSWPPOLICY_DISABLED ((uint32_t)0x00000000U)
+#define SYSCTL_SECSTATUS_FLBANKSWPPOLICY_ENABLED ((uint32_t)0x00000400U)
+/* SYSCTL_SECSTATUS[FLBANKSWP] Bits */
+#define SYSCTL_SECSTATUS_FLBANKSWP_OFS           (12)                            /* !< FLBANKSWP Offset */
+#define SYSCTL_SECSTATUS_FLBANKSWP_MASK          ((uint32_t)0x00001000U)         /* !< 1: Upper and Lower Banks have been
+                                                                                    swapped */
+/* SYSCTL_SECSTATUS[INITDONE] Bits */
+#define SYSCTL_SECSTATUS_INITDONE_OFS            (0)                             /* !< INITDONE Offset */
+#define SYSCTL_SECSTATUS_INITDONE_MASK           ((uint32_t)0x00000001U)         /* !< 1: CSC has been completed */
+#define SYSCTL_SECSTATUS_INITDONE_NO             ((uint32_t)0x00000000U)         /* !< INIT is not yet done */
+#define SYSCTL_SECSTATUS_INITDONE_YES            ((uint32_t)0x00000001U)         /* !< INIT is done */
+/* SYSCTL_SECSTATUS[CSCEXISTS] Bits */
+#define SYSCTL_SECSTATUS_CSCEXISTS_OFS           (2)                             /* !< CSCEXISTS Offset */
+#define SYSCTL_SECSTATUS_CSCEXISTS_MASK          ((uint32_t)0x00000004U)         /* !< 1: CSC Exists in the system */
+#define SYSCTL_SECSTATUS_CSCEXISTS_NO            ((uint32_t)0x00000000U)         /* !< System does not have a CSC */
+#define SYSCTL_SECSTATUS_CSCEXISTS_YES           ((uint32_t)0x00000004U)         /* !< System does have a CSC */
+
+/* SYSCTL_INITDONE Bits */
+/* SYSCTL_INITDONE[KEY] Bits */
+#define SYSCTL_INITDONE_KEY_OFS                  (24)                            /* !< KEY Offset */
+#define SYSCTL_INITDONE_KEY_MASK                 ((uint32_t)0xFF000000U)         /* !< Must have KEY==0x9D(157) for write */
+#define SYSCTL_INITDONE_KEY_VALUE                ((uint32_t)0x9D000000U)         /* !< Issue Reset */
+/* SYSCTL_INITDONE[PASS] Bits */
+#define SYSCTL_INITDONE_PASS_OFS                 (0)                             /* !< PASS Offset */
+#define SYSCTL_INITDONE_PASS_MASK                ((uint32_t)0x00000001U)         /* !< INITCODE writes 1 for PASS, left
+                                                                                    unwritten a timeout will occur if not
+                                                                                    blocked */
+#define SYSCTL_INITDONE_PASS_TRUE                ((uint32_t)0x00000001U)         /* !< INITCODE PASS */
 
 /* SYSCTL_IIDX Bits */
 /* SYSCTL_IIDX[STAT] Bits */
@@ -1632,90 +1716,105 @@ typedef struct {
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP0_MASK ((uint32_t)0x00000001U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP0_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP0_ASSERT ((uint32_t)0x00000001U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_EQEP1] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP1_OFS (1)                             /* !< RESETASSERT_EQEP1 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP1_MASK ((uint32_t)0x00000002U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP1_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP1_ASSERT ((uint32_t)0x00000002U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_EQEP2] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP2_OFS (2)                             /* !< RESETASSERT_EQEP2 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP2_MASK ((uint32_t)0x00000004U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP2_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_EQEP2_ASSERT ((uint32_t)0x00000004U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_ECAP0] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP0_OFS (3)                             /* !< RESETASSERT_ECAP0 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP0_MASK ((uint32_t)0x00000008U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP0_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP0_ASSERT ((uint32_t)0x00000008U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_ECAP1] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP1_OFS (4)                             /* !< RESETASSERT_ECAP1 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP1_MASK ((uint32_t)0x00000010U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP1_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_ECAP1_ASSERT ((uint32_t)0x00000010U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_PWM0] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM0_OFS (5)                             /* !< RESETASSERT_PWM0 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM0_MASK ((uint32_t)0x00000020U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM0_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM0_ASSERT ((uint32_t)0x00000020U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_PWM1] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM1_OFS (6)                             /* !< RESETASSERT_PWM1 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM1_MASK ((uint32_t)0x00000040U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM1_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM1_ASSERT ((uint32_t)0x00000040U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_PWM2] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM2_OFS (7)                             /* !< RESETASSERT_PWM2 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM2_MASK ((uint32_t)0x00000080U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM2_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM2_ASSERT ((uint32_t)0x00000080U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_PWM3] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM3_OFS (8)                             /* !< RESETASSERT_PWM3 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM3_MASK ((uint32_t)0x00000100U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM3_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM3_ASSERT ((uint32_t)0x00000100U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_PWM4] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM4_OFS (9)                             /* !< RESETASSERT_PWM4 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM4_MASK ((uint32_t)0x00000200U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM4_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_PWM4_ASSERT ((uint32_t)0x00000200U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_CMPSS0] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS0_OFS (10)                            /* !< RESETASSERT_CMPSS0 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS0_MASK ((uint32_t)0x00000400U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS0_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS0_ASSERT ((uint32_t)0x00000400U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_CMPSS1] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS1_OFS (11)                            /* !< RESETASSERT_CMPSS1 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS1_MASK ((uint32_t)0x00000800U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS1_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS1_ASSERT ((uint32_t)0x00000800U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_CMPSS2] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS2_OFS (12)                            /* !< RESETASSERT_CMPSS2 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS2_MASK ((uint32_t)0x00001000U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS2_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS2_ASSERT ((uint32_t)0x00001000U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_CMPSS3] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS3_OFS (13)                            /* !< RESETASSERT_CMPSS3 Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS3_MASK ((uint32_t)0x00002000U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS3_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_CMPSS3_ASSERT ((uint32_t)0x00002000U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_MCPERIPH[RESETASSERT_XBAR] Bits */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_XBAR_OFS (14)                            /* !< RESETASSERT_XBAR Offset */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_XBAR_MASK ((uint32_t)0x00004000U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_XBAR_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_MCPERIPH_RESETASSERT_XBAR_ASSERT ((uint32_t)0x00004000U)         /* !< Assert reset */
 
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH Bits */
@@ -1730,90 +1829,105 @@ typedef struct {
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP0_CLEAR ((uint32_t)0x00000001U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP0_NO_EFFECT ((uint32_t)0x00000001U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_EQEP1] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP1_OFS (1)                             /* !< RESETSTKYCLR_EQEP1 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP1_MASK ((uint32_t)0x00000002U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP1_CLEAR ((uint32_t)0x00000002U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP1_NO_EFFECT ((uint32_t)0x00000002U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_EQEP2] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP2_OFS (2)                             /* !< RESETSTKYCLR_EQEP2 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP2_MASK ((uint32_t)0x00000004U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP2_CLEAR ((uint32_t)0x00000004U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_EQEP2_NO_EFFECT ((uint32_t)0x00000004U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_ECAP0] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP0_OFS (3)                             /* !< RESETSTKYCLR_ECAP0 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP0_MASK ((uint32_t)0x00000008U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP0_CLEAR ((uint32_t)0x00000008U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP0_NO_EFFECT ((uint32_t)0x00000008U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_ECAP1] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP1_OFS (4)                             /* !< RESETSTKYCLR_ECAP1 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP1_MASK ((uint32_t)0x00000010U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP1_CLEAR ((uint32_t)0x00000010U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_ECAP1_NO_EFFECT ((uint32_t)0x00000010U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_PWM0] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM0_OFS (5)                             /* !< RESETSTKYCLR_PWM0 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM0_MASK ((uint32_t)0x00000020U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM0_CLEAR ((uint32_t)0x00000020U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM0_NO_EFFECT ((uint32_t)0x00000020U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_PWM1] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM1_OFS (6)                             /* !< RESETSTKYCLR_PWM1 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM1_MASK ((uint32_t)0x00000040U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM1_CLEAR ((uint32_t)0x00000040U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM1_NO_EFFECT ((uint32_t)0x00000040U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_PWM2] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM2_OFS (7)                             /* !< RESETSTKYCLR_PWM2 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM2_MASK ((uint32_t)0x00000080U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM2_CLEAR ((uint32_t)0x00000080U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM2_NO_EFFECT ((uint32_t)0x00000080U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_PWM3] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM3_OFS (8)                             /* !< RESETSTKYCLR_PWM3 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM3_MASK ((uint32_t)0x00000100U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM3_CLEAR ((uint32_t)0x00000100U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM3_NO_EFFECT ((uint32_t)0x00000100U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_PWM4] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM4_OFS (9)                             /* !< RESETSTKYCLR_PWM4 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM4_MASK ((uint32_t)0x00000200U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM4_CLEAR ((uint32_t)0x00000200U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_PWM4_NO_EFFECT ((uint32_t)0x00000200U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_CMPSS0] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS0_OFS (10)                            /* !< RESETSTKYCLR_CMPSS0 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS0_MASK ((uint32_t)0x00000400U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS0_CLEAR ((uint32_t)0x00000400U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS0_NO_EFFECT ((uint32_t)0x00000400U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_CMPSS1] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS1_OFS (11)                            /* !< RESETSTKYCLR_CMPSS1 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS1_MASK ((uint32_t)0x00000800U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS1_CLEAR ((uint32_t)0x00000800U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS1_NO_EFFECT ((uint32_t)0x00000800U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_CMPSS2] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS2_OFS (12)                            /* !< RESETSTKYCLR_CMPSS2 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS2_MASK ((uint32_t)0x00001000U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS2_CLEAR ((uint32_t)0x00001000U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS2_NO_EFFECT ((uint32_t)0x00001000U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_CMPSS3] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS3_OFS (13)                            /* !< RESETSTKYCLR_CMPSS3 Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS3_MASK ((uint32_t)0x00002000U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS3_CLEAR ((uint32_t)0x00002000U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_CMPSS3_NO_EFFECT ((uint32_t)0x00002000U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_MCPERIPH[RESETSTKYCLR_XBAR] Bits */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_XBAR_OFS (14)                            /* !< RESETSTKYCLR_XBAR Offset */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_XBAR_MASK ((uint32_t)0x00004000U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_XBAR_CLEAR ((uint32_t)0x00004000U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_MCPERIPH_RESETSTKYCLR_XBAR_NO_EFFECT ((uint32_t)0x00004000U)         /* !< Writing 0 has no effect */
 
 /* SYSCTL_STAT_MCPERIPH Bits */
 /* SYSCTL_STAT_MCPERIPH[EQEP0] Bits */
@@ -2030,30 +2144,35 @@ typedef struct {
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_TINIE_MASK ((uint32_t)0x00000001U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_TINIE_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_TINIE_ASSERT ((uint32_t)0x00000001U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_SYSPERIPH[RESETASSERT_PGA0] Bits */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA0_OFS (1)                             /* !< RESETASSERT_PGA0 Offset */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA0_MASK ((uint32_t)0x00000002U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA0_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA0_ASSERT ((uint32_t)0x00000002U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_SYSPERIPH[RESETASSERT_PGA1] Bits */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA1_OFS (2)                             /* !< RESETASSERT_PGA1 Offset */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA1_MASK ((uint32_t)0x00000004U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA1_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA1_ASSERT ((uint32_t)0x00000004U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_SYSPERIPH[RESETASSERT_PGA2] Bits */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA2_OFS (3)                             /* !< RESETASSERT_PGA2 Offset */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA2_MASK ((uint32_t)0x00000008U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA2_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_PGA2_ASSERT ((uint32_t)0x00000008U)         /* !< Assert reset */
 /* SYSCTL_RSTCTL_ASSERT_SYSPERIPH[RESETASSERT_EPI] Bits */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_EPI_OFS (4)                             /* !< RESETASSERT_EPI Offset */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_EPI_MASK ((uint32_t)0x00000010U)         /* !< assert reset to the peripheral, KEY
                                                                                     must be set to B1h to write to this
                                                                                     bit */
+#define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_EPI_NO_EFFECT ((uint32_t)0x00000000U)         /* !< Writing 0 has no effect */
 #define SYSCTL_RSTCTL_ASSERT_SYSPERIPH_RESETASSERT_EPI_ASSERT ((uint32_t)0x00000010U)         /* !< Assert reset */
 
 /* SYSCTL_RSTCTL_CLEAR_SYSPERIPH Bits */
@@ -2068,30 +2187,35 @@ typedef struct {
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_TINIE_CLEAR ((uint32_t)0x00000001U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_TINIE_NO_EFFECT ((uint32_t)0x00000001U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_SYSPERIPH[RESETSTKYCLR_PGA0] Bits */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA0_OFS (1)                             /* !< RESETSTKYCLR_PGA0 Offset */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA0_MASK ((uint32_t)0x00000002U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA0_CLEAR ((uint32_t)0x00000002U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA0_NO_EFFECT ((uint32_t)0x00000002U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_SYSPERIPH[RESETSTKYCLR_PGA1] Bits */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA1_OFS (2)                             /* !< RESETSTKYCLR_PGA1 Offset */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA1_MASK ((uint32_t)0x00000004U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA1_CLEAR ((uint32_t)0x00000004U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA1_NO_EFFECT ((uint32_t)0x00000004U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_SYSPERIPH[RESETSTKYCLR_PGA2] Bits */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA2_OFS (3)                             /* !< RESETSTKYCLR_PGA2 Offset */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA2_MASK ((uint32_t)0x00000008U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA2_CLEAR ((uint32_t)0x00000008U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_PGA2_NO_EFFECT ((uint32_t)0x00000008U)         /* !< Writing 0 has no effect */
 /* SYSCTL_RSTCTL_CLEAR_SYSPERIPH[RESETSTKYCLR_EPI] Bits */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_EPI_OFS (4)                             /* !< RESETSTKYCLR_EPI Offset */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_EPI_MASK ((uint32_t)0x00000010U)         /* !< Clear the RESETSTKY bit in the STAT
                                                                                     register, KEY must be set to B1h to
                                                                                     write to this bit */
 #define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_EPI_CLEAR ((uint32_t)0x00000010U)         /* !< Clear reset sticky bit */
+#define SYSCTL_RSTCTL_CLEAR_SYSPERIPH_RESETSTKYCLR_EPI_NO_EFFECT ((uint32_t)0x00000010U)         /* !< Writing 0 has no effect */
 
 /* SYSCTL_STAT_SYSPERIPH Bits */
 /* SYSCTL_STAT_SYSPERIPH[TINIE] Bits */

@@ -45,6 +45,7 @@
 //
 
 #include "motor_common.h"
+#include "ti_tune.h"
 #include "hal.h"
 #include "hal_communication.h"
 
@@ -205,7 +206,12 @@ void restartMotorControl(MOTOR_Handle handle)
         PI_setUi(&obj->pi_spd, 0.0f);
         PI_setRefValue(&obj->pi_spd, 0.0f);
     }
-
+    else if (obj->inputCtrl.flagStartHallCal == true)
+    {
+        obj->outVars.motorState           = MOTOR_HALL_CAL;
+        obj->statusVars.enableSpeedCtrl   = false;
+        obj->statusVars.enableCurrentCtrl = true;
+    }
     else if (obj->inputCtrl.flagEnableFlyingStart == true)
     {
         obj->outVars.motorState           = MOTOR_SEEK_POS;
@@ -220,6 +226,14 @@ void restartMotorControl(MOTOR_Handle handle)
                 obj->ipdHandle->state   = IPD_INIT;
                 obj->outVars.motorState = MOTOR_IPD;
                 break;
+
+            case STARTUP_HALL:
+                obj->statusVars.hallStartupEdgeCnt = 0U;
+                obj->statusVars.enableSpeedCtrl    = false;
+                obj->statusVars.enableCurrentCtrl  = true;
+                obj->outVars.motorState            = MOTOR_HALL_STARTUP;
+                break;
+
             case STARTUP_ALIGN:
             default:
                 obj->outVars.motorState = MOTOR_ALIGNMENT;
@@ -954,9 +968,23 @@ void updateGlobalVariables(MOTOR_Handle handle)
     }
     // #TAG_ESMO_END#
 
-    // Calculate the RMS stator current
+    // Calculate the RMS stator current (AC phasor magnitude in DQ frame)
     obj->outVars.Is_A = sqrtf(obj->outVars.Idq_in_A.value[0] * obj->outVars.Idq_in_A.value[0] +
                               obj->outVars.Idq_in_A.value[1] * obj->outVars.Idq_in_A.value[1]);
+
+    // Calculate the DC bus source current: Idc = Da*Ia + Db*Ib + Dc*Ic
+    // This is the instantaneous current drawn from the supply (battery/DC link).
+    // Differs from Is_A: Is_A is the AC stator phasor magnitude; Idc_A is the
+    // real DC bus current = inverter input power / Vdc = sum(duty * phase_current).
+    {
+        const float32_t da = obj->pwmVabc_pu->value[0];
+        const float32_t db = obj->pwmVabc_pu->value[1];
+        const float32_t dc = obj->pwmVabc_pu->value[2];
+        const float32_t ia = obj->halInterface->halFOCDataHandle->adcData.I_A.value[0];
+        const float32_t ib = obj->halInterface->halFOCDataHandle->adcData.I_A.value[1];
+        const float32_t ic = obj->halInterface->halFOCDataHandle->adcData.I_A.value[2];
+        obj->outVars.Idc_A = (da * ia) + (db * ib) + (dc * ic);
+    }
 
     // Calculate the RMS stator voltage
     obj->statusVars.Vs_V = sqrtf(obj->outVars.Vdq_out_V.value[0] * obj->outVars.Vdq_out_V.value[0] +
@@ -974,14 +1002,14 @@ void updateGlobalVariables(MOTOR_Handle handle)
 //! \brief Initialize motor control system (interrupts, PWM, gate driver, parameters, offset calibration)
 //! \param[in] motorHandle The motor control handle
 //! \param[in] isrFunc Pointer to the motor's interrupt service routine
-void initMotorControlSystem(MOTOR_Handle motorHandle, void (*isrFunc)(void))
+void initMotorControlSystem(MOTOR_Handle motorHandle)
 {
     MOTOR_Vars_t *obj = (MOTOR_Vars_t *)motorHandle;
 
     (void)memset(&obj->statusVars, 0, sizeof(MOTOR_StatusVars_t));
 
     // Initialize the interrupt vector table with motor-specific ISR
-    HAL_initIntVectorTableWithISR(&obj->halInterface->halFOCConfigHandle->intCfg, isrFunc);
+    // HAL_initIntVectorTableWithISR(&obj->halInterface->halFOCConfigHandle->intCfg, isrFunc);
 
     // Enable the ADC/PWM interrupts for control
     // Enable interrupts to trigger DMA
@@ -997,123 +1025,3 @@ void initMotorControlSystem(MOTOR_Handle motorHandle, void (*isrFunc)(void))
 
     return;
 }  // end of initMotorControlSystem() function
-
-//! \brief Initialize datalogging and debug outputs
-//! \param[in] motorHandle The motor control handle
-//! \param[in] halHandle The HAL handle
-//! \param[in] datalogHandle Pointer to datalog handle
-//! \param[in] datalog Pointer to datalog object
-//! \param[in] datalogBuff1 Pointer to datalog buffer 1
-//! \param[in] datalogBuff2 Pointer to datalog buffer 2
-void initDatalogging(MOTOR_Handle motorHandle, HAL_Handle halHandle, DATALOG_Handle *datalogHandle,
-                     DATALOG_Obj *datalog, float32_t *datalogBuff1, float32_t *datalogBuff2)
-{
-    MOTOR_Vars_t *obj = (MOTOR_Vars_t *)motorHandle;
-
-    // Initialize Datalog
-    *datalogHandle          = DATALOGIF_init(datalog, sizeof(DATALOG_Obj));
-    DATALOG_Obj *datalogObj = (DATALOG_Obj *)(*datalogHandle);
-
-    // Setup DMA buffers for datalogging
-    HAL_setupDMAforDLOG(halHandle, 0, &datalogBuff1[0], &datalogBuff1[1]);
-    HAL_setupDMAforDLOG(halHandle, 1, &datalogBuff2[0], &datalogBuff2[1]);
-
-    // Configure datalog input pointers (what to log)
-    datalogObj->iptr[0] = &obj->statusVars.angleObs_rad;
-    datalogObj->iptr[1] = &obj->outVars.angleFOC_rad;
-    //
-    //    // Configure DAC outputs for real-time debugging
-    //    obj->dacCtrl1.dacEn = 1;
-    //    obj->dacCtrl2.dacEn = 1;
-    //
-    //    // DAC Channel 1: EST angle output
-    //    obj->dacCtrl1.pDacOutAddr = (float32_t*)&obj->angleFOC_rad;
-    //    obj->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
-    //
-    //    // DAC Channel 2: PLL angle output
-    //
-    //     obj->dacCtrl2.pDacOutAddr = (float32_t*)&obj->IdqRef_A.value[0];
-    //     obj->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / obj->maxCurrent_A);
-
-    // Alternative DAC configurations (commented for reference):
-    //
-    // Example 1: Output Angle PLL
-    //    obj->dacCtrl2.pDacOutAddr = (float32_t*)&obj->anglePLL_rad;
-    //    obj->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
-    //
-    // Example 2: Output phase currents
-    // obj->dacCtrl1.pDacOutAddr = (float32_t*)&obj->halInterface->halFOCDataHandle->adcData.I_A.value[0];
-    // obj->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
-    // obj->dacCtrl2.pDacOutAddr = (float32_t*)&obj->halInterface->halFOCDataHandle->adcData.I_A.value[1];
-    // obj->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
-    //
-    // Example 3: Output ESMO voltage components
-    // obj->dacCtrl1.pDacOutAddr = (float32_t*)&obj->esmoHandle->Ealpha;
-    // obj->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / objUser->dcBus_nominal_V);
-    // obj->dacCtrl2.pDacOutAddr = (float32_t*)&obj->esmoHandle->Ebeta;
-    // obj->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / objUser->dcBus_nominal_V);
-
-    return;
-}  // end of initDatalogging() function
-
-/* Initialize DAC outputs for real-time debugging */
-void initDACOutputs(SYSTEM_Vars_t *sysVarsPtr, MOTOR_Handle motorHandle)
-{
-    MOTOR_Vars_t *obj     = (MOTOR_Vars_t *)motorHandle;
-    USER_Params  *objUser = (USER_Params *)(motorHandle->userParamsHandle);
-
-    sysVarsPtr->dacInst        = (uint32_t)motorHandle->halInterface->halFOCConfigHandle->dacInst;
-    /* Configure DAC outputs for real-time debugging */
-    sysVarsPtr->dacCtrl1.dacEn = 1U;
-    /* sysVarsPtr->dacCtrl2.dacEn = 1U; */
-
-    /* DAC Channel 1: PLL angle output */
-    sysVarsPtr->dacCtrl1.pDacOutAddr      = (float32_t *)&obj->outVars.angleFOC_rad;
-    sysVarsPtr->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
-
-    /* DAC Channel 2: Id reference output */
-    sysVarsPtr->dacCtrl2.pDacOutAddr      = (float32_t *)&obj->outVars.IdqRef_A.value[0];
-    sysVarsPtr->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
-
-    /*
-     * Alternative DAC configurations (commented for reference):
-     *
-     * Example 1: Output Angle PLL
-     *    sysVarsPtr->dacCtrl2.pDacOutAddr = (float32_t*)&obj->anglePLL_rad;
-     *    sysVarsPtr->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / MATH_TWO_PI);
-     *
-     * Example 2: Output phase currents
-     *    sysVarsPtr->dacCtrl1.pDacOutAddr =
-     *        (float32_t*)&obj->halInterface->halFOCDataHandle->adcData.I_A.value[0];
-     *    sysVarsPtr->dacCtrl1.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
-     *    sysVarsPtr->dacCtrl2.pDacOutAddr =
-     *        (float32_t*)&obj->halInterface->halFOCDataHandle->adcData.I_A.value[1];
-     *    sysVarsPtr->dacCtrl2.dacScalingFactor = (DAC_MAX_VALUE / objUser->maxCurrent_A);
-     *
-     * Example 3: Output ESMO voltage components
-     *    sysVarsPtr->dacCtrl1.pDacOutAddr = (float32_t*)&obj->esmoHandle->Ealpha;
-     *    sysVarsPtr->dacCtrl1.dacScalingFactor =
-     *        (DAC_MAX_VALUE / objUser->dcBus_nominal_V);
-     *    sysVarsPtr->dacCtrl2.pDacOutAddr = (float32_t*)&obj->esmoHandle->Ebeta;
-     *    sysVarsPtr->dacCtrl2.dacScalingFactor =
-     *        (DAC_MAX_VALUE / objUser->dcBus_nominal_V);
-     */
-
-    return;
-} /* end of initDACOutputs() function */
-// ============================================================================
-// DATA LOGGING AND DIAGNOSTICS
-// ============================================================================
-
-/**
- * @brief Main data logging and diagnostics execution
- * @param obj Pointer to motor control structure
- */
-void runMotorDataLogging(void)
-{
-    // Update DAC outputs (should be moved to background)
-    HAL_updateDACOutputs(&systemVars);
-
-    //    // Update serial plot (should be moved to background)
-    HAL_updateSerialPlot(&systemVars);
-}

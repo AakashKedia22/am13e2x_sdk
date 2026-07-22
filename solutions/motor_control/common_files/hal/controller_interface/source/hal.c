@@ -121,7 +121,7 @@ void HAL_SetupThreeShuntPWMConfig(const HAL_PWM_Config_t *handle)
     DL_MCPWM_setADCTriggerEventPrescale((MCPWM_Regs *)handle->pwmHandle, (DL_MCPWM_SOC_TYPE)handle->adcTrigPWMSource,
                                         handle->numPWMTicksPerISRTick);
 
-    *handle->pwmDownCountTriggerSource = 10;
+    *handle->pwmDownCountTriggerSource = handle->gateDriverDelay;
 }
 void HAL_SetupSingleShuntPWMConfig(const HAL_PWM_Config_t *handle)
 {
@@ -224,7 +224,8 @@ void HAL_setTriggerParams(HAL_PWMData_t *pPWMData, const float32_t systemFreq_MH
     pPWMData->noiseWindow = noiseWindow;
     pPWMData->adcSample   = adcSample;
 
-    pPWMData->minCMPValue = deadband + noiseWindow + adcSample;
+    /* Sampled at Center of PWM*/
+    pPWMData->minCMPValue = (deadband + noiseWindow + adcSample);
 
     return;
 }  // end of HAL_setTriggerParams() function

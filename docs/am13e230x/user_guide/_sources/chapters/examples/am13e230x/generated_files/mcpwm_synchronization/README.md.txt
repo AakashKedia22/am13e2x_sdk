@@ -14,6 +14,7 @@ The example sets up the following MCPMWs to showcase the Deadband features, as f
 - MCPWM_3 - This MCPWM module is phase shifted by 6667 cycles
 
 <img src="./images/block_diagram.svg" alt="Block diagram" width="100%">
+Block diagram (pins applicable for LaunchPad)
 
 Validation:
 
@@ -62,3 +63,14 @@ Probe the following pins on boosterpack,
 - MCPWM2_2B - pin 9  PA23
 - MCPWM3_3A - pin 33 PB6
 - MCPWM3_3B - pin 34 PB7
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 71 (PA25) (MCPWM1_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 23 (PA17) (MCPWM1_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 85 (PA22) (MCPWM2_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 87 (PA23) (MCPWM2_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 34 (PA9)  (MCPWM3_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 27 (PA3)  (MCPWM3_3B) to Scope/Logic analyzer

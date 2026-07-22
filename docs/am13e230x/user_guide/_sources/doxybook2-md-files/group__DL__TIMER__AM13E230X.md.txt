@@ -11,10 +11,8 @@
 | struct | **[DL_Timer_ClockConfig](structDL__Timer__ClockConfig.md)** <br>Configuration struct for [DL_Timer_setClockConfig]().  |
 | struct | **[DL_Timer_TimerConfig](structDL__Timer__TimerConfig.md)** <br>Configuration struct for [DL_Timer_initTimerMode]().  |
 | struct | **[DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md)** <br>Configuration struct for [DL_Timer_initCaptureMode]().  |
-| struct | **[DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md)** <br>Configuration struct for [DL_Timer_initCaptureTriggerMode]().  |
 | struct | **[DL_Timer_CaptureCombinedConfig](structDL__Timer__CaptureCombinedConfig.md)** <br>Configuration struct for [DL_Timer_initCaptureCombinedMode]().  |
 | struct | **[DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md)** <br>Configuration struct for [DL_Timer_initCompareMode]().  |
-| struct | **[DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md)** <br>Configuration struct for [DL_Timer_initCompareTriggerMode]().  |
 | struct | **[DL_Timer_PWMConfig](structDL__Timer__PWMConfig.md)** <br>Configuration struct for [DL_Timer_initPWMMode]().  |
 
 ## Types
@@ -33,16 +31,11 @@
 | enum| **[DL_TIMER_COUNT_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-count-mode)** { DL_TIMER_COUNT_MODE_DOWN = GPTIMER_CTRCTL_CM_DOWN, DL_TIMER_COUNT_MODE_UP_DOWN = GPTIMER_CTRCTL_CM_UP_DOWN, DL_TIMER_COUNT_MODE_UP = GPTIMER_CTRCTL_CM_UP}<br>[DL_TIMER_COUNT_MODE]().  |
 | enum| **[DL_TIMER](group__DL__TIMER__AM13E230X.md#enum-dl-timer)** { DL_TIMER_START = GPTIMER_CTRCTL_EN_ENABLED, DL_TIMER_STOP = GPTIMER_CTRCTL_EN_DISABLED}<br>[DL_TIMER]().  |
 | enum| **[DL_TIMER_INTERM_INT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-interm-int)** { DL_TIMER_INTERM_INT_ENABLED = GPTIMER_CCCTL_01_COC_COMPARE, DL_TIMER_INTERM_INT_DISABLED = GPTIMER_CCCTL_01_COC_CAPTURE}<br>[DL_TIMER_INTERM_INT]().  |
-| enum| **[DL_TIMER_CAPTURE_EDGE_DETECTION_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-capture-edge-detection-mode)** { DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL}<br>[DL_TIMER_CAPTURE_EDGE_DETECTION_MODE]().  |
+| enum| **[DL_TIMER_CAPTURE_EDGE_DETECTION_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-capture-edge-detection-mode)** { DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE = GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE}<br>[DL_TIMER_CAPTURE_EDGE_DETECTION_MODE]().  |
 | enum| **[DL_TIMER_COMPARE_EDGE_DETECTION_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-compare-edge-detection-mode)** { DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_ACOND_CC_TRIG_RISE, DL_TIMER_COMPARE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_ACOND_CC_TRIG_FALL, DL_TIMER_COMPARE_EDGE_DETECTION_MODE_EDGE = GPTIMER_CCCTL_01_ACOND_CC_TRIG_EDGE}<br>[DL_TIMER_COMPARE_EDGE_DETECTION_MODE]().  |
 | enum| **[DL_TIMER_PWM_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-pwm-mode)** { DL_TIMER_PWM_MODE_EDGE_ALIGN = GPTIMER_CTRCTL_CM_DOWN, DL_TIMER_PWM_MODE_EDGE_ALIGN_UP = GPTIMER_CTRCTL_CM_UP, DL_TIMER_PWM_MODE_CENTER_ALIGN = GPTIMER_CTRCTL_CM_UP_DOWN}<br>[DL_TIMER_PWM_MODE]().  |
-| enum| **[DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src)** { DL_TIMER_CROSS_TRIG_SRC_ZERO = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_Z, DL_TIMER_CROSS_TRIG_SRC_LOAD = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_L, DL_TIMER_CROSS_TRIG_SRC_CCD0 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD0, DL_TIMER_CROSS_TRIG_SRC_CCD1 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD1, DL_TIMER_CROSS_TRIG_SRC_CCU0 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU0, DL_TIMER_CROSS_TRIG_SRC_CCU1 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU1}<br>[DL_TIMER_CROSS_TRIG_SRC]().  |
-| enum| **[DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input)** { DL_TIMER_CROSS_TRIGGER_INPUT_ENABLED = GPTIMER_CTTRIGCTL_EVTCTEN_ENABLE, DL_TIMER_CROSS_TRIGGER_INPUT_DISABLED = GPTIMER_CTTRIGCTL_EVTCTEN_DISABLED}<br>[DL_TIMER_CROSS_TRIGGER_INPUT]().  |
-| enum| **[DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode)** { DL_TIMER_CROSS_TRIGGER_MODE_ENABLED = GPTIMER_CTTRIGCTL_CTEN_ENABLE, DL_TIMER_CROSS_TRIGGER_MODE_DISABLED = GPTIMER_CTTRIGCTL_CTEN_DISABLED}<br>[DL_TIMER_CROSS_TRIGGER_MODE]().  |
-| enum| **[DL_TIMER_IIDX](group__DL__TIMER__AM13E230X.md#enum-dl-timer-iidx)** { DL_TIMER_IIDX_ZERO = GPTIMER_CPU_INT_IIDX_STAT_Z, DL_TIMER_IIDX_LOAD = GPTIMER_CPU_INT_IIDX_STAT_L, DL_TIMER_IIDX_CC0_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD0, DL_TIMER_IIDX_CC1_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD1, DL_TIMER_IIDX_CC2_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD2, DL_TIMER_IIDX_CC3_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD3, DL_TIMER_IIDX_CC0_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU0, DL_TIMER_IIDX_CC1_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU1, DL_TIMER_IIDX_CC2_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU2, DL_TIMER_IIDX_CC3_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU3, DL_TIMER_IIDX_CC4_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD4, DL_TIMER_IIDX_CC5_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD5, DL_TIMER_IIDX_CC4_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU4, DL_TIMER_IIDX_CC5_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU5, DL_TIMER_IIDX_FAULT = GPTIMER_CPU_INT_IIDX_STAT_F, DL_TIMER_IIDX_OVERFLOW = GPTIMER_CPU_INT_IIDX_STAT_TOV, DL_TIMER_IIDX_REPEAT_COUNT = GPTIMER_CPU_INT_IIDX_STAT_REPC, DL_TIMER_IIDX_DIR_CHANGE = GPTIMER_CPU_INT_IIDX_STAT_DC}<br>[DL_TIMER_IIDX]().  |
-| enum| **[DL_TIMER_PUBLISHER_INDEX](group__DL__TIMER__AM13E230X.md#enum-dl-timer-publisher-index)** { DL_TIMER_PUBLISHER_INDEX_0 = 0, DL_TIMER_PUBLISHER_INDEX_1 = 1}<br>[DL_TIMER_PUBLISHER_INDEX]().  |
-| enum| **[DL_TIMER_SUBSCRIBER_INDEX](group__DL__TIMER__AM13E230X.md#enum-dl-timer-subscriber-index)** { DL_TIMER_SUBSCRIBER_INDEX_0 = 0, DL_TIMER_SUBSCRIBER_INDEX_1 = 1}<br>[DL_TIMER_SUBSCRIBER_INDEX]().  |
-| enum| **[DL_TIMER_EVENT_ROUTE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-event-route)** { DL_TIMER_EVENT_ROUTE_1 = 0, DL_TIMER_EVENT_ROUTE_2 = 1}<br>[DL_TIMER_EVENT_ROUTE]().  |
+| enum| **[DL_TIMER_IIDX](group__DL__TIMER__AM13E230X.md#enum-dl-timer-iidx)** { DL_TIMER_IIDX_ZERO = GPTIMER_CPU_INT_IIDX_STAT_Z, DL_TIMER_IIDX_LOAD = GPTIMER_CPU_INT_IIDX_STAT_L, DL_TIMER_IIDX_CC0_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD0, DL_TIMER_IIDX_CC1_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD1, DL_TIMER_IIDX_CC0_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU0, DL_TIMER_IIDX_CC1_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU1, DL_TIMER_IIDX_OVERFLOW = GPTIMER_CPU_INT_IIDX_STAT_TOV}<br>[DL_TIMER_IIDX]().  |
+| enum| **[DL_TIMER_EVENT_ROUTE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-event-route)** { DL_TIMER_GEN_EVENT0 = 0, DL_TIMER_GEN_EVENT1 = 1}<br>[DL_TIMER_EVENT_ROUTE]().  |
 | enum| **[DL_TIMER_INPUT_CHAN](group__DL__TIMER__AM13E230X.md#enum-dl-timer-input-chan)** { DL_TIMER_INPUT_CHAN_0, DL_TIMER_INPUT_CHAN_1}<br>[DL_TIMER_INPUT_CHAN]().  |
 | enum| **[DL_TIMER_DEBUG_RES](group__DL__TIMER__AM13E230X.md#enum-dl-timer-debug-res)** { DL_TIMER_DEBUG_RES_RESUME = GPTIMER_CTRCTL_DRB_RESUME, DL_TIMER_DEBUG_RES_CVAE_ACTION = GPTIMER_CTRCTL_DRB_CVAE_ACTION}<br>[DL_TIMER_DEBUG_RES]().  |
 | enum| **[DL_TIMER_CZC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-czc)** { DL_TIMER_CZC_CCCTL0_ZCOND = GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND, DL_TIMER_CZC_CCCTL1_ZCOND = GPTIMER_CTRCTL_CZC_CCCTL1_ZCOND}<br>[DL_TIMER_CZC]().  |
@@ -75,15 +68,6 @@
 | __STATIC_INLINE void | **[DL_Timer_enableClock](group__DL__TIMER__AM13E230X.md#function-dl-timer-enableclock)**(GPTIMER_Regs * gptimer)<br>Enable timer clock.  |
 | __STATIC_INLINE void | **[DL_Timer_disableClock](group__DL__TIMER__AM13E230X.md#function-dl-timer-disableclock)**(GPTIMER_Regs * gptimer)<br>Disable timer clock.  |
 | __STATIC_INLINE bool | **[DL_Timer_isClockEnabled](group__DL__TIMER__AM13E230X.md#function-dl-timer-isclockenabled)**(GPTIMER_Regs * gptimer)<br>Returns if timer clock is disabled.  |
-| __STATIC_INLINE void | **[DL_Timer_configCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstrigger)**(GPTIMER_Regs * gptimer, [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src) ctSource, [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input) enInTrigCond, [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode) enCrossTrig)<br>Configure Cross Timer Trigger.  |
-| __STATIC_INLINE void | **[DL_Timer_configCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggersrc)**(GPTIMER_Regs * gptimer, [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src) ctSource)<br>Configure Cross Timer Trigger source.  |
-| __STATIC_INLINE void | **[DL_Timer_configCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerinputcond)**(GPTIMER_Regs * gptimer, [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input) enInTrigCond)<br>Enables/DIsables Input Trigger condition for Cross Timer Trigger.  |
-| __STATIC_INLINE void | **[DL_Timer_configCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-configcrosstriggerenable)**(GPTIMER_Regs * gptimer, [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode) enCrossTrig)<br>Enable/Disable Cross Timer Trigger.  |
-| __STATIC_INLINE uint32_t | **[DL_Timer_getCrossTriggerConfig](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerconfig)**(GPTIMER_Regs * gptimer)<br>Get Cross Timer Trigger configuration.  |
-| __STATIC_INLINE [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src) | **[DL_Timer_getCrossTriggerSrc](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggersrc)**(GPTIMER_Regs * gptimer)<br>Get Cross Timer Trigger source.  |
-| __STATIC_INLINE [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input) | **[DL_Timer_getCrossTriggerInputCond](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerinputcond)**(GPTIMER_Regs * gptimer)<br>Get Input Trigger condition for Cross Timer Trigger.  |
-| __STATIC_INLINE [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode) | **[DL_Timer_getCrossTriggerEnable](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcrosstriggerenable)**(GPTIMER_Regs * gptimer)<br>Checks if Cross Timer Trigger is enabled or disabled.  |
-| __STATIC_INLINE void | **[DL_Timer_generateCrossTrigger](group__DL__TIMER__AM13E230X.md#function-dl-timer-generatecrosstrigger)**(GPTIMER_Regs * gptimer)<br>Generates a synchronized trigger condition across all trigger enabled Timer instances.  |
 | __STATIC_INLINE void | **[DL_Timer_enableShadowFeatures](group__DL__TIMER__AM13E230X.md#function-dl-timer-enableshadowfeatures)**(GPTIMER_Regs * gptimer)<br>Enable shadow to activate load of buffered registers and register fields.  |
 | __STATIC_INLINE void | **[DL_Timer_disableShadowFeatures](group__DL__TIMER__AM13E230X.md#function-dl-timer-disableshadowfeatures)**(GPTIMER_Regs * gptimer)<br>Disable shadow to activate load of buffered registers and register fields.  |
 | __STATIC_INLINE void | **[DL_Timer_setLoadValue](group__DL__TIMER__AM13E230X.md#function-dl-timer-setloadvalue)**(GPTIMER_Regs * gptimer, uint32_t value)<br>Sets timer LOAD register value.  |
@@ -104,10 +88,8 @@
 | __STATIC_INLINE [DL_TIMER_REPEAT_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-repeat-mode) | **[DL_Timer_getCounterRepeatMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-getcounterrepeatmode)**(GPTIMER_Regs * gptimer)<br>Get timer repeat counter mode.  |
 | void | **[DL_Timer_initTimerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-inittimermode)**(GPTIMER_Regs * gptimer, [DL_Timer_TimerConfig](structDL__Timer__TimerConfig.md) * config)<br>Configure timer in one shot or periodic timer mode Initializes all the common configurable options for the TIMx peripheral when used in Timer mode. Any other custom configuration can be done after calling this API.  |
 | void | **[DL_Timer_initCaptureMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturemode)**(GPTIMER_Regs * gptimer, [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md) * config)<br>Configure timer in edge count, period capture, edge time or pulse-width capture mode Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.  |
-| void | **[DL_Timer_initCaptureTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturetriggermode)**(GPTIMER_Regs * gptimer, [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md) * config)<br>Configure timer in edge count, period capture, edge time or pulse-width capture mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.  |
 | void | **[DL_Timer_initCaptureCombinedMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcapturecombinedmode)**(GPTIMER_Regs * gptimer, [DL_Timer_CaptureCombinedConfig](structDL__Timer__CaptureCombinedConfig.md) * config)<br>Configure timer in combined pulse-width and period capture Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.  |
 | void | **[DL_Timer_initCompareMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparemode)**(GPTIMER_Regs * gptimer, [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md) * config)<br>Configure timer in edge count compare mode Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API.  |
-| void | **[DL_Timer_initCompareTriggerMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initcomparetriggermode)**(GPTIMER_Regs * gptimer, [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md) * config)<br>Configure timer in edge count compare mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API.  |
 | void | **[DL_Timer_initPWMMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-initpwmmode)**(GPTIMER_Regs * gptimer, [DL_Timer_PWMConfig](structDL__Timer__PWMConfig.md) * config)<br>Configure timer in Pulse Width Modulation Mode Initializes all the common configurable options for the TIMx peripheral when used in PWM mode. Any other custom configuration can be done after calling this API.  |
 | __STATIC_INLINE void | **[DL_Timer_resetCounterMode](group__DL__TIMER__AM13E230X.md#function-dl-timer-resetcountermode)**(GPTIMER_Regs * gptimer)<br>Reset register controlling counter operation.  |
 | void | **[DL_Timer_setCaptureCompareValue](group__DL__TIMER__AM13E230X.md#function-dl-timer-setcapturecomparevalue)**(GPTIMER_Regs * gptimer, uint32_t value, [DL_TIMER_CC_INDEX](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cc-index) ccIndex)<br>Sets Timer Capture Compare Value.  |
@@ -172,22 +154,22 @@
 |  | **[DL_TIMER_CC_MODE_COMPARE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-mode-compare)** <br>Configures CC in Compare mode.  |
 |  | **[DL_TIMER_CC_MODE_CAPTURE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-mode-capture)** <br>Configures CC in Capture mode.  |
 |  | **[DL_TIMER_CC_ZCOND_NONE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-none)** <br>No event generates zero pulse.  |
-|  | **[DL_TIMER_CC_ZCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-rise)** <br>Rising edge of CCP or trigger assertion edge generates zero pulse.  |
-|  | **[DL_TIMER_CC_ZCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-fall)** <br>Falling edge of CCP or trigger or de-assertion edge generates zero pulse.  |
-|  | **[DL_TIMER_CC_ZCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-edge)** <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates zero pulse.  |
+|  | **[DL_TIMER_CC_ZCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-rise)** <br>Rising edge of CCP generates zero pulse.  |
+|  | **[DL_TIMER_CC_ZCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-fall)** <br>Falling edge of CCP generates zero pulse.  |
+|  | **[DL_TIMER_CC_ZCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-zcond-trig-edge)** <br>Either edge of CCP generates zero pulse.  |
 |  | **[DL_TIMER_CC_LCOND_NONE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-none)** <br>No event generates load pulse.  |
-|  | **[DL_TIMER_CC_LCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-rise)** <br>Rising edge of CCP or trigger assertion edge generates load pulse.  |
-|  | **[DL_TIMER_CC_LCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-fall)** <br>Falling edge of CCP or trigger or de-assertion edge generates load pulse.  |
-|  | **[DL_TIMER_CC_LCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-edge)** <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates load pulse.  |
+|  | **[DL_TIMER_CC_LCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-rise)** <br>Rising edge of CCP generates load pulse.  |
+|  | **[DL_TIMER_CC_LCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-fall)** <br>Falling edge of CCP generates load pulse.  |
+|  | **[DL_TIMER_CC_LCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-lcond-trig-edge)** <br>Either edge of CCP generates load pulse.  |
 |  | **[DL_TIMER_CC_ACOND_TIMCLK](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-timclk)** <br>Each TIMCLK generates an advance pulse.  |
-|  | **[DL_TIMER_CC_ACOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-rise)** <br>Rising edge of CCP or trigger assertion edge generates an advance pulse.  |
-|  | **[DL_TIMER_CC_ACOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-fall)** <br>Falling edge of CCP or trigger de-assertion edge generates an advance pulse.  |
-|  | **[DL_TIMER_CC_ACOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-edge)** <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates an advance pulse.  |
-|  | **[DL_TIMER_CC_ACOND_TRIG_HIGH](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-high)** <br>CCP High or Trigger assertion generates an advance pulse.  |
+|  | **[DL_TIMER_CC_ACOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-rise)** <br>Rising edge of CCP generates an advance pulse.  |
+|  | **[DL_TIMER_CC_ACOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-fall)** <br>Falling edge of CCP generates an advance pulse.  |
+|  | **[DL_TIMER_CC_ACOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-edge)** <br>Either edge of CCP generates an advance pulse.  |
+|  | **[DL_TIMER_CC_ACOND_TRIG_HIGH](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-acond-trig-high)** <br>CCP High generates an advance pulse.  |
 |  | **[DL_TIMER_CC_CCOND_NOCAPTURE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-nocapture)** <br>None (never captures)  |
-|  | **[DL_TIMER_CC_CCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-rise)** <br>Rising edge of CCP or trigger assertion edge generates a capture pulse.  |
-|  | **[DL_TIMER_CC_CCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-fall)** <br>Falling edge of CCP or trigger de-assertion edge generates a capture pulse.  |
-|  | **[DL_TIMER_CC_CCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-edge)** <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates a capture pulse.  |
+|  | **[DL_TIMER_CC_CCOND_TRIG_RISE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-rise)** <br>Rising edge of CCP generates a capture pulse.  |
+|  | **[DL_TIMER_CC_CCOND_TRIG_FALL](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-fall)** <br>Falling edge of CCP generates a capture pulse.  |
+|  | **[DL_TIMER_CC_CCOND_TRIG_EDGE](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-ccond-trig-edge)** <br>Either edge of CCP generates a capture pulse.  |
 |  | **[DL_TIMER_CC_OCTL_INIT_VAL_LOW](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-octl-init-val-low)** <br>CCP is low while output is disabled.  |
 |  | **[DL_TIMER_CC_OCTL_INIT_VAL_HIGH](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-octl-init-val-high)** <br>CCP is high while output is disabled.  |
 |  | **[DL_TIMER_CC_OCTL_INV_OUT_ENABLED](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-octl-inv-out-enabled)** <br>CCP Output inversion is enabled.  |
@@ -223,11 +205,6 @@
 |  | **[DL_TIMER_CC_IN_SEL_CCPX](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-ccpx)** <br>CCP of the corresponding capture compare unit.  |
 |  | **[DL_TIMER_CC_IN_SEL_CCPX_PAIR](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-ccpx-pair)** <br>Input pair CCPX of the capture compare unit. For CCP0 input pair is CCP1 and viceversa.  |
 |  | **[DL_TIMER_CC_IN_SEL_CCP0](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-ccp0)** <br>CCP0 of the counter.  |
-|  | **[DL_TIMER_CC_IN_SEL_TRIG](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-trig)** <br>Trigger.  |
-|  | **[DL_TIMER_CC_IN_SEL_CCP_XOR](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-ccp-xor)** <br>XOR of CCP inputs as input source.  |
-|  | **[DL_TIMER_CC_IN_SEL_COMP0](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-comp0)** <br>Comparator 0 output.  |
-|  | **[DL_TIMER_CC_IN_SEL_COMP1](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-comp1)** <br>Comparator 1 output.  |
-|  | **[DL_TIMER_CC_IN_SEL_COMP2](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-in-sel-comp2)** <br>Comparator 2 output.  |
 |  | **[DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-input-filt-cpv-consec-per)** <br>Input filter uses a stricter consecutive period count.  |
 |  | **[DL_TIMER_CC_INPUT_FILT_CPV_VOTING](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-input-filt-cpv-voting)** <br>Input filter uses majority voting.  |
 |  | **[DL_TIMER_CC_INPUT_FILT_FP_PER_3](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-input-filt-fp-per-3)** <br>Sample period for the input filter is set to 3 TIMCLK.  |
@@ -235,17 +212,17 @@
 |  | **[DL_TIMER_CC_INPUT_FILT_FP_PER_8](group__DL__TIMER__AM13E230X.md#define-dl-timer-cc-input-filt-fp-per-8)** <br>Sample period for the input filter is set to 8 TIMCLK.  |
 |  | **[DL_TIMER_INTERRUPT_ZERO_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-zero-event)** <br>Timer zero interrupt.  |
 |  | **[DL_TIMER_INTERRUPT_LOAD_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-load-event)** <br>Timer load interrupt.  |
-|  | **[DL_TIMER_INTERRUPT_CC0_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc0-dn-event)** <br>Timer capture for compare 0 down interrupt.  |
-|  | **[DL_TIMER_INTERRUPT_CC1_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc1-dn-event)** <br>Timer capture for compare 1 down interrupt.  |
-|  | **[DL_TIMER_INTERRUPT_CC0_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc0-up-event)** <br>Timer capture for compare 0 up interrupt.  |
-|  | **[DL_TIMER_INTERRUPT_CC1_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc1-up-event)** <br>Timer capture for compare 1 up interrupt.  |
+|  | **[DL_TIMER_INTERRUPT_CC0_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc0-dn-event)** <br>Timer capture/compare 0 down interrupt.  |
+|  | **[DL_TIMER_INTERRUPT_CC1_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc1-dn-event)** <br>Timer capture/compare 1 down interrupt.  |
+|  | **[DL_TIMER_INTERRUPT_CC0_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc0-up-event)** <br>Timer capture/compare 0 up interrupt.  |
+|  | **[DL_TIMER_INTERRUPT_CC1_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-cc1-up-event)** <br>Timer capture/compare 1 up interrupt.  |
 |  | **[DL_TIMER_INTERRUPT_OVERFLOW_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-interrupt-overflow-event)** <br>Timer over flow interrupt.  |
 |  | **[DL_TIMER_EVENT_ZERO_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-zero-event)** <br>Timer zero event.  |
 |  | **[DL_TIMER_EVENT_LOAD_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-load-event)** <br>Timer load event.  |
-|  | **[DL_TIMER_EVENT_CC0_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc0-dn-event)** <br>Timer capture for compare 0 down event.  |
-|  | **[DL_TIMER_EVENT_CC1_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc1-dn-event)** <br>Timer capture for compare 1 down event.  |
-|  | **[DL_TIMER_EVENT_CC0_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc0-up-event)** <br>Timer capture for compare 0 up event.  |
-|  | **[DL_TIMER_EVENT_CC1_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc1-up-event)** <br>Timer capture for compare 1 up event.  |
+|  | **[DL_TIMER_EVENT_CC0_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc0-dn-event)** <br>Timer capture/compare 0 down event.  |
+|  | **[DL_TIMER_EVENT_CC1_DN_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc1-dn-event)** <br>Timer capture/compare 1 down event.  |
+|  | **[DL_TIMER_EVENT_CC0_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc0-up-event)** <br>Timer capture/compare 0 up event.  |
+|  | **[DL_TIMER_EVENT_CC1_UP_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-cc1-up-event)** <br>Timer capture/compare 1 up event.  |
 |  | **[DL_TIMER_EVENT_OVERFLOW_EVENT](group__DL__TIMER__AM13E230X.md#define-dl-timer-event-overflow-event)** <br>Timer over flow event.  |
 |  | **[DL_TIMER_CCP0_DIS_OUT_ADV_FORCE_LOW](group__DL__TIMER__AM13E230X.md#define-dl-timer-ccp0-dis-out-adv-force-low)** <br>CCP0 output is forced low when timer is disabled.  |
 |  | **[DL_TIMER_CCP0_DIS_OUT_ADV_SET_BY_OCTL](group__DL__TIMER__AM13E230X.md#define-dl-timer-ccp0-dis-out-adv-set-by-octl)** <br>CCP0 output is set by the OCTL when timer is disabled.  |
@@ -356,12 +333,12 @@ GPTimer module has different variations and have been defined as TimerG and Time
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_TIMER_CAPTURE_MODE_EDGE_TIME | |  Configures Timer in edge time capture mode and timer is configured ! in down counting mode  |
-| DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE | |  Configures Timer in period capture mode and timer is configured ! in down counting mode  |
-| DL_TIMER_CAPTURE_MODE_PULSE_WIDTH | |  Configures Timer in pulse width capture mode and timer is configured ! in down counting mode  |
-| DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP | |  Configures Timer in edge time capture mode and timer is configured ! in up counting mode  |
-| DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP | |  Configures Timer in period capture mode and timer is configured ! in up counting mode  |
-| DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP | |  Configures Timer in pulse width capture mode and timer is configured ! in up counting mode  |
+| DL_TIMER_CAPTURE_MODE_EDGE_TIME | |  Edge time capture mode, Down counting mode  |
+| DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE | |  Period capture mode, Down counting mode  |
+| DL_TIMER_CAPTURE_MODE_PULSE_WIDTH | |  Pulse width capture mode, Down counting mode  |
+| DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP | |  Edge time capture mode, Up counting mode  |
+| DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP | |  Period capture mode, Up counting mode  |
+| DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP | |  Pulse width capture mode, Up counting mode  |
 
 
 
@@ -371,8 +348,8 @@ GPTimer module has different variations and have been defined as TimerG and Time
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD | |  Configures Timer in pulse width and period mode and timer is configured ! in down counting mode  |
-| DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP | |  Configures Timer in pulse width and period mode and timer is configured ! in up counting mode  |
+| DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD | |  Combined pulse width and period mode, Down counting mode  |
+| DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP | |  Combined pulse width and period mode, Up counting mode  |
 
 
 
@@ -382,9 +359,9 @@ GPTimer module has different variations and have been defined as TimerG and Time
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_TIMER_COMPARE_MODE_EDGE_COUNT | |  Configures Timer in edge count mode and timer is configured ! in down counting mode  |
-| DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP | |  Configures Timer in edge count mode and timer is configured ! in up counting mode  |
-| DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN | |  Configures Timer in edge count mode and timer is configured ! in up/down counting mode  |
+| DL_TIMER_COMPARE_MODE_EDGE_COUNT | |  Edge count mode, Down counting mode  |
+| DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP | |  Edge count mode, Up counting mode  |
+| DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN | |  Edge count mode, Up/Down counting mode  |
 
 
 
@@ -430,6 +407,7 @@ GPTimer module has different variations and have been defined as TimerG and Time
 | ---------- | ----- | ----------- |
 | DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING | GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE|  Selects rising edge detection  |
 | DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING | GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL|  Selects falling edge detection  |
+| DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE | GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE|  Selects both falling and rising edge detection  |
 
 
 
@@ -459,43 +437,6 @@ GPTimer module has different variations and have been defined as TimerG and Time
 
 [DL_TIMER_PWM_MODE](). 
 
-### enum DL_TIMER_CROSS_TRIG_SRC
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_TIMER_CROSS_TRIG_SRC_ZERO | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_Z|  Use Zero event as cross trigger source  |
-| DL_TIMER_CROSS_TRIG_SRC_LOAD | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_L|  Use Load event as cross trigger source  |
-| DL_TIMER_CROSS_TRIG_SRC_CCD0 | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD0|  Use Capture Compare Down 0 event as cross trigger source.  |
-| DL_TIMER_CROSS_TRIG_SRC_CCD1 | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD1|  Use Capture Compare Down 1 event as cross trigger source.  |
-| DL_TIMER_CROSS_TRIG_SRC_CCU0 | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU0|  Use Capture Compare Up 0 event as cross trigger source.  |
-| DL_TIMER_CROSS_TRIG_SRC_CCU1 | GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU1|  Use Capture Compare Up 1 event as cross trigger source.  |
-
-
-
-[DL_TIMER_CROSS_TRIG_SRC](). 
-
-### enum DL_TIMER_CROSS_TRIGGER_INPUT
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_TIMER_CROSS_TRIGGER_INPUT_ENABLED | GPTIMER_CTTRIGCTL_EVTCTEN_ENABLE|  Cross Triggering through subscriber ports enabled  |
-| DL_TIMER_CROSS_TRIGGER_INPUT_DISABLED | GPTIMER_CTTRIGCTL_EVTCTEN_DISABLED|  Cross Triggering through subscriber ports disabled  |
-
-
-
-[DL_TIMER_CROSS_TRIGGER_INPUT](). 
-
-### enum DL_TIMER_CROSS_TRIGGER_MODE
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_TIMER_CROSS_TRIGGER_MODE_ENABLED | GPTIMER_CTTRIGCTL_CTEN_ENABLE|  Cross Triggering Enabled  |
-| DL_TIMER_CROSS_TRIGGER_MODE_DISABLED | GPTIMER_CTTRIGCTL_CTEN_DISABLED|  Cross Triggering Disabled  |
-
-
-
-[DL_TIMER_CROSS_TRIGGER_MODE](). 
-
 ### enum DL_TIMER_IIDX
 
 | Enumerator | Value | Description |
@@ -504,53 +445,20 @@ GPTimer module has different variations and have been defined as TimerG and Time
 | DL_TIMER_IIDX_LOAD | GPTIMER_CPU_INT_IIDX_STAT_L|  Timer interrupt index for load interrupt  |
 | DL_TIMER_IIDX_CC0_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD0|  Timer interrupt index for compare 0 down interrupt  |
 | DL_TIMER_IIDX_CC1_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD1|  Timer interrupt index for compare 1 down interrupt  |
-| DL_TIMER_IIDX_CC2_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD2|  Timer interrupt index for compare 2 down interrupt  |
-| DL_TIMER_IIDX_CC3_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD3|  Timer interrupt index for compare 3 down interrupt  |
 | DL_TIMER_IIDX_CC0_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU0|  Timer interrupt index for compare 0 up interrupt  |
 | DL_TIMER_IIDX_CC1_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU1|  Timer interrupt index for compare 1 up interrupt  |
-| DL_TIMER_IIDX_CC2_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU2|  Timer interrupt index for compare 2 up interrupt  |
-| DL_TIMER_IIDX_CC3_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU3|  Timer interrupt index for compare 3 up interrupt  |
-| DL_TIMER_IIDX_CC4_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD4|  Timer interrupt index for compare 4 down interrupt  |
-| DL_TIMER_IIDX_CC5_DN | GPTIMER_CPU_INT_IIDX_STAT_CCD5|  Timer interrupt index for compare 5 down interrupt  |
-| DL_TIMER_IIDX_CC4_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU4|  Timer interrupt index for compare 4 up interrupt  |
-| DL_TIMER_IIDX_CC5_UP | GPTIMER_CPU_INT_IIDX_STAT_CCU5|  Timer interrupt index for compare 5 up interrupt  |
-| DL_TIMER_IIDX_FAULT | GPTIMER_CPU_INT_IIDX_STAT_F|  Timer interrupt index for fault interrupt  |
 | DL_TIMER_IIDX_OVERFLOW | GPTIMER_CPU_INT_IIDX_STAT_TOV|  Timer interrupt index for timer overflow interrupt  |
-| DL_TIMER_IIDX_REPEAT_COUNT | GPTIMER_CPU_INT_IIDX_STAT_REPC|  Timer interrupt index for repeat counter  |
-| DL_TIMER_IIDX_DIR_CHANGE | GPTIMER_CPU_INT_IIDX_STAT_DC|  Timer interrupt index for direction change interrupt  |
 
 
 
 [DL_TIMER_IIDX](). 
 
-### enum DL_TIMER_PUBLISHER_INDEX
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_TIMER_PUBLISHER_INDEX_0 | 0|  TIMER Publisher index 0  |
-| DL_TIMER_PUBLISHER_INDEX_1 | 1|  TIMER Publisher index 1  |
-
-
-
-[DL_TIMER_PUBLISHER_INDEX](). 
-
-### enum DL_TIMER_SUBSCRIBER_INDEX
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| DL_TIMER_SUBSCRIBER_INDEX_0 | 0|  TIMER Subscriber index 0  |
-| DL_TIMER_SUBSCRIBER_INDEX_1 | 1|  TIMER Subscriber index 1  |
-
-
-
-[DL_TIMER_SUBSCRIBER_INDEX](). 
-
 ### enum DL_TIMER_EVENT_ROUTE
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| DL_TIMER_EVENT_ROUTE_1 | 0|  TIMER event route 1  |
-| DL_TIMER_EVENT_ROUTE_2 | 1|  TIMER event route 2  |
+| DL_TIMER_GEN_EVENT0 | 0|  TIMER GEN_EVENT0  |
+| DL_TIMER_GEN_EVENT1 | 1|  TIMER GEN_EVENT1  |
 
 
 
@@ -629,7 +537,7 @@ GPTimer module has different variations and have been defined as TimerG and Time
 | ---------- | ----- | ----------- |
 | DL_TIMER_REPEAT_MODE_DISABLED | GPTIMER_CTRCTL_REPEAT_REPEAT_0|  Does not automatically advance following a zero event  |
 | DL_TIMER_REPEAT_MODE_ENABLED | GPTIMER_CTRCTL_REPEAT_REPEAT_1|  Continues to advance following a zero event  |
-| DL_TIMER_REPEAT_MODE_ENABLED_DEBUG | GPTIMER_CTRCTL_REPEAT_REPEAT_3|  Continues to advance following a zero event if the debug mode is not in ! effect, or following the release of the debug mode  |
+| DL_TIMER_REPEAT_MODE_ENABLED_DEBUG | GPTIMER_CTRCTL_REPEAT_REPEAT_3|  Continues to advance following a zero event if the debug mode is not in effect, or following the release of the debug mode  |
 
 
 
@@ -957,161 +865,6 @@ Returns if timer clock is disabled.
 
   * true if clock is enabled 
   * false if clock is disabled 
-
-
-### function DL_Timer_configCrossTrigger
-
-```
-__STATIC_INLINE void DL_Timer_configCrossTrigger(
-    GPTIMER_Regs * gptimer,
-    DL_TIMER_CROSS_TRIG_SRC ctSource,
-    DL_TIMER_CROSS_TRIGGER_INPUT enInTrigCond,
-    DL_TIMER_CROSS_TRIGGER_MODE enCrossTrig
-)
-```
-
-Configure Cross Timer Trigger. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
-  * **ctSource** Selects cross trigger source. [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src)
-  * **enInTrigCond** Cofigures Input Trigger Conditions to the Timer module as a condition for Cross Triggers * [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input)
-  * **enCrossTrig** Configures Timer Cross trigger [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode)
-
-
-### function DL_Timer_configCrossTriggerSrc
-
-```
-__STATIC_INLINE void DL_Timer_configCrossTriggerSrc(
-    GPTIMER_Regs * gptimer,
-    DL_TIMER_CROSS_TRIG_SRC ctSource
-)
-```
-
-Configure Cross Timer Trigger source. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
-  * **ctSource** Selects cross trigger source. [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src)
-
-
-### function DL_Timer_configCrossTriggerInputCond
-
-```
-__STATIC_INLINE void DL_Timer_configCrossTriggerInputCond(
-    GPTIMER_Regs * gptimer,
-    DL_TIMER_CROSS_TRIGGER_INPUT enInTrigCond
-)
-```
-
-Enables/DIsables Input Trigger condition for Cross Timer Trigger. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral
-  * **enInTrigCond** Cofigures Input Trigger Conditions to the Timer module as a condition for Cross Triggers [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input)
-
-
-### function DL_Timer_configCrossTriggerEnable
-
-```
-__STATIC_INLINE void DL_Timer_configCrossTriggerEnable(
-    GPTIMER_Regs * gptimer,
-    DL_TIMER_CROSS_TRIGGER_MODE enCrossTrig
-)
-```
-
-Enable/Disable Cross Timer Trigger. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
-  * **enCrossTrig** Configures Timer Cross trigger [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode)
-
-
-### function DL_Timer_getCrossTriggerConfig
-
-```
-__STATIC_INLINE uint32_t DL_Timer_getCrossTriggerConfig(
-    GPTIMER_Regs * gptimer
-)
-```
-
-Get Cross Timer Trigger configuration. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral
-
-
-**Return**: Bitwise OR of [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src), [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input), [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode), 
-
-### function DL_Timer_getCrossTriggerSrc
-
-```
-__STATIC_INLINE DL_TIMER_CROSS_TRIG_SRC DL_Timer_getCrossTriggerSrc(
-    GPTIMER_Regs * gptimer
-)
-```
-
-Get Cross Timer Trigger source. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral
-
-
-**Return**: One of [DL_TIMER_CROSS_TRIG_SRC](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trig-src)
-
-### function DL_Timer_getCrossTriggerInputCond
-
-```
-__STATIC_INLINE DL_TIMER_CROSS_TRIGGER_INPUT DL_Timer_getCrossTriggerInputCond(
-    GPTIMER_Regs * gptimer
-)
-```
-
-Get Input Trigger condition for Cross Timer Trigger. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral
-
-
-**Return**: One of [DL_TIMER_CROSS_TRIGGER_INPUT](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-input)
-
-### function DL_Timer_getCrossTriggerEnable
-
-```
-__STATIC_INLINE DL_TIMER_CROSS_TRIGGER_MODE DL_Timer_getCrossTriggerEnable(
-    GPTIMER_Regs * gptimer
-)
-```
-
-Checks if Cross Timer Trigger is enabled or disabled. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral
-
-
-**Return**: One of [DL_TIMER_CROSS_TRIGGER_MODE](group__DL__TIMER__AM13E230X.md#enum-dl-timer-cross-trigger-mode)
-
-### function DL_Timer_generateCrossTrigger
-
-```
-__STATIC_INLINE void DL_Timer_generateCrossTrigger(
-    GPTIMER_Regs * gptimer
-)
-```
-
-Generates a synchronized trigger condition across all trigger enabled Timer instances. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
 
 
 ### function DL_Timer_enableShadowFeatures
@@ -1462,23 +1215,6 @@ Configure timer in edge count, period capture, edge time or pulse-width capture 
   * **config** Pointer to the mode configuration struct [DL_Timer_CaptureConfig](structDL__Timer__CaptureConfig.md). 
 
 
-### function DL_Timer_initCaptureTriggerMode
-
-```
-void DL_Timer_initCaptureTriggerMode(
-    GPTIMER_Regs * gptimer,
-    DL_Timer_CaptureTriggerConfig * config
-)
-```
-
-Configure timer in edge count, period capture, edge time or pulse-width capture mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
-  * **config** Pointer to the mode configuration struct [DL_Timer_CaptureTriggerConfig](structDL__Timer__CaptureTriggerConfig.md). 
-
-
 ### function DL_Timer_initCaptureCombinedMode
 
 ```
@@ -1511,23 +1247,6 @@ Configure timer in edge count compare mode Initializes all the common configurab
 
   * **gptimer** Pointer to the register overlay for the peripheral 
   * **config** Pointer to the mode configuration struct [DL_Timer_CompareConfig](structDL__Timer__CompareConfig.md). 
-
-
-### function DL_Timer_initCompareTriggerMode
-
-```
-void DL_Timer_initCompareTriggerMode(
-    GPTIMER_Regs * gptimer,
-    DL_Timer_CompareTriggerConfig * config
-)
-```
-
-Configure timer in edge count compare mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API. 
-
-**Parameters**: 
-
-  * **gptimer** Pointer to the register overlay for the peripheral 
-  * **config** Pointer to the mode configuration struct [DL_Timer_CompareTriggerConfig](structDL__Timer__CompareTriggerConfig.md). 
 
 
 ### function DL_Timer_initPWMMode
@@ -2627,7 +2346,7 @@ No event generates zero pulse.
 #define DL_TIMER_CC_ZCOND_TRIG_RISE (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_RISE)
 ```
 
-Rising edge of CCP or trigger assertion edge generates zero pulse. 
+Rising edge of CCP generates zero pulse. 
 
 ### define DL_TIMER_CC_ZCOND_TRIG_FALL
 
@@ -2635,7 +2354,7 @@ Rising edge of CCP or trigger assertion edge generates zero pulse.
 #define DL_TIMER_CC_ZCOND_TRIG_FALL (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_FALL)
 ```
 
-Falling edge of CCP or trigger or de-assertion edge generates zero pulse. 
+Falling edge of CCP generates zero pulse. 
 
 ### define DL_TIMER_CC_ZCOND_TRIG_EDGE
 
@@ -2643,7 +2362,7 @@ Falling edge of CCP or trigger or de-assertion edge generates zero pulse.
 #define DL_TIMER_CC_ZCOND_TRIG_EDGE (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_EDGE)
 ```
 
-Either edge of CCP or trigger change (assertion/de-assertion edge) generates zero pulse. 
+Either edge of CCP generates zero pulse. 
 
 ### define DL_TIMER_CC_LCOND_NONE
 
@@ -2659,7 +2378,7 @@ No event generates load pulse.
 #define DL_TIMER_CC_LCOND_TRIG_RISE (GPTIMER_CCCTL_01_LCOND_CC_TRIG_RISE)
 ```
 
-Rising edge of CCP or trigger assertion edge generates load pulse. 
+Rising edge of CCP generates load pulse. 
 
 ### define DL_TIMER_CC_LCOND_TRIG_FALL
 
@@ -2667,7 +2386,7 @@ Rising edge of CCP or trigger assertion edge generates load pulse.
 #define DL_TIMER_CC_LCOND_TRIG_FALL (GPTIMER_CCCTL_01_LCOND_CC_TRIG_FALL)
 ```
 
-Falling edge of CCP or trigger or de-assertion edge generates load pulse. 
+Falling edge of CCP generates load pulse. 
 
 ### define DL_TIMER_CC_LCOND_TRIG_EDGE
 
@@ -2675,7 +2394,7 @@ Falling edge of CCP or trigger or de-assertion edge generates load pulse.
 #define DL_TIMER_CC_LCOND_TRIG_EDGE (GPTIMER_CCCTL_01_LCOND_CC_TRIG_EDGE)
 ```
 
-Either edge of CCP or trigger change (assertion/de-assertion edge) generates load pulse. 
+Either edge of CCP generates load pulse. 
 
 ### define DL_TIMER_CC_ACOND_TIMCLK
 
@@ -2691,7 +2410,7 @@ Each TIMCLK generates an advance pulse.
 #define DL_TIMER_CC_ACOND_TRIG_RISE (GPTIMER_CCCTL_01_ACOND_CC_TRIG_RISE)
 ```
 
-Rising edge of CCP or trigger assertion edge generates an advance pulse. 
+Rising edge of CCP generates an advance pulse. 
 
 ### define DL_TIMER_CC_ACOND_TRIG_FALL
 
@@ -2699,7 +2418,7 @@ Rising edge of CCP or trigger assertion edge generates an advance pulse.
 #define DL_TIMER_CC_ACOND_TRIG_FALL (GPTIMER_CCCTL_01_ACOND_CC_TRIG_FALL)
 ```
 
-Falling edge of CCP or trigger de-assertion edge generates an advance pulse. 
+Falling edge of CCP generates an advance pulse. 
 
 ### define DL_TIMER_CC_ACOND_TRIG_EDGE
 
@@ -2707,7 +2426,7 @@ Falling edge of CCP or trigger de-assertion edge generates an advance pulse.
 #define DL_TIMER_CC_ACOND_TRIG_EDGE (GPTIMER_CCCTL_01_ACOND_CC_TRIG_EDGE)
 ```
 
-Either edge of CCP or trigger change (assertion/de-assertion edge) generates an advance pulse. 
+Either edge of CCP generates an advance pulse. 
 
 ### define DL_TIMER_CC_ACOND_TRIG_HIGH
 
@@ -2715,7 +2434,7 @@ Either edge of CCP or trigger change (assertion/de-assertion edge) generates an 
 #define DL_TIMER_CC_ACOND_TRIG_HIGH (GPTIMER_CCCTL_01_ACOND_CC_TRIG_HIGH)
 ```
 
-CCP High or Trigger assertion generates an advance pulse. 
+CCP High generates an advance pulse. 
 
 ### define DL_TIMER_CC_CCOND_NOCAPTURE
 
@@ -2731,7 +2450,7 @@ None (never captures)
 #define DL_TIMER_CC_CCOND_TRIG_RISE (GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE)
 ```
 
-Rising edge of CCP or trigger assertion edge generates a capture pulse. 
+Rising edge of CCP generates a capture pulse. 
 
 ### define DL_TIMER_CC_CCOND_TRIG_FALL
 
@@ -2739,7 +2458,7 @@ Rising edge of CCP or trigger assertion edge generates a capture pulse.
 #define DL_TIMER_CC_CCOND_TRIG_FALL (GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL)
 ```
 
-Falling edge of CCP or trigger de-assertion edge generates a capture pulse. 
+Falling edge of CCP generates a capture pulse. 
 
 ### define DL_TIMER_CC_CCOND_TRIG_EDGE
 
@@ -2747,7 +2466,7 @@ Falling edge of CCP or trigger de-assertion edge generates a capture pulse.
 #define DL_TIMER_CC_CCOND_TRIG_EDGE (GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE)
 ```
 
-Either edge of CCP or trigger change (assertion/de-assertion edge) generates a capture pulse. 
+Either edge of CCP generates a capture pulse. 
 
 ### define DL_TIMER_CC_OCTL_INIT_VAL_LOW
 
@@ -3029,46 +2748,6 @@ Input pair CCPX of the capture compare unit. For CCP0 input pair is CCP1 and vic
 
 CCP0 of the counter. 
 
-### define DL_TIMER_CC_IN_SEL_TRIG
-
-```
-#define DL_TIMER_CC_IN_SEL_TRIG (GPTIMER_IFCTL_01_ISEL_TRIG_INPUT)
-```
-
-Trigger. 
-
-### define DL_TIMER_CC_IN_SEL_CCP_XOR
-
-```
-#define DL_TIMER_CC_IN_SEL_CCP_XOR (GPTIMER_IFCTL_01_ISEL_CCP_XOR)
-```
-
-XOR of CCP inputs as input source. 
-
-### define DL_TIMER_CC_IN_SEL_COMP0
-
-```
-#define DL_TIMER_CC_IN_SEL_COMP0 (GPTIMER_IFCTL_01_ISEL_CCP_COMP0)
-```
-
-Comparator 0 output. 
-
-### define DL_TIMER_CC_IN_SEL_COMP1
-
-```
-#define DL_TIMER_CC_IN_SEL_COMP1 (GPTIMER_IFCTL_01_ISEL_CCP_COMP1)
-```
-
-Comparator 1 output. 
-
-### define DL_TIMER_CC_IN_SEL_COMP2
-
-```
-#define DL_TIMER_CC_IN_SEL_COMP2 (GPTIMER_IFCTL_01_ISEL_CCP_COMP2)
-```
-
-Comparator 2 output. 
-
 ### define DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER
 
 ```
@@ -3131,7 +2810,7 @@ Timer load interrupt.
 #define DL_TIMER_INTERRUPT_CC0_DN_EVENT (GPTIMER_CPU_INT_IMASK_CCD0_SET)
 ```
 
-Timer capture for compare 0 down interrupt. 
+Timer capture/compare 0 down interrupt. 
 
 ### define DL_TIMER_INTERRUPT_CC1_DN_EVENT
 
@@ -3139,7 +2818,7 @@ Timer capture for compare 0 down interrupt.
 #define DL_TIMER_INTERRUPT_CC1_DN_EVENT (GPTIMER_CPU_INT_IMASK_CCD1_SET)
 ```
 
-Timer capture for compare 1 down interrupt. 
+Timer capture/compare 1 down interrupt. 
 
 ### define DL_TIMER_INTERRUPT_CC0_UP_EVENT
 
@@ -3147,7 +2826,7 @@ Timer capture for compare 1 down interrupt.
 #define DL_TIMER_INTERRUPT_CC0_UP_EVENT (GPTIMER_CPU_INT_IMASK_CCU0_SET)
 ```
 
-Timer capture for compare 0 up interrupt. 
+Timer capture/compare 0 up interrupt. 
 
 ### define DL_TIMER_INTERRUPT_CC1_UP_EVENT
 
@@ -3155,7 +2834,7 @@ Timer capture for compare 0 up interrupt.
 #define DL_TIMER_INTERRUPT_CC1_UP_EVENT (GPTIMER_CPU_INT_IMASK_CCU1_SET)
 ```
 
-Timer capture for compare 1 up interrupt. 
+Timer capture/compare 1 up interrupt. 
 
 ### define DL_TIMER_INTERRUPT_OVERFLOW_EVENT
 
@@ -3187,7 +2866,7 @@ Timer load event.
 #define DL_TIMER_EVENT_CC0_DN_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCD0_SET)
 ```
 
-Timer capture for compare 0 down event. 
+Timer capture/compare 0 down event. 
 
 ### define DL_TIMER_EVENT_CC1_DN_EVENT
 
@@ -3195,7 +2874,7 @@ Timer capture for compare 0 down event.
 #define DL_TIMER_EVENT_CC1_DN_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCD1_SET)
 ```
 
-Timer capture for compare 1 down event. 
+Timer capture/compare 1 down event. 
 
 ### define DL_TIMER_EVENT_CC0_UP_EVENT
 
@@ -3203,7 +2882,7 @@ Timer capture for compare 1 down event.
 #define DL_TIMER_EVENT_CC0_UP_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCU0_SET)
 ```
 
-Timer capture for compare 0 up event. 
+Timer capture/compare 0 up event. 
 
 ### define DL_TIMER_EVENT_CC1_UP_EVENT
 
@@ -3211,7 +2890,7 @@ Timer capture for compare 0 up event.
 #define DL_TIMER_EVENT_CC1_UP_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCU1_SET)
 ```
 
-Timer capture for compare 1 up event. 
+Timer capture/compare 1 up event. 
 
 ### define DL_TIMER_EVENT_OVERFLOW_EVENT
 

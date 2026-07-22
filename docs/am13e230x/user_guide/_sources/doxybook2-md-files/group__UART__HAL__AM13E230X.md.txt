@@ -17,10 +17,10 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[Uart_Hal_FlowControlType](group__UART__HAL__AM13E230X.md#enum-uart-hal-flowcontroltype)** { UART_HAL_FLOWCONTROL_NONE, UART_HAL_FLOWCONTROL_RTS, UART_HAL_FLOWCONTROL_CTS, UART_HAL_FLOWCONTROL_RTS_CTS, UART_HAL_FLOWCONTROL_MAX}<br>Hardware flow control.  |
-| enum| **[Uart_Hal_ParityType](group__UART__HAL__AM13E230X.md#enum-uart-hal-paritytype)** { UART_HAL_PARITY_NONE, UART_HAL_PARITY_EVEN, UART_HAL_PARITY_ODD, UART_HAL_PARITY_STICK_ONE, UART_HAL_PARITY_STICK_ZERO, UART_HAL_PARITY_MAX}<br>Parity type.  |
-| enum| **[Uart_Hal_DataSizeType](group__UART__HAL__AM13E230X.md#enum-uart-hal-datasizetype)** { UART_HAL_DATASIZE_5_BITS, UART_HAL_DATASIZE_6_BITS, UART_HAL_DATASIZE_7_BITS, UART_HAL_DATASIZE_8_BITS, UART_HAL_DATASIZE_MAX}<br>Size of data bits.  |
-| enum| **[Uart_Hal_StopBitsType](group__UART__HAL__AM13E230X.md#enum-uart-hal-stopbitstype)** { UART_HAL_STOPBITS_ONE, UART_HAL_STOPBITS_TWO, UART_HAL_STOPBITS_MAX}<br>Number of stop bits.  |
+| enum| **[Uart_Hal_FlowControlType](group__UART__HAL__AM13E230X.md#enum-uart-hal-flowcontroltype)** { UART_HAL_FLOWCONTROL_NONE, UART_HAL_FLOWCONTROL_RTS, UART_HAL_FLOWCONTROL_CTS, UART_HAL_FLOWCONTROL_RTS_CTS, UART_HAL_FLOWCONTROL_COUNT}<br>Hardware flow control.  |
+| enum| **[Uart_Hal_ParityType](group__UART__HAL__AM13E230X.md#enum-uart-hal-paritytype)** { UART_HAL_PARITY_NONE, UART_HAL_PARITY_EVEN, UART_HAL_PARITY_ODD, UART_HAL_PARITY_STICK_ONE, UART_HAL_PARITY_STICK_ZERO, UART_HAL_PARITY_COUNT}<br>Parity type.  |
+| enum| **[Uart_Hal_DataSizeType](group__UART__HAL__AM13E230X.md#enum-uart-hal-datasizetype)** { UART_HAL_DATASIZE_5_BITS, UART_HAL_DATASIZE_6_BITS, UART_HAL_DATASIZE_7_BITS, UART_HAL_DATASIZE_8_BITS, UART_HAL_DATASIZE_COUNT}<br>Size of data bits.  |
+| enum| **[Uart_Hal_StopBitsType](group__UART__HAL__AM13E230X.md#enum-uart-hal-stopbitstype)** { UART_HAL_STOPBITS_ONE, UART_HAL_STOPBITS_TWO, UART_HAL_STOPBITS_COUNT}<br>Number of stop bits.  |
 | enum| **[Uart_Hal_StateType](group__UART__HAL__AM13E230X.md#enum-uart-hal-statetype)** { UART_HAL_STATE_UNCONFIGURED, UART_HAL_STATE_READY, UART_HAL_STATE_TRANSMIT, UART_HAL_STATE_RECEIVE}<br>List of state of the module.  |
 
 ## Functions
@@ -43,11 +43,13 @@
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_RxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_RxStatusType](structUart__Hal__RxStatusType.md) * statusPtr)<br>Continue RX polling and get transfer status. Only valid in polling mode.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_GetTxCurrentState](group__UART__HAL__AM13E230X.md#function-uart-hal-gettxcurrentstate)**(const [Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_StateType](group__UART__HAL__AM13E230X.md#enum-uart-hal-statetype) * statePtr)<br>Get the current status of TX.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_GetRxCurrentState](group__UART__HAL__AM13E230X.md#function-uart-hal-getrxcurrentstate)**(const [Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_StateType](group__UART__HAL__AM13E230X.md#enum-uart-hal-statetype) * statePtr)<br>Get the current status of RX.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_GetRxStatus](group__UART__HAL__AM13E230X.md#function-uart-hal-getrxstatus)**(const [Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_RxStatusType](structUart__Hal__RxStatusType.md) * statusPtr)<br>Get current status of the Rx.  |
 | void | **[Uart_Hal_TxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_TxStatusType](structUart__Hal__TxStatusType.md) * statusPtr, void * userArgsPtr)<br>Callback that is called when TX completes. Only valid in interrupt or DMA mode.  |
 | void | **[Uart_Hal_RxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr, [Uart_Hal_RxStatusType](structUart__Hal__RxStatusType.md) * statusPtr, void * userArgsPtr)<br>Callback that is called when RX completes. Only valid in interrupt or DMA mode.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_ClearRxFIFO](group__UART__HAL__AM13E230X.md#function-uart-hal-clearrxfifo)**(const [Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr)<br>Clear Rx FiFo.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_ClearRxFIFO](group__UART__HAL__AM13E230X.md#function-uart-hal-clearrxfifo)**(const [Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr)<br>Clear Rx FIFO.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Uart_Hal_DeInit](group__UART__HAL__AM13E230X.md#function-uart-hal-deinit)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr)<br>De-initialize a UART HW instance.  |
 | void | **[Uart_Hal_InterruptHandler](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr)<br>Interrupt handler.  |
+| void | **[Uart_Hal_DmaInterruptHandler](group__UART__HAL__AM13E230X.md#function-uart-hal-dmainterrupthandler)**([Uart_Hal_InstanceType](structUart__Hal__InstanceType.md) * instancePtr)<br>DMA interrupt handler.  |
 
 ## Defines
 
@@ -64,32 +66,32 @@
 
 **Note**: All transfer APIs are non-blocking unless specified otherwise, i.e they dont wait for the RX/TX operation to complete.
 
-For a given UART instance, the APIs to use depends on the TX or RX operation mode selected during [Uart_Hal_Init](group__UART__HAL__AM13E230X.md#function-uart-hal-init). Only APIs valid in a operation mode should be used by the application, else behaviour is undefined.
+For a given UART instance, the APIs to use depends on the TX or RX operation mode selected during [Uart_Hal_Init()](group__UART__HAL__AM13E230X.md#function-uart-hal-init). Only APIs valid in a operation mode should be used by the application, else behaviour is undefined.
 
 
 UART RX/TX APIs can be used in below operation modes
 
 * Polling mode
-    * APIs to use for data transfer [Uart_Hal_TxPolling](group__UART__HAL__AM13E230X.md#function-uart-hal-txpolling), [Uart_Hal_RxPolling](group__UART__HAL__AM13E230X.md#function-uart-hal-rxpolling).
-    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbort](group__UART__HAL__AM13E230X.md#function-uart-hal-txabort), [Uart_Hal_RxAbort](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabort)
+    * APIs to use for data transfer [Uart_Hal_TxPolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-txpolling), [Uart_Hal_RxPolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxpolling).
+    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbort()](group__UART__HAL__AM13E230X.md#function-uart-hal-txabort), [Uart_Hal_RxAbort()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabort)
     * APIs to use to check for transfer completion,
-        * [Uart_Hal_TxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling) or [Uart_Hal_RxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) is called in polling mode to wait for completion of the transaction
-    * [Uart_Hal_InterruptHandler](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST not be registered to CPU interrupt line
-    * [Uart_Hal_TxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback), [Uart_Hal_RxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback), are not called in this mode
+        * [Uart_Hal_TxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling) or [Uart_Hal_RxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) is called in polling mode to wait for completion of the transaction
+    * [Uart_Hal_InterruptHandler()](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST not be registered to CPU interrupt line
+    * [Uart_Hal_TxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback), [Uart_Hal_RxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback), are not called in this mode
 * Interrupt mode
-    * APIs to use for data transfer [Uart_Hal_TxInterrupt](group__UART__HAL__AM13E230X.md#function-uart-hal-txinterrupt), [Uart_Hal_RxInterrupt](group__UART__HAL__AM13E230X.md#function-uart-hal-rxinterrupt)
-    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbort](group__UART__HAL__AM13E230X.md#function-uart-hal-txabort), [Uart_Hal_RxAbort](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabort)
+    * APIs to use for data transfer [Uart_Hal_TxInterrupt()](group__UART__HAL__AM13E230X.md#function-uart-hal-txinterrupt), [Uart_Hal_RxInterrupt()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxinterrupt)
+    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbort()](group__UART__HAL__AM13E230X.md#function-uart-hal-txabort), [Uart_Hal_RxAbort()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabort)
     * APIs to use to check for transfer completion,
-        * [Uart_Hal_TxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback) or [Uart_Hal_RxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback) is called when the transfer completes
-    * [Uart_Hal_InterruptHandler](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST be registered to CPU interrupt line
-    * [Uart_Hal_TxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling), [Uart_Hal_RxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) should NOT be used
+        * [Uart_Hal_TxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback) or [Uart_Hal_RxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback) is called when the transfer completes
+    * [Uart_Hal_InterruptHandler()](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST be registered to CPU interrupt line
+    * [Uart_Hal_TxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling), [Uart_Hal_RxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) should NOT be used
 * DMA
-    * APIs to use for data transfer [Uart_Hal_TxDma](group__UART__HAL__AM13E230X.md#function-uart-hal-txdma), [Uart_Hal_RxDma](group__UART__HAL__AM13E230X.md#function-uart-hal-rxdma)
-    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbortDma](group__UART__HAL__AM13E230X.md#function-uart-hal-txabortdma), [Uart_Hal_RxAbortDma](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabortdma)
+    * APIs to use for data transfer [Uart_Hal_TxDma()](group__UART__HAL__AM13E230X.md#function-uart-hal-txdma), [Uart_Hal_RxDma()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxdma)
+    * APIs to use to cancel or abort a data transfer [Uart_Hal_TxAbortDma()](group__UART__HAL__AM13E230X.md#function-uart-hal-txabortdma), [Uart_Hal_RxAbortDma()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxabortdma)
     * APIs to use to check for transfer completion,
-        * [Uart_Hal_TxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback) or [Uart_Hal_RxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback) is called when the transfer completes
-    * [Uart_Hal_InterruptHandler](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST be registered to CPU interrupt line. In addition DMA interrupt handler MUST also be registered
-    * [Uart_Hal_TxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling), [Uart_Hal_RxContinuePolling](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) should NOT be used 
+        * [Uart_Hal_TxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback) or [Uart_Hal_RxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback) is called when the transfer completes
+    * [Uart_Hal_InterruptHandler()](group__UART__HAL__AM13E230X.md#function-uart-hal-interrupthandler) MUST be registered to CPU interrupt line. In addition DMA interrupt handler MUST also be registered
+    * [Uart_Hal_TxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcontinuepolling), [Uart_Hal_RxContinuePolling()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcontinuepolling) should NOT be used 
 
 ## Types Documentation
 
@@ -101,7 +103,7 @@ UART RX/TX APIs can be used in below operation modes
 | UART_HAL_FLOWCONTROL_RTS | |  Selects RTS for flow control  |
 | UART_HAL_FLOWCONTROL_CTS | |  Selects CTS for flow control  |
 | UART_HAL_FLOWCONTROL_RTS_CTS | |  Selects RTS and CTS for flow control  |
-| UART_HAL_FLOWCONTROL_MAX | |  Maximum enum value for bounds checking  |
+| UART_HAL_FLOWCONTROL_COUNT | |  Maximum enum value for bounds checking  |
 
 
 
@@ -116,7 +118,7 @@ Hardware flow control.
 | UART_HAL_PARITY_ODD | |  Selects Odd Parity  |
 | UART_HAL_PARITY_STICK_ONE | |  Selects Sticky One Parity  |
 | UART_HAL_PARITY_STICK_ZERO | |  Selects Sticky Zero Parity  |
-| UART_HAL_PARITY_MAX | |  Maximum enum value for bounds checking  |
+| UART_HAL_PARITY_COUNT | |  Maximum enum value for bounds checking  |
 
 
 
@@ -130,7 +132,7 @@ Parity type.
 | UART_HAL_DATASIZE_6_BITS | |  Selects 6 Data Bits  |
 | UART_HAL_DATASIZE_7_BITS | |  Selects 7 Data Bits  |
 | UART_HAL_DATASIZE_8_BITS | |  Selects 8 Data Bits  |
-| UART_HAL_DATASIZE_MAX | |  Maximum enum value for bounds checking  |
+| UART_HAL_DATASIZE_COUNT | |  Maximum enum value for bounds checking  |
 
 
 
@@ -142,7 +144,7 @@ Size of data bits.
 | ---------- | ----- | ----------- |
 | UART_HAL_STOPBITS_ONE | |  Selects 1 Stop Bits  |
 | UART_HAL_STOPBITS_TWO | |  Selects 2 Stop Bits  |
-| UART_HAL_STOPBITS_MAX | |  Maximum enum value for bounds checking  |
+| UART_HAL_STOPBITS_COUNT | |  Maximum enum value for bounds checking  |
 
 
 
@@ -310,7 +312,7 @@ Continue TX polling and get transfer status. Only valid in polling mode.
 
 This function transmits remaining bytes to the FIFO and updates the status.
 
-If TX state is not [UART_HAL_STATE_TRANSMIT](group__UART__HAL__AM13E230X.md#enumvalue-uart-hal-state-transmit), i.e transmit is not in progress then [UART_HAL_ERROR_UNSUPPORTED_FEATURE](group__UART__HAL__AM13E230X.md#define-uart-hal-error-unsupported-feature) is returned. 
+If TX state is not UART_HAL_STATE_TRANSMIT, i.e transmit is not in progress then UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned. 
 
 
 ### function Uart_Hal_RxContinuePolling
@@ -326,7 +328,7 @@ Continue RX polling and get transfer status. Only valid in polling mode.
 
 This function reads available data from the FIFO into the buffer and updates the status.
 
-If RX state is not [UART_HAL_STATE_RECEIVE](group__UART__HAL__AM13E230X.md#enumvalue-uart-hal-state-receive), i.e receive is not in progress then [UART_HAL_ERROR_UNSUPPORTED_FEATURE](group__UART__HAL__AM13E230X.md#define-uart-hal-error-unsupported-feature) is returned. 
+If RX state is not UART_HAL_STATE_RECEIVE, i.e receive is not in progress then UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned. 
 
 
 ### function Uart_Hal_GetTxCurrentState
@@ -350,6 +352,17 @@ sint32 Uart_Hal_GetRxCurrentState(
 ```
 
 Get the current status of RX. 
+
+### function Uart_Hal_GetRxStatus
+
+```
+sint32 Uart_Hal_GetRxStatus(
+    const Uart_Hal_InstanceType * instancePtr,
+    Uart_Hal_RxStatusType * statusPtr
+)
+```
+
+Get current status of the Rx. 
 
 ### function Uart_Hal_TxCompleteCallback
 
@@ -383,7 +396,7 @@ sint32 Uart_Hal_ClearRxFIFO(
 )
 ```
 
-Clear Rx FiFo. 
+Clear Rx FIFO. 
 
 ### function Uart_Hal_DeInit
 
@@ -408,7 +421,7 @@ void Uart_Hal_InterruptHandler(
 
 Interrupt handler. 
 
-After [Uart_Hal_Init](group__UART__HAL__AM13E230X.md#function-uart-hal-init), A function should be registerd in NVIC which would then call this function. Do not register this function directly in NVIC. When polling is enabled as part of [Uart_Hal_Init](group__UART__HAL__AM13E230X.md#function-uart-hal-init), the interrupt handler should not be registered.
+After [Uart_Hal_Init()](group__UART__HAL__AM13E230X.md#function-uart-hal-init), A function should be registerd in NVIC which would then call this function. Do not register this function directly in NVIC. When polling is enabled as part of [Uart_Hal_Init()](group__UART__HAL__AM13E230X.md#function-uart-hal-init), the interrupt handler should not be registered.
 
 The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
 
@@ -418,8 +431,23 @@ The callbacks need to be implemented by the application else there will be a lin
 
 The supported callbacks are,
 
-* [Uart_Hal_TxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback)
-* [Uart_Hal_RxCompleteCallback](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback)
+* [Uart_Hal_TxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-txcompletecallback)
+* [Uart_Hal_RxCompleteCallback()](group__UART__HAL__AM13E230X.md#function-uart-hal-rxcompletecallback)
+
+
+### function Uart_Hal_DmaInterruptHandler
+
+```
+void Uart_Hal_DmaInterruptHandler(
+    Uart_Hal_InstanceType * instancePtr
+)
+```
+
+DMA interrupt handler. 
+
+After [Uart_Hal_Init()](group__UART__HAL__AM13E230X.md#function-uart-hal-init), a function should be registered in the DMA interrupt line in NVIC which would then call this function. Do not register this function directly in NVIC for the UART interrupt. This handler is specifically for DMA events related to UART.
+
+The handler will check the DMA status and call the appropriate UART HAL callback (Tx or Rx complete) if the DMA transfer was for UART data and has completed or encountered an error. The user arguments passed during [Uart_Hal_Init()](group__UART__HAL__AM13E230X.md#function-uart-hal-init) are passed back to the user in the callback. 
 
 
 

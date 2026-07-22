@@ -22,11 +22,14 @@ let MasterOrder = [
         // control peripherals
         "ecap", "mcpwm", "eqep",
 
+        // memory interface peripherals
+        "epi",
+
         // comm peripherals
         "uart", "spi", "i2c", "mcan", "lin",
 
         // security peripherals
-        "aes",
+        "aes", "crcp", "gsc",
 
         "systick", "wwdt", "interrupt"
 ];

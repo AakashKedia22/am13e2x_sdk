@@ -6,9 +6,10 @@ This page lists all the examples and demos supported in this SDK.
 
 ```{toctree}
 :maxdepth: 1
-am13e230x/generated_files/hello_world/README.md
+am13e230x/generated_files/empty/README.md
 am13e230x/examples_ai.md
 am13e230x/examples_benchmarks.md
+am13e230x/examples_boot.md
 am13e230x/examples_cmsis.md
 am13e230x/examples_compatibility_stm32g4hal.md
 am13e230x/examples_dcl.md
@@ -24,7 +25,8 @@ am13e230x/examples_mathlib.md
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
 ```{toctree}
 :maxdepth: 1
-am2cx/generated_files/hello_world/README.md
+am2cx/generated_files/empty/README.md
+am2cx/examples_benchmarks.md
 am2cx/examples_kernel.md
 ```
 ````

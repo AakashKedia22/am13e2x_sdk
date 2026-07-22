@@ -97,7 +97,7 @@ void App_Pin_Init(void)
     DL_GPIO_initPeripheralOutputFunction(APP_BMI270_PICO_PINCM, APP_BMI270_PICO_IOMUX_FUNC);
     DL_GPIO_initPeripheralInputFunctionFeatures(APP_BMI270_POCI_PINCM, APP_BMI270_POCI_IOMUX_FUNC,
                                                 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
-                                                DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
+                                                DL_GPIO_WAKEUP_DISABLE);
     DL_GPIO_initPeripheralOutputFunction(APP_BMI270_SCLK_PINCM, APP_BMI270_SCLK_IOMUX_FUNC);
 
     /* Configure CS pin as digital output (active low, start high) */

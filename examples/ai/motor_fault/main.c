@@ -74,7 +74,7 @@ extern model_output_t golden_output[];
 /* ========================================================================== */
 
 feature_extraction App_Ai_FeHandle;
-char           App_Ai_ClassDetected[FE_NN_OUT_SIZE][20] = {"Bearing Normal",  "Bearing Contaminated", "Bearing Erosion",
+char           App_Ai_ClassDetected[FE_NN_OUT_SIZE][25] = {"Bearing Normal",  "Bearing Contaminated", "Bearing Erosion",
                                                            "Bearing Flaking", "No Lubrication",       "Localized Fault"};
 float          App_Ai_ScratchBuffer[FE_FRAME_SIZE * 4];
 model_input_t  App_Ai_ModelInput[1 * FE_STACKING_CHANNELS * FE_STACKING_FRAME_WIDTH * 1];

@@ -147,13 +147,13 @@ static void App_Spi_PollTransfer()
             App_Spi_TotalErrorCount++;
         }
     }
-    if (App_Spi_TotalErrorCount > 0U)
+    if (App_Spi_TotalErrorCount == 0U)
     {
-        LOG("SPI EXTERNAL LOOPBACK POLLING : EXAMPLE FAIL:");
+        LOG("Example PASS \n");
     }
     else
     {
-        LOG("SPI EXTERNAL LOOPBACK POLLING : EXAMPLE PASS");
+        LOG("Example FAIL \n");
     }
 }
 

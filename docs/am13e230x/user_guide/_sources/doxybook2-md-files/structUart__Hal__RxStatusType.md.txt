@@ -61,13 +61,17 @@ uint32 ErrorCodeMask;
 
 Error code, this is a bit mask of errors, 0 means no error. 
 
-If an error, it can have a bit mask of the following:
+In interrupt mode, it can have a bit mask of the following:
 
 * DL_UART_INTERRUPT_OVERRUN_ERROR
 * DL_UART_INTERRUPT_BREAK_ERROR
 * DL_UART_INTERRUPT_PARITY_ERROR
 * DL_UART_INTERRUPT_FRAMING_ERROR
 * DL_UART_INTERRUPT_RX_TIMEOUT_ERROR
-* DL_UART_INTERRUPT_NOISE_ERROR 
+* DL_UART_INTERRUPT_NOISE_ERROR
+
+In DMA mode, it can additionally have a bit mask of the following:
+
+* DMA_IMASK_ADDRERR_SET 
 
 

@@ -16,8 +16,7 @@ start-of-conversion (SOC) trigger via the PWM XBAR. When the ADC conversion comp
 `ADC0_INT1_IRQHandler` fires. The ISR frequency therefore equals the PWM switching
 frequency — at the default 15 kHz PWM setting the ISR runs every 66 µs, and the
 frequency can be scaled up to 100 kHz by increasing `USER_M1_PWM_FREQ_kHz` in
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
-and matching the MCPWM period in SysConfig.
+`user_mtr1.h` and matching the MCPWM period in SysConfig.
 
 ```{graphviz}
 digraph execution_arch {
@@ -299,8 +298,7 @@ performs the following in sequence:
 
 ## ISR Execution Budget
 
-The ADC ISR runs at the configured PWM frequency (`USER_M1_PWM_FREQ_kHz` in
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)).
+The ADC ISR runs at the configured PWM frequency (`USER_M1_PWM_FREQ_kHz` in `user_mtr1.h`).
 The available ISR budget per tick is therefore:
 
 | PWM Frequency | ISR Period (budget) |
@@ -315,7 +313,7 @@ consumes approximately **6–10 µs**. The remaining budget is available for cus
 added to `application_run()`. At higher PWM frequencies the available margin shrinks
 significantly — plan custom code accordingly.
 
-The `CPU_TIME_Obj` (`cpuTime`) in [`main.h`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.h)
+The `CPU_TIME_Obj` (`cpuTime`) in [`main.h`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/main.h)
 can be used to measure actual ISR execution time.
 
 ```{note}

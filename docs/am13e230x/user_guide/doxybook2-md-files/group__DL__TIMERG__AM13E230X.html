@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -80,12 +83,14 @@
 <li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPI__AM13E230X.html">Driverlib EPI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E230X.html">Driverlib FLASHCTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E230X.html">Driverlib FRI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E230X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E230X.html">Driverlib GSC API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
@@ -167,17 +172,11 @@
 <tr class="row-even"><td><p>typedef <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#typedef-dl-timerg-captureconfig"><span class="std std-ref">DL_TimerG_CaptureConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>typedef <a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#typedef-dl-timerg-capturetriggerconfig"><span class="std std-ref">DL_TimerG_CaptureTriggerConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>typedef <a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a></p></td>
+<tr class="row-odd"><td><p>typedef <a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#typedef-dl-timerg-capturecombinedconfig"><span class="std std-ref">DL_TimerG_CaptureCombinedConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>typedef <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a></p></td>
+<tr class="row-even"><td><p>typedef <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#typedef-dl-timerg-compareconfig"><span class="std std-ref">DL_TimerG_CompareConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>typedef <a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#typedef-dl-timerg-comparetriggerconfig"><span class="std std-ref">DL_TimerG_CompareTriggerConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>typedef <a class="reference internal" href="structDL__Timer__PWMConfig.html"><span class="std std-doc">DL_Timer_PWMConfig</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#typedef-dl-timerg-pwmconfig"><span class="std std-ref">DL_TimerG_PWMConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="structDL__Timer__PWMConfig.html"><span class="std std-doc">DL_Timer_PWMConfig</span></a>.</p></td>
@@ -264,10 +263,10 @@
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-iidx-overflow"><span class="std std-ref">DL_TIMERG_IIDX_OVERFLOW</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-iidx-overflow"><span class="std std-ref">DL_TIMER_IIDX_OVERFLOW</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-event-route-1"><span class="std std-ref">DL_TIMERG_EVENT_ROUTE_1</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-event-route-1"><span class="std std-ref">DL_TIMER_EVENT_ROUTE_1</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timerg-gen-event0"><span class="std std-ref">DL_TIMERG_GEN_EVENT0</span></a></strong> <br>Redirects to common <a class="reference internal" href="#"><span class="xref myst">DL_TIMERG_GEN_EVENT0</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-event-route-2"><span class="std std-ref">DL_TIMERG_EVENT_ROUTE_2</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-event-route-2"><span class="std std-ref">DL_TIMER_EVENT_ROUTE_2</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timerg-gen-event1"><span class="std std-ref">DL_TIMERG_GEN_EVENT1</span></a></strong> <br>Redirects to common <a class="reference internal" href="#"><span class="xref myst">DL_TIMERG_GEN_EVENT1</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enablepower"><span class="std std-ref">DL_TimerG_enablePower</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enablepower"><span class="std std-ref">DL_Timer_enablePower</span></a>.</p></td>
@@ -309,88 +308,58 @@
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-isclockenabled"><span class="std std-ref">DL_TimerG_isClockEnabled</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-isclockenabled"><span class="std std-ref">DL_Timer_isClockEnabled</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-configcrosstrigger"><span class="std std-ref">DL_TimerG_configCrossTrigger</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstrigger"><span class="std std-ref">DL_Timer_configCrossTrigger</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-configcrosstriggersrc"><span class="std std-ref">DL_TimerG_configCrossTriggerSrc</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggersrc"><span class="std std-ref">DL_Timer_configCrossTriggerSrc</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-configcrosstriggerinputcond"><span class="std std-ref">DL_TimerG_configCrossTriggerInputCond</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggerinputcond"><span class="std std-ref">DL_Timer_configCrossTriggerInputCond</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-configcrosstriggerenable"><span class="std std-ref">DL_TimerG_configCrossTriggerEnable</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggerenable"><span class="std std-ref">DL_Timer_configCrossTriggerEnable</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-getcrosstriggerconfig"><span class="std std-ref">DL_TimerG_getCrossTriggerConfig</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerconfig"><span class="std std-ref">DL_Timer_getCrossTriggerConfig</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-getcrosstriggersrc"><span class="std std-ref">DL_TimerG_getCrossTriggerSrc</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggersrc"><span class="std std-ref">DL_Timer_getCrossTriggerSrc</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-getcrosstriggerinputcond"><span class="std std-ref">DL_TimerG_getCrossTriggerInputCond</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerinputcond"><span class="std std-ref">DL_Timer_getCrossTriggerInputCond</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-getcrosstriggerenable"><span class="std std-ref">DL_TimerG_getCrossTriggerEnable</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerenable"><span class="std std-ref">DL_Timer_getCrossTriggerEnable</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-generatecrosstrigger"><span class="std std-ref">DL_TimerG_generateCrossTrigger</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-generatecrosstrigger"><span class="std std-ref">DL_Timer_generateCrossTrigger</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setloadvalue"><span class="std std-ref">DL_TimerG_setLoadValue</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setloadvalue"><span class="std std-ref">DL_Timer_setLoadValue</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getloadvalue"><span class="std std-ref">DL_TimerG_getLoadValue</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getloadvalue"><span class="std std-ref">DL_Timer_getLoadValue</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-gettimercount"><span class="std std-ref">DL_TimerG_getTimerCount</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-gettimercount"><span class="std std-ref">DL_Timer_getTimerCount</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-settimercount"><span class="std std-ref">DL_TimerG_setTimerCount</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-settimercount"><span class="std std-ref">DL_Timer_setTimerCount</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setdebugreleasebehavior"><span class="std std-ref">DL_TimerG_setDebugReleaseBehavior</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setdebugreleasebehavior"><span class="std std-ref">DL_Timer_setDebugReleaseBehavior</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getdebugreleasebehavior"><span class="std std-ref">DL_TimerG_getDebugReleaseBehavior</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getdebugreleasebehavior"><span class="std std-ref">DL_Timer_getDebugReleaseBehavior</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcountercontrol"><span class="std std-ref">DL_TimerG_setCounterControl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcountercontrol"><span class="std std-ref">DL_Timer_setCounterControl</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcounterzerocontrol"><span class="std std-ref">DL_TimerG_getCounterZeroControl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcounterzerocontrol"><span class="std std-ref">DL_Timer_getCounterZeroControl</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcounteradvancecontrol"><span class="std std-ref">DL_TimerG_getCounterAdvanceControl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcounteradvancecontrol"><span class="std std-ref">DL_Timer_getCounterAdvanceControl</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcounterloadcontrol"><span class="std std-ref">DL_TimerG_getCounterLoadControl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcounterloadcontrol"><span class="std std-ref">DL_Timer_getCounterLoadControl</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcountermode"><span class="std std-ref">DL_TimerG_setCounterMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcountermode"><span class="std std-ref">DL_Timer_setCounterMode</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcountermode"><span class="std std-ref">DL_TimerG_getCounterMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcountermode"><span class="std std-ref">DL_Timer_getCounterMode</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcountervalueafterenable"><span class="std std-ref">DL_TimerG_setCounterValueAfterEnable</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcountervalueafterenable"><span class="std std-ref">DL_Timer_setCounterValueAfterEnable</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcountervalueafterenable"><span class="std std-ref">DL_TimerG_getCounterValueAfterEnable</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcountervalueafterenable"><span class="std std-ref">DL_Timer_getCounterValueAfterEnable</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcounterrepeatmode"><span class="std std-ref">DL_TimerG_setCounterRepeatMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcounterrepeatmode"><span class="std std-ref">DL_Timer_setCounterRepeatMode</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcounterrepeatmode"><span class="std std-ref">DL_TimerG_getCounterRepeatMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcounterrepeatmode"><span class="std std-ref">DL_Timer_getCounterRepeatMode</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-inittimermode"><span class="std std-ref">DL_TimerG_initTimerMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-inittimermode"><span class="std std-ref">DL_Timer_initTimerMode</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-initcapturemode"><span class="std std-ref">DL_TimerG_initCaptureMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturemode"><span class="std std-ref">DL_Timer_initCaptureMode</span></a>.</p></td>
-</tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-initcapturetriggermode"><span class="std std-ref">DL_TimerG_initCaptureTriggerMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturetriggermode"><span class="std std-ref">DL_Timer_initCaptureTriggerMode</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timerg-initcapturemode"><span class="std std-ref">DL_TimerG_initCaptureMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturemode"><span class="std std-ref">DL_Timer_initCaptureMode</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-initcapturecombinedmode"><span class="std std-ref">DL_TimerG_initCaptureCombinedMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturecombinedmode"><span class="std std-ref">DL_Timer_initCaptureCombinedMode</span></a>.</p></td>
@@ -399,159 +368,156 @@
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-initcomparemode"><span class="std std-ref">DL_TimerG_initCompareMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcomparemode"><span class="std std-ref">DL_Timer_initCompareMode</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-initcomparetriggermode"><span class="std std-ref">DL_TimerG_initCompareTriggerMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcomparetriggermode"><span class="std std-ref">DL_Timer_initCompareTriggerMode</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-initpwmmode"><span class="std std-ref">DL_TimerG_initPWMMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initpwmmode"><span class="std std-ref">DL_Timer_initPWMMode</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-resetcountermode"><span class="std std-ref">DL_TimerG_resetCounterMode</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-resetcountermode"><span class="std std-ref">DL_Timer_resetCounterMode</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecomparevalue"><span class="std std-ref">DL_TimerG_setCaptureCompareValue</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecomparevalue"><span class="std std-ref">DL_Timer_setCaptureCompareValue</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecomparevalue"><span class="std std-ref">DL_TimerG_getCaptureCompareValue</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecomparevalue"><span class="std std-ref">DL_Timer_getCaptureCompareValue</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecomparectl"><span class="std std-ref">DL_TimerG_setCaptureCompareCtl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecomparectl"><span class="std std-ref">DL_Timer_setCaptureCompareCtl</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecomparectl"><span class="std std-ref">DL_TimerG_getCaptureCompareCtl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecomparectl"><span class="std std-ref">DL_Timer_getCaptureCompareCtl</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcaptcompupdatemethod"><span class="std std-ref">DL_TimerG_getCaptCompUpdateMethod</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcaptcompupdatemethod"><span class="std std-ref">DL_Timer_getCaptCompUpdateMethod</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcaptcompupdatemethod"><span class="std std-ref">DL_TimerG_setCaptCompUpdateMethod</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcaptcompupdatemethod"><span class="std std-ref">DL_Timer_setCaptCompUpdateMethod</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enableshadowfeatures"><span class="std std-ref">DL_TimerG_enableShadowFeatures</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enableshadowfeatures"><span class="std std-ref">DL_Timer_enableShadowFeatures</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setsecondcompsrcdn"><span class="std std-ref">DL_TimerG_setSecondCompSrcDn</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setsecondcompsrcdn"><span class="std std-ref">DL_Timer_setSecondCompSrcDn</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getsecondcompsrcdn"><span class="std std-ref">DL_TimerG_getSecondCompSrcDn</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getsecondcompsrcdn"><span class="std std-ref">DL_Timer_getSecondCompSrcDn</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setsecondcompsrcup"><span class="std std-ref">DL_TimerG_setSecondCompSrcUp</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setsecondcompsrcup"><span class="std std-ref">DL_Timer_setSecondCompSrcUp</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getsecondcompsrcup"><span class="std std-ref">DL_TimerG_getSecondCompSrcUp</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getsecondcompsrcup"><span class="std std-ref">DL_Timer_getSecondCompSrcUp</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecompareoutctl"><span class="std std-ref">DL_TimerG_setCaptureCompareOutCtl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecompareoutctl"><span class="std std-ref">DL_Timer_setCaptureCompareOutCtl</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecompareoutctl"><span class="std std-ref">DL_TimerG_getCaptureCompareOutCtl</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecompareoutctl"><span class="std std-ref">DL_Timer_getCaptureCompareOutCtl</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecompareaction"><span class="std std-ref">DL_TimerG_setCaptureCompareAction</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecompareaction"><span class="std std-ref">DL_Timer_setCaptureCompareAction</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecompareaction"><span class="std std-ref">DL_TimerG_getCaptureCompareAction</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecompareaction"><span class="std std-ref">DL_Timer_getCaptureCompareAction</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setsecondcompactiondn"><span class="std std-ref">DL_TimerG_setSecondCompActionDn</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setsecondcompactiondn"><span class="std std-ref">DL_Timer_setSecondCompActionDn</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getsecondcompactiondn"><span class="std std-ref">DL_TimerG_getSecondCompActionDn</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getsecondcompactiondn"><span class="std std-ref">DL_Timer_getSecondCompActionDn</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setsecondcompactionup"><span class="std std-ref">DL_TimerG_setSecondCompActionUp</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setsecondcompactionup"><span class="std std-ref">DL_Timer_setSecondCompActionUp</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getsecondcompactionup"><span class="std std-ref">DL_TimerG_getSecondCompActionUp</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getsecondcompactionup"><span class="std std-ref">DL_Timer_getSecondCompActionUp</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecompareinput"><span class="std std-ref">DL_TimerG_setCaptureCompareInput</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecompareinput"><span class="std std-ref">DL_Timer_setCaptureCompareInput</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecompareinput"><span class="std std-ref">DL_TimerG_getCaptureCompareInput</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecompareinput"><span class="std std-ref">DL_Timer_getCaptureCompareInput</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcapturecompareinputfilter"><span class="std std-ref">DL_TimerG_setCaptureCompareInputFilter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcapturecompareinputfilter"><span class="std std-ref">DL_Timer_setCaptureCompareInputFilter</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getcapturecompareinputfilter"><span class="std std-ref">DL_TimerG_getCaptureCompareInputFilter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcapturecompareinputfilter"><span class="std std-ref">DL_Timer_getCaptureCompareInputFilter</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enablecapturecompareinputfilter"><span class="std std-ref">DL_TimerG_enableCaptureCompareInputFilter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enablecapturecompareinputfilter"><span class="std std-ref">DL_Timer_enableCaptureCompareInputFilter</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-disablecapturecompareinputfilter"><span class="std std-ref">DL_TimerG_disableCaptureCompareInputFilter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-disablecapturecompareinputfilter"><span class="std std-ref">DL_Timer_disableCaptureCompareInputFilter</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-iscapturecompareinputfilterenabled"><span class="std std-ref">DL_TimerG_isCaptureCompareInputFilterEnabled</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-iscapturecompareinputfilterenabled"><span class="std std-ref">DL_Timer_isCaptureCompareInputFilterEnabled</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setexternaltriggerevent"><span class="std std-ref">DL_TimerG_setExternalTriggerEvent</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setexternaltriggerevent"><span class="std std-ref">DL_Timer_setExternalTriggerEvent</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getexternaltriggerevent"><span class="std std-ref">DL_TimerG_getExternalTriggerEvent</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getexternaltriggerevent"><span class="std std-ref">DL_Timer_getExternalTriggerEvent</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enableexternaltrigger"><span class="std std-ref">DL_TimerG_enableExternalTrigger</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enableexternaltrigger"><span class="std std-ref">DL_Timer_enableExternalTrigger</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-disableexternaltrigger"><span class="std std-ref">DL_TimerG_disableExternalTrigger</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-disableexternaltrigger"><span class="std std-ref">DL_Timer_disableExternalTrigger</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-isexternaltriggerenabled"><span class="std std-ref">DL_TimerG_isExternalTriggerEnabled</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-isexternaltriggerenabled"><span class="std std-ref">DL_Timer_isExternalTriggerEnabled</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-startcounter"><span class="std std-ref">DL_TimerG_startCounter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-startcounter"><span class="std std-ref">DL_Timer_startCounter</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-stopcounter"><span class="std std-ref">DL_TimerG_stopCounter</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-stopcounter"><span class="std std-ref">DL_Timer_stopCounter</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-isrunning"><span class="std std-ref">DL_TimerG_isRunning</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-isrunning"><span class="std std-ref">DL_Timer_isRunning</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enableinterrupt"><span class="std std-ref">DL_TimerG_enableInterrupt</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enableinterrupt"><span class="std std-ref">DL_Timer_enableInterrupt</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-disableinterrupt"><span class="std std-ref">DL_TimerG_disableInterrupt</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-disableinterrupt"><span class="std std-ref">DL_Timer_disableInterrupt</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getenabledinterrupts"><span class="std std-ref">DL_TimerG_getEnabledInterrupts</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getenabledinterrupts"><span class="std std-ref">DL_Timer_getEnabledInterrupts</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getenabledinterruptstatus"><span class="std std-ref">DL_TimerG_getEnabledInterruptStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getenabledinterruptstatus"><span class="std std-ref">DL_Timer_getEnabledInterruptStatus</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getrawinterruptstatus"><span class="std std-ref">DL_TimerG_getRawInterruptStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getrawinterruptstatus"><span class="std std-ref">DL_Timer_getRawInterruptStatus</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getpendinginterrupt"><span class="std std-ref">DL_TimerG_getPendingInterrupt</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getpendinginterrupt"><span class="std std-ref">DL_Timer_getPendingInterrupt</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timerg-clearinterruptstatus"><span class="std std-ref">DL_TimerG_clearInterruptStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-clearinterruptstatus"><span class="std std-ref">DL_Timer_clearInterruptStatus</span></a>.</p></td>
-</tr>
 <tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-clearinterruptstatus"><span class="std std-ref">DL_TimerG_clearInterruptStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-clearinterruptstatus"><span class="std std-ref">DL_Timer_clearInterruptStatus</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timerg-clearinterruptstatus"><span class="std std-ref">DL_TimerG_clearInterruptStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-clearinterruptstatus"><span class="std std-ref">DL_Timer_clearInterruptStatus</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-enableevent"><span class="std std-ref">DL_TimerG_enableEvent</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-enableevent"><span class="std std-ref">DL_Timer_enableEvent</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-disableevent"><span class="std std-ref">DL_TimerG_disableEvent</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-disableevent"><span class="std std-ref">DL_Timer_disableEvent</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getenabledevents"><span class="std std-ref">DL_TimerG_getEnabledEvents</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getenabledevents"><span class="std std-ref">DL_Timer_getEnabledEvents</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getenabledeventstatus"><span class="std std-ref">DL_TimerG_getEnabledEventStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getenabledeventstatus"><span class="std std-ref">DL_Timer_getEnabledEventStatus</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-getraweventsstatus"><span class="std std-ref">DL_TimerG_getRawEventsStatus</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getraweventsstatus"><span class="std std-ref">DL_Timer_getRawEventsStatus</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-setcorehaltbehavior"><span class="std std-ref">DL_TimerG_setCoreHaltBehavior</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-setcorehaltbehavior"><span class="std std-ref">DL_Timer_setCoreHaltBehavior</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timerg-gethaltbehavior"><span class="std std-ref">DL_TimerG_getHaltBehavior</span></a></strong> <br>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcorehaltbehavior"><span class="std std-ref">DL_Timer_getCoreHaltBehavior</span></a>.</p></td>
 </tr>
 </tbody>
@@ -584,13 +550,6 @@
 </div>
 <p>Redirects to common <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a>.</p>
 </section>
-<section id="typedef-dl-timerg-capturetriggerconfig">
-<h3>typedef DL_TimerG_CaptureTriggerConfig<a class="headerlink" href="#typedef-dl-timerg-capturetriggerconfig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">DL_Timer_CaptureTriggerConfig</span> <span class="n">DL_TimerG_CaptureTriggerConfig</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a>.</p>
-</section>
 <section id="typedef-dl-timerg-capturecombinedconfig">
 <h3>typedef DL_TimerG_CaptureCombinedConfig<a class="headerlink" href="#typedef-dl-timerg-capturecombinedconfig" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">DL_Timer_CaptureCombinedConfig</span> <span class="n">DL_TimerG_CaptureCombinedConfig</span><span class="p">;</span>
@@ -604,13 +563,6 @@
 </pre></div>
 </div>
 <p>Redirects to common <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a>.</p>
-</section>
-<section id="typedef-dl-timerg-comparetriggerconfig">
-<h3>typedef DL_TimerG_CompareTriggerConfig<a class="headerlink" href="#typedef-dl-timerg-comparetriggerconfig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">DL_Timer_CompareTriggerConfig</span> <span class="n">DL_TimerG_CompareTriggerConfig</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a>.</p>
 </section>
 <section id="typedef-dl-timerg-pwmconfig">
 <h3>typedef DL_TimerG_PWMConfig<a class="headerlink" href="#typedef-dl-timerg-pwmconfig" title="Link to this heading"></a></h3>
@@ -783,19 +735,19 @@
 </div>
 <p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-iidx-overflow"><span class="std std-ref">DL_TIMER_IIDX_OVERFLOW</span></a>.</p>
 </section>
-<section id="define-dl-timerg-event-route-1">
-<h3>define DL_TIMERG_EVENT_ROUTE_1<a class="headerlink" href="#define-dl-timerg-event-route-1" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMERG_EVENT_ROUTE_1 (DL_TIMER_EVENT_ROUTE_1)</span>
+<section id="define-dl-timerg-gen-event0">
+<h3>define DL_TIMERG_GEN_EVENT0<a class="headerlink" href="#define-dl-timerg-gen-event0" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMERG_GEN_EVENT0 (DL_TIMER_GEN_EVENT0)</span>
 </pre></div>
 </div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-event-route-1"><span class="std std-ref">DL_TIMER_EVENT_ROUTE_1</span></a>.</p>
+<p>Redirects to common <a class="reference internal" href="#"><span class="xref myst">DL_TIMERG_GEN_EVENT0</span></a>.</p>
 </section>
-<section id="define-dl-timerg-event-route-2">
-<h3>define DL_TIMERG_EVENT_ROUTE_2<a class="headerlink" href="#define-dl-timerg-event-route-2" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMERG_EVENT_ROUTE_2 (DL_TIMER_EVENT_ROUTE_2)</span>
+<section id="define-dl-timerg-gen-event1">
+<h3>define DL_TIMERG_GEN_EVENT1<a class="headerlink" href="#define-dl-timerg-gen-event1" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMERG_GEN_EVENT1 (DL_TIMER_GEN_EVENT1)</span>
 </pre></div>
 </div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#enumvalue-dl-timer-event-route-2"><span class="std std-ref">DL_TIMER_EVENT_ROUTE_2</span></a>.</p>
+<p>Redirects to common <a class="reference internal" href="#"><span class="xref myst">DL_TIMERG_GEN_EVENT1</span></a>.</p>
 </section>
 <section id="define-dl-timerg-enablepower">
 <h3>define DL_TimerG_enablePower<a class="headerlink" href="#define-dl-timerg-enablepower" title="Link to this heading"></a></h3>
@@ -887,69 +839,6 @@
 </pre></div>
 </div>
 <p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-isclockenabled"><span class="std std-ref">DL_Timer_isClockEnabled</span></a>.</p>
-</section>
-<section id="define-dl-timerg-configcrosstrigger">
-<h3>define DL_TimerG_configCrossTrigger<a class="headerlink" href="#define-dl-timerg-configcrosstrigger" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_configCrossTrigger (DL_Timer_configCrossTrigger)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstrigger"><span class="std std-ref">DL_Timer_configCrossTrigger</span></a>.</p>
-</section>
-<section id="define-dl-timerg-configcrosstriggersrc">
-<h3>define DL_TimerG_configCrossTriggerSrc<a class="headerlink" href="#define-dl-timerg-configcrosstriggersrc" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_configCrossTriggerSrc (DL_Timer_configCrossTriggerSrc)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggersrc"><span class="std std-ref">DL_Timer_configCrossTriggerSrc</span></a>.</p>
-</section>
-<section id="define-dl-timerg-configcrosstriggerinputcond">
-<h3>define DL_TimerG_configCrossTriggerInputCond<a class="headerlink" href="#define-dl-timerg-configcrosstriggerinputcond" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_configCrossTriggerInputCond (DL_Timer_configCrossTriggerInputCond)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggerinputcond"><span class="std std-ref">DL_Timer_configCrossTriggerInputCond</span></a>.</p>
-</section>
-<section id="define-dl-timerg-configcrosstriggerenable">
-<h3>define DL_TimerG_configCrossTriggerEnable<a class="headerlink" href="#define-dl-timerg-configcrosstriggerenable" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_configCrossTriggerEnable (DL_Timer_configCrossTriggerEnable)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-configcrosstriggerenable"><span class="std std-ref">DL_Timer_configCrossTriggerEnable</span></a>.</p>
-</section>
-<section id="define-dl-timerg-getcrosstriggerconfig">
-<h3>define DL_TimerG_getCrossTriggerConfig<a class="headerlink" href="#define-dl-timerg-getcrosstriggerconfig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_getCrossTriggerConfig (DL_Timer_getCrossTriggerConfig)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerconfig"><span class="std std-ref">DL_Timer_getCrossTriggerConfig</span></a>.</p>
-</section>
-<section id="define-dl-timerg-getcrosstriggersrc">
-<h3>define DL_TimerG_getCrossTriggerSrc<a class="headerlink" href="#define-dl-timerg-getcrosstriggersrc" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_getCrossTriggerSrc (DL_Timer_getCrossTriggerSrc)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggersrc"><span class="std std-ref">DL_Timer_getCrossTriggerSrc</span></a>.</p>
-</section>
-<section id="define-dl-timerg-getcrosstriggerinputcond">
-<h3>define DL_TimerG_getCrossTriggerInputCond<a class="headerlink" href="#define-dl-timerg-getcrosstriggerinputcond" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_getCrossTriggerInputCond (DL_Timer_getCrossTriggerInputCond)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerinputcond"><span class="std std-ref">DL_Timer_getCrossTriggerInputCond</span></a>.</p>
-</section>
-<section id="define-dl-timerg-getcrosstriggerenable">
-<h3>define DL_TimerG_getCrossTriggerEnable<a class="headerlink" href="#define-dl-timerg-getcrosstriggerenable" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_getCrossTriggerEnable (DL_Timer_getCrossTriggerEnable)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-getcrosstriggerenable"><span class="std std-ref">DL_Timer_getCrossTriggerEnable</span></a>.</p>
-</section>
-<section id="define-dl-timerg-generatecrosstrigger">
-<h3>define DL_TimerG_generateCrossTrigger<a class="headerlink" href="#define-dl-timerg-generatecrosstrigger" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_generateCrossTrigger (DL_Timer_generateCrossTrigger)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-generatecrosstrigger"><span class="std std-ref">DL_Timer_generateCrossTrigger</span></a>.</p>
 </section>
 <section id="define-dl-timerg-setloadvalue">
 <h3>define DL_TimerG_setLoadValue<a class="headerlink" href="#define-dl-timerg-setloadvalue" title="Link to this heading"></a></h3>
@@ -1077,13 +966,6 @@
 </div>
 <p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturemode"><span class="std std-ref">DL_Timer_initCaptureMode</span></a>.</p>
 </section>
-<section id="define-dl-timerg-initcapturetriggermode">
-<h3>define DL_TimerG_initCaptureTriggerMode<a class="headerlink" href="#define-dl-timerg-initcapturetriggermode" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_initCaptureTriggerMode (DL_Timer_initCaptureTriggerMode)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcapturetriggermode"><span class="std std-ref">DL_Timer_initCaptureTriggerMode</span></a>.</p>
-</section>
 <section id="define-dl-timerg-initcapturecombinedmode">
 <h3>define DL_TimerG_initCaptureCombinedMode<a class="headerlink" href="#define-dl-timerg-initcapturecombinedmode" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_initCaptureCombinedMode (DL_Timer_initCaptureCombinedMode)</span>
@@ -1097,13 +979,6 @@
 </pre></div>
 </div>
 <p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcomparemode"><span class="std std-ref">DL_Timer_initCompareMode</span></a>.</p>
-</section>
-<section id="define-dl-timerg-initcomparetriggermode">
-<h3>define DL_TimerG_initCompareTriggerMode<a class="headerlink" href="#define-dl-timerg-initcomparetriggermode" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TimerG_initCompareTriggerMode (DL_Timer_initCompareTriggerMode)</span>
-</pre></div>
-</div>
-<p>Redirects to common <a class="reference internal" href="group__DL__TIMER__AM13E230X.html#function-dl-timer-initcomparetriggermode"><span class="std std-ref">DL_Timer_initCompareTriggerMode</span></a>.</p>
 </section>
 <section id="define-dl-timerg-initpwmmode">
 <h3>define DL_TimerG_initPWMMode<a class="headerlink" href="#define-dl-timerg-initpwmmode" title="Link to this heading"></a></h3>

@@ -30,6 +30,12 @@ See [](#install-sysconfig)
 
 ## Enabling IDE projects for the SDK
 
+```{note}
+Perform `Custom Argument Variables` and `Configure Viewers` settings only for `global` and not for `workspace`.
+
+Make sure that these settings are done before importing any project.
+```
+
 - Edit the file "{SDK PATH}/tools/iar/TI_{{TI_SDK_DEVICE_UPPERCASE}}_SDK_IAR_VARS_WINDOWS.custom_argvars" and adjust
   path values to match the SDK and SysConfig installed directory/version
 - Open IAR IDE

@@ -101,34 +101,69 @@ int main(void)
 
     SYSCFG_DL_init();
 
-    for (uint16_t i = 0; i < APP_BUFF_MAX_SIZE_BYTES; i++)
+    bool overallPass = false;
+
+    do
     {
-        App_Spi_ControllerOutBuff[i] = (uint8_t)i;  // Test pattern
-    }
+        for (uint16_t i = 0; i < APP_BUFF_MAX_SIZE_BYTES; i++)
+        {
+            App_Spi_ControllerOutBuff[i] = (uint8_t)i;  // Test pattern
+        }
 
-    apiStatus = App_Spi_Init(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
-    LOG_ASSERT(APP_API_STATUS_OK == apiStatus, "Failed to init");
+        apiStatus = App_Spi_Init(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
+        if (APP_API_STATUS_OK != apiStatus)
+        {
+            LOG("Failed to init\r\n");
+            break;
+        }
 
-    apiStatus = App_Spi_ReceiveBufferStart(&App_Spi_TargetHandle, (uint16_t *)App_Spi_TargetOutBuff,
-                                           (uint16_t *)App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
-    LOG_ASSERT(APP_API_STATUS_OK == apiStatus, "Failed start target receive");
+        apiStatus = App_Spi_ReceiveBufferStart(&App_Spi_TargetHandle, (uint16_t *)App_Spi_TargetOutBuff,
+                                               (uint16_t *)App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
+        if (APP_API_STATUS_OK != apiStatus)
+        {
+            LOG("Failed start target receive\r\n");
+            break;
+        }
 
-    apiStatus = App_Spi_SendBuffer(&App_Spi_ControllerHandle, (uint16_t *)App_Spi_ControllerOutBuff,
-                                   (uint16_t *)App_Spi_ControllerInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
-    LOG_ASSERT(APP_API_STATUS_OK == apiStatus, "Failed send buffer");
+        apiStatus = App_Spi_SendBuffer(&App_Spi_ControllerHandle, (uint16_t *)App_Spi_ControllerOutBuff,
+                                       (uint16_t *)App_Spi_ControllerInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
+        if (APP_API_STATUS_OK != apiStatus)
+        {
+            LOG("Failed send buffer\r\n");
+            break;
+        }
 
-    apiStatus = App_Spi_ReceiveBufferWait();
-    LOG_ASSERT(APP_API_STATUS_OK == apiStatus, "Failed wait");
+        apiStatus = App_Spi_ReceiveBufferWait();
+        if (APP_API_STATUS_OK != apiStatus)
+        {
+            LOG("Failed wait\r\n");
+            break;
+        }
 
-    apiStatus = App_Spi_DeInit(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
-    LOG_ASSERT(APP_API_STATUS_OK == apiStatus, "Failed deinit");
+        apiStatus = App_Spi_DeInit(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
+        if (APP_API_STATUS_OK != apiStatus)
+        {
+            LOG("Failed deinit\r\n");
+            break;
+        }
 
-    if (memcmp(App_Spi_ControllerOutBuff, App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES) != 0)
+        if (memcmp(App_Spi_ControllerOutBuff, App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES) != 0)
+        {
+            LOG("Data mismatch\r\n");
+            break;
+        }
+
+        overallPass = true;
+    } while (0);
+
+    if (overallPass)
     {
-        LOG_ASSERT(0U, "Data mismatch");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
-
-    LOG("\r\nAll Test Passes!");
+    else
+    {
+        LOG("[SUMMARY] Example FAIL !\r\n");
+    }
 
     return 0;
 }

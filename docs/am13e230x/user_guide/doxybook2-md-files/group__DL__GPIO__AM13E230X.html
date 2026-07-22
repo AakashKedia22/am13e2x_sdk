@@ -29,7 +29,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Driverlib KEYSTORECTL API" href="group__DL__KEYSTORECTL__AM13E230X.html" />
+    <link rel="next" title="Driverlib GSC API" href="group__DL__GSC__AM13E230X.html" />
     <link rel="prev" title="Driverlib FRI API" href="group__DL__FRI__AM13E230X.html" /> 
 </head>
 
@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -80,6 +83,7 @@
 <li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPI__AM13E230X.html">Driverlib EPI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
@@ -95,6 +99,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E230X.html">Driverlib GSC API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
@@ -170,45 +175,30 @@
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a></strong> { DL_GPIO_RESISTOR_NONE = (IOMUX_PINCM_PIPU_DISABLE</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a></strong> { DL_GPIO_HYSTERESIS_ENABLE = IOMUX_PINCM_HYSTEN_ENABLE, DL_GPIO_HYSTERESIS_DISABLE = IOMUX_PINCM_HYSTEN_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_HYSTERESIS</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-inputenable"><span class="std std-ref">DL_GPIO_INPUTENABLE</span></a></strong> { DL_GPIO_INPUT_ENABLE = IOMUX_PINCM_INENA_ENABLE, DL_GPIO_INPUT_DISABLE = IOMUX_PINCM_INENA_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_INPUTENABLE</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a></strong> { DL_GPIO_WAKEUP_ENABLE = IOMUX_PINCM_WUEN_ENABLE, DL_GPIO_WAKEUP_DISABLE = IOMUX_PINCM_WUEN_DISABLE, DL_GPIO_WAKEUP_ON_0 = (IOMUX_PINCM_WUEN_ENABLE</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a></strong> { DL_GPIO_WAKEUP_COMPARE_VALUE_0 = IOMUX_PINCM_WCOMP_MATCH0, DL_GPIO_WAKEUP_COMPARE_VALUE_1 = IOMUX_PINCM_WCOMP_MATCH1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a></strong> { DL_GPIO_HIZ_ENABLE = IOMUX_PINCM_HIZ1_ENABLE, DL_GPIO_HIZ_DISABLE = IOMUX_PINCM_HIZ1_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_HIZ</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a></strong> { DL_GPIO_EVENT_ROUTE_1 = 0, DL_GPIO_EVENT_ROUTE_2 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_EVENT_ROUTE</span></a>.</p></td>
-</tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-publisher-index"><span class="std std-ref">DL_GPIO_PUBLISHER_INDEX</span></a></strong> { DL_GPIO_PUBLISHER_INDEX_0 = 0, DL_GPIO_PUBLISHER_INDEX_1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PUBLISHER_INDEX</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a></strong> { DL_GPIO_GEN_EVENT0 = 0, DL_GPIO_GEN_EVENT1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_EVENT_ROUTE</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-subscriber-index"><span class="std std-ref">DL_GPIO_SUBSCRIBER_INDEX</span></a></strong> { DL_GPIO_SUBSCRIBER_INDEX_0 = 0, DL_GPIO_SUBSCRIBER_INDEX_1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBER_INDEX</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-subscriber-out-policy"><span class="std std-ref">DL_GPIO_SUBSCRIBER_OUT_POLICY</span></a></strong> { DL_GPIO_SUBSCRIBER_OUT_POLICY_SET = GPIO_SUB0CFG_OUTPOLICY_SET, DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR = GPIO_SUB0CFG_OUTPOLICY_CLR, DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE = GPIO_SUB0CFG_OUTPOLICY_TOGGLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBER_OUT_POLICY</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-gpio-subscriberx-pin"><span class="std std-ref">DL_GPIO_SUBSCRIBERx_PIN</span></a></strong> { DL_GPIO_SUBSCRIBER0_PIN_0 = 0x00000000, DL_GPIO_SUBSCRIBER0_PIN_1 = 0x00010000, DL_GPIO_SUBSCRIBER0_PIN_2 = 0x00020000, DL_GPIO_SUBSCRIBER0_PIN_3 = 0x00030000, DL_GPIO_SUBSCRIBER0_PIN_4 = 0x00040000, DL_GPIO_SUBSCRIBER0_PIN_5 = 0x00050000, DL_GPIO_SUBSCRIBER0_PIN_6 = 0x00060000, DL_GPIO_SUBSCRIBER0_PIN_7 = 0x00070000, DL_GPIO_SUBSCRIBER0_PIN_8 = 0x00080000, DL_GPIO_SUBSCRIBER0_PIN_9 = 0x00090000, DL_GPIO_SUBSCRIBER0_PIN_10 = 0x000A0000, DL_GPIO_SUBSCRIBER0_PIN_11 = 0x000B0000, DL_GPIO_SUBSCRIBER0_PIN_12 = 0x000C0000, DL_GPIO_SUBSCRIBER0_PIN_13 = 0x000D0000, DL_GPIO_SUBSCRIBER0_PIN_14 = 0x000E0000, DL_GPIO_SUBSCRIBER0_PIN_15 = 0x000F0000, DL_GPIO_SUBSCRIBER1_PIN_16 = 0x00000000, DL_GPIO_SUBSCRIBER1_PIN_17 = 0x00010000, DL_GPIO_SUBSCRIBER1_PIN_18 = 0x00020000, DL_GPIO_SUBSCRIBER1_PIN_19 = 0x00030000, DL_GPIO_SUBSCRIBER1_PIN_20 = 0x00040000, DL_GPIO_SUBSCRIBER1_PIN_21 = 0x00050000, DL_GPIO_SUBSCRIBER1_PIN_22 = 0x00060000, DL_GPIO_SUBSCRIBER1_PIN_23 = 0x00070000, DL_GPIO_SUBSCRIBER1_PIN_24 = 0x00080000, DL_GPIO_SUBSCRIBER1_PIN_25 = 0x00090000, DL_GPIO_SUBSCRIBER1_PIN_26 = 0x000A0000, DL_GPIO_SUBSCRIBER1_PIN_27 = 0x000B0000, DL_GPIO_SUBSCRIBER1_PIN_28 = 0x000C0000, DL_GPIO_SUBSCRIBER1_PIN_29 = 0x000D0000, DL_GPIO_SUBSCRIBER1_PIN_30 = 0x000E0000, DL_GPIO_SUBSCRIBER1_PIN_31 = 0x000F0000}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBERx_PIN</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-iidx"><span class="std std-ref">DL_GPIO_IIDX</span></a></strong> { DL_GPIO_IIDX_NO_INTR = GPIO_CPU_INT_IIDX_STAT_NO_INTR, DL_GPIO_IIDX_DIO0 = GPIO_CPU_INT_IIDX_STAT_DIO0, DL_GPIO_IIDX_DIO1 = GPIO_CPU_INT_IIDX_STAT_DIO1, DL_GPIO_IIDX_DIO2 = GPIO_CPU_INT_IIDX_STAT_DIO2, DL_GPIO_IIDX_DIO3 = GPIO_CPU_INT_IIDX_STAT_DIO3, DL_GPIO_IIDX_DIO4 = GPIO_CPU_INT_IIDX_STAT_DIO4, DL_GPIO_IIDX_DIO5 = GPIO_CPU_INT_IIDX_STAT_DIO5, DL_GPIO_IIDX_DIO6 = GPIO_CPU_INT_IIDX_STAT_DIO6, DL_GPIO_IIDX_DIO7 = GPIO_CPU_INT_IIDX_STAT_DIO7, DL_GPIO_IIDX_DIO8 = GPIO_CPU_INT_IIDX_STAT_DIO8, DL_GPIO_IIDX_DIO9 = GPIO_CPU_INT_IIDX_STAT_DIO9, DL_GPIO_IIDX_DIO10 = GPIO_CPU_INT_IIDX_STAT_DIO10, DL_GPIO_IIDX_DIO11 = GPIO_CPU_INT_IIDX_STAT_DIO11, DL_GPIO_IIDX_DIO12 = GPIO_CPU_INT_IIDX_STAT_DIO12, DL_GPIO_IIDX_DIO13 = GPIO_CPU_INT_IIDX_STAT_DIO13, DL_GPIO_IIDX_DIO14 = GPIO_CPU_INT_IIDX_STAT_DIO14, DL_GPIO_IIDX_DIO15 = GPIO_CPU_INT_IIDX_STAT_DIO15, DL_GPIO_IIDX_DIO16 = GPIO_CPU_INT_IIDX_STAT_DIO16, DL_GPIO_IIDX_DIO17 = GPIO_CPU_INT_IIDX_STAT_DIO17, DL_GPIO_IIDX_DIO18 = GPIO_CPU_INT_IIDX_STAT_DIO18, DL_GPIO_IIDX_DIO19 = GPIO_CPU_INT_IIDX_STAT_DIO19, DL_GPIO_IIDX_DIO20 = GPIO_CPU_INT_IIDX_STAT_DIO20, DL_GPIO_IIDX_DIO21 = GPIO_CPU_INT_IIDX_STAT_DIO21, DL_GPIO_IIDX_DIO22 = GPIO_CPU_INT_IIDX_STAT_DIO22, DL_GPIO_IIDX_DIO23 = GPIO_CPU_INT_IIDX_STAT_DIO23, DL_GPIO_IIDX_DIO24 = GPIO_CPU_INT_IIDX_STAT_DIO24, DL_GPIO_IIDX_DIO25 = GPIO_CPU_INT_IIDX_STAT_DIO25, DL_GPIO_IIDX_DIO26 = GPIO_CPU_INT_IIDX_STAT_DIO26, DL_GPIO_IIDX_DIO27 = GPIO_CPU_INT_IIDX_STAT_DIO27, DL_GPIO_IIDX_DIO28 = GPIO_CPU_INT_IIDX_STAT_DIO28, DL_GPIO_IIDX_DIO29 = GPIO_CPU_INT_IIDX_STAT_DIO29, DL_GPIO_IIDX_DIO30 = GPIO_CPU_INT_IIDX_STAT_DIO30, DL_GPIO_IIDX_DIO31 = GPIO_CPU_INT_IIDX_STAT_DIO31}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_IIDX</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-peripheral-connection-value"><span class="std std-ref">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a></strong> { DL_GPIO_PERIPHERAL_CONNECTED = IOMUX_PINCM_PC_CONNECTED, DL_GPIO_PERIPHERAL_UNCONNECTED = IOMUX_PINCM_PC_UNCONNECTED}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-pullup-value"><span class="std std-ref">DL_GPIO_PULLUP_VALUE</span></a></strong> { DL_GPIO_PULLUP_ENABLE = IOMUX_PINCM_PIPU_ENABLE, DL_GPIO_PULLUP_DISABLE = IOMUX_PINCM_PIPU_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLUP_VALUE</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-gpio-pulldown-value"><span class="std std-ref">DL_GPIO_PULLDOWN_VALUE</span></a></strong> { DL_GPIO_PULLDOWN_ENABLE = IOMUX_PINCM_PIPD_ENABLE, DL_GPIO_PULLDOWN_DISABLE = IOMUX_PINCM_PIPD_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLDOWN_VALUE</span></a>.</p></td>
 </tr>
 </tbody>
@@ -233,7 +223,7 @@
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitalinput"><span class="std std-ref">DL_GPIO_initDigitalInput</span></a></strong>(uint32_t pincmIndex)<br>Configures a pin as a basic GPIO input.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitalinputfeatures"><span class="std std-ref">DL_GPIO_initDigitalInputFeatures</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a> hysteresis, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configures a pin as a GPIO input.</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitalinputfeatures"><span class="std std-ref">DL_GPIO_initDigitalInputFeatures</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configures a pin as a GPIO input.</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheraloutputfunction"><span class="std std-ref">DL_GPIO_initPeripheralOutputFunction</span></a></strong>(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral output functionality.</p></td>
@@ -245,7 +235,7 @@
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralinputfunction"><span class="std std-ref">DL_GPIO_initPeripheralInputFunction</span></a></strong>(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral input functionality.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralinputfunctionfeatures"><span class="std std-ref">DL_GPIO_initPeripheralInputFunctionFeatures</span></a></strong>(uint32_t pincmIndex, uint32_t function, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a> hysteresis, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configure a pin to operate with peripheral input functionality with optional features.</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralinputfunctionfeatures"><span class="std std-ref">DL_GPIO_initPeripheralInputFunctionFeatures</span></a></strong>(uint32_t pincmIndex, uint32_t function, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configure a pin to operate with peripheral input functionality with optional features.</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralanalogfunction"><span class="std std-ref">DL_GPIO_initPeripheralAnalogFunction</span></a></strong>(uint32_t pincmIndex)<br>Configure a pin to operate with analog functionality.</p></td>
@@ -380,18 +370,6 @@
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-clearinterruptstatus"><span class="std std-ref">DL_GPIO_clearInterruptStatus</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Clear pending GPIO interrupts.</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-configsubscriber"><span class="std std-ref">DL_GPIO_configSubscriber</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-subscriber-index"><span class="std std-ref">DL_GPIO_SUBSCRIBER_INDEX</span></a> index, <a class="reference internal" href="#enum-dl-gpio-subscriber-out-policy"><span class="std std-ref">DL_GPIO_SUBSCRIBER_OUT_POLICY</span></a> policy, <a class="reference internal" href="#enum-dl-gpio-subscriberx-pin"><span class="std std-ref">DL_GPIO_SUBSCRIBERx_PIN</span></a> pinIndex)<br>Configures GPIO subscriber. This API preserves enable/disbale status of subscriber.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-enablesubscriber"><span class="std std-ref">DL_GPIO_enableSubscriber</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-subscriber-index"><span class="std std-ref">DL_GPIO_SUBSCRIBER_INDEX</span></a> index)<br>Enables GPIO subscriber.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-disablesubscriber"><span class="std std-ref">DL_GPIO_disableSubscriber</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-subscriber-index"><span class="std std-ref">DL_GPIO_SUBSCRIBER_INDEX</span></a> index)<br>Disables GPIO subscriber.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-issubscriberenabled"><span class="std std-ref">DL_GPIO_isSubscriberEnabled</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-subscriber-index"><span class="std std-ref">DL_GPIO_SUBSCRIBER_INDEX</span></a> index)<br>Returns if GPIO subscriber is enabled.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-enableevents"><span class="std std-ref">DL_GPIO_enableEvents</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Enables GPIO events.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
@@ -432,12 +410,6 @@
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-isinputenabled"><span class="std std-ref">DL_GPIO_isInputEnabled</span></a></strong>(uint32_t pincmIndex)<br>Get Input Enable value.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-ishystersisenabled"><span class="std std-ref">DL_GPIO_isHystersisEnabled</span></a></strong>(uint32_t pincmIndex)<br>Get Hysteresis enable status.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-gpio-sethysteresis"><span class="std std-ref">DL_GPIO_setHysteresis</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a> value)<br>Enable or disable hysteresis.</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-gpio-ishighdriveenabled"><span class="std std-ref">DL_GPIO_isHighDriveEnabled</span></a></strong>(uint32_t pincmIndex)<br>Is Hi-Drive enable.</p></td>
@@ -587,28 +559,6 @@
 </table>
 <p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_RESISTOR</span></a>.</p>
 </section>
-<section id="enum-dl-gpio-hysteresis">
-<h3>enum DL_GPIO_HYSTERESIS<a class="headerlink" href="#enum-dl-gpio-hysteresis" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_GPIO_HYSTERESIS_ENABLE</p></td>
-<td><p>IOMUX_PINCM_HYSTEN_ENABLE</p></td>
-<td><p>Enable Hysteresis on pin</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_HYSTERESIS_DISABLE</p></td>
-<td><p>IOMUX_PINCM_HYSTEN_DISABLE</p></td>
-<td><p>Disable Hysteresis on pin</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_HYSTERESIS</span></a>.</p>
-</section>
 <section id="enum-dl-gpio-inputenable">
 <h3>enum DL_GPIO_INPUTENABLE<a class="headerlink" href="#enum-dl-gpio-inputenable" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -715,229 +665,17 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>DL_GPIO_EVENT_ROUTE_1</p></td>
+<tr class="row-even"><td><p>DL_GPIO_GEN_EVENT0</p></td>
 <td><p>0</p></td>
-<td><p>GPIO event route 1</p></td>
+<td><p>GPIO GEN_EVENT0</p></td>
 </tr>
-<tr class="row-odd"><td><p>DL_GPIO_EVENT_ROUTE_2</p></td>
+<tr class="row-odd"><td><p>DL_GPIO_GEN_EVENT1</p></td>
 <td><p>1</p></td>
-<td><p>GPIO event route 2</p></td>
+<td><p>GPIO GEN_EVENT1</p></td>
 </tr>
 </tbody>
 </table>
 <p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_EVENT_ROUTE</span></a>.</p>
-</section>
-<section id="enum-dl-gpio-publisher-index">
-<h3>enum DL_GPIO_PUBLISHER_INDEX<a class="headerlink" href="#enum-dl-gpio-publisher-index" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_GPIO_PUBLISHER_INDEX_0</p></td>
-<td><p>0</p></td>
-<td><p>GPIO Publisher index 0</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_PUBLISHER_INDEX_1</p></td>
-<td><p>1</p></td>
-<td><p>GPIO Publisher index 1</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PUBLISHER_INDEX</span></a>.</p>
-</section>
-<section id="enum-dl-gpio-subscriber-index">
-<h3>enum DL_GPIO_SUBSCRIBER_INDEX<a class="headerlink" href="#enum-dl-gpio-subscriber-index" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER_INDEX_0</p></td>
-<td><p>0</p></td>
-<td><p>GPIO Subscriber index 0</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER_INDEX_1</p></td>
-<td><p>1</p></td>
-<td><p>GPIO Subscriber index 1</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBER_INDEX</span></a>.</p>
-</section>
-<section id="enum-dl-gpio-subscriber-out-policy">
-<h3>enum DL_GPIO_SUBSCRIBER_OUT_POLICY<a class="headerlink" href="#enum-dl-gpio-subscriber-out-policy" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER_OUT_POLICY_SET</p></td>
-<td><p>GPIO_SUB0CFG_OUTPOLICY_SET</p></td>
-<td><p>GPIO is set</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER_OUT_POLICY_CLEAR</p></td>
-<td><p>GPIO_SUB0CFG_OUTPOLICY_CLR</p></td>
-<td><p>GPIO is cleared</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER_OUT_POLICY_TOGGLE</p></td>
-<td><p>GPIO_SUB0CFG_OUTPOLICY_TOGGLE</p></td>
-<td><p>GPIO is toggled</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBER_OUT_POLICY</span></a>.</p>
-</section>
-<section id="enum-dl-gpio-subscriberx-pin">
-<h3>enum DL_GPIO_SUBSCRIBERx_PIN<a class="headerlink" href="#enum-dl-gpio-subscriberx-pin" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_0</p></td>
-<td><p>0x00000000</p></td>
-<td><p>Selects DIO 0 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_1</p></td>
-<td><p>0x00010000</p></td>
-<td><p>Selects DIO 1 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_2</p></td>
-<td><p>0x00020000</p></td>
-<td><p>Selects DIO 2 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_3</p></td>
-<td><p>0x00030000</p></td>
-<td><p>Selects DIO 3 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_4</p></td>
-<td><p>0x00040000</p></td>
-<td><p>Selects DIO 4 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_5</p></td>
-<td><p>0x00050000</p></td>
-<td><p>Selects DIO 5 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_6</p></td>
-<td><p>0x00060000</p></td>
-<td><p>Selects DIO 6 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_7</p></td>
-<td><p>0x00070000</p></td>
-<td><p>Selects DIO 7 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_8</p></td>
-<td><p>0x00080000</p></td>
-<td><p>Selects DIO 8 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_9</p></td>
-<td><p>0x00090000</p></td>
-<td><p>Selects DIO 9 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_10</p></td>
-<td><p>0x000A0000</p></td>
-<td><p>Selects DIO 10 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_11</p></td>
-<td><p>0x000B0000</p></td>
-<td><p>Selects DIO 11 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_12</p></td>
-<td><p>0x000C0000</p></td>
-<td><p>Selects DIO 12 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_13</p></td>
-<td><p>0x000D0000</p></td>
-<td><p>Selects DIO 13 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER0_PIN_14</p></td>
-<td><p>0x000E0000</p></td>
-<td><p>Selects DIO 14 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER0_PIN_15</p></td>
-<td><p>0x000F0000</p></td>
-<td><p>Selects DIO 15 when Subscriber index 0 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_16</p></td>
-<td><p>0x00000000</p></td>
-<td><p>Selects DIO 16 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_17</p></td>
-<td><p>0x00010000</p></td>
-<td><p>Selects DIO 17 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_18</p></td>
-<td><p>0x00020000</p></td>
-<td><p>Selects DIO 18 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_19</p></td>
-<td><p>0x00030000</p></td>
-<td><p>Selects DIO 19 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_20</p></td>
-<td><p>0x00040000</p></td>
-<td><p>Selects DIO 20 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_21</p></td>
-<td><p>0x00050000</p></td>
-<td><p>Selects DIO 21 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_22</p></td>
-<td><p>0x00060000</p></td>
-<td><p>Selects DIO 22 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_23</p></td>
-<td><p>0x00070000</p></td>
-<td><p>Selects DIO 23 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_24</p></td>
-<td><p>0x00080000</p></td>
-<td><p>Selects DIO 24 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_25</p></td>
-<td><p>0x00090000</p></td>
-<td><p>Selects DIO 25 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_26</p></td>
-<td><p>0x000A0000</p></td>
-<td><p>Selects DIO 26 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_27</p></td>
-<td><p>0x000B0000</p></td>
-<td><p>Selects DIO 27 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_28</p></td>
-<td><p>0x000C0000</p></td>
-<td><p>Selects DIO 28 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_29</p></td>
-<td><p>0x000D0000</p></td>
-<td><p>Selects DIO 29 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_GPIO_SUBSCRIBER1_PIN_30</p></td>
-<td><p>0x000E0000</p></td>
-<td><p>Selects DIO 30 when Subscriber index 1 is selected</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_GPIO_SUBSCRIBER1_PIN_31</p></td>
-<td><p>0x000F0000</p></td>
-<td><p>Selects DIO 31 when Subscriber index 1 is selected</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_SUBSCRIBERx_PIN</span></a>.</p>
 </section>
 <section id="enum-dl-gpio-iidx">
 <h3>enum DL_GPIO_IIDX<a class="headerlink" href="#enum-dl-gpio-iidx" title="Link to this heading"></a></h3>
@@ -1208,7 +946,6 @@
     <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
     <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
     <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
-    <span class="n">DL_GPIO_HYSTERESIS</span> <span class="n">hysteresis</span><span class="p">,</span>
     <span class="n">DL_GPIO_WAKEUP</span> <span class="n">wakeup</span>
 <span class="p">)</span>
 </pre></div>
@@ -1219,7 +956,6 @@
 <li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
 <li><p><strong>inversion</strong> Enable Inversion of the pin input. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
 <li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
-<li><p><strong>hysteresis</strong> Enable/disable Hysteresis on the pin. One of <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a>.</p></li>
 <li><p><strong>wakeup</strong> Configure wakeup behavior for the pin. One of <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a>.</p></li>
 </ul>
 </section>
@@ -1283,7 +1019,6 @@
     <span class="n">uint32_t</span> <span class="n">function</span><span class="p">,</span>
     <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
     <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
-    <span class="n">DL_GPIO_HYSTERESIS</span> <span class="n">hysteresis</span><span class="p">,</span>
     <span class="n">DL_GPIO_WAKEUP</span> <span class="n">wakeup</span>
 <span class="p">)</span>
 </pre></div>
@@ -1295,7 +1030,6 @@
 <li><p><strong>function</strong> Function to configure the pin for. See definition of IOMUX_PINCMx_PF_xxx in the device header file.</p></li>
 <li><p><strong>inversion</strong> Enable Inversion of the pin input. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
 <li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
-<li><p><strong>hysteresis</strong> Enable/disable Hystersis on the pin. One of <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a>.</p></li>
 <li><p><strong>wakeup</strong> Configure wakeup behavior for the pin. One of <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a>.</p></li>
 </ul>
 </section>
@@ -1997,75 +1731,6 @@
 <li><p><strong>pins</strong> Bit mask of interrupts to clear. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
 </ul>
 </section>
-<section id="function-dl-gpio-configsubscriber">
-<h3>function DL_GPIO_configSubscriber<a class="headerlink" href="#function-dl-gpio-configsubscriber" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_configSubscriber</span><span class="p">(</span>
-    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBER_INDEX</span> <span class="n">index</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBER_OUT_POLICY</span> <span class="n">policy</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBERx_PIN</span> <span class="n">pinIndex</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Configures GPIO subscriber. This API preserves enable/disbale status of subscriber.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>index</strong> Specifies the subscriber event index to be configured</p></li>
-<li><p><strong>policy</strong> Specifies the the GPIO behavior when the subscriber receives publisher event.</p></li>
-<li><p><strong>pinIndex</strong> Specifies the GPIO bit number which will be targeted by the subscriber action.</p></li>
-</ul>
-</section>
-<section id="function-dl-gpio-enablesubscriber">
-<h3>function DL_GPIO_enableSubscriber<a class="headerlink" href="#function-dl-gpio-enablesubscriber" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableSubscriber</span><span class="p">(</span>
-    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBER_INDEX</span> <span class="n">index</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Enables GPIO subscriber.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>index</strong> Specifies the subscriber event index to be configured</p></li>
-</ul>
-</section>
-<section id="function-dl-gpio-disablesubscriber">
-<h3>function DL_GPIO_disableSubscriber<a class="headerlink" href="#function-dl-gpio-disablesubscriber" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableSubscriber</span><span class="p">(</span>
-    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBER_INDEX</span> <span class="n">index</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Disables GPIO subscriber.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>index</strong> Specifies the subscriber event index to be configured</p></li>
-</ul>
-</section>
-<section id="function-dl-gpio-issubscriberenabled">
-<h3>function DL_GPIO_isSubscriberEnabled<a class="headerlink" href="#function-dl-gpio-issubscriberenabled" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isSubscriberEnabled</span><span class="p">(</span>
-    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
-    <span class="n">DL_GPIO_SUBSCRIBER_INDEX</span> <span class="n">index</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Returns if GPIO subscriber is enabled.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>index</strong> Specifies the subscriber event index to be configured</p></li>
-</ul>
-<p><strong>Return</strong>:</p>
-<ul class="simple">
-<li><p>true if GPIO subscriber is enabled</p></li>
-<li><p>false if GPIO subscriber is disabled</p></li>
-</ul>
-</section>
 <section id="function-dl-gpio-enableevents">
 <h3>function DL_GPIO_enableEvents<a class="headerlink" href="#function-dl-gpio-enableevents" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableEvents</span><span class="p">(</span>
@@ -2080,7 +1745,7 @@
 <ul class="simple">
 <li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>index</strong> Specifies the register event index to be configured</p></li>
-<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-1"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_1</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-2"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_2</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
 </ul>
 </section>
 <section id="function-dl-gpio-disableevents">
@@ -2097,7 +1762,7 @@
 <ul class="simple">
 <li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>index</strong> Specifies the register event index to be disabled</p></li>
-<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-1"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_1</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-2"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_2</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
 </ul>
 </section>
 <section id="function-dl-gpio-getenabledevents">
@@ -2114,7 +1779,7 @@
 <ul class="simple">
 <li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>index</strong> Specifies the register event index to be checked</p></li>
-<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-1"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_1</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-2"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_2</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
 </ul>
 <p><strong>Returns</strong>:</p>
 <ul class="simple">
@@ -2136,7 +1801,7 @@
 <ul class="simple">
 <li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>index</strong> Specifies the register event index to be checked</p></li>
-<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-1"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_1</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-2"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_2</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
 </ul>
 <p><strong>Returns</strong>:</p>
 <ul class="simple">
@@ -2159,7 +1824,7 @@
 <ul class="simple">
 <li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>index</strong> Specifies the register event index to be configured</p></li>
-<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-1"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_1</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-event-route-2"><span class="std std-ref">DL_GPIO_EVENT_ROUTE_2</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
 </ul>
 </section>
 <section id="function-dl-gpio-getperipheralfunctionbits">
@@ -2291,35 +1956,6 @@
 <li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
 </ul>
 <p><strong>Return</strong>: true if input is enabled else false.</p>
-</section>
-<section id="function-dl-gpio-ishystersisenabled">
-<h3>function DL_GPIO_isHystersisEnabled<a class="headerlink" href="#function-dl-gpio-ishystersisenabled" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isHystersisEnabled</span><span class="p">(</span>
-    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Get Hysteresis enable status.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
-</ul>
-<p><strong>Return</strong>: true if Hysteresis is enabled else false.</p>
-</section>
-<section id="function-dl-gpio-sethysteresis">
-<h3>function DL_GPIO_setHysteresis<a class="headerlink" href="#function-dl-gpio-sethysteresis" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setHysteresis</span><span class="p">(</span>
-    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
-    <span class="n">DL_GPIO_HYSTERESIS</span> <span class="n">value</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Enable or disable hysteresis.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
-<li><p><strong>value</strong> hysteresis enable/disable value. One of <a class="reference internal" href="#enum-dl-gpio-hysteresis"><span class="std std-ref">DL_GPIO_HYSTERESIS</span></a></p></li>
-</ul>
 </section>
 <section id="function-dl-gpio-ishighdriveenabled">
 <h3>function DL_GPIO_isHighDriveEnabled<a class="headerlink" href="#function-dl-gpio-ishighdriveenabled" title="Link to this heading"></a></h3>
@@ -2552,7 +2188,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="group__DL__FRI__AM13E230X.html" class="btn btn-neutral float-left" title="Driverlib FRI API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="group__DL__KEYSTORECTL__AM13E230X.html" class="btn btn-neutral float-right" title="Driverlib KEYSTORECTL API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="group__DL__GSC__AM13E230X.html" class="btn btn-neutral float-right" title="Driverlib GSC API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

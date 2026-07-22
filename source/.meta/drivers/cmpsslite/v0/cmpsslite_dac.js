@@ -67,7 +67,7 @@ var config = [
     {
         name        : "initialDacValue",
         displayName : "Set Initial DAC Value",
-        description : 'Sets the value of the internal DAC of the high comparator.',
+        description : 'Sets the initial value of the internal 12-bit DAC reference.',
         hidden      : false,
         default     : 0,
         range       : [0, 0xFFF]

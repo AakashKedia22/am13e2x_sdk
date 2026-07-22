@@ -73,9 +73,9 @@ Each question links directly to the relevant section of the documentation.
 Start with the example that matches your current sensing topology:
 
 - **3-shunt** (per-phase current sensing, DRV8323RH gate driver) →
-  [3-Shunt FOC README](../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md)
+  [3-Shunt FOC README](../../../examples/am13e230x/generated_files/3sh_sen_less_foc_drv8323rh/README.md)
 - **1-shunt** (DC-link current sensing, DRV8329A gate driver) →
-  [1-Shunt FOC README](../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md)
+  [1-Shunt FOC README](../../../examples/am13e230x/generated_files/1sh_sen_less_foc_drv8329a/README.md)
 
 ---
 
@@ -99,8 +99,8 @@ step-by-step list.
 
 See the Hardware Requirements section in each example README:
 
-- [3-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/3sh_sl_foc_drv8323rh/README.md#hardware-requirements)
-- [1-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/1sh_sl_foc_drv8329a/README.md#hardware-requirements)
+- [3-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/3sh_sen_less_foc_drv8323rh/README.md#hardware-requirements)
+- [1-Shunt Hardware Requirements](../../../examples/am13e230x/generated_files/1sh_sen_less_foc_drv8329a/README.md#hardware-requirements)
 
 ---
 
@@ -133,8 +133,8 @@ configuration differs between the 1-shunt and 3-shunt topologies:
 For the complete pin mapping, ADC SOC sequencing, CMPSS DAC thresholds, crossbar
 routing, and software handle assignments, see the dedicated peripheral configuration pages:
 
-- [3-Shunt Peripheral Configuration (DRV8323RH)](../../../examples/am13e230x/3sh_sl_foc_drv8323rh_peripheral_config.md)
-- [1-Shunt Peripheral Configuration (DRV8329A)](../../../examples/am13e230x/1sh_sl_foc_drv8329a_peripheral_config.md)
+- [3-Shunt Peripheral Configuration (DRV8323RH)](../../../examples/am13e230x/3sh_sen_less_foc_drv8323rh_peripheral_config.md)
+- [1-Shunt Peripheral Configuration (DRV8329A)](../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_peripheral_config.md)
 
 ---
 
@@ -146,10 +146,11 @@ See [File Structure and Software Layers](mca_file_structure.md). The key directo
 
 | Directory | Contents |
 |-----------|----------|
-| `ufoc_lp_bxl/3sh_sl_foc_drv8323rh/` | Example entry point: `main.c`, `isr.c`, `main.h`, `.syscfg` |
+| `ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/` | Example entry point: `main.c`, `isr.c`, `main.h`, `.syscfg` |
 | `common_files/app_lib/` | FOC algorithm, state machines, data structures |
 | `common_files/hal/` | Hardware abstraction: FOC interface, gate driver interface |
-| `common_files/motor_config/` | Board constants (`user_mtr1.h`), motor parameters |
+| `ufoc_lp_bxl/<solution>/system_config/` | Board constants (`user_mtr1.h`), motor init (`mtr1_init.c`), hardware wiring (`system_config.c`) |
+| `common_files/app_lib/` (shared) | Motor parameter tables (`motor_params.h/c`) |
 
 ---
 
@@ -348,7 +349,7 @@ position must be established. Two methods are available:
 | **Motor Align** | Applies a fixed DC voltage vector for a configurable hold time, forcing the rotor to a known angle | SPM motors, or when brief rotor movement at startup is acceptable |
 | **IPD** (Initial Position Detection) | Injects high-frequency voltage pulses in six sectors and measures the current response to detect the d-axis angle without moving the rotor | IPM motors, or when rotor movement at startup is not acceptable |
 
-Select the method in [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+Select the method in `mtr1_init.c`:
 
 ```c
 /* Motor Align (default) */
@@ -359,7 +360,7 @@ obj->inputCtrl.startupMode = STARTUP_ALIGN;
 obj->inputCtrl.startupMode = STARTUP_IPD;
 ```
 
-Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 | Parameter | Method | Description |
 |-----------|--------|-------------|
@@ -377,7 +378,7 @@ guide, watch window expressions, and troubleshooting tips.
 
 After initial position detection, the motor accelerates in open-loop (forced angle) until
 the sensorless observer locks on, then transitions to closed-loop FOC. The key parameters
-are in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+are in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 | Parameter | Description | Tuning Guidance |
 |-----------|-------------|-----------------|
@@ -402,7 +403,7 @@ Flying Start (ISD — Initial Speed Detection) allows the drive to detect a spin
 and transition directly to closed-loop without a full restart sequence. It is designed for
 fan, blower, and high-inertia loads that coast after a stop command or power interruption.
 
-Enable it in [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+Enable it in `mtr1_init.c`:
 
 ```c
 obj->inputCtrl.flagEnableFlyingStart = true;
@@ -413,7 +414,7 @@ runs passively for `FlyingStartDelay_sec` seconds. If the estimated speed exceed
 `FlyingStartMinSpeed_Hz`, the drive transitions directly to closed-loop. Otherwise it falls
 through to the normal Motor Align → Open-Loop Ramp sequence.
 
-Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+Key parameters in [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
@@ -627,8 +628,7 @@ dead-time inserted between complementary switch transitions in each inverter leg
 compensation, dead-time causes harmonic distortion in the output voltage, leading to torque
 ripple and reduced control accuracy — especially at low speeds and low modulation indices.
 
-DTC is disabled by default. Enable it in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c)
+DTC is disabled by default. Enable it in `mtr1_init.c`
 or at runtime via the watch window:
 
 ```c

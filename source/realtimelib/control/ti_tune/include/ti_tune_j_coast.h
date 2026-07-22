@@ -112,18 +112,6 @@ extern "C" {
 //! \brief Maximum coast-down duration (seconds) - safety timeout if speed never reaches stop threshold
 #define TI_TUNE_J_COAST_MAX_COASTDOWN_SEC (30.0f)
 
-//! \brief Fraction of coast-down target speed at which acceleration is considered complete - internal use only
-#define TI_TUNE_J_COAST_ACCEL_SPEED_FRACTION (0.95f) /* Transition to settle at 95% of target speed */
-
-//! \brief Minimum speed threshold (fraction of initial speed) - internal use only
-#define TI_TUNE_J_COAST_MIN_SPEED_FRACTION (0.2f) /* Stop if speed < 20% */
-
-//! \brief Current decrement step for downward SS sweep (percentage of initial current per step)
-#define TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP (10.0f) /* 10% steps down */
-
-//! \brief Maximum number of steady-state data points before stopping the downward sweep
-#define TI_TUNE_J_COAST_MAX_SS_POINTS (5U)
-
 //! \brief Maximum coast-down regression duration (seconds) - caps the number of regression samples
 #define TI_TUNE_J_COAST_MAX_COASTDOWN_REGRESSION_SEC (10.0f)
 //! @}
@@ -140,20 +128,18 @@ extern "C" {
  */
 typedef enum
 {
-    TI_TUNE_J_COAST_STATE_IDLE = 0,               //!< Idle state
-    TI_TUNE_J_COAST_STATE_SS_INIT,                //!< Steady-state: initialize adaptive decrement
-    TI_TUNE_J_COAST_STATE_SS_SET_CURRENT,         //!< Steady-state: set current to percentage of initial
-    TI_TUNE_J_COAST_STATE_SS_SETTLE,              //!< Steady-state: wait for speed to settle
-    TI_TUNE_J_COAST_STATE_SS_CHECK_SPEED_CHANGE,  //!< Steady-state: check if speed changed significantly
-    TI_TUNE_J_COAST_STATE_SS_NEXT_POINT,          //!< Steady-state: move to next test point
-    TI_TUNE_J_COAST_STATE_SS_CALC,                //!< Steady-state: calculate B from linear regression
-    TI_TUNE_J_COAST_STATE_ACCEL_RAMP,             //!< Coast-down: accelerate to target speed
-    TI_TUNE_J_COAST_STATE_ACCEL_SETTLE,           //!< Coast-down: settle at target speed
-    TI_TUNE_J_COAST_STATE_COASTDOWN_SAMPLE,       //!< Coast-down: sample speed decay
-    TI_TUNE_J_COAST_STATE_COASTDOWN_CALC,         //!< Coast-down: calculate J from exponential fit
-    TI_TUNE_J_COAST_STATE_CALC_PI_GAINS,          //!< Calculate speed PI gains
-    TI_TUNE_J_COAST_STATE_DONE,                   //!< Estimation complete
-    TI_TUNE_J_COAST_STATE_ERROR                   //!< Error state
+    TI_TUNE_J_COAST_STATE_IDLE = 0,            //!< Idle state
+    TI_TUNE_J_COAST_STATE_INITIAL_SETTLE,      //!< Settle IIR filters at CL entry current before first capture
+    TI_TUNE_J_COAST_STATE_INITIAL_CAPTURE,     //!< Capture point 0: CL entry operating point (Iq, omega_e, Vq)
+    TI_TUNE_J_COAST_STATE_RAMP_CURRENT,        //!< Ramp Iq upward; monitor filtered speed for step trigger
+    TI_TUNE_J_COAST_STATE_SPEED_STEP_SETTLE,   //!< Hold current constant; run IIR filters for settleTarget ticks
+    TI_TUNE_J_COAST_STATE_SPEED_STEP_CAPTURE,  //!< Accumulate G_DC and Ke regression data at current speed step
+    TI_TUNE_J_COAST_STATE_SS_CALC,             //!< Compute G_DC and Ke from accumulated regression sums
+    TI_TUNE_J_COAST_STATE_COASTDOWN_SAMPLE,    //!< Coast-down: sample speed decay (iqRef = 0)
+    TI_TUNE_J_COAST_STATE_COASTDOWN_CALC,      //!< Coast-down: calculate tau from exponential fit
+    TI_TUNE_J_COAST_STATE_CALC_PI_GAINS,       //!< Calculate speed PI gains from G_DC and tau
+    TI_TUNE_J_COAST_STATE_DONE,                //!< Estimation complete
+    TI_TUNE_J_COAST_STATE_ERROR                //!< Error state
 } TiTune_J_Coast_State_e;
 
 //! @}
@@ -178,21 +164,21 @@ typedef struct _TiTune_J_Coast_Obj_
 
     /* Configuration parameters - populated from user macros in TiTune_J_Coast_setParams() */
     float32_t samplePeriod_sec;       //!< Sample period in seconds
-    float32_t minCurrent_pu;          //!< Minimum test current (per-unit)
-    float32_t currentRampRate_pu;     //!< Current ramp rate (per-unit/sample)
-    float32_t currentDecrementStep;   //!< Current decrement step for downward SS sweep (percentage, e.g. 10.0 = 10%)
-    float32_t minCurrentPercent;      //!< Minimum current percentage during SS sweep (e.g. 10.0 = 10%)
-    float32_t speedChangeThreshold;   //!< Minimum speed change to record SS data point (percentage, e.g. 1.0 = 1%)
+    float32_t currentRampRate_pu;     //!< Current ramp rate (per-unit/sample) during RAMP_CURRENT
     float32_t coastdownStopFraction;  //!< Coast-down stop threshold (fraction of initial speed, e.g. 0.2 = 20%)
-    uint32_t  maxSteadyStatePoints;   //!< Maximum SS data points before stopping downward sweep
-    bool      lastPointNoChange;      //!< Flag: last SS point had no significant speed change
+    uint32_t  maxSteadyStatePoints;   //!< Maximum SS data points (point 0 + numSteps ramp captures)
     float32_t crossoverFreqFactor;    //!< Crossover frequency factor (fraction of plant pole)
+    float32_t targetSpeed_pu;         //!< Target speed for ramp exit (per-unit of F_Base)
+    float32_t maxCurrent_pu;          //!< Maximum current limit for ramp exit (per-unit of I_Base)
+    float32_t speedStepThreshold_pu;  //!< Computed speed step size (per-unit): (targetSpeed - initialSpeed) / numSteps
+    uint32_t  numSteps;               //!< Number of speed steps to capture during upward ramp
 
-    /* IIR filter coefficients for SS_SETTLE phase (computed from user cutoff frequencies) */
+    /* IIR filter coefficients for INITIAL_SETTLE and SPEED_STEP_SETTLE phases (computed from user cutoff frequencies)
+     */
     float32_t lpfGain_Iq;     //!< IIR coefficient α for Iq and Vq filter (electrical domain)
     float32_t lpfGain_Speed;  //!< IIR coefficient α for speed filter (mechanical domain)
 
-    /* IIR filter states - reset bumplessly in SS_SET_CURRENT, updated in SS_SETTLE */
+    /* IIR filter states - initialized bumplessly at variableInit, run continuously during ramp */
     float32_t iqFiltered_pu;     //!< IIR-filtered Iq reference (per-unit)
     float32_t speedFiltered_pu;  //!< IIR-filtered speed feedback (per-unit)
     float32_t vqFiltered_pu;     //!< IIR-filtered Vq feedback (per-unit)
@@ -219,12 +205,10 @@ typedef struct _TiTune_J_Coast_Obj_
     float32_t ssSum_LambdaPM;  //!< Σ λ_PM_k  (V·s/rad_e)
     uint32_t  ssCount_Ke;      //!< Number of valid Ke samples (ωe > 1 rad_e/s)
 
-    /* Adaptive decrement variables */
-    float32_t initialCurrent_pu;      //!< Initial current from open-loop (100% reference)
-    float32_t initialSpeed_pu;        //!< Initial speed from open-loop
-    float32_t currentPercentage;      //!< Current percentage (100, 90, 80, ...)
-    float32_t previousValidSpeed_pu;  //!< Speed at previous valid data point
-    uint32_t  validPointsCollected;   //!< Number of valid data points collected
+    /* Upward ramp tracking variables */
+    float32_t initialSpeed_pu;        //!< CL entry speed (per-unit) - used to compute speedStepThreshold_pu
+    float32_t previousValidSpeed_pu;  //!< Speed at last captured data point (per-unit)
+    uint32_t  validPointsCollected;   //!< Number of valid data points collected (including point 0)
 
     /* Coast-down measurement - online regression accumulators (no sample buffer needed) */
     uint32_t  maxCoastdownTicks;              //!< Safety timeout (ticks): computed from samplePeriod_sec at init
@@ -237,10 +221,8 @@ typedef struct _TiTune_J_Coast_Obj_
     float32_t coastdownSumLnW;                //!< Σ ln(ω_k)
     float32_t coastdownSumTLnW;               //!< Σ t_k · ln(ω_k)
     float32_t coastdownSumT2;                 //!< Σ t_k²
-    float32_t coastdownInitialSpeed_pu;       //!< Initial speed for coast-down
-    float32_t coastdownStopSpeed_pu;          //!< Stop speed threshold
-    float32_t coastdownTargetCurrent_pu;      //!< Target current for coast-down (first valid point)
-    float32_t coastdownTargetSpeed_pu;        //!< Target speed for coast-down (first valid point)
+    float32_t coastdownInitialSpeed_pu;       //!< Initial speed for coast-down (recorded in SS_CALC)
+    float32_t coastdownStopSpeed_pu;          //!< Stop speed threshold (coastdownInitialSpeed * coastdownStopFraction)
 
     /* Estimation results */
     float32_t G_DC;           //!< DC plant gain: Δωe/ΔIq (rad_e/s per A)

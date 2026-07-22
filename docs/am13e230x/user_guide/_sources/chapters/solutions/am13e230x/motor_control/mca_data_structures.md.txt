@@ -44,8 +44,8 @@ digraph data_flow {
 
 ### `Motor_ParamsType` — Motor Nameplate Data
 
-**File**: [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h),
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+**File**: [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h),
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c)
 
 This is the **source of truth** for motor electrical and mechanical parameters. It is a
 `const` table — one entry per supported motor. The active motor is selected by the
@@ -90,7 +90,7 @@ const Motor_ParamsType *motorParams_M1 = &Motor_myNewMotor;
 
 ### `USER_Params` — Algorithm Configuration
 
-**File**: `userParams.h` (SDK), populated from [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+**File**: `userParams.h` (SDK), populated from `user_mtr1.h`
 
 `USER_Params` holds the algorithm-level configuration derived from board constants in
 `user_mtr1.h`. It is computed once at init by `initMotor1CtrlParameters()` and is

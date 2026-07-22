@@ -51,10 +51,7 @@ PI_Obj pi_fwc;  /* Field weakening PI controller object — motorVars_M1.pi_fwc 
 
 ### Configuration
 
-FWC parameters are defined in
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
-and applied in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+FWC parameters are defined in `user_mtr1.h` and applied in `mtr1_init.c`:
 
 ```c
 /* user_mtr1.h — FWC PI controller gains and angle limits */
@@ -83,7 +80,7 @@ obj->inputCtrl.flagEnableFWC = true;
 ```
 
 The `FwcDelay_sec` parameter is defined per-motor in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 ```c
 #define MOTOR_<NAME>_FWC_DELAY_sec  (2.0f)   /* Delay before FWC activates after CL entry (s) */
@@ -160,7 +157,7 @@ Id_MTPA = f(|Is|, Ld, Lq, λ_pm)
 ```
 
 The LUT is computed at compile time from the motor inductance macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 via the `MOTOR_PH_Ls_d_H` / `MOTOR_PH_Ls_q_H` aliases.
 
 The MTPA handle is embedded in the `MOTOR_Vars_t` structure:
@@ -180,7 +177,7 @@ MTPA_Handle mtpaHandle;  /* MTPA handle — motorVars_M1.mtpaHandle */
 ### Configuration
 
 The MTPA LUT is computed at compile time from the active motor's inductance aliases in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h):
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h):
 
 ```c
 /* motor_params.h — MTPA compile-time inductance aliases */
@@ -189,8 +186,7 @@ The MTPA LUT is computed at compile time from the active motor's inductance alia
 #define MOTOR_PH_Ls_q_H  MOTOR_PANASONIC_BLOWER_Ls_q_H  /* Active motor q-axis inductance */
 ```
 
-The MTPA object is initialised in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+The MTPA object is initialised in `mtr1_init.c`:
 
 ```c
 /* Initialise MTPA and compute parameters from motor inductances */
@@ -206,9 +202,9 @@ obj->inputCtrl.flagEnableMTPA = true;
 
 ```{note}
 When switching the active motor, update **both** the `motorParams_M1` pointer in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c)
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c)
 **and** the `MOTOR_PH_Ls_d_H` / `MOTOR_PH_Ls_q_H` aliases in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h).
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h).
 The MTPA LUT is a static const array evaluated at compile time — a rebuild is required after
 changing the aliases.
 ```
@@ -315,8 +311,7 @@ The DTC module is configured via `DTC_InitParams_t` in
 ### How to Enable
 
 DTC is disabled by default. Enable it at runtime via the watch window or configure it during
-initialisation in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+initialisation in `mtr1_init.c`:
 
 ```c
 /* In mtr1_init.c — DTC initialisation with speed thresholds */
@@ -429,8 +424,7 @@ The ESMO handle is embedded in the `MOTOR_Vars_t` structure:
 
 ### How to Enable
 
-Select ESMO as the active estimator at runtime via the watch window or in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+Select ESMO as the active estimator at runtime via the watch window or in `mtr1_init.c`:
 
 ```c
 /* Select ESMO as the sensorless observer */
@@ -440,9 +434,9 @@ obj->inputCtrl.estimatorMode = ESTIMATOR_MODE_ESMO;
 ### Key Parameters and Configuration
 
 ESMO observer gains are defined as macros in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h)
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h)
 and stored in the `Motor_ParamsType` struct in
-[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c).
+[`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c).
 To configure for your motor, update the macro block and struct initializer:
 
 ```c
@@ -484,7 +478,7 @@ To configure for your motor, update the macro block and struct initializer:
 | `EsmoThetaOffsetSf` | Angle offset compensation coefficient | `1.0` |
 | `EsmoSpeedLpfFc_Hz` | Speed low-pass filter cutoff frequency | `50.0` Hz |
 
-These are consumed by [`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c):
+These are consumed by `mtr1_init.c`:
 
 ```c
 ESMO_setKslideParams(obj->esmoHandle, motorParams->EsmoKslideMax, motorParams->EsmoKslideMin);
@@ -539,8 +533,7 @@ algorithm embedded in the InstaSPIN-FOC library. It provides high-accuracy rotor
 and torque estimation across a wide speed range, including very low speeds.
 
 FAST is the default and recommended observer for most applications. It is selected by setting
-`estimatorMode = ESTIMATOR_MODE_FAST` in
-[`mtr1_init.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/mtr1_init.c).
+`estimatorMode = ESTIMATOR_MODE_FAST` in `mtr1_init.c`.
 
 ### Key Characteristics
 
@@ -554,10 +547,9 @@ FAST is the default and recommended observer for most applications. It is select
 
 ### Configuration
 
-FAST observer parameters are set via the `USER_M1_*` macros in
-[`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h)
+FAST observer parameters are set via the `USER_M1_*` macros in `user_mtr1.h`
 and the motor nameplate parameters in
-[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h).
+[`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h).
 See [Motor Parameter Tuning](control_motor_tuning.md) for the full parameter setup procedure.
 
 ### Watch Window — Runtime Control

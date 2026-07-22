@@ -42,7 +42,8 @@
 #define UART_HAL_RX_ERROR_INTR_MASK                                                                     \
     (DL_UART_INTERRUPT_OVERRUN_ERROR | DL_UART_INTERRUPT_BREAK_ERROR | DL_UART_INTERRUPT_PARITY_ERROR | \
      DL_UART_INTERRUPT_FRAMING_ERROR | DL_UART_INTERRUPT_NOISE_ERROR)
-#define UART_HAL_IP_CLOCK_FREQ (100000000U)
+#define UART_HAL_IP_CLOCK_FREQ       (100000000U)
+#define UART_HAL_INVALID_CHANNEL_NUM (0xFFFFFFFFU)
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
@@ -52,16 +53,16 @@
 /*                 Private Function Prototype                                 */
 /* ========================================================================== */
 
-static void        Uart_Hal_TransmitRemainingBytes(Uart_Hal_InstanceType* instancePtr);
 static void        Uart_Hal_ReceiveTillFifoEmptyOrDataOver(Uart_Hal_InstanceType* instancePtr);
+static void        Uart_Hal_TransmitRemainingBytes(Uart_Hal_InstanceType* instancePtr);
 static inline void Uart_Hal_RxCompleteHandler(Uart_Hal_InstanceType* instancePtr, Uart_Hal_RxStatusType* rxClptStatus);
-static sint32      Uart_Hal_ClearTxFIFO(Uart_Hal_InstanceType* instancePtr);
-
+static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaTxTriggerSrc(Uart_Hal_InstanceType* instancePtr);
+static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaRxTriggerSrc(Uart_Hal_InstanceType* instancePtr);
 /* ========================================================================== */
 /*                 Private Variable Declaration                               */
 /* ========================================================================== */
 
-static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTROL_MAX] = {
+static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTROL_COUNT] = {
     DL_UART_FLOW_CONTROL_NONE,   /* UART_HAL_FLOWCONTROL_NONE */
     DL_UART_FLOW_CONTROL_RTS,    /* UART_HAL_FLOWCONTROL_RTS */
     DL_UART_FLOW_CONTROL_CTS,    /* UART_HAL_FLOWCONTROL_CTS */
@@ -69,7 +70,7 @@ static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTRO
 };
 
 /* Parity mapping array */
-static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_MAX] = {
+static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_COUNT] = {
     DL_UART_PARITY_NONE,      /* UART_HAL_PARITY_NONE */
     DL_UART_PARITY_EVEN,      /* UART_HAL_PARITY_EVEN */
     DL_UART_PARITY_ODD,       /* UART_HAL_PARITY_ODD */
@@ -78,7 +79,7 @@ static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_MAX] = {
 };
 
 /* Word length mapping array */
-static const DL_UART_WORD_LENGTH Uart_Hal_DL_WordLengthMap[UART_HAL_DATASIZE_MAX] = {
+static const DL_UART_WORD_LENGTH Uart_Hal_DL_WordLengthMap[UART_HAL_DATASIZE_COUNT] = {
     DL_UART_WORD_LENGTH_5_BITS, /* UART_HAL_DATASIZE_5_BITS */
     DL_UART_WORD_LENGTH_6_BITS, /* UART_HAL_DATASIZE_6_BITS */
     DL_UART_WORD_LENGTH_7_BITS, /* UART_HAL_DATASIZE_7_BITS */
@@ -86,7 +87,7 @@ static const DL_UART_WORD_LENGTH Uart_Hal_DL_WordLengthMap[UART_HAL_DATASIZE_MAX
 };
 
 /* Stop bits mapping array */
-static const DL_UART_STOP_BITS Uart_Hal_DL_StopBitsMap[UART_HAL_STOPBITS_MAX] = {
+static const DL_UART_STOP_BITS Uart_Hal_DL_StopBitsMap[UART_HAL_STOPBITS_COUNT] = {
     DL_UART_STOP_BITS_ONE, /* UART_HAL_STOPBITS_ONE */
     DL_UART_STOP_BITS_TWO  /* UART_HAL_STOPBITS_TWO */
 };
@@ -117,7 +118,12 @@ sint32 Uart_Hal_InitParamsSetDefault(Uart_Hal_InitParamsType* paramsPtr)
         paramsPtr->StopBits                = UART_HAL_STOPBITS_ONE;
         paramsPtr->BaudRateBps             = 9600U;
         paramsPtr->DivideRatio             = DL_UART_CLOCK_DIVIDE_RATIO_1;
+        paramsPtr->RxDmaInstance           = NULL_PTR;
+        paramsPtr->RxDmaChannel            = UART_HAL_INVALID_CHANNEL_NUM;
+        paramsPtr->TxDmaInstance           = NULL_PTR;
+        paramsPtr->TxDmaChannel            = UART_HAL_INVALID_CHANNEL_NUM;
         paramsPtr->RxInterruptTimeoutTicks = 8U;
+        paramsPtr->LoopbackEnable          = FALSE;
         paramsPtr->InputClockHz            = UART_HAL_IP_CLOCK_FREQ;
     }
 
@@ -145,7 +151,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
     if (UART_HAL_ERROR_NONE == status)
     {
-        if (paramsPtr->FlowControl < UART_HAL_FLOWCONTROL_MAX)
+        if (paramsPtr->FlowControl < UART_HAL_FLOWCONTROL_COUNT)
         {
             flowControl = Uart_Hal_DL_FlowControlMap[paramsPtr->FlowControl];
         }
@@ -154,7 +160,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->Parity < UART_HAL_PARITY_MAX))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->Parity < UART_HAL_PARITY_COUNT))
         {
             parity = Uart_Hal_DL_ParityMap[paramsPtr->Parity];
         }
@@ -163,7 +169,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->WordLength < UART_HAL_DATASIZE_MAX))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->WordLength < UART_HAL_DATASIZE_COUNT))
         {
             wordLength = Uart_Hal_DL_WordLengthMap[paramsPtr->WordLength];
         }
@@ -172,7 +178,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->StopBits < UART_HAL_STOPBITS_MAX))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->StopBits < UART_HAL_STOPBITS_COUNT))
         {
             stopbits = Uart_Hal_DL_StopBitsMap[paramsPtr->StopBits];
         }
@@ -186,6 +192,10 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
     {
         instancePtr->HwRegsPtr              = paramsPtr->HwRegsPtr;
         instancePtr->UserArgsPtr            = paramsPtr->UserArgsPtr;
+        instancePtr->RxDmaInstance          = paramsPtr->RxDmaInstance;
+        instancePtr->RxDmaChannel           = paramsPtr->RxDmaChannel;
+        instancePtr->TxDmaInstance          = paramsPtr->TxDmaInstance;
+        instancePtr->TxDmaChannel           = paramsPtr->TxDmaChannel;
         instancePtr->TxBufferPtr            = NULL_PTR;
         instancePtr->TxSizeInBytes          = 0U;
         instancePtr->TxRemainingSizeInBytes = 0U;
@@ -212,10 +222,10 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
         DL_UART_disable(instancePtr->HwRegsPtr);
 
         DL_UART_init(instancePtr->HwRegsPtr, &config);
-        DL_UART_disableInterrupt(instancePtr->HwRegsPtr, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX |
-                                                             DL_UART_INTERRUPT_EOT_DONE | DL_UART_INTERRUPT_LTOUT);
-        DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX |
-                                                                 DL_UART_INTERRUPT_EOT_DONE | DL_UART_INTERRUPT_LTOUT);
+        DL_UART_disableInterrupt(instancePtr->HwRegsPtr,
+                                 DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_EOT_DONE);
+        DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr,
+                                     DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_EOT_DONE);
 
         clockConfig.clockSel    = DL_UART_CLOCK_BUSCLK;
         clockConfig.divideRatio = paramsPtr->DivideRatio;
@@ -239,10 +249,19 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
         DL_UART_setRXInterruptTimeout(instancePtr->HwRegsPtr, paramsPtr->RxInterruptTimeoutTicks);
 
+        if (paramsPtr->LoopbackEnable == TRUE)
+        {
+            DL_UART_enableLoopbackMode(instancePtr->HwRegsPtr);
+        }
+        else
+        {
+            DL_UART_disableLoopbackMode(instancePtr->HwRegsPtr);
+        }
+
         DL_UART_enable(instancePtr->HwRegsPtr);
 
-        Uart_Hal_ClearTxFIFO(instancePtr);
-        Uart_Hal_ClearRxFIFO(instancePtr);
+        DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr,
+                                     DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_EOT_DONE);
 
         instancePtr->TxCurrentState = UART_HAL_STATE_READY;
         instancePtr->RxCurrentState = UART_HAL_STATE_READY;
@@ -266,11 +285,11 @@ sint32 Uart_Hal_DeInit(Uart_Hal_InstanceType* instancePtr)
 
     if (UART_HAL_ERROR_NONE == status)
     {
-        DL_UART_disableInterrupt(instancePtr->HwRegsPtr, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX |
-                                                             DL_UART_INTERRUPT_EOT_DONE | DL_UART_INTERRUPT_LTOUT);
+        DL_UART_disableInterrupt(instancePtr->HwRegsPtr,
+                                 DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_EOT_DONE);
 
-        DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX |
-                                                                 DL_UART_INTERRUPT_EOT_DONE | DL_UART_INTERRUPT_LTOUT);
+        DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr,
+                                     DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_EOT_DONE);
 
         DL_UART_clearInterruptStatus(instancePtr->HwRegsPtr,
                                      DL_UART_INTERRUPT_OVERRUN_ERROR | DL_UART_INTERRUPT_BREAK_ERROR |
@@ -446,6 +465,31 @@ sint32 Uart_Hal_RxContinuePolling(Uart_Hal_InstanceType* instancePtr, Uart_Hal_R
     return status;
 }
 
+sint32 Uart_Hal_GetRxStatus(const Uart_Hal_InstanceType* instancePtr, Uart_Hal_RxStatusType* statusPtr)
+{
+    sint32 status;
+
+    status = UART_HAL_ERROR_NONE;
+
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr || NULL_PTR == statusPtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        statusPtr->BufferPtr            = instancePtr->RxBufferPtr;
+        statusPtr->SizeInBytes          = instancePtr->RxSizeInBytes;
+        statusPtr->IsRxComplete         = instancePtr->RxRemainingSizeInBytes == 0;
+        statusPtr->RemainingSizeInBytes = instancePtr->RxRemainingSizeInBytes;
+        statusPtr->ErrorCodeMask = DL_UART_getRawInterruptStatus(instancePtr->HwRegsPtr, UART_HAL_RX_ERROR_INTR_MASK);
+    }
+
+    return status;
+}
+
 sint32 Uart_Hal_GetTxCurrentState(const Uart_Hal_InstanceType* instancePtr, Uart_Hal_StateType* statePtr)
 {
     sint32 status;
@@ -567,19 +611,149 @@ sint32 Uart_Hal_RxInterrupt(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr
             instancePtr->RxRemainingSizeInBytes = sizeInBytes;
             instancePtr->RxCurrentState         = UART_HAL_STATE_RECEIVE;
 
-            DL_UART_clearInterruptStatus(unicomm, DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_LTOUT);
+            DL_UART_clearInterruptStatus(unicomm, DL_UART_INTERRUPT_RX);
 
             Uart_Hal_ReceiveTillFifoEmptyOrDataOver(instancePtr);
 
             if (instancePtr->RxRemainingSizeInBytes > 0U)
             {
-                DL_UART_enableInterrupt(unicomm, DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_LTOUT);
+                DL_UART_enableInterrupt(unicomm, DL_UART_INTERRUPT_RX);
             }
             else
             {
                 instancePtr->RxCurrentState = UART_HAL_STATE_READY;
                 Uart_Hal_RxCompleteHandler(instancePtr, &rxClptStatus);
             }
+        }
+    }
+
+    return status;
+}
+
+sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint32 sizeInBytes)
+{
+    sint32                status;
+    DL_UNICOMM_Inst_Regs* unicomm;
+
+    status = UART_HAL_ERROR_NONE;
+
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr || NULL_PTR == bufferPtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        {
+            status = UART_HAL_ERROR_INVALID_PARAMS;
+        }
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        if (UART_HAL_STATE_READY == instancePtr->TxCurrentState)
+        {
+            uint8_t txCh = (uint8_t)instancePtr->TxDmaChannel;
+
+            unicomm                             = instancePtr->HwRegsPtr;
+            instancePtr->TxBufferPtr            = bufferPtr;
+            instancePtr->TxSizeInBytes          = sizeInBytes;
+            instancePtr->TxRemainingSizeInBytes = sizeInBytes;
+            instancePtr->TxCurrentState         = UART_HAL_STATE_TRANSMIT;
+
+            /* Disable Tx interrupts explicitly */
+            DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_EOT_DONE);
+
+            /* DMA config */
+            DL_DMA_disableChannel(instancePtr->TxDmaInstance, txCh);
+            DL_DMA_configTransfer(instancePtr->TxDmaInstance, txCh, DL_DMA_SINGLE_TRANSFER_MODE, DL_DMA_NORMAL_MODE,
+                                  DL_DMA_WIDTH_BYTE, DL_DMA_WIDTH_BYTE, DL_DMA_ADDR_INCREMENT, DL_DMA_ADDR_UNCHANGED);
+            DL_DMA_setSrcAddr(instancePtr->TxDmaInstance, txCh, (uint32_t)(instancePtr->TxBufferPtr));
+            DL_DMA_setDestAddr(instancePtr->TxDmaInstance, txCh, (uint32_t)&(instancePtr->HwRegsPtr->uart->TXDATA));
+            DL_DMA_setTransferSize(instancePtr->TxDmaInstance, txCh, instancePtr->TxSizeInBytes);
+            DL_DMA_setTrigger(instancePtr->TxDmaInstance, txCh, Uart_Hal_GetDmaTxTriggerSrc(instancePtr),
+                              DL_DMA_TRIGGER_TYPE_EXTERNAL);
+            /* enable DMA transfer complete interrupt */
+            DL_DMA_disableInterrupt(instancePtr->TxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+            DL_DMA_clearInterruptStatus(instancePtr->TxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+            DL_DMA_enableInterrupt(instancePtr->TxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+            /* enable dma channel */
+            DL_DMA_enableChannel(instancePtr->TxDmaInstance, txCh);
+
+            /* additional UART config */
+            DL_UART_enableDMATransmitEvent(instancePtr->HwRegsPtr);
+        }
+        else
+        {
+            status = UART_HAL_ERROR_HW_BUSY;
+        }
+    }
+
+    return status;
+}
+
+sint32 Uart_Hal_RxDma(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint32 sizeInBytes)
+{
+    DL_UNICOMM_Inst_Regs* unicomm;
+    sint32                status;
+
+    status = UART_HAL_ERROR_NONE;
+
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr || NULL_PTR == bufferPtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        {
+            status = UART_HAL_ERROR_INVALID_PARAMS;
+        }
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        if (UART_HAL_STATE_READY == instancePtr->RxCurrentState)
+        {
+            uint8_t rxCh = (uint8_t)instancePtr->RxDmaChannel;
+
+            unicomm                             = instancePtr->HwRegsPtr;
+            instancePtr->RxBufferPtr            = bufferPtr;
+            instancePtr->RxSizeInBytes          = sizeInBytes;
+            instancePtr->RxRemainingSizeInBytes = sizeInBytes;
+            instancePtr->RxCurrentState         = UART_HAL_STATE_RECEIVE;
+
+            /* Disable Rx interrupts explicitly */
+            DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_RX);
+
+            /* DMA config */
+            DL_DMA_disableChannel(instancePtr->RxDmaInstance, rxCh);
+            DL_DMA_configTransfer(instancePtr->RxDmaInstance, rxCh, DL_DMA_SINGLE_TRANSFER_MODE, DL_DMA_NORMAL_MODE,
+                                  DL_DMA_WIDTH_BYTE, DL_DMA_WIDTH_BYTE, DL_DMA_ADDR_UNCHANGED, DL_DMA_ADDR_INCREMENT);
+            DL_DMA_setSrcAddr(instancePtr->RxDmaInstance, rxCh, (uint32_t)&(instancePtr->HwRegsPtr->uart->RXDATA));
+            DL_DMA_setDestAddr(instancePtr->RxDmaInstance, rxCh, (uint32_t)(instancePtr->RxBufferPtr));
+            DL_DMA_setTransferSize(instancePtr->RxDmaInstance, rxCh, instancePtr->RxSizeInBytes);
+            DL_DMA_setTrigger(instancePtr->RxDmaInstance, rxCh, Uart_Hal_GetDmaRxTriggerSrc(instancePtr),
+                              DL_DMA_TRIGGER_TYPE_EXTERNAL);
+
+            /* enable DMA transfer complete interrupt */
+            DL_DMA_disableInterrupt(instancePtr->RxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+            DL_DMA_clearInterruptStatus(instancePtr->RxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+            DL_DMA_enableInterrupt(instancePtr->RxDmaInstance, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+
+            /* enable dma channel */
+            DL_DMA_enableChannel(instancePtr->RxDmaInstance, rxCh);
+
+            /* additional UART config */
+            DL_UART_enableDMAReceiveEvent(instancePtr->HwRegsPtr, DL_UART_DMA_INTERRUPT_RX);
+        }
+        else
+        {
+            status = UART_HAL_ERROR_HW_BUSY;
         }
     }
 
@@ -612,9 +786,8 @@ sint32 Uart_Hal_RxAbort(Uart_Hal_InstanceType* instancePtr)
     {
         unicomm = instancePtr->HwRegsPtr;
 
-        DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_LTOUT);
-        DL_UART_clearInterruptStatus(unicomm,
-                                     DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_LTOUT | UART_HAL_RX_ERROR_INTR_MASK);
+        DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_RX);
+        DL_UART_clearInterruptStatus(unicomm, DL_UART_INTERRUPT_RX | UART_HAL_RX_ERROR_INTR_MASK);
 
         instancePtr->RxCurrentState = UART_HAL_STATE_READY;
     }
@@ -651,6 +824,133 @@ sint32 Uart_Hal_TxAbort(Uart_Hal_InstanceType* instancePtr)
         DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_TX | DL_UART_INTERRUPT_EOT_DONE);
 
         instancePtr->TxCurrentState = UART_HAL_STATE_READY;
+    }
+
+    return status;
+}
+
+sint32 Uart_Hal_TxAbortDma(Uart_Hal_InstanceType* instancePtr)
+{
+    sint32 status;
+
+    status = UART_HAL_ERROR_NONE;
+
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        {
+            status = UART_HAL_ERROR_INVALID_PARAMS;
+        }
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        if (UART_HAL_STATE_UNCONFIGURED == instancePtr->TxCurrentState)
+        {
+            status = UART_HAL_ERROR_UNSUPPORTED_FEATURE;
+        }
+        else if (UART_HAL_STATE_TRANSMIT == instancePtr->TxCurrentState)
+        {
+            uint8_t  txCh = (uint8_t)instancePtr->TxDmaChannel;
+            uint32_t dmaInterruptMask;
+            uint32_t remainingSzBytes;
+
+            remainingSzBytes = DL_DMA_getTransferSize(instancePtr->TxDmaInstance, txCh);
+            dmaInterruptMask = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+
+            DL_DMA_disableChannel(instancePtr->TxDmaInstance, txCh);
+            DL_DMA_disableInterrupt(instancePtr->TxDmaInstance, dmaInterruptMask);
+            DL_DMA_clearInterruptStatus(instancePtr->TxDmaInstance, dmaInterruptMask);
+            DL_UART_disableDMATransmitEvent(instancePtr->HwRegsPtr);
+
+            instancePtr->TxRemainingSizeInBytes = remainingSzBytes;
+            instancePtr->TxCurrentState         = UART_HAL_STATE_READY;
+        }
+        else
+        {
+            /* No action */
+        }
+    }
+
+    return status;
+}
+
+sint32 Uart_Hal_RxAbortDma(Uart_Hal_InstanceType* instancePtr)
+{
+    sint32 status;
+
+    status = UART_HAL_ERROR_NONE;
+
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        {
+            status = UART_HAL_ERROR_INVALID_PARAMS;
+        }
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        if (UART_HAL_STATE_UNCONFIGURED == instancePtr->RxCurrentState)
+        {
+            status = UART_HAL_ERROR_UNSUPPORTED_FEATURE;
+        }
+        else if (UART_HAL_STATE_RECEIVE == instancePtr->RxCurrentState)
+        {
+            uint8_t  rxCh = (uint8_t)instancePtr->RxDmaChannel;
+            uint32_t dmaInterruptMask;
+            uint32_t remainingSzBytes;
+
+            dmaInterruptMask = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+            remainingSzBytes = DL_DMA_getTransferSize(instancePtr->RxDmaInstance, rxCh);
+
+            DL_DMA_disableChannel(instancePtr->RxDmaInstance, rxCh);
+            DL_DMA_disableInterrupt(instancePtr->RxDmaInstance, dmaInterruptMask);
+            DL_DMA_clearInterruptStatus(instancePtr->RxDmaInstance, dmaInterruptMask);
+            DL_UART_disableDMAReceiveEvent(instancePtr->HwRegsPtr, DL_UART_DMA_INTERRUPT_RX);
+
+            instancePtr->RxRemainingSizeInBytes = remainingSzBytes;
+            instancePtr->RxCurrentState         = UART_HAL_STATE_READY;
+        }
+        else
+        {
+            /* No action */
+        }
+    }
+
+    return status;
+}
+
+sint32 Uart_Hal_ClearRxFIFO(const Uart_Hal_InstanceType* instancePtr)
+{
+    sint32 status;
+    uint8  buf[4];
+
+    status = UART_HAL_ERROR_NONE;
+#if UART_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (UART_HAL_ERROR_NONE == status)
+    {
+        while (DL_UART_drainRXFIFO((DL_UNICOMM_Inst_Regs*)(instancePtr->HwRegsPtr), buf, sizeof(buf)) != 0U)
+        {
+        }
     }
 
     return status;
@@ -719,20 +1019,21 @@ void Uart_Hal_InterruptHandler(Uart_Hal_InstanceType* instancePtr)
                 {
                     Uart_Hal_ReceiveTillFifoEmptyOrDataOver(instancePtr);
                 }
+
+                rxClptStatus.BufferPtr            = instancePtr->RxBufferPtr;
+                rxClptStatus.SizeInBytes          = instancePtr->RxSizeInBytes;
+                rxClptStatus.RemainingSizeInBytes = instancePtr->RxRemainingSizeInBytes;
+                rxClptStatus.IsRxComplete         = FALSE;
+                rxClptStatus.ErrorCodeMask        = DL_UART_getRawInterruptStatus(unicomm, UART_HAL_RX_ERROR_INTR_MASK);
+
                 /* RxRemainingSizeInBytes would have been updated by Uart_Hal_ReceiveTillFifoEmptyOrDataOver */
                 if (instancePtr->RxRemainingSizeInBytes == 0U)
                 {
+                    rxClptStatus.IsRxComplete   = TRUE;
                     instancePtr->RxCurrentState = UART_HAL_STATE_READY;
-                    Uart_Hal_RxCompleteHandler(instancePtr, &rxClptStatus);
-                }
-                break;
-
-            case DL_UART_IIDX_LTOUT:
-                if (UART_HAL_STATE_RECEIVE == instancePtr->RxCurrentState)
-                {
-                    Uart_Hal_ReceiveTillFifoEmptyOrDataOver(instancePtr);
-                    instancePtr->RxCurrentState = UART_HAL_STATE_READY;
-                    Uart_Hal_RxCompleteHandler(instancePtr, &rxClptStatus);
+                    DL_UART_clearInterruptStatus(unicomm, DL_UART_INTERRUPT_RX | UART_HAL_RX_ERROR_INTR_MASK);
+                    DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_RX | UART_HAL_RX_ERROR_INTR_MASK);
+                    Uart_Hal_RxCompleteCallback(instancePtr, &rxClptStatus, instancePtr->UserArgsPtr);
                 }
                 break;
 
@@ -742,12 +1043,20 @@ void Uart_Hal_InterruptHandler(Uart_Hal_InstanceType* instancePtr)
     }
 }
 
-sint32 Uart_Hal_ClearRxFIFO(const Uart_Hal_InstanceType* instancePtr)
+void Uart_Hal_DmaInterruptHandler(Uart_Hal_InstanceType* instancePtr)
 {
-    sint32 status;
-    uint8  buf[4];
+    sint32                status;
+    uint32                remainingSzBytes;
+    uint32                uartErrorStatus;
+    uint32                rxInterruptMask;
+    uint32                txInterruptMask;
+    uint32                rxInterruptStatus;
+    uint32                txInterruptStatus;
+    Uart_Hal_RxStatusType rxClptStatus;
+    Uart_Hal_TxStatusType txClptStatus;
 
     status = UART_HAL_ERROR_NONE;
+
 #if UART_HAL_CFG_ERROR_CHECK == STD_ON
     if (NULL_PTR == instancePtr)
     {
@@ -757,52 +1066,125 @@ sint32 Uart_Hal_ClearRxFIFO(const Uart_Hal_InstanceType* instancePtr)
 
     if (UART_HAL_ERROR_NONE == status)
     {
-        while (DL_UART_drainRXFIFO((DL_UNICOMM_Inst_Regs*)(instancePtr->HwRegsPtr), buf, sizeof(buf)) != 0U)
+        /*
+         * NOTE: DL_DMA_INTERRUPT_ADDR_ERROR (DMA_IMASK_ADDRERR_SET) is a single
+         * instance-level bit in the DMA MIS register — it is NOT per-channel.
+         * TX and RX must use different DMA channels, but they may share the same
+         * DMA instance (DMA_Regs *).  When RxDmaInstance == TxDmaInstance, an
+         * address error on either channel sets this one bit for the whole instance.
+         * Because the RX path is checked first and clears the bit via
+         * DL_DMA_clearInterruptStatus(), the TX path will never observe it in the
+         * same ISR invocation.  As a result, if a DMA address error occurs while
+         * only TX DMA is active (RxCurrentState != RECEIVE), the error will NOT be
+         * reported.  To avoid this ambiguity, configure TX and RX DMA on separate
+         * DMA instances when address-error reporting is required.
+         */
+        if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNNEL_COUNT) &&
+            (UART_HAL_STATE_RECEIVE == instancePtr->RxCurrentState))
         {
+            uint8_t rxCh = (uint8_t)instancePtr->RxDmaChannel;
+
+            rxInterruptMask   = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+            rxInterruptStatus = DL_DMA_getEnabledInterruptStatus(instancePtr->RxDmaInstance, rxInterruptMask);
+
+            if (rxInterruptStatus != 0U)
+            {
+                /* Read RX-specific UART error status */
+                uartErrorStatus = DL_UART_getRawInterruptStatus(instancePtr->HwRegsPtr, UART_HAL_RX_ERROR_INTR_MASK);
+
+                /* If a DMA address error occurred, report it via the error mask */
+                if ((rxInterruptStatus & DL_DMA_INTERRUPT_ADDR_ERROR) != 0U)
+                {
+                    uartErrorStatus |= DMA_IMASK_ADDRERR_SET;
+                }
+                else
+                {
+                    /* nothing */
+                }
+
+                /* Disable DMA channel and interrupts (both transfer complete and error) */
+                DL_DMA_disableChannel(instancePtr->RxDmaInstance, rxCh);
+                DL_DMA_disableInterrupt(instancePtr->RxDmaInstance, rxInterruptMask);
+
+                /* Clear DMA interrupt status */
+                DL_DMA_clearInterruptStatus(instancePtr->RxDmaInstance, rxInterruptMask);
+
+                remainingSzBytes                    = DL_DMA_getTransferSize(instancePtr->RxDmaInstance, rxCh);
+                instancePtr->RxRemainingSizeInBytes = remainingSzBytes;
+                instancePtr->RxCurrentState         = UART_HAL_STATE_READY;
+                rxClptStatus.BufferPtr              = instancePtr->RxBufferPtr;
+                rxClptStatus.SizeInBytes            = instancePtr->RxSizeInBytes;
+                rxClptStatus.RemainingSizeInBytes   = remainingSzBytes;
+                rxClptStatus.ErrorCodeMask          = uartErrorStatus;
+                rxClptStatus.IsRxComplete           = TRUE;
+                Uart_Hal_RxCompleteCallback(instancePtr, &rxClptStatus, instancePtr->UserArgsPtr);
+            }
+            else
+            {
+                /* nothing */
+            }
+        }
+        else
+        {
+            /* nothing */
+        }
+
+        if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNNEL_COUNT) &&
+            (UART_HAL_STATE_TRANSMIT == instancePtr->TxCurrentState))
+        {
+            uint8_t txCh = (uint8_t)instancePtr->TxDmaChannel;
+
+            txInterruptMask   = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+            txInterruptStatus = DL_DMA_getEnabledInterruptStatus(instancePtr->TxDmaInstance, txInterruptMask);
+
+            if (txInterruptStatus != 0U)
+            {
+                /* TX DMA has no UART error bits to read; only report DMA address error if it occurred */
+                uartErrorStatus = 0U;
+
+                if ((txInterruptStatus & DL_DMA_INTERRUPT_ADDR_ERROR) != 0U)
+                {
+                    uartErrorStatus |= DMA_IMASK_ADDRERR_SET;
+                }
+                else
+                {
+                    /* nothing */
+                }
+
+                /* Disable DMA channel and interrupts (both transfer complete and error) */
+                DL_DMA_disableChannel(instancePtr->TxDmaInstance, txCh);
+                DL_DMA_disableInterrupt(instancePtr->TxDmaInstance, txInterruptMask);
+
+                /* Clear DMA interrupt status */
+                DL_DMA_clearInterruptStatus(instancePtr->TxDmaInstance, txInterruptMask);
+
+                remainingSzBytes                  = DL_DMA_getTransferSize(instancePtr->TxDmaInstance, txCh);
+                instancePtr->TxCurrentState       = UART_HAL_STATE_READY;
+                txClptStatus.BufferPtr            = instancePtr->TxBufferPtr;
+                txClptStatus.SizeInBytes          = instancePtr->TxSizeInBytes;
+                txClptStatus.RemainingSizeInBytes = remainingSzBytes;
+                txClptStatus.ErrorCodeMask        = uartErrorStatus;
+                txClptStatus.IsTxComplete         = TRUE;
+                Uart_Hal_TxCompleteCallback(instancePtr, &txClptStatus, instancePtr->UserArgsPtr);
+            }
+            else
+            {
+                /* nothing */
+            }
+        }
+        else
+        {
+            /* nothing */
         }
     }
-
-    return status;
+    else
+    {
+        /* nothing */
+    }
 }
-
 /* ========================================================================== */
 /*                 Private Functions                                          */
 /* ========================================================================== */
-
-static sint32 Uart_Hal_ClearTxFIFO(Uart_Hal_InstanceType* instancePtr)
-{
-    sint32 status;
-
-    status = UART_HAL_ERROR_NONE;
-#if UART_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == instancePtr)
-    {
-        status = UART_HAL_ERROR_INVALID_PARAMS;
-    }
-#endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
-
-    if (UART_HAL_ERROR_NONE == status)
-    {
-        while (!DL_UART_isTXFIFOEmpty((DL_UNICOMM_Inst_Regs*)(instancePtr->HwRegsPtr)))
-        {
-        }
-    }
-
-    return status;
-}
-
-static void Uart_Hal_TransmitRemainingBytes(Uart_Hal_InstanceType* instancePtr)
-{
-    DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
-    uint8*                buffPtr;
-    while (!DL_UART_isTXFIFOFull(unicomm) && (instancePtr->TxRemainingSizeInBytes) > 0U)
-    {
-        /* Transmit byte wise */
-        buffPtr = instancePtr->TxBufferPtr + (instancePtr->TxSizeInBytes - instancePtr->TxRemainingSizeInBytes);
-        DL_UART_transmitData(unicomm, *(buffPtr));
-        instancePtr->TxRemainingSizeInBytes -= 1U;
-    }
-}
 
 static void Uart_Hal_ReceiveTillFifoEmptyOrDataOver(Uart_Hal_InstanceType* instancePtr)
 {
@@ -820,6 +1202,19 @@ static void Uart_Hal_ReceiveTillFifoEmptyOrDataOver(Uart_Hal_InstanceType* insta
     }
 }
 
+static void Uart_Hal_TransmitRemainingBytes(Uart_Hal_InstanceType* instancePtr)
+{
+    DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
+    uint8*                buffPtr;
+    while (!DL_UART_isTXFIFOFull(unicomm) && (instancePtr->TxRemainingSizeInBytes) > 0U)
+    {
+        /* Transmit byte wise */
+        buffPtr = instancePtr->TxBufferPtr + (instancePtr->TxSizeInBytes - instancePtr->TxRemainingSizeInBytes);
+        DL_UART_transmitData(unicomm, *(buffPtr));
+        instancePtr->TxRemainingSizeInBytes -= 1U;
+    }
+}
+
 static inline void Uart_Hal_RxCompleteHandler(Uart_Hal_InstanceType* instancePtr, Uart_Hal_RxStatusType* rxClptStatus)
 {
     DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
@@ -829,10 +1224,83 @@ static inline void Uart_Hal_RxCompleteHandler(Uart_Hal_InstanceType* instancePtr
     rxClptStatus->RemainingSizeInBytes = instancePtr->RxRemainingSizeInBytes;
     rxClptStatus->IsRxComplete         = TRUE;
     rxClptStatus->ErrorCodeMask        = DL_UART_getRawInterruptStatus(unicomm, UART_HAL_RX_ERROR_INTR_MASK);
-    ;
-    DL_UART_clearInterruptStatus(unicomm, UART_HAL_RX_ERROR_INTR_MASK);
-    DL_UART_disableInterrupt(unicomm, DL_UART_INTERRUPT_RX | DL_UART_INTERRUPT_LTOUT);
+    DL_UART_clearInterruptStatus(unicomm, UART_HAL_RX_ERROR_INTR_MASK | DL_UART_INTERRUPT_RX);
+    DL_UART_disableInterrupt(unicomm, UART_HAL_RX_ERROR_INTR_MASK | DL_UART_INTERRUPT_RX);
     Uart_Hal_RxCompleteCallback(instancePtr, rxClptStatus, instancePtr->UserArgsPtr);
+}
+
+static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaTxTriggerSrc(Uart_Hal_InstanceType* instancePtr)
+{
+    DL_DMA_TRIGGER_SOURCE trgSrc;
+    DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
+
+    if (UC0_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC0_TX;
+    }
+    else if (UC1_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC1_TX;
+    }
+    else if (UC2_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC2_TX;
+    }
+    else if (UC3_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC3_TX;
+    }
+    else if (UC4_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC4_TX;
+    }
+    else if (UC5_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC5_TX;
+    }
+    else
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_DMA_SOFTWARE_TRIGGER;
+    }
+
+    return trgSrc;
+}
+
+static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaRxTriggerSrc(Uart_Hal_InstanceType* instancePtr)
+{
+    DL_DMA_TRIGGER_SOURCE trgSrc;
+    DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
+
+    if (UC0_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC0_RX;
+    }
+    else if (UC1_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC1_RX;
+    }
+    else if (UC2_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC2_RX;
+    }
+    else if (UC3_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC3_RX;
+    }
+    else if (UC4_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC4_RX;
+    }
+    else if (UC5_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC5_RX;
+    }
+    else
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_DMA_SOFTWARE_TRIGGER;
+    }
+
+    return trgSrc;
 }
 
 /* ========================================================================== */

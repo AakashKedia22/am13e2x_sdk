@@ -122,12 +122,15 @@ void DL_Timer_initCaptureMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureConfig *con
     switch (config->captureMode)
     {
         case DL_TIMER_CAPTURE_MODE_EDGE_TIME:
+        case DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP:
             DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
                                           (DL_TIMER_CC_ZCOND_NONE | DL_TIMER_CC_ACOND_TIMCLK | DL_TIMER_CC_LCOND_NONE |
                                            (uint32_t)config->edgeCaptMode),
                                           captConfig.index);
             break;
+
         case DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE:
+        case DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP:
             if (DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING == config->edgeCaptMode)
             {
                 DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
@@ -143,7 +146,9 @@ void DL_Timer_initCaptureMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureConfig *con
                                               captConfig.index);
             }
             break;
+
         case DL_TIMER_CAPTURE_MODE_PULSE_WIDTH:
+        case DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP:
             if (DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING == config->edgeCaptMode)
             {
                 DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
@@ -159,6 +164,7 @@ void DL_Timer_initCaptureMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureConfig *con
                                               captConfig.index);
             }
             break;
+
         default:
             break;
     }
@@ -184,62 +190,6 @@ void DL_Timer_initCaptureMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureConfig *con
          GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
         (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK | GPTIMER_CTRCTL_CVAE_MASK |
          GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK | GPTIMER_CTRCTL_EN_MASK));
-}
-
-void DL_Timer_initCaptureTriggerMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureTriggerConfig *config)
-{
-    DL_Timer_setLoadValue(gptimer, (uint32_t)config->period);
-
-    DL_Timer_setCaptureCompareInput(gptimer, DL_TIMER_CC_INPUT_INV_NOINVERT, DL_TIMER_CC_IN_SEL_TRIG,
-                                    DL_TIMER_CC_0_INDEX);
-
-    switch (config->captureMode)
-    {
-        case DL_TIMER_CAPTURE_MODE_EDGE_TIME:
-            DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
-                                          (DL_TIMER_CC_ZCOND_NONE | DL_TIMER_CC_ACOND_TIMCLK | DL_TIMER_CC_LCOND_NONE |
-                                           DL_TIMER_CC_CCOND_TRIG_RISE),
-                                          DL_TIMER_CC_0_INDEX);
-            break;
-        case DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE:
-            DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
-                                          (DL_TIMER_CC_ZCOND_NONE | DL_TIMER_CC_ACOND_TIMCLK |
-                                           DL_TIMER_CC_LCOND_TRIG_RISE | DL_TIMER_CC_CCOND_TRIG_RISE),
-                                          DL_TIMER_CC_0_INDEX);
-            break;
-        case DL_TIMER_CAPTURE_MODE_PULSE_WIDTH:
-            DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_CAPTURE,
-                                          (DL_TIMER_CC_ZCOND_NONE | DL_TIMER_CC_ACOND_TIMCLK |
-                                           DL_TIMER_CC_LCOND_TRIG_RISE | DL_TIMER_CC_CCOND_TRIG_FALL),
-                                          DL_TIMER_CC_0_INDEX);
-            break;
-        default:
-            break;
-    }
-
-    switch (config->captureMode)
-    {
-        case DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP:
-        case DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP:
-        case DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP:
-            DL_Common_updateReg(&gptimer->COUNTERREGS.CTRCTL,
-                                (GPTIMER_CTRCTL_CLC_CCCTL0_LCOND | GPTIMER_CTRCTL_CAC_CCCTL0_ACOND |
-                                 GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND | GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_UP |
-                                 GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
-                                (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
-                                 GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
-                                 GPTIMER_CTRCTL_EN_MASK));
-            break;
-        default:
-            DL_Common_updateReg(&gptimer->COUNTERREGS.CTRCTL,
-                                (GPTIMER_CTRCTL_CLC_CCCTL0_LCOND | GPTIMER_CTRCTL_CAC_CCCTL0_ACOND |
-                                 GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND | GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_DOWN |
-                                 GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
-                                (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
-                                 GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
-                                 GPTIMER_CTRCTL_EN_MASK));
-            break;
-    }
 }
 
 void DL_Timer_initCaptureCombinedMode(GPTIMER_Regs *gptimer, DL_Timer_CaptureCombinedConfig *config)
@@ -328,54 +278,6 @@ void DL_Timer_initCompareMode(GPTIMER_Regs *gptimer, DL_Timer_CompareConfig *con
                 &gptimer->COUNTERREGS.CTRCTL,
                 ((uint32_t)inChanConfig.timerConfig | GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_UP_DOWN |
                  GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
-                (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
-                 GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
-                 GPTIMER_CTRCTL_EN_MASK));
-            break;
-        default:
-            /* Code should not reach this case */
-            break;
-    }
-}
-
-void DL_Timer_initCompareTriggerMode(GPTIMER_Regs *gptimer, DL_Timer_CompareTriggerConfig *config)
-{
-    DL_Timer_setCaptureCompareInput(gptimer, DL_TIMER_CC_INPUT_INV_NOINVERT, DL_TIMER_CC_IN_SEL_TRIG,
-                                    DL_TIMER_CC_0_INDEX);
-
-    DL_Timer_setLoadValue(gptimer, (uint32_t)config->count);
-
-    DL_Timer_setCaptureCompareCtl(gptimer, DL_TIMER_CC_MODE_COMPARE,
-                                  (DL_TIMER_CC_ZCOND_NONE | (uint32_t)config->edgeDetectMode | DL_TIMER_CC_LCOND_NONE |
-                                   DL_TIMER_CC_CCOND_NOCAPTURE),
-                                  DL_TIMER_CC_0_INDEX);
-
-    switch (config->compareMode)
-    {
-        case DL_TIMER_COMPARE_MODE_EDGE_COUNT:
-            DL_Common_updateReg(&gptimer->COUNTERREGS.CTRCTL,
-                                (GPTIMER_CTRCTL_CLC_CCCTL0_LCOND | GPTIMER_CTRCTL_CAC_CCCTL0_ACOND |
-                                 GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND | GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_DOWN |
-                                 GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
-                                (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
-                                 GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
-                                 GPTIMER_CTRCTL_EN_MASK));
-            break;
-        case DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP:
-            DL_Common_updateReg(&gptimer->COUNTERREGS.CTRCTL,
-                                (GPTIMER_CTRCTL_CLC_CCCTL0_LCOND | GPTIMER_CTRCTL_CAC_CCCTL0_ACOND |
-                                 GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND | GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_UP |
-                                 GPTIMER_CTRCTL_REPEAT_REPEAT_1 | (uint32_t)config->startTimer),
-                                (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
-                                 GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
-                                 GPTIMER_CTRCTL_EN_MASK));
-            break;
-        case DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN:
-            DL_Common_updateReg(
-                &gptimer->COUNTERREGS.CTRCTL,
-                (GPTIMER_CTRCTL_CLC_CCCTL0_LCOND | GPTIMER_CTRCTL_CAC_CCCTL0_ACOND | GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND |
-                 GPTIMER_CTRCTL_CVAE_LDVAL | GPTIMER_CTRCTL_CM_UP_DOWN | GPTIMER_CTRCTL_REPEAT_REPEAT_1 |
-                 (uint32_t)config->startTimer),
                 (GPTIMER_CTRCTL_CZC_MASK | GPTIMER_CTRCTL_CAC_MASK | GPTIMER_CTRCTL_CLC_MASK |
                  GPTIMER_CTRCTL_CVAE_MASK | GPTIMER_CTRCTL_CM_MASK | GPTIMER_CTRCTL_REPEAT_MASK |
                  GPTIMER_CTRCTL_EN_MASK));

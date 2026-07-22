@@ -22,6 +22,7 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/dcl/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
@@ -93,14 +94,14 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/dcl_df22_example.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/dcl_df22_example.c</path>
-        <path reference="$PROJ_DIR$/dcl_df22_example.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/dcl_df22_example.h</path>
-        <path reference="$PROJ_DIR$/data/DF22_ctl-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-1.dat</path>
-        <path reference="$PROJ_DIR$/data/DF22_ctl-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-2.dat</path>
-        <path reference="$PROJ_DIR$/data/DF22_ctl-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-3.dat</path>
-        <path reference="$PROJ_DIR$/data/DF22_in-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-1.dat</path>
-        <path reference="$PROJ_DIR$/data/DF22_in-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-2.dat</path>
-        <path reference="$PROJ_DIR$/data/DF22_in-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-3.dat</path>
+        <path copyTo="$PROJ_DIR$/dcl_df22_example.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/dcl_df22_example.c</path>
+        <path copyTo="$PROJ_DIR$/dcl_df22_example.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/dcl_df22_example.h</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_ctl-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-1.dat</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_ctl-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-2.dat</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_ctl-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_ctl-3.dat</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_in-1.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-1.dat</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_in-2.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-2.dat</path>
+        <path copyTo="$PROJ_DIR$/data/DF22_in-3.dat">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/data/DF22_in-3.dat</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/dcl/DF22/am13e230x_lp/m33_nortos/example.syscfg</path>

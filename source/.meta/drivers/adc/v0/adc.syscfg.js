@@ -54,10 +54,10 @@ let adcBases ={
     "am13e230x" : ["ADC0", "ADC1", "ADC2"]
 }
 let maxFreq = {
-    "am13e230x" : 60000000
+    "am13e230x" : 100000000
 }
 let defaultPrescaler = {
-    "am13e230x" : "DL_ADC_CLOCK_DIVIDE_4_0"
+    "am13e230x" : "DL_ADC_CLOCK_DIVIDE_2_0"
 }
 
 let config = [
@@ -248,8 +248,8 @@ function onValidate(inst, validation)
     let div = Number(inst.adcClockPrescaler.replace("DL_ADC_CLOCK_DIVIDE_","").replace("_","."))
     if((Common.getBUSCLKFreq("ADC") / div) > maxFreq[device]) {
         validation.logWarning(
-            "The maximum frequency of ADC for this device is " +  maxFreq[device]/1000000 + "Hz. ADC Clock Prescaler should be selected accordingly.",
-            inst, "adcClock");
+            "The maximum frequency of ADC for this device is " +  maxFreq[device]/1000000 + "MHz. ADC Clock Prescaler should be selected accordingly.",
+            inst, "adcClock_disp");
     }
 
     // Check for duplicate ADC instances
@@ -388,7 +388,7 @@ function updateDotDataBase(mod, dataBase) {
             dataBase.addSignal(seqName, socList)
             if(trigger != "SOFTWARE") {
                 dataBase.addSignal(trigger)
-                dataBase.addConnection(trigger, seqName)
+                dataBase.addConnection(trigger, seqName, "Trigger")
             }
         }
         for (let ppb of inst.enabledPPBs) {

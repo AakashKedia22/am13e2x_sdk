@@ -301,11 +301,11 @@ static void App_I2c_VerifyTransfer(void)
 
     if (App_I2c_TotalErrorCount == 0U)
     {
-        LOG("I2C EXTERNAL LOOPBACK INTERRUPT : EXAMPLE PASS \n");
+        LOG("Example PASS \n");
     }
     else
     {
-        LOG("I2C EXTERNAL LOOPBACK INTERRUPT : EXAMPLE FAIL \n");
+        LOG("Example FAIL \n");
     }
 }
 static void App_I2c_DeInit(void)

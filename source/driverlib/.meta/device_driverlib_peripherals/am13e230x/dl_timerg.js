@@ -32,8 +32,8 @@ let DL_TIMERG_IIDX = [
     {name: "DL_TIMERG_IIDX_OVERFLOW", displayName: "Redirects to common DL_TIMER_IIDX_OVERFLOW"},
 ]
 let DL_TIMERG_EVENT_ROUTE = [
-    {name: "DL_TIMERG_EVENT_ROUTE_1", displayName: "Redirects to common DL_TIMER_EVENT_ROUTE_1"},
-    {name: "DL_TIMERG_EVENT_ROUTE_2", displayName: "Redirects to common DL_TIMER_EVENT_ROUTE_2"},
+    {name: "DL_TIMERG_GEN_EVENT0", displayName: "Redirects to common DL_TIMERG_GEN_EVENT0"},
+    {name: "DL_TIMERG_GEN_EVENT1", displayName: "Redirects to common DL_TIMERG_GEN_EVENT1"},
 ]
 module.exports = {
     DL_TIMERG_CAPTURE_COMPARE_INDEX,

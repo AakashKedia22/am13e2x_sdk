@@ -12,7 +12,9 @@
 | void | **[Arch_Counter_Reset](group__ARCH__COUNTER.md#function-arch-counter-reset)**(void )<br>Reset the cycle counter value.  |
 | uint32_t | **[Arch_Counter_Read32](group__ARCH__COUNTER.md#function-arch-counter-read32)**(void )<br>Read the current cycle counter value.  |
 | uint64_t | **[Arch_Counter_Read64](group__ARCH__COUNTER.md#function-arch-counter-read64)**(void )<br>Read the 64-bit current cycle counter value.  |
-| uint32_t | **[Arch_Counter_CalcDiff32](group__ARCH__COUNTER.md#function-arch-counter-calcdiff32)**(uint32_t startCycles, uint32_t endCycles)<br>Calculate the difference between two counter values.  |
+| [LOCAL_INLINE](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-local-inline) uint32_t | **[Arch_Counter_CalcDiff32](group__ARCH__COUNTER.md#function-arch-counter-calcdiff32)**(uint32_t startCycles, uint32_t endCycles)<br>Calculate the difference between two counter values.  |
+| [LOCAL_INLINE](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-local-inline) uint32_t | **[Arch_Counter_UsecToCycles](group__ARCH__COUNTER.md#function-arch-counter-usectocycles)**(uint32_t usec)<br>Convert microseconds to CPU cycles.  |
+| [LOCAL_INLINE](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-local-inline) uint32_t | **[Arch_Counter_MsecToCycles](group__ARCH__COUNTER.md#function-arch-counter-msectocycles)**(uint32_t msec)<br>Convert milliseconds to CPU cycles.  |
 
 ## Detailed Description
 
@@ -51,9 +53,10 @@ printf("do_something() took %u cycles\n", diffCycles);
 
 
 
-* **C29**,
-    * Not Supported.
-        * Usage of the APIs will cause linking errors.
+* _C29_,
+    * Uses Embedded Real-time Analysis and Diagnostic (ERAD) - System Event Counter (SEC).
+    * [Arch_Counter_Init](group__ARCH__COUNTER.md#function-arch-counter-init) claims SEC unit ownership and enables the cycle counter in free-running mode.
+    * [Arch_Counter_Read64](group__ARCH__COUNTER.md#function-arch-counter-read64) is not supported.
 * **R52**,
     * Uses Performance Monitor Unit (PMU) - Cycle Counter
     * [Arch_Counter_Init](group__ARCH__COUNTER.md#function-arch-counter-init) enables user mode access to PMU registers, enables the PMU and the cycle counter.
@@ -130,7 +133,7 @@ Read the 64-bit current cycle counter value.
 ### function Arch_Counter_CalcDiff32
 
 ```
-static inline uint32_t Arch_Counter_CalcDiff32(
+LOCAL_INLINE uint32_t Arch_Counter_CalcDiff32(
     uint32_t startCycles,
     uint32_t endCycles
 )
@@ -147,6 +150,46 @@ Calculate the difference between two counter values.
 **Return**: Difference between start and end counter values 
 
 This computes difference between two counter values, handling counter rollover.
+
+
+### function Arch_Counter_UsecToCycles
+
+```
+LOCAL_INLINE uint32_t Arch_Counter_UsecToCycles(
+    uint32_t usec
+)
+```
+
+Convert microseconds to CPU cycles. 
+
+**Parameters**: 
+
+  * **usec** Time value in microseconds
+
+
+**Return**: Number of CPU cycles equivalent to the given microseconds. Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined. 
+
+This function converts a time value in microseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.
+
+
+### function Arch_Counter_MsecToCycles
+
+```
+LOCAL_INLINE uint32_t Arch_Counter_MsecToCycles(
+    uint32_t msec
+)
+```
+
+Convert milliseconds to CPU cycles. 
+
+**Parameters**: 
+
+  * **msec** Time value in milliseconds
+
+
+**Return**: Number of CPU cycles equivalent to the given milliseconds. Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined. 
+
+This function converts a time value in milliseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.
 
 
 

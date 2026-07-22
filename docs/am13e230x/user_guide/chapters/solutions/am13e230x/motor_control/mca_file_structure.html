@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="State Machines" href="mca_state_machines.html" />
-    <link rel="prev" title="Motor Control Architecture" href="motor_control_architecture.html" /> 
+    <link rel="prev" title="Motor Control — Frequently Asked Questions" href="motor_control_solution_faq.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,38 +54,36 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">File Structure and Software Layers</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#software-layer-overview">Software Layer Overview</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#directory-structure">Directory Structure</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#key-source-files">Key Source Files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#sysconfig-integration">SysConfig Integration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#shunt-vs-3-shunt-topology">1-Shunt vs 3-Shunt Topology</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">File Structure and Software Layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="mca_state_machines.html">State Machines</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_data_structures.html">Motor Data Structures</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_board_migration.html">Migration to a New Board</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mca_custom_control.html">Adding Custom Control Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -103,6 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
           <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
       <li class="breadcrumb-item active">File Structure and Software Layers</li>
@@ -169,22 +168,22 @@ responsibility and communicates only with the layer directly above or below it.<
 <h2>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>solutions/motor_control/
 ├── ufoc_lp_bxl/
-│   ├── 3sh_sl_foc_drv8323rh/          ← 3-shunt example (DRV8323RH gate driver)
+│   ├── 3sh_sen_less_foc_drv8323rh/          ← 3-shunt example (DRV8323RH gate driver)
 │   │   ├── main.c                      ← System init, background loop
 │   │   ├── isr.c                       ← ADC ISR → application_run()
 │   │   ├── main.h                      ← System-level defines (LED, relay timing)
 │   │   ├── README_AM13E230X.md
 │   │   └── am13e230x_lp/m33_nortos/
-│   │       ├── 3sh_sl_foc_drv8323rh.syscfg   ← SysConfig: ADC, PWM, CMPSS, UART
+│   │       ├── 3sh_sen_less_foc_drv8323rh.syscfg   ← SysConfig: ADC, PWM, CMPSS, UART
 │   │       ├── ti_arm_clang/           ← CCS project files
 │   │       └── iar_arm/                ← IAR project files
 │   │
-│   └── 1sh_sl_foc_drv8329a/           ← 1-shunt example (DRV8329A gate driver)
+│   └── 1sh_sen_less_foc_drv8329a/           ← 1-shunt example (DRV8329A gate driver)
 │       ├── main.c
 │       ├── isr.c
 │       ├── main.h
 │       └── am13e230x_lp/m33_nortos/
-│           └── 1sh_sl_foc_drv8329a.syscfg
+│           └── 1sh_sen_less_foc_drv8329a.syscfg
 │
 └── common_files/                       ← Shared across all motor control examples
     ├── app_lib/
@@ -227,22 +226,20 @@ responsibility and communicates only with the layer directly above or below it.<
     │       └── include/
     │           └── hal_communication.h ← Serial plot (UART), DAC debug output
     │
-    ├── motor_config/
+    ├── app_lib/
     │   ├── include/
-    │   │   ├── user_mtr1.h             ← Board constants: PWM freq, sense gains, limits
-    │   │   ├── mtr_config.h            ← Aggregates user_mtr1.h + mtr1_init.h
-    │   │   ├── mtr1_init.h             ← Global variable declarations, init prototypes
     │   │   └── motor_params.h          ← Motor_ParamsType: Rs, Ls, flux, poles
-    │   ├── source/
-    │   │   ├── motor_params.c          ← Motor parameter tables (Teknic, Panasonic, …)
-    │   │   └── mtr1_init.c             ← initMotor1Handles(), initMotor1CtrlParameters()
-    │   ├── drv8323_3sh_config/         ← Hardware wiring for 3-shunt DRV8323RH example
-    │   │   ├── drv8323_3sh_config.c    ← HAL_FOC_Config_t, HAL_DRV8323_Obj, HAL_GD_Interface_t,
-    │   │   │                              HAL_FOC_Interface_t, MOTOR_Vars_t instantiation
-    │   │   └── drv8323_3sh_config.h    ← extern declarations for all objects above
-    │   └── drv8329_1sh_config/         ← Hardware wiring for 1-shunt DRV8329A example
-    │       ├── drv8329_1sh_config.c
-    │       └── drv8329_1sh_config.h
+    │   └── source/
+    │       └── motor_params.c          ← Motor parameter tables (Teknic, Panasonic, ...)
+    │
+ufoc_lp_bxl/&lt;solution&gt;/
+    ├── system_config/
+    │   ├── user_mtr1.h                 ← Board constants: PWM freq, sense gains, limits
+    │   ├── mtr_config.h                ← Aggregates user_mtr1.h + mtr1_init.h
+    │   ├── mtr1_init.h                 ← Global variable declarations, init prototypes
+    │   ├── mtr1_init.c                 ← initMotor1Handles(), initMotor1CtrlParameters()
+    │   ├── system_config.c             ← HAL_FOC_Config_t, gate driver obj, interface instantiation
+    │   └── system_config.h             ← extern declarations for all objects above
     │
 </pre></div>
 </div>
@@ -259,13 +256,13 @@ responsibility and communicates only with the layer directly above or below it.<
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/348ac16f1ec1ee6d89d597face917c68/main.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">main.c</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/648838e0df7f1a6080ada6b3a9a2aad6/main.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">main.c</span></code></span></a></p></td>
 <td><p>Calls <code class="docutils literal notranslate"><span class="pre">Device_Init()</span></code>, <code class="docutils literal notranslate"><span class="pre">SYSCFG_DL_init()</span></code>, HAL init, motor init, calibration, then enters background loop</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/252d90adfd34fe89e6fdfdd9b581cf3c/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/22142dd8095a810e99776d31b9cae810/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a></p></td>
 <td><p>Defines <code class="docutils literal notranslate"><span class="pre">ADC0_INT1_IRQHandler</span></code> — acknowledges ADC interrupt, calls <code class="docutils literal notranslate"><span class="pre">application_run()</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/a3f3565ed9d43a34ebbe230258df516c/main.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">main.h</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/538d54d219af8080a6432b1ceb138c4a/main.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">main.h</span></code></span></a></p></td>
 <td><p>System timing constants: <code class="docutils literal notranslate"><span class="pre">LED_BLINK_FREQ_Hz</span></code>, <code class="docutils literal notranslate"><span class="pre">POWER_RELAY_WAIT_TIME_ms</span></code>, <code class="docutils literal notranslate"><span class="pre">LOW_PRIORITY_WAIT_TIME_1ms</span></code></p></td>
 </tr>
 </tbody>
@@ -286,7 +283,7 @@ responsibility and communicates only with the layer directly above or below it.<
 <tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/b8ac23c10503f7819925016494874cc8/foc.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">foc.h</span></code></span></a></p></td>
 <td><p>FOC algorithm sections: <code class="docutils literal notranslate"><span class="pre">FOC_runFeedback()</span></code>, <code class="docutils literal notranslate"><span class="pre">FOC_runObservers()</span></code>, <code class="docutils literal notranslate"><span class="pre">FOC_runFeedforward()</span></code> as <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/bfaadfd5edcf4a95548c3d5eaef9f7ff/application.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">application_run()</span></code> — calls the 5 FOC sections in order; <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/b0b1339956a2ad0e70509cfaa6c955d7/motor_common.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_common.h</span></code></span></a></p></td>
@@ -307,32 +304,32 @@ responsibility and communicates only with the layer directly above or below it.<
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
 <td><p><strong>Board-level constants</strong> — PWM frequency, ISR tick ratios, current/voltage sense scale factors, over-current limits</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct — motor nameplate data (Rs, Ld, Lq, flux, pole pairs)</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a></p></td>
 <td><p>Motor parameter tables for supported motors; <code class="docutils literal notranslate"><span class="pre">motorParams_M1</span></code> pointer selects active motor</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/0f0835b47b2dfa3fca8e59a48d9d9b56/mtr1_init.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr1_init.h</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.h</span></code></p></td>
 <td><p>Global variable declarations (<code class="docutils literal notranslate"><span class="pre">motorVars_M1</span></code>, <code class="docutils literal notranslate"><span class="pre">motorSetVars_M1</span></code>, <code class="docutils literal notranslate"><span class="pre">userParams_M1</span></code>); init function prototypes</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/b74a70ecf47bf361d9cba578b03e0b71/mtr_config.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mtr_config.h</span></code></span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtr_config.h</span></code></p></td>
 <td><p>Aggregation header — includes <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>, <code class="docutils literal notranslate"><span class="pre">mtr1_init.h</span></code>, <code class="docutils literal notranslate"><span class="pre">userParams.h</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/90e625f3a8021085161af1d91926c48c/drv8323_3sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (3-shunt)</p></td>
 <td><p><strong>Hardware wiring file (3-shunt)</strong> — instantiates <code class="docutils literal notranslate"><span class="pre">HAL_FOC_Config_t</span></code>, <code class="docutils literal notranslate"><span class="pre">HAL_DRV8323_Obj</span></code>, <code class="docutils literal notranslate"><span class="pre">HAL_GD_Interface_t</span></code>, <code class="docutils literal notranslate"><span class="pre">HAL_FOC_Interface_t</span></code>, and <code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code>; <strong>primary file to update when migrating to a new board</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/1ebf530bc7f66530eacb018366945b90/drv8323_3sh_config.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.h</span></code></span></a></p></td>
-<td><p>extern declarations for all objects in <code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system_config.h</span></code> (3-shunt)</p></td>
+<td><p>extern declarations for all objects in <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (3-shunt)</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/240e66c7fafb78809b7bd7d320f15bcf/drv8329_1sh_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.c</span></code></span></a></p></td>
-<td><p><strong>Hardware wiring file (1-shunt)</strong> — equivalent of <code class="docutils literal notranslate"><span class="pre">drv8323_3sh_config.c</span></code> for DRV8329A topology</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (1-shunt)</p></td>
+<td><p><strong>Hardware wiring file (1-shunt)</strong> — equivalent of the 3-shunt <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> for DRV8329A topology</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/e179cbe135017ba27ebcc62bfcf2fb22/drv8329_1sh_config.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.h</span></code></span></a></p></td>
-<td><p>extern declarations for all objects in <code class="docutils literal notranslate"><span class="pre">drv8329_1sh_config.c</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system_config.h</span></code> (1-shunt)</p></td>
+<td><p>extern declarations for all objects in <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code> (1-shunt)</p></td>
 </tr>
 </tbody>
 </table>
@@ -505,7 +502,7 @@ the topology-specific <code class="docutils literal notranslate"><span class="pr
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="motor_control_architecture.html" class="btn btn-neutral float-left" title="Motor Control Architecture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="motor_control_solution_faq.html" class="btn btn-neutral float-left" title="Motor Control — Frequently Asked Questions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="mca_state_machines.html" class="btn btn-neutral float-right" title="State Machines" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

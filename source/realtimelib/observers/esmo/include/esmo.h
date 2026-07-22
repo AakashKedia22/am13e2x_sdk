@@ -443,9 +443,13 @@ static inline void ESMO_run(ESMO_Handle handle, float32_t Vdcbus, MATH_vec3 *pVa
     obj->Valpha = VphaseA;
     obj->Vbeta  = (VphaseA + VphaseB * 2.0f) * MATH_ONE_OVER_SQRT_THREE;
 
+    // // Sliding mode current observer
+    // float32_t ValphaError = obj->Valpha - obj->Ealpha - obj->Zalpha;
+    // float32_t VbetaError  = obj->Vbeta - obj->Ebeta - obj->Zbeta;
+
     // Sliding mode current observer
-    float32_t ValphaError = obj->Valpha - obj->Ealpha - obj->Zalpha;
-    float32_t VbetaError  = obj->Vbeta - obj->Ebeta - obj->Zbeta;
+    float32_t ValphaError = obj->Valpha - obj->Zalpha;
+    float32_t VbetaError  = obj->Vbeta - obj->Zbeta;
 
     obj->EstIalpha = obj->Gdsmopos * ValphaError + obj->Fdsmopos * obj->EstIalpha;
     obj->EstIbeta  = obj->Gqsmopos * VbetaError + obj->Fqsmopos * obj->EstIbeta;

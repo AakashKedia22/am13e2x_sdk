@@ -381,9 +381,9 @@ typedef enum
     DL_ADC_TRIGGER_PWM4_SOCB           = 23,
     DL_ADC_TRIGGER_PWM4_SOCC           = 24,
     DL_ADC_TRIGGER_PWM4_SOCD           = 25,
-    DL_ADC_TRIGGER_ADC0_SEQ1           = 26,
-    DL_ADC_TRIGGER_ADC1_SEQ1           = 27,
-    DL_ADC_TRIGGER_ADC2_SEQ1           = 28,
+    DL_ADC_TRIGGER_ADC0_INT1           = 26,
+    DL_ADC_TRIGGER_ADC1_INT1           = 27,
+    DL_ADC_TRIGGER_ADC2_INT1           = 28,
 } DL_ADC_TRIGGER;
 
 /*! @brief Sample capacitor reset to either vrefhi/2 or vreflo */

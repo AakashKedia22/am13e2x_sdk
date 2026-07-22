@@ -11,8 +11,6 @@
 #
 
 Write-Host "Installing dependencies ..."
-Write-Host "Installing ninja ..."
-winget install Ninja-build.Ninja
 Write-Host "Installing graphviz ..."
 winget install Graphviz.Graphviz
 Write-Host "Installing cmake ..."

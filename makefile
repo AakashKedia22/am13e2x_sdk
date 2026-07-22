@@ -34,6 +34,7 @@ showcfg:
 	@$(ECHO) .
 	@$(ECHO) TI_SDK_DEVICE=$(TI_SDK_DEVICE)
 	@$(ECHO) TI_SDK_KW_BUILD=$(TI_SDK_KW_BUILD)
+	@$(ECHO) TI_SDK_CODE_COVERAGE=$(TI_SDK_CODE_COVERAGE)
 	@$(ECHO) CMAKE_VERBOSE_MAKEFILE=$(CMAKE_VERBOSE_MAKEFILE)
 	@$(ECHO) CMAKE_LOG_LEVEL=$(CMAKE_LOG_LEVEL)
 	@$(ECHO) ========================================================================================
@@ -86,6 +87,12 @@ build-cmake-clean: # Do not call this target directly
 	@$(ECHO) Cleaning CMake build at $(CMAKE_BUILD_PATH)
 	@cmake --build $(CMAKE_BUILD_PATH) --target clean
 
+ifeq ($(OS_NAME),WINDOWS)
+ADDITIONAL_CMAKE_FLAGS := -DCMAKE_MAKE_PROGRAM=$(TI_SDK_PATH)\tools\ninja.exe
+else
+ADDITIONAL_CMAKE_FLAGS :=
+endif
+
 cmake-genfiles-run: # Do not call this target directly
 	@$(ECHO) .
 	@$(ECHO) Generating cmake files at $(CMAKE_BUILD_PATH)
@@ -94,6 +101,7 @@ cmake-genfiles-run: # Do not call this target directly
 		-DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE) \
 		-DTI_SDK_DEVICE=$(TI_SDK_DEVICE) \
 		-DTI_SDK_KW_BUILD=$(TI_SDK_KW_BUILD) \
+		-DTI_SDK_CODE_COVERAGE=$(TI_SDK_CODE_COVERAGE) \
 		-DTI_SDK_CPU=$(TI_SDK_CPU) \
 		-DTI_SDK_CPU_FEATURE=$(TI_SDK_CPU_FEATURE) \
 		-DTI_SDK_CPU_FPU_SUPPORT=$(TI_SDK_CPU_FPU_SUPPORT) \
@@ -104,6 +112,7 @@ cmake-genfiles-run: # Do not call this target directly
 		-DSYSCFG_PATH=$(SYSCFG_PATH) \
 		-DCMAKE_TOOLCHAIN_FILE=$(CMAKE_TOOLCHAIN_FILE) \
 		-DCMAKE_VERBOSE_MAKEFILE=$(CMAKE_VERBOSE_MAKEFILE) \
+		$(ADDITIONAL_CMAKE_FLAGS) \
 		--graphviz=$(CMAKE_BUILD_PATH)/cmake_graph.dot \
 		--log-level=$(CMAKE_LOG_LEVEL) \
 		-G "Ninja"

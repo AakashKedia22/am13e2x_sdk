@@ -41,6 +41,19 @@ let Common = system.getScript("/common");
 let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let int_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/interrupt_map.js`);
 
+/* Intro splash on GUI */
+let longDescription =
+`Configures NVIC (Nested Vectored Interrupt Controller) interrupt sources for the device.
+
+The generated handler symbol follows the convention \`<instanceName>_Handler\` \
+(e.g., \`APP_INT_0_Handler\`) and must be implemented by the application with the signature:
+
+\`\`\`c
+void APP_INT_0_Handler(void);
+\`\`\`
+
+**Note:** ARM Cortex-M system exceptions (e.g., SysTick, SVCall, PendSV) cannot be disabled.`
+
 let config = [
     {
         name        : "pinmuxPeripheral",
@@ -57,10 +70,11 @@ let config = [
         hidden      : true,
     },
     {
-        name        : "intSource",
-        displayName : "Interrupt Source",
-        default     : int_options.INT_Source[0].name,
-        options     : int_options.INT_Source
+        name            : "intSource",
+        displayName     : "Interrupt Source",
+        description     : "Selects the interrupt source to configure.",
+        default         : int_options.INT_Source[0].name,
+        options         : int_options.INT_Source
     },
     {
         name        : "intSourcePinmuxPeripheral",
@@ -78,21 +92,24 @@ let config = [
         },
     },
     {
-        name        : "enable",
-        displayName : "Enable Interrupt",
-        default     : true
+        name            : "enable",
+        displayName     : "Enable Interrupt",
+        description     : "Enable the selected interrupt",
+        default         : true
     },
     {
-        name        : "handler",
-        displayName : "Interrupt Handler",
-        default     : "",
-        getValue    : (inst) => {return inst.$name + "_Handler"}
+        name            : "handler",
+        displayName     : "Interrupt Handler",
+        longDescription : "Read-only. Shows the C function symbol generated for this interrupt. The application must implement this function with the signature `void <handler>(void)` — for example, `void APP_INT_0_Handler(void)`. The generated initialization code registers this symbol in the interrupt vector table when the interrupt is enabled.",
+        default         : "",
+        getValue        : (inst) => {return inst.$name + "_Handler"}
     },
     {
-        name        : "priority",
-        displayName : "Interrupt Priority",
-        default     : "DEFAULT",
-        options     : Common.InterruptPriorityOptions
+        name            : "priority",
+        displayName     : "Interrupt Priority",
+        longDescription : "Sets the NVIC priority level for this interrupt. Lower numeric values indicate higher priority. 'Default' maps to priority level 0 (highest priority) as set by hardware after reset, meaning all interrupts share equal priority until explicitly configured. Set a specific level when this interrupt must preempt or be preempted by other interrupts.",
+        default         : "DEFAULT",
+        options         : Common.InterruptPriorityOptions
     }
 ]
 
@@ -135,6 +152,7 @@ let int_module = {
     displayName: "INTERRUPT",
     description: "INTERRUPT",
     defaultInstanceName: "APP_INT_",
+    longDescription: longDescription,
 
     // Note : Using validatePinmux to ensure this is called after pinmux resolver is run
     // Else this does not get invoked if there is an update in the peripheral used

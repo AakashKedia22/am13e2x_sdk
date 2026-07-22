@@ -24,12 +24,14 @@ let commModulesList = [
 
 let securityModulesList = [
     "/drivers/aes",
+    "/drivers/crcp",
+    "/drivers/gsc",
 ];
 
 let timerModulesList = [
     "/drivers/timer",
-    // "/drivers/timerCapture",
-    // "/drivers/timerCompare",
+    "/drivers/timerCapture",
+    "/drivers/timerCompare",
     // "/drivers/timerPwm",
 ];
 
@@ -43,6 +45,10 @@ let controlModulesList = [
     "/drivers/ecap",
     "/drivers/eqep",
     "/drivers/mcpwm",
+]
+
+let memoryModulesList = [
+    "/drivers/epi",
 ]
 
 const driverVer = {
@@ -61,16 +67,25 @@ const driverVer = {
     "cmpsslite": {
         version: "v0",
     },
+    "crcp": {
+        version: "v0",
+    },
     "dma": {
         version: "v0",
     },
     "ecap" : {
         version: "v0",
     },
+    "epi": {
+        version: "v0",
+    },
     "eqep" : {
         version: "v0",
     },
     "gpio": {
+        version: "v0",
+    },
+    "gsc": {
         version: "v0",
     },
     "i2c": {
@@ -153,6 +168,10 @@ const topModules = [
                 modules: commModulesList
             },
             {
+                displayName: "Memory Interface",
+                modules: memoryModulesList
+            },
+            {
                 displayName: "Security",
                 modules: securityModulesList
             },
@@ -178,6 +197,22 @@ const templates = [
     },
 ];
 
+const views = [
+    {
+        "name": "/drivers/mcan/v0/MsgRamSummary",
+        "displayName": "MCAN Message RAM Summary",
+        "viewType": "markdown",
+        "icon": "table-large",
+        "ignoreErrors": true,
+    },
+    {
+        "name": "/drivers/gsc/v0/gsc_summary",
+        "displayName": "GSC Security Summary",
+        "viewType": "markdown",
+        "ignoreErrors": true,
+    },
+];
+
 function getSysCfgModulesList() {
     return [
         ...systemModulesList,
@@ -186,7 +221,8 @@ function getSysCfgModulesList() {
         ...controlModulesList,
         ...commModulesList,
         ...timerModulesList,
-        ...securityModulesList
+        ...securityModulesList,
+        ...memoryModulesList
     ]
 }
 
@@ -198,7 +234,8 @@ function getSysCfgModulesFolderList() {
         ...controlModulesList,
         ...commModulesList,
         ...timerModulesList,
-        ...securityModulesList
+        ...securityModulesList,
+        ...memoryModulesList
     ]
     /* Below modules don't have a separate folder since they are part of a parent module folder */
     let excludeModulesList = ["timerCapture", "timerPwm", "timerCompare"];
@@ -217,6 +254,7 @@ function getDriverVer(driverName) {
 module.exports = {
     topModules,
     templates,
+    views,
     getSysCfgModulesList,
     getSysCfgModulesFolderList,
     getDriverVer

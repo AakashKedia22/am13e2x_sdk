@@ -57,7 +57,8 @@ let config = [
         displayName : "Independent Name Mode",
         description : 'Select the application name of the channel for this SOC and do not append the ADC instance name.',
         longDescription : 'When this option is checked, the #define generated for this SOC name will not include the ADC instance name prepend. Instead it will be a unique name. ' +
-                            'Also it will trigger the generation of a new #define for the BASE of this SOC following the format "SOCx Name"_BASE ',
+                            'The following additional #defines are also generated: ' +
+                            '"SOCx Name"_ADC_INST, "SOCx Name"_ADC_BASE, "SOCx Name"_ADC_RESULT_INST, "SOCx Name"_ADC_RESULT_BASE, "SOCx Name"_CHANNEL ',
         default     : false,
     },
     {

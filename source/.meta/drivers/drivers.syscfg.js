@@ -5,4 +5,5 @@ exports = {
     displayName: "Drivers",
     topModules: soc.topModules,
     templates: soc.templates,
+    views: soc.views,
 }

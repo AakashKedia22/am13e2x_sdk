@@ -54,6 +54,27 @@ extern "C" {
 #include "hal_gate_driver.h"
 
 /**
+ * \anchor HALL_TUNING_CONSTANTS
+ * \name Hall Sensor Tuning Constants for Motor 1
+ * \brief Tune these values at commissioning for the specific motor and mounting.
+ *        Moved here from user_mtr1.h — these are hall-project-specific, not shared.
+ * @{
+ */
+
+/*! \brief Hall sensor speed filter pole frequency in rad/s (50 Hz cutoff) */
+#define USER_M1_HALL_SPEED_FILTER_POLE_rps (MATH_TWO_PI * 10.0f)
+
+/*! \brief Hall sensor electrical angle mounting offset in radians
+ *         Motor-specific — tune at commissioning to align Hall sector boundaries
+ *         with the actual rotor electrical angle. */
+#define USER_M1_HALL_ANGLE_OFFSET_rad (0.0f)
+
+/*! \brief Hall sensor pole pair count — must match motor nameplate */
+#define USER_M1_HALL_NUM_POLE_PAIRS (4U) /* TODO: set to match motor pole pair count */
+
+/** @} */
+
+/**
  * \brief HAL FOC data object
  */
 typedef struct _HAL_FOC_Data_Obj_

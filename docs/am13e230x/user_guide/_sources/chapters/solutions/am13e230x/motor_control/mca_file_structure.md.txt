@@ -39,22 +39,22 @@ digraph software_layers {
 ```text
 solutions/motor_control/
 ├── ufoc_lp_bxl/
-│   ├── 3sh_sl_foc_drv8323rh/          ← 3-shunt example (DRV8323RH gate driver)
+│   ├── 3sh_sen_less_foc_drv8323rh/          ← 3-shunt example (DRV8323RH gate driver)
 │   │   ├── main.c                      ← System init, background loop
 │   │   ├── isr.c                       ← ADC ISR → application_run()
 │   │   ├── main.h                      ← System-level defines (LED, relay timing)
 │   │   ├── README_AM13E230X.md
 │   │   └── am13e230x_lp/m33_nortos/
-│   │       ├── 3sh_sl_foc_drv8323rh.syscfg   ← SysConfig: ADC, PWM, CMPSS, UART
+│   │       ├── 3sh_sen_less_foc_drv8323rh.syscfg   ← SysConfig: ADC, PWM, CMPSS, UART
 │   │       ├── ti_arm_clang/           ← CCS project files
 │   │       └── iar_arm/                ← IAR project files
 │   │
-│   └── 1sh_sl_foc_drv8329a/           ← 1-shunt example (DRV8329A gate driver)
+│   └── 1sh_sen_less_foc_drv8329a/           ← 1-shunt example (DRV8329A gate driver)
 │       ├── main.c
 │       ├── isr.c
 │       ├── main.h
 │       └── am13e230x_lp/m33_nortos/
-│           └── 1sh_sl_foc_drv8329a.syscfg
+│           └── 1sh_sen_less_foc_drv8329a.syscfg
 │
 └── common_files/                       ← Shared across all motor control examples
     ├── app_lib/
@@ -97,22 +97,20 @@ solutions/motor_control/
     │       └── include/
     │           └── hal_communication.h ← Serial plot (UART), DAC debug output
     │
-    ├── motor_config/
+    ├── app_lib/
     │   ├── include/
-    │   │   ├── user_mtr1.h             ← Board constants: PWM freq, sense gains, limits
-    │   │   ├── mtr_config.h            ← Aggregates user_mtr1.h + mtr1_init.h
-    │   │   ├── mtr1_init.h             ← Global variable declarations, init prototypes
     │   │   └── motor_params.h          ← Motor_ParamsType: Rs, Ls, flux, poles
-    │   ├── source/
-    │   │   ├── motor_params.c          ← Motor parameter tables (Teknic, Panasonic, …)
-    │   │   └── mtr1_init.c             ← initMotor1Handles(), initMotor1CtrlParameters()
-    │   ├── drv8323_3sh_config/         ← Hardware wiring for 3-shunt DRV8323RH example
-    │   │   ├── drv8323_3sh_config.c    ← HAL_FOC_Config_t, HAL_DRV8323_Obj, HAL_GD_Interface_t,
-    │   │   │                              HAL_FOC_Interface_t, MOTOR_Vars_t instantiation
-    │   │   └── drv8323_3sh_config.h    ← extern declarations for all objects above
-    │   └── drv8329_1sh_config/         ← Hardware wiring for 1-shunt DRV8329A example
-    │       ├── drv8329_1sh_config.c
-    │       └── drv8329_1sh_config.h
+    │   └── source/
+    │       └── motor_params.c          ← Motor parameter tables (Teknic, Panasonic, ...)
+    │
+ufoc_lp_bxl/<solution>/
+    ├── system_config/
+    │   ├── user_mtr1.h                 ← Board constants: PWM freq, sense gains, limits
+    │   ├── mtr_config.h                ← Aggregates user_mtr1.h + mtr1_init.h
+    │   ├── mtr1_init.h                 ← Global variable declarations, init prototypes
+    │   ├── mtr1_init.c                 ← initMotor1Handles(), initMotor1CtrlParameters()
+    │   ├── system_config.c             ← HAL_FOC_Config_t, gate driver obj, interface instantiation
+    │   └── system_config.h             ← extern declarations for all objects above
     │
 ```
 
@@ -124,9 +122,9 @@ solutions/motor_control/
 
 | File | Purpose |
 |------|---------|
-| [`main.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.c) | Calls `Device_Init()`, `SYSCFG_DL_init()`, HAL init, motor init, calibration, then enters background loop |
-| [`isr.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/isr.c) | Defines `ADC0_INT1_IRQHandler` — acknowledges ADC interrupt, calls `application_run()` |
-| [`main.h`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/main.h) | System timing constants: `LED_BLINK_FREQ_Hz`, `POWER_RELAY_WAIT_TIME_ms`, `LOW_PRIORITY_WAIT_TIME_1ms` |
+| [`main.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/main.c) | Calls `Device_Init()`, `SYSCFG_DL_init()`, HAL init, motor init, calibration, then enters background loop |
+| [`isr.c`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/isr.c) | Defines `ADC0_INT1_IRQHandler` — acknowledges ADC interrupt, calls `application_run()` |
+| [`main.h`](../../../../../../../../solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/main.h) | System timing constants: `LED_BLINK_FREQ_Hz`, `POWER_RELAY_WAIT_TIME_ms`, `LOW_PRIORITY_WAIT_TIME_1ms` |
 
 ### Application Library
 
@@ -142,15 +140,15 @@ solutions/motor_control/
 
 | File | Purpose |
 |------|---------|
-| [`user_mtr1.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/user_mtr1.h) | **Board-level constants** — PWM frequency, ISR tick ratios, current/voltage sense scale factors, over-current limits |
-| [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/motor_params.h) | `Motor_ParamsType` struct — motor nameplate data (Rs, Ld, Lq, flux, pole pairs) |
-| [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/source/motor_params.c) | Motor parameter tables for supported motors; `motorParams_M1` pointer selects active motor |
-| [`mtr1_init.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/mtr1_init.h) | Global variable declarations (`motorVars_M1`, `motorSetVars_M1`, `userParams_M1`); init function prototypes |
-| [`mtr_config.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/include/mtr_config.h) | Aggregation header — includes `user_mtr1.h`, `mtr1_init.h`, `userParams.h` |
-| [`drv8323_3sh_config.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.c) | **Hardware wiring file (3-shunt)** — instantiates `HAL_FOC_Config_t`, `HAL_DRV8323_Obj`, `HAL_GD_Interface_t`, `HAL_FOC_Interface_t`, and `MOTOR_Vars_t`; **primary file to update when migrating to a new board** |
-| [`drv8323_3sh_config.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8323_3sh_config/drv8323_3sh_config.h) | extern declarations for all objects in `drv8323_3sh_config.c` |
-| [`drv8329_1sh_config.c`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8329_1sh_config/drv8329_1sh_config.c) | **Hardware wiring file (1-shunt)** — equivalent of `drv8323_3sh_config.c` for DRV8329A topology |
-| [`drv8329_1sh_config.h`](../../../../../../../../solutions/motor_control/common_files/motor_config/drv8329_1sh_config/drv8329_1sh_config.h) | extern declarations for all objects in `drv8329_1sh_config.c` |
+| `user_mtr1.h` | **Board-level constants** — PWM frequency, ISR tick ratios, current/voltage sense scale factors, over-current limits |
+| [`motor_params.h`](../../../../../../../../solutions/motor_control/common_files/app_lib/include/motor_params.h) | `Motor_ParamsType` struct — motor nameplate data (Rs, Ld, Lq, flux, pole pairs) |
+| [`motor_params.c`](../../../../../../../../solutions/motor_control/common_files/app_lib/source/motor_params.c) | Motor parameter tables for supported motors; `motorParams_M1` pointer selects active motor |
+| `mtr1_init.h` | Global variable declarations (`motorVars_M1`, `motorSetVars_M1`, `userParams_M1`); init function prototypes |
+| `mtr_config.h` | Aggregation header — includes `user_mtr1.h`, `mtr1_init.h`, `userParams.h` |
+| `system_config.c` (3-shunt) | **Hardware wiring file (3-shunt)** — instantiates `HAL_FOC_Config_t`, `HAL_DRV8323_Obj`, `HAL_GD_Interface_t`, `HAL_FOC_Interface_t`, and `MOTOR_Vars_t`; **primary file to update when migrating to a new board** |
+| `system_config.h` (3-shunt) | extern declarations for all objects in `system_config.c` (3-shunt) |
+| `system_config.c` (1-shunt) | **Hardware wiring file (1-shunt)** — equivalent of the 3-shunt `system_config.c` for DRV8329A topology |
+| `system_config.h` (1-shunt) | extern declarations for all objects in `system_config.c` (1-shunt) |
 
 ---
 

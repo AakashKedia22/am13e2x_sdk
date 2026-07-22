@@ -239,6 +239,8 @@ void Reset_Handler(void)
     //
     main();
 
+    while (1)
+        ;
     //
     // If we ever return signal Error
     //

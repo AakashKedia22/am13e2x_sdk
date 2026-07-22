@@ -12,6 +12,7 @@ An MCPWM module generates test PWM signals with various frequencies and duty cyc
 ECAP captures timestamps on to measure High time, Low time, Total period, Duty cycle percentage
 
 <img src="./images/block_diagram.svg" alt="Block diagram" width="100%">
+Block diagram (pins applicable for LaunchPad)
 
 Signal Routing: The PWM output is looped back externally through GPIO pin to the ECAP module via INPUTXBAR
 PWM1A (a GPIO) -> External loopback connection -> GPIO -> INPUTXBAR -> ECAP
@@ -57,3 +58,7 @@ Validation: Measured values are compared against expected values with a ±5% tol
 PWM pin to GPIO pin loopback
 
 - Connect: BoosterPack header J4 pin 40 to BoosterPack header J2 pin 11
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 58 (PB3) to HSEC PIN 27 (PA3)

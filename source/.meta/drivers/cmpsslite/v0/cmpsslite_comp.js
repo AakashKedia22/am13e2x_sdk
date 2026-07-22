@@ -133,7 +133,7 @@ var config = [
     {
         name            : "invert",
         displayName     : "Output Is Inverted",
-        description     : 'High comparator output is inverted',
+        description     : 'Comparator output is inverted',
         default         : false
     },
     {

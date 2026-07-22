@@ -258,11 +258,11 @@ static void App_Uart_VerifyTransfer(void)
 
     if (App_Uart_TotalErrorCount == 0U)
     {
-        LOG("UART EXTERNAL LOOPBACK POLLING : EXAMPLE PASS");
+        LOG("Example PASS \n");
     }
     else
     {
-        LOG("UART EXTERNAL LOOPBACK POLLING : EXAMPLE FAIL");
+        LOG("Example FAIL \n");
     }
 }
 static void App_Uart_DeInit(void)

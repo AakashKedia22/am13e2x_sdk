@@ -31,8 +31,8 @@ set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 # ~~~
 # M33 specific flags
 # ~~~
-set(M33_FLAGS "-mcpu=cortex-m33${TI_SDK_CPU_FEATURE}") # TI_SDK_CPU_FEATURE is passed in from make
-set(M33_FLAGS "${M33_FLAGS} -march=armv8.1-m.main+cdecp0 -mthumb")
+set(M33_FLAGS "-mcpu=cortex-m33${TI_SDK_CPU_FEATURE} -mthumb") # TI_SDK_CPU_FEATURE is passed in from make
+
 if(TI_SDK_CPU_FPU_SUPPORT)
     set(M33_FLAGS "${M33_FLAGS} -mfpu=fpv5-sp-d16 -mfloat-abi=hard")
 else()

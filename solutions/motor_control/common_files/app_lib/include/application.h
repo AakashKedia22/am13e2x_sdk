@@ -186,10 +186,9 @@ static inline void StateMachine_handleOffsetCalib(MOTOR_Vars_t *obj)
         obj->outVars.motorState            = MOTOR_STOP_IDLE;
 
         /* Mark calibration done and release the low-priority state machine.
-         * main() polls flagOffsetCalibDone before setting flagEnableSystem,
+         * main() polls obj->statusVars.flagOffsetCalibDone before setting flagEnableSystem,
          * so fault checks and monitors only start after valid offsets are set. */
-        systemVars.flagOffsetCalibDone = true;
-        systemVars.flagEnableSystem    = true;
+        obj->statusVars.flagOffsetCalibDone = true;
     }
     else
     {
@@ -301,11 +300,9 @@ static inline void StateMachine_handleTiTune(MOTOR_Vars_t *obj)
         obj->outVars.Vab_out_V.value[1] = 0;
 
         obj->statusVars.flagMotorTiTuneRun      = false;
-        obj->inputCtrl.motorParamIdentifyMethod = MOTOR_PARAM_IDENTIFY_INSTASPIN;
         obj->statusVars.flagRunIdentAndOnLine   = false;
         obj->inputCtrl.flagEnableRunAndIdentify = false;
         obj->outVars.motorState                 = MOTOR_STOP_IDLE;
-        obj->tiTuneHandle->Status.state         = TiTune_STATE_IDLE;
     }
 }
 // #TAG_TI_TUNE_END#
@@ -454,6 +451,72 @@ static inline void StateMachine_handleOpenLoopEnd(MOTOR_Vars_t *obj)
 
         PI_setMinMax(&obj->pi_spd, -obj->motorSetsHandle->maxCurrent_A, obj->motorSetsHandle->maxCurrent_A);
         TRAJ_setTargetValue(&obj->traj_spd, obj->inputCtrl.speedRef_Hz);
+    }
+}
+
+/* Handles Hall-sensor torque-mode startup state (MOTOR_HALL_STARTUP).
+ *
+ * Drives a fixed Iq (startCurrent_A, direction-aware) with speed control
+ * disabled so the motor accelerates under open torque.  Uses the Hall angle
+ * directly for FOC rather than an observer or open-loop generator.
+ * Counts Hall edge transitions; after (hallStartupCycles * 6) edges the
+ * filtered Hall speed is checked.  When speed is non-zero the speed-PI
+ * integrator is pre-loaded with the current Iq and the trajectory is seeded
+ * at the actual Hall speed, then the state transitions to MOTOR_CTRL_RUN for
+ * closed-loop speed control.  If speed is still zero the torque-mode phase
+ * continues until the next edge threshold. */
+static inline void StateMachine_handleHallStartup(MOTOR_Vars_t *obj)
+{
+    obj->statusVars.enableSpeedCtrl   = false;
+    obj->statusVars.enableCurrentCtrl = true;
+    obj->outVars.Idq_out_A.value[0]   = 0.0f;
+
+    if (obj->inputCtrl.direction >= 0.0f)
+    {
+        obj->outVars.Idq_out_A.value[1] = obj->motorSetsHandle->startCurrent_A;
+        obj->IsRef_A                    = obj->motorSetsHandle->startCurrent_A;
+    }
+    else
+    {
+        obj->outVars.Idq_out_A.value[1] = -obj->motorSetsHandle->startCurrent_A;
+        obj->IsRef_A                    = -obj->motorSetsHandle->startCurrent_A;
+    }
+
+    /* Use Hall angle directly — no open-loop generator, no observer needed */
+    HAL_Hall_Data_t *hallData = (HAL_Hall_Data_t *)(obj->halSensorInterface->sensorData);
+    obj->outVars.angleFOC_rad = hallData->angleHall_rad;
+
+    /* Accumulate Hall edge transitions */
+    if (hallData->flagNewEdge == true)
+    {
+        obj->statusVars.hallStartupEdgeCnt++;
+    }
+
+    /* Target: hallStartupCycles full electrical revolutions (6 edges each) */
+    uint16_t targetEdges = (uint16_t)obj->motorSetsHandle->hallStartupCycles * 6U;
+
+    if (obj->statusVars.hallStartupEdgeCnt >= targetEdges)
+    {
+        float32_t hallSpeed_Hz = hallData->speedHall_Hz;
+
+        if (fabsf(hallSpeed_Hz) > 0.0f)
+        {
+            /* Pre-load speed PI integrator with current Iq to avoid a current
+             * step at the torque-to-speed-control handoff */
+            PI_setUi(&obj->pi_spd, obj->outVars.Idq_out_A.value[1]);
+            PI_setRefValue(&obj->pi_spd, hallSpeed_Hz);
+            PI_setMinMax(&obj->pi_spd, -obj->motorSetsHandle->maxCurrent_A, obj->motorSetsHandle->maxCurrent_A);
+
+            /* Seed trajectory at current Hall speed, ramp toward user reference */
+            TRAJ_setIntValue(&obj->traj_spd, hallSpeed_Hz);
+            TRAJ_setTargetValue(&obj->traj_spd, obj->inputCtrl.speedRef_Hz);
+            obj->statusVars.speed_int_Hz = hallSpeed_Hz;
+
+            obj->statusVars.hallStartupEdgeCnt = 0U;
+            obj->statusVars.enableSpeedCtrl    = true;
+            obj->outVars.motorState            = MOTOR_CTRL_RUN;
+        }
+        /* else: speed not yet established — keep counting edges and driving torque */
     }
 }
 
@@ -608,7 +671,8 @@ static inline void LowPriority_handleMotorCheckStop(MOTOR_Handle motorHandle)
         {
             obj->statusVars.stopWaitTimeCnt = 0;
         }
-
+        // disable the PWM
+        HAL_disablePWM(&obj->halInterface->halFOCConfigHandle->pwmCfg, &obj->halInterface->halFOCDataHandle->pwmData);
         obj->outVars.motorState = MOTOR_NORM_STOP;
     }
 }

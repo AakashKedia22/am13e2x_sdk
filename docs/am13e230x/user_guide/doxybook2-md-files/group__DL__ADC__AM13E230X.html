@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -89,12 +92,14 @@
 <li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPI__AM13E230X.html">Driverlib EPI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E230X.html">Driverlib FLASHCTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E230X.html">Driverlib FRI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E230X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E230X.html">Driverlib GSC API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
@@ -235,7 +240,7 @@
 <td><p><strong><a class="reference internal" href="#enum-dl-adc-seq-preempt"><span class="std std-ref">DL_ADC_SEQ_PREEMPT</span></a></strong> { DL_ADC_SEQ_PREEMPT_DISABLE = 0, DL_ADC_SEQ_PREEMPT_ENABLE_NORESTART = 2, DL_ADC_SEQ_PREEMPT_ENABLE_RESTART = 3}<br>ADC SOC Seqeunce preemt.</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-adc-trigger"><span class="std std-ref">DL_ADC_TRIGGER</span></a></strong> { DL_ADC_TRIGGER_SOFTWARE = 0, DL_ADC_TRIGGER_TIMG4_0_GEN_EVENT0 = 1, DL_ADC_TRIGGER_TIMG12_0_GEN_EVENT0 = 3, DL_ADC_TRIGGER_INPUTXBAR5 = 5, DL_ADC_TRIGGER_PWM0_SOCA = 6, DL_ADC_TRIGGER_PWM0_SOCB = 7, DL_ADC_TRIGGER_PWM0_SOCC = 8, DL_ADC_TRIGGER_PWM0_SOCD = 9, DL_ADC_TRIGGER_PWM1_SOCA = 10, DL_ADC_TRIGGER_PWM1_SOCB = 11, DL_ADC_TRIGGER_PWM1_SOCC = 12, DL_ADC_TRIGGER_PWM1_SOCD = 13, DL_ADC_TRIGGER_PWM2_SOCA = 14, DL_ADC_TRIGGER_PWM2_SOCB = 15, DL_ADC_TRIGGER_PWM2_SOCC = 16, DL_ADC_TRIGGER_PWM2_SOCD = 17, DL_ADC_TRIGGER_PWM3_SOCA = 18, DL_ADC_TRIGGER_PWM3_SOCB = 19, DL_ADC_TRIGGER_PWM3_SOCC = 20, DL_ADC_TRIGGER_PWM3_SOCD = 21, DL_ADC_TRIGGER_PWM4_SOCA = 22, DL_ADC_TRIGGER_PWM4_SOCB = 23, DL_ADC_TRIGGER_PWM4_SOCC = 24, DL_ADC_TRIGGER_PWM4_SOCD = 25, DL_ADC_TRIGGER_ADC0_SEQ1 = 26, DL_ADC_TRIGGER_ADC1_SEQ1 = 27, DL_ADC_TRIGGER_ADC2_SEQ1 = 28}<br>ADC Triggers.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-adc-trigger"><span class="std std-ref">DL_ADC_TRIGGER</span></a></strong> { DL_ADC_TRIGGER_SOFTWARE = 0, DL_ADC_TRIGGER_TIMG4_0_GEN_EVENT0 = 1, DL_ADC_TRIGGER_TIMG12_0_GEN_EVENT0 = 3, DL_ADC_TRIGGER_INPUTXBAR5 = 5, DL_ADC_TRIGGER_PWM0_SOCA = 6, DL_ADC_TRIGGER_PWM0_SOCB = 7, DL_ADC_TRIGGER_PWM0_SOCC = 8, DL_ADC_TRIGGER_PWM0_SOCD = 9, DL_ADC_TRIGGER_PWM1_SOCA = 10, DL_ADC_TRIGGER_PWM1_SOCB = 11, DL_ADC_TRIGGER_PWM1_SOCC = 12, DL_ADC_TRIGGER_PWM1_SOCD = 13, DL_ADC_TRIGGER_PWM2_SOCA = 14, DL_ADC_TRIGGER_PWM2_SOCB = 15, DL_ADC_TRIGGER_PWM2_SOCC = 16, DL_ADC_TRIGGER_PWM2_SOCD = 17, DL_ADC_TRIGGER_PWM3_SOCA = 18, DL_ADC_TRIGGER_PWM3_SOCB = 19, DL_ADC_TRIGGER_PWM3_SOCC = 20, DL_ADC_TRIGGER_PWM3_SOCD = 21, DL_ADC_TRIGGER_PWM4_SOCA = 22, DL_ADC_TRIGGER_PWM4_SOCB = 23, DL_ADC_TRIGGER_PWM4_SOCC = 24, DL_ADC_TRIGGER_PWM4_SOCD = 25, DL_ADC_TRIGGER_ADC0_INT1 = 26, DL_ADC_TRIGGER_ADC1_INT1 = 27, DL_ADC_TRIGGER_ADC2_INT1 = 28}<br>ADC Triggers.</p></td>
 </tr>
 <tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-adc-sample-cap-reset-select"><span class="std std-ref">DL_ADC_SAMPLE_CAP_RESET_SELECT</span></a></strong> { DL_ADC_SAMPLE_CAP_RESET_SELECT_VREFLO = 0, DL_ADC_SAMPLE_CAP_RESET_SELECT_VREFHIBY2 = 1}<br>Sample capacitor reset to either vrefhi/2 or vreflo.</p></td>
@@ -1310,15 +1315,15 @@
 <td><p>25</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>DL_ADC_TRIGGER_ADC0_SEQ1</p></td>
+<tr class="row-even"><td><p>DL_ADC_TRIGGER_ADC0_INT1</p></td>
 <td><p>26</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>DL_ADC_TRIGGER_ADC1_SEQ1</p></td>
+<tr class="row-odd"><td><p>DL_ADC_TRIGGER_ADC1_INT1</p></td>
 <td><p>27</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>DL_ADC_TRIGGER_ADC2_SEQ1</p></td>
+<tr class="row-even"><td><p>DL_ADC_TRIGGER_ADC2_INT1</p></td>
 <td><p>28</p></td>
 <td><p></p></td>
 </tr>

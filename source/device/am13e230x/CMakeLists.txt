@@ -2,7 +2,11 @@ set(TARGET ${TI_SDK_DEVICE})
 
 add_library(${TARGET})
 
-target_sources(${TARGET} PRIVATE src/startup_${TI_SDK_CGT}.c)
+if("${TI_SDK_CGT}" STREQUAL "keil_arm_clang")
+    target_sources(${TARGET} PRIVATE src/startup_${TI_SDK_CGT}.S)
+else()
+    target_sources(${TARGET} PRIVATE src/startup_${TI_SDK_CGT}.c)
+endif()
 
 target_include_directories(${TARGET} PUBLIC include include/hw)
 

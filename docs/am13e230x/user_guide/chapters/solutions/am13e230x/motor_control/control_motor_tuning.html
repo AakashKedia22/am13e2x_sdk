@@ -54,37 +54,34 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="motor_control_solution_faq.html">Motor Control — Frequently Asked Questions</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="control_start_sequence.html">Sensorless Drive Startup Sequence</a></li>
-<li class="toctree-l3"><a class="reference internal" href="control_advance_features.html">Advanced Features</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Motor Parameter Tuning</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#overview-motor-parameters-for-sensorless-foc">Overview — Motor Parameters for Sensorless FOC</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-1-enter-nameplate-parameters">Step 1 — Enter Nameplate Parameters</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-2-choose-a-parameter-identification-method">Step 2 — Choose a Parameter Identification Method</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#instaspin-parameter-identification">InstaSPIN Parameter Identification</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#titune-parameter-identification">TiTune Parameter Identification</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#applying-results-to-motor-params-h">Applying Results to motor_params.h</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#real-time-diagnostics-dac-output-and-serial-plot">Real-Time Diagnostics — DAC Output and Serial Plot</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="control_start_sequence.html">Sensorless Drive Startup Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hall_sensor_calibration.html">Hall Sensor Calibration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control_advance_features.html">Advanced Features</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Parameter Tuning</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -102,6 +99,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
           <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
           <li class="breadcrumb-item"><a href="control_algorithms.html">Control Algorithms</a></li>
       <li class="breadcrumb-item active">Motor Parameter Tuning</li>
@@ -199,12 +197,12 @@ estimator during the open-loop phase.</p>
 <section id="step-1-enter-nameplate-parameters">
 <h2>Step 1 — Enter Nameplate Parameters<a class="headerlink" href="#step-1-enter-nameplate-parameters" title="Link to this heading"></a></h2>
 <p>All motor parameters are stored in
-<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and
-<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
 To add a new motor:</p>
 <ol class="arabic">
-<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 and add a macro block for your motor. Use an existing motor block as a template:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* ---- MY_MOTOR nameplate parameters ---- */</span>
 <span class="cp">#define MOTOR_MY_MOTOR_NUM_POLE_PAIRS     (4U)</span>
@@ -225,7 +223,7 @@ and add a macro block for your motor. Use an existing motor block as a template:
 </pre></div>
 </div>
 </li>
-<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<li><p>Open <a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 and add a <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Motor_ParamsType</span></code> entry for your motor:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="n">Motor_MyMotorParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">.</span><span class="n">NumPolePairs</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_MY_MOTOR_NUM_POLE_PAIRS</span><span class="p">,</span>
@@ -243,7 +241,7 @@ and add a <code class="docutils literal notranslate"><span class="pre">const</sp
 </div>
 </li>
 <li><p>Update the <code class="docutils literal notranslate"><span class="pre">motorParams_M1</span></code> pointer in
-<a class="reference download internal" download="" href="../../../../_downloads/eb2efac2813b73e3dc1e3a1945a52a75/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
 to point to your new entry:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">Motor_ParamsType</span><span class="w"> </span><span class="o">*</span><span class="n">motorParams_M1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Motor_MyMotorParams</span><span class="p">;</span>
 </pre></div>
@@ -319,8 +317,7 @@ shaft is free to spin and the load is safe to move before triggering identificat
 </section>
 <section id="tuning-the-estimation-user-mtr1-h-instaspin-est-parameters">
 <h3>Tuning the Estimation (user_mtr1.h INSTASPIN_EST_ parameters)<a class="headerlink" href="#tuning-the-estimation-user-mtr1-h-instaspin-est-parameters" title="Link to this heading"></a></h3>
-<p>The following parameters in
-<a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a>
+<p>The following parameters in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>
 control the test signal levels used during identification. Review and adjust them for your
 motor before running InstaSPIN.</p>
 <table class="docutils align-default">
@@ -373,17 +370,17 @@ observer shows oscillation or poor tracking at high speed:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_FLUX_HF_SF</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.25f</span></code></p></td>
 <td><p>Flux estimation scale factor (0.1–1.25)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_FREQ_HF_SF</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 <td><p>Frequency estimation scale factor (0.5–1.5)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_EST_BEMF_HF_SF</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/cf44c48a885801c71cb2fb554fd0c79b/user_mtr1.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 <td><p>BEMF estimation scale factor (0.50–1.25)</p></td>
 </tr>
@@ -457,7 +454,7 @@ observer shows oscillation or poor tracking at high speed:</p>
 </tbody>
 </table>
 <p>Copy these values into the macro block in
-<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 to make them permanent. See <a class="reference internal" href="#applying-results-to-motor_paramsh"><span class="xref myst">Applying Results to motor_params.h</span></a>.</p>
 </section>
 </section>
@@ -692,7 +689,7 @@ measured Rs before the open-loop ramp phase begins. The user does not need to ta
 for this update.</p>
 <p>Set <code class="docutils literal notranslate"><span class="pre">TI_TUNE_TORQUE_LOOP_BW_RADPS</span></code> to match the motor’s electrical bandwidth. For motors with
 low inductance (high electrical bandwidth), increase the value. For motors with high inductance,
-reduce it. Typical range is 200–1000 rad/s.</p>
+reduce it. Typical range is 200–2000 rad/s.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -704,8 +701,8 @@ reduce it. Typical range is 200–1000 rad/s.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_TORQUE_LOOP_BW_RADPS</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MATH_TWO_PI</span> <span class="pre">*</span> <span class="pre">100.0f</span></code> (≈ 628 rad/s, 100 Hz)</p></td>
-<td><p>Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–1000 rad/s.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MATH_TWO_PI</span> <span class="pre">*</span> <span class="pre">200.0f</span></code> (≈ 1257 rad/s, 200 Hz)</p></td>
+<td><p>Current loop bandwidth in rad/s used to compute PI gains from Ld/Lq. Increase for low-inductance motors; decrease for high-inductance motors. Typical range: 200–2000 rad/s.</p></td>
 </tr>
 </tbody>
 </table>
@@ -847,15 +844,20 @@ safe to move before starting identification.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SPEED_TARGET_FRACTION</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
-<td><p>Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to <code class="docutils literal notranslate"><span class="pre">0.4</span></code>–<code class="docutils literal notranslate"><span class="pre">0.5</span></code> if the observer fails to lock reliably at the default 30%.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
+<td><p>Open-loop target speed as a fraction of rated electrical speed. Must be above the minimum observer lock speed. Increase to <code class="docutils literal notranslate"><span class="pre">0.4</span></code>–<code class="docutils literal notranslate"><span class="pre">0.5</span></code> if the observer fails to lock reliably at the default 20%.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Open-loop Iq current as a fraction of rated current. Increase for high-friction or high-inertia loads that require more torque to accelerate. Reduce if the motor oscillates during the ramp.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SETTLE_TIME_SEC</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_ID_FRACTION</span></code></p></td>
+<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05f</span></code></p></td>
+<td><p>Open-loop d-axis current injection as a fraction of rated current. A small Id injection during OL startup improves angle convergence stability at low angle error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SETTLE_TIME_SEC</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">4.0f</span></code></p></td>
 <td><p>Time (seconds) to hold at the open-loop target speed before handing off to the observer. Increase if the observer needs more time to stabilize before the closed-loop transition.</p></td>
@@ -909,10 +911,11 @@ current on a lightly loaded motor can cause instability.</p></li>
 </section>
 <section id="titune-state-cl-torque-settle-closed-loop-torque-settle">
 <h4>TiTune_STATE_CL_TORQUE_SETTLE — Closed-Loop Torque Settle<a class="headerlink" href="#titune-state-cl-torque-settle-closed-loop-torque-settle" title="Link to this heading"></a></h4>
-<p>In this state motor enters closed loop torque control.TiTune switches the Park/iPark transforms to use
-the observer angle and ramps the Iq reference down from the open-loop current level to a lower
-steady-state bias. The motor runs at a speed determined by the load and the applied Iq bias.
-This phase waits for the speed to stabilize before entering inertia estimation.</p>
+<p>In this state the motor enters closed-loop torque control. TiTune switches the Park/iPark
+transforms to use the observer angle. The Iq reference is held constant at the value inherited
+from the open-loop handoff. The Id reference is ramped from the open-loop injection level down
+to zero over <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_ID_RAMP_TIME_SEC</span></code>. This phase waits for the Id ramp to complete
+before entering inertia estimation.</p>
 <section id="closed-loop-torque-settle-parameters">
 <h5>Closed-Loop Torque Settle Parameters<a class="headerlink" href="#closed-loop-torque-settle-parameters" title="Link to this heading"></a></h5>
 <p>The parameters below are defined in Section B of
@@ -926,15 +929,10 @@ This phase waits for the speed to stabilize before entering inertia estimation.<
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.3f</span></code></p></td>
-<td><p>Steady-state Iq bias as a fraction of rated current. Higher values improve signal-to-noise ratio for inertia estimation but increase motor heating. Reduce to <code class="docutils literal notranslate"><span class="pre">0.2</span></code> for low-inertia motors; increase to <code class="docutils literal notranslate"><span class="pre">0.4</span></code> for high-inertia or high-friction loads.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_SETTLE_TIME_SEC</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_ID_RAMP_TIME_SEC</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
-<td><p>Time (seconds) to wait after transitioning to closed-loop before entering inertia estimation. Increase if the motor speed takes longer to stabilize after the open-loop to closed-loop transition.</p></td>
+<td><p>Time (seconds) to ramp Id from the open-loop injection level to zero after the OL-to-CL handoff. Increase if the motor oscillates during the Id ramp-down.</p></td>
 </tr>
 </tbody>
 </table>
@@ -949,16 +947,16 @@ This phase waits for the speed to stabilize before entering inertia estimation.<
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.CL.IqRef_A</span></code></p></td>
-<td><p>Current Iq reference during settle (A) — ramps down toward <code class="docutils literal notranslate"><span class="pre">IqTarget_A</span></code></p></td>
+<td><p>Iq reference held constant at OL handoff value (A)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.CL.IqTarget_A</span></code></p></td>
-<td><p>Steady-state Iq target for inertia estimation bias (A)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.CL.IdRef_A</span></code></p></td>
+<td><p>Id reference ramping from OL injection level to zero (A)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.CL.SettleCount</span></code></p></td>
 <td><p>Elapsed settle time counter (samples)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.CL.SettleTarget</span></code></p></td>
-<td><p>Required settle time in samples</p></td>
+<td><p>Required settle time in samples (derived from <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_ID_RAMP_TIME_SEC</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.Config.Speed_Hz</span></code></p></td>
 <td><p>Observer estimated electrical speed (Hz) — should stabilize during this phase</p></td>
@@ -972,12 +970,12 @@ This phase waits for the speed to stabilize before entering inertia estimation.<
 <section id="troubleshooting-closed-loop-torque-settle">
 <h5>Troubleshooting Closed-Loop Torque Settle<a class="headerlink" href="#troubleshooting-closed-loop-torque-settle" title="Link to this heading"></a></h5>
 <ul class="simple">
-<li><p>If the motor speed oscillates and does not settle: increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_SETTLE_TIME_SEC</span></code> to
-allow more time for the speed to stabilize. Also verify that the current PI gains are
-reasonable (check that LDQ and Rs estimation completed without errors).</p></li>
-<li><p>If the motor decelerates to a stop during this phase: increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code>
-to provide more torque to overcome friction.</p></li>
-<li><p>If the motor accelerates beyond a safe speed: reduce <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code>.</p></li>
+<li><p>If the motor oscillates during the Id ramp-down: increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_ID_RAMP_TIME_SEC</span></code> to
+slow the ramp. Also verify that the current PI gains are reasonable (check that LDQ and Rs
+estimation completed without errors).</p></li>
+<li><p>If the motor decelerates to a stop during this phase: the Iq inherited from OL handoff may
+be too low. Increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code> so the OL phase runs at a higher current.</p></li>
+<li><p>If the motor accelerates beyond a safe speed: reduce <code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code>.</p></li>
 </ul>
 </section>
 </section>
@@ -985,14 +983,15 @@ to provide more torque to overcome friction.</p></li>
 <h4>TiTune_STATE_INERTIA_EST — Inertia and Damping Estimation<a class="headerlink" href="#titune-state-inertia-est-inertia-and-damping-estimation" title="Link to this heading"></a></h4>
 <p>TiTune estimates rotor inertia (<code class="docutils literal notranslate"><span class="pre">J</span></code>) and damping (<code class="docutils literal notranslate"><span class="pre">B</span></code>) using a two-phase process:</p>
 <ol class="arabic simple">
-<li><p><strong>Steady-state torque-speed sweep</strong>: The algorithm steps the Iq current down from the
-initial level in configurable percentage decrements. At each step it waits for the speed to
-settle, then records the torque-speed operating point. A linear regression over the collected
-points estimates the DC plant gain (<code class="docutils literal notranslate"><span class="pre">G_DC</span></code>).</p></li>
-<li><p><strong>Coast-down</strong>: After the sweep, Iq is set to zero and the speed decay is recorded. An
-exponential fit of the speed decay yields the mechanical time constant (<code class="docutils literal notranslate"><span class="pre">tau_estimated</span></code>).
-Combined with <code class="docutils literal notranslate"><span class="pre">G_DC</span></code> and the identified Ke, the algorithm computes the speed PI gains
-<code class="docutils literal notranslate"><span class="pre">Kp_spd</span></code> and <code class="docutils literal notranslate"><span class="pre">Ki_spd</span></code>.</p></li>
+<li><p><strong>Upward current ramp with torque-speed capture</strong>: The algorithm ramps Iq upward from the
+CL handoff level toward a target speed (<code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_TARGET_SPEED_FRACTION</span></code>). The speed
+range is divided into <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_NUM_STEPS</span></code> equal steps. At each step it waits for
+the speed to settle, then records the torque-speed operating point. A linear regression over
+the collected points estimates the DC plant gain (<code class="docutils literal notranslate"><span class="pre">G_DC</span></code>).</p></li>
+<li><p><strong>Coast-down (freewheel)</strong>: After the ramp, Iq is set to zero and the speed decay is
+recorded. An exponential fit of the speed decay yields the mechanical time constant
+(<code class="docutils literal notranslate"><span class="pre">tau_estimated</span></code>). Combined with <code class="docutils literal notranslate"><span class="pre">G_DC</span></code> and the identified Ke, the algorithm computes the
+speed PI gains <code class="docutils literal notranslate"><span class="pre">Kp_spd</span></code> and <code class="docutils literal notranslate"><span class="pre">Ki_spd</span></code>.</p></li>
 </ol>
 <section id="inertia-estimation-parameters">
 <h5>Inertia Estimation Parameters<a class="headerlink" href="#inertia-estimation-parameters" title="Link to this heading"></a></h5>
@@ -1012,22 +1011,12 @@ The user-tunable values are defined in Section B of
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SETTLING_TIME_SEC</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
-<td><p>Settling time per steady-state test point (seconds). The motor is held at each current step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state.</p></td>
+<td><p>Settling time per speed-step test point (seconds). The motor is held at each speed step for this duration before recording data. Increase for high-inertia loads (fans, pumps) that take longer to reach steady state.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Speed loop crossover frequency as a fraction of the estimated plant pole frequency. Increase for faster speed loop response; decrease for more conservative (stable) tuning.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
-<td><p>Current decrement step for the downward steady-state sweep (percentage of initial current per step). Reduce for finer resolution on motors with a weak torque-speed relationship.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_MIN_CURRENT_PERCENT</span></code></p></td>
-<td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
-<td><p>Minimum current percentage during the steady-state sweep. The sweep stops when this level is reached. Increase if the motor stalls at low current levels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_COASTDOWN_STOP_FRACTION</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
@@ -1037,12 +1026,12 @@ The user-tunable values are defined in Section B of
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.0f</span></code></p></td>
-<td><p>IIR low-pass filter cutoff frequency for Iq and Vq signals during steady-state settling (Hz). Reduce for noisy current measurements.</p></td>
+<td><p>IIR low-pass filter cutoff frequency for Iq and Vq signals during speed-step settling (Hz). Reduce for noisy current measurements.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ</span></code></p></td>
 <td><p><a class="reference download internal" download="" href="../../../../_downloads/45d9bc1f6ab577eed581da9f828349bf/ti_tune.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">ti_tune.h</span></code></span></a> Section B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.0f</span></code></p></td>
-<td><p>IIR low-pass filter cutoff frequency for speed signal during steady-state settling (Hz). Reduce for noisy speed feedback.</p></td>
+<td><p>IIR low-pass filter cutoff frequency for speed signal during speed-step settling (Hz). Reduce for noisy speed feedback.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1059,37 +1048,28 @@ The user-tunable values are defined in Section B of
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.state</span></code></p></td>
 <td><p>Current sub-state of the inertia estimation state machine</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.currentPercentage</span></code></p></td>
-<td><p>Current percentage being applied during the steady-state sweep</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.numSteadyStatePoints</span></code></p></td>
+<td><p>Number of valid torque-speed data points collected so far</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.numSteadyStatePoints</span></code></p></td>
-<td><p>Number of valid steady-state data points collected so far</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.speedFiltered_pu</span></code></p></td>
+<td><p>IIR-filtered speed feedback during speed-step settling (per-unit)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.speedFiltered_pu</span></code></p></td>
-<td><p>IIR-filtered speed feedback during steady-state settling (per-unit)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.iqFiltered_pu</span></code></p></td>
+<td><p>IIR-filtered Iq reference during speed-step settling (per-unit)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.iqFiltered_pu</span></code></p></td>
-<td><p>IIR-filtered Iq reference during steady-state settling (per-unit)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.G_DC</span></code></p></td>
+<td><p>Estimated DC plant gain delta-we/delta-Iq (rad/s per A) — available after ramp</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.G_DC</span></code></p></td>
-<td><p>Estimated DC plant gain Δωe/ΔIq (rad/s per A) — available after steady-state sweep</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.tau_estimated</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.tau_estimated</span></code></p></td>
 <td><p>Estimated mechanical time constant from coast-down (seconds)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.lambda_PM</span></code></p></td>
-<td><p>Estimated back-EMF constant λ_PM (V·s/rad) — diagnostic cross-check against Ke</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.lambda_PM</span></code></p></td>
+<td><p>Estimated back-EMF constant lambda_PM (V*s/rad) — diagnostic cross-check against Ke</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.Kp_spd</span></code></p></td>
-<td><p>Computed speed PI proportional gain</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.Ki_spd</span></code></p></td>
-<td><p>Computed speed PI integral gain</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.finish</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.finish</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when inertia estimation is complete</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.error</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.error</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if estimation encountered an error</p></td>
 </tr>
 </tbody>
@@ -1105,7 +1085,7 @@ The user-tunable values are defined in Section B of
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.Results.J_Kgm2</span></code></p></td>
-<td><p>Identified rotor inertia (kg·m²)</p></td>
+<td><p>Identified rotor inertia (kg*m^2)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TiTune_M1.Results.Ke_VpHz</span></code></p></td>
 <td><p>Identified back-EMF constant (V/Hz)</p></td>
@@ -1125,16 +1105,16 @@ The user-tunable values are defined in Section B of
 <li><p>If <code class="docutils literal notranslate"><span class="pre">TiTune_M1.TiTune_J_Coast.error</span> <span class="pre">=</span> <span class="pre">true</span></code>: the estimation failed. Common causes are that
 the motor speed does not change when current changes (motor stalled or load too heavy), or
 that the coast-down speed decays too quickly to collect enough samples. Check that the motor
-is spinning freely and that <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code> is high enough to keep the motor
-running.</p></li>
-<li><p>If <code class="docutils literal notranslate"><span class="pre">numSteadyStatePoints</span></code> stays at zero: the speed is not changing between current steps.
-Increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code> so the motor runs at a higher initial speed, or
-reduce <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CURRENT_DECREMENT_STEP</span></code> for finer current steps.</p></li>
+is spinning freely and that <code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code> is high enough to keep the motor
+running into the inertia phase.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">numSteadyStatePoints</span></code> stays at zero: the speed is not reaching the first step threshold.
+Increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code> so the motor enters the inertia phase at a higher
+speed, or reduce <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_NUM_STEPS</span></code> for fewer, larger speed steps.</p></li>
 <li><p>If the speed loop is too aggressive after applying the computed gains: reduce
-<code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code> (for example, from <code class="docutils literal notranslate"><span class="pre">0.5</span></code> to <code class="docutils literal notranslate"><span class="pre">0.3</span></code>) to lower the
+<code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code> (for example, from <code class="docutils literal notranslate"><span class="pre">0.2</span></code> to <code class="docutils literal notranslate"><span class="pre">0.1</span></code>) to lower the
 crossover frequency and increase phase margin.</p></li>
 <li><p>If the speed loop is too slow: increase <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code> (for
-example, from <code class="docutils literal notranslate"><span class="pre">0.5</span></code> to <code class="docutils literal notranslate"><span class="pre">0.7</span></code>).</p></li>
+example, from <code class="docutils literal notranslate"><span class="pre">0.2</span></code> to <code class="docutils literal notranslate"><span class="pre">0.4</span></code>).</p></li>
 <li><p>For noisy systems where <code class="docutils literal notranslate"><span class="pre">G_DC</span></code> or <code class="docutils literal notranslate"><span class="pre">tau_estimated</span></code> appear unreliable: increase
 <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SETTLING_TIME_SEC</span></code> and reduce the filter cutoff frequencies
 <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_IQ_FILTER_CUTOFF_HZ</span></code> and <code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SPD_FILTER_CUTOFF_HZ</span></code>.</p></li>
@@ -1161,7 +1141,7 @@ and are intended for user adjustment. Do not modify Section C parameters.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_TORQUE_LOOP_BW_RADPS</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MATH_TWO_PI</span> <span class="pre">*</span> <span class="pre">100.0f</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MATH_TWO_PI</span> <span class="pre">*</span> <span class="pre">200.0f</span></code></p></td>
 <td><p>Current loop bandwidth (rad/s) — increase for low-inductance motors</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_RS_TEST_CURRENT1_FRACTION</span></code></p></td>
@@ -1173,28 +1153,32 @@ and are intended for user adjustment. Do not modify Section C parameters.</p>
 <td><p>Rs test current 2 (fraction of rated)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SPEED_TARGET_FRACTION</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.5f</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Open-loop target speed (fraction of rated)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_CURRENT_FRACTION</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
 <td><p>Open-loop Iq current (fraction of rated)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SETTLE_TIME_SEC</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_ID_FRACTION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05f</span></code></p></td>
+<td><p>Open-loop d-axis current injection (fraction of rated)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_OL_SETTLE_TIME_SEC</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">4.0f</span></code></p></td>
 <td><p>Open-loop settle time before observer handoff (s)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_IQ_TARGET_FRACTION</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.3f</span></code></p></td>
-<td><p>Closed-loop Iq bias for inertia estimation (fraction of rated)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_SETTLE_TIME_SEC</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_CL_ID_RAMP_TIME_SEC</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
-<td><p>Closed-loop settle time before inertia estimation (s)</p></td>
+<td><p>CL Id ramp-down time from OL injection level to zero (s)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_SETTLING_TIME_SEC</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">5.0f</span></code></p></td>
-<td><p>Settling time per coast-down test point (s)</p></td>
+<td><p>Settling time per speed-step test point (s)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_TUNE_J_COAST_CROSSOVER_FREQ_FACTOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2f</span></code></p></td>
+<td><p>Speed loop crossover frequency factor (fraction of plant pole)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1275,7 +1259,7 @@ and are intended for user adjustment. Do not modify Section C parameters.</p>
 </tbody>
 </table>
 <p>Copy these values into the macro block in
-<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
 to make them permanent. See <a class="reference internal" href="#applying-results-to-motor_paramsh"><span class="xref myst">Applying Results to motor_params.h</span></a>.</p>
 </section>
 </section>
@@ -1284,7 +1268,7 @@ to make them permanent. See <a class="reference internal" href="#applying-result
 <h2>Applying Results to motor_params.h<a class="headerlink" href="#applying-results-to-motor-params-h" title="Link to this heading"></a></h2>
 <p>After a successful identification run (InstaSPIN or TiTune), copy the identified values back
 into the motor macro block in
-<a class="reference download internal" download="" href="../../../../_downloads/bd0f8ca5acce862a6993496684553e5a/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
 <ol class="arabic">
 <li><p>Read the identified values from the watch window (see Results sections above).</p></li>
 <li><p>Update the corresponding macros in the <code class="docutils literal notranslate"><span class="pre">MOTOR_MY_MOTOR_*</span></code> block:</p>
@@ -1467,8 +1451,8 @@ No additional hardware is required.</p>
 </tbody>
 </table>
 <p>The UART is already configured in the reference <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> files
-(<a class="reference download internal" download="" href="../../../../_downloads/297378789a58df2346c23221c1d0e1c4/3sh_sl_foc_drv8323rh.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">3sh_sl_foc_drv8323rh.syscfg</span></code></span></a>,
-<a class="reference download internal" download="" href="../../../../_downloads/b6ab273ca41e919b6abadc3755a97c52/1sh_sl_foc_drv8329a.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">1sh_sl_foc_drv8329a.syscfg</span></code></span></a>).</p>
+(<a class="reference download internal" download="" href="../../../../_downloads/5ad0282f8e12dde3bd5a6763b511cf62/3sh_sen_less_foc_drv8323rh.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">3sh_sen_less_foc_drv8323rh.syscfg</span></code></span></a>,
+<a class="reference download internal" download="" href="../../../../_downloads/7ab8f37fd8682018cd3455ea1dbeb16d/1sh_sen_less_foc_drv8329a.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">1sh_sen_less_foc_drv8329a.syscfg</span></code></span></a>).</p>
 </section>
 <section id="packet-format">
 <h4>Packet Format<a class="headerlink" href="#packet-format" title="Link to this heading"></a></h4>

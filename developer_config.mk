@@ -29,3 +29,11 @@ CMAKE_LOG_LEVEL?=NOTICE
 
 # Valid values: OFF, ON
 TI_SDK_KW_BUILD?=OFF
+
+#
+# Enable code coverage instrumentation for dynamic analysis.
+# When ON, coverage variant libraries (<lib>_coverage) are built with
+# instrumentation flags and tests link against them.
+#
+# Valid values: OFF, ON
+TI_SDK_CODE_COVERAGE?=OFF

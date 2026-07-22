@@ -31,7 +31,7 @@
  */
 
 #include "arch_m33.h"
-#include "arch_m33_cfg.h"
+#include "arch_cpu_cfg.h"
 #include "core_cm33.h"
 #include "stdbool.h"
 
@@ -78,10 +78,9 @@ static void __attribute__((used)) Arch_M33_MemManageHandlerC(uint32_t *faultStac
 
 static void Arch_M33_HandleInstrAccessViolation(uint32_t *faultStackFramePtr)
 {
-    /* Call the user callback to handle the Instruction Access Violation MemManage fault */
-    uint32_t returnToNextInstr = Arch_M33_InstructionAccessViolationUserCallback();
-
-    if (returnToNextInstr != 0U)
+    /* Call the user callback to handle the Instruction Access Violation MemManage fault.
+     * Non-zero return value indicates the handler should advance PC to the next instruction. */
+    if (Arch_M33_InstructionAccessViolationUserCallback() != 0U)
     {
         /* Adjust return address in stack frame to exit to the instruction after the one which fetched faulty instr
          * - use the LR/R14 (return address) from the stack frame */
@@ -95,10 +94,9 @@ static void Arch_M33_HandleInstrAccessViolation(uint32_t *faultStackFramePtr)
 
 static void Arch_M33_HandleDataAccessViolation(uint32_t *faultStackFramePtr)
 {
-    /* Call the user callback to handle the Data Access Violation MemManage fault */
-    uint32_t returnToNextInstr = Arch_M33_DataAccessViolationUserCallback();
-
-    if (returnToNextInstr != 0U)
+    /* Call the user callback to handle the Data Access Violation MemManage fault.
+     * Non-zero return value indicates the handler should advance PC to the next instruction. */
+    if (Arch_M33_DataAccessViolationUserCallback() != 0U)
     {
         /** Adjust return address in stack frame to exit to next instruction */
         uint32_t *returnAddrPtr = &faultStackFramePtr[ARCH_M33_EXCEPTION_STACK_FRAME_STATE_CONTEXT_PC];

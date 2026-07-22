@@ -35,12 +35,15 @@
 #include "stm32g4xx_hal.h"
 #include "stm32g4xx_hal_gpio_ex.h"
 #include "stm32g4xx_hal_gpio.h"
+#include <driverlib.h>
 
 /* Syscfg includes */
 #include "ti_sdk_dl_config.h"
 
+#define MS_TO_CPUCYC(ms) ((CPUCLK_FREQ_HZ / 1000) * ms)
+
 #define LED1_PIN       LL_GPIO_PIN_0
-#define LED1_GPIO_PORT GPIOG
+#define LED1_GPIO_PORT GPIOC
 
 static GPIO_InitTypeDef GPIO_InitStruct;
 
@@ -85,8 +88,8 @@ int main()
     // LED1_GPIO_CLK_ENABLE(); // TI CHANGE: NOT NEEDED
 
     /* -2- Configure IO in output push-pull mode to drive external LEDs */
-    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull  = GPIO_PULLUP;
+    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_OD;
+    GPIO_InitStruct.Pull  = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
 
     GPIO_InitStruct.Pin = LED1_PIN;
@@ -103,7 +106,11 @@ int main()
         /* USER CODE BEGIN 3 */
         HAL_GPIO_TogglePin(LED1_GPIO_PORT, LED1_PIN);
         /* Insert delay 100 ms */
-        HAL_Delay(100);
+        HAL_Delay(MS_TO_CPUCYC(100));
     }
     /* USER CODE END 3 */
+}
+
+void HAL_MspInit(void)
+{
 }

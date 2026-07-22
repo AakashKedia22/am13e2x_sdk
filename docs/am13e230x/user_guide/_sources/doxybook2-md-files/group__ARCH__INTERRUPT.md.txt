@@ -58,16 +58,28 @@ CPU architecture specific notes,
     * A default handler is setup for each PIPE interrupt
     * RTINT threshold is set to value defined in `source/device/{device}/{config}/Arch_Cfg/Arch_Interrupt_C29_Cfg.h`
     * Global interrupts, i.e RTINTs as well as INTs are enabled
-* Interrupts use LINK2 by default, use CPU specific API to change this
+    * Priority mask is set to max value to allow all interrupts
+    * Use [Arch_Interrupt_SetPriorityMask](group__ARCH__INTERRUPT.md#function-arch-interrupt-setprioritymask) to set the appropriate priority mask value
+* Interrupts use LINK2 by default, use Arch_Pipe_SetLinkOwner() to change link ownership.
 * In [Arch_Interrupt_DisableAll](group__ARCH__INTERRUPT.md#function-arch-interrupt-disableall), [Arch_Interrupt_EnableAll](group__ARCH__INTERRUPT.md#function-arch-interrupt-enableall) all INTs are disabled or enabled.
-    * Note, RTINTs status remains unchanged. To enable or disable RTINTs use CPU specific API.
+    * Note: RTINTs status remains unchanged. To enable or disable RTINTs use Arch_Pipe_EnableGlobal() and Arch_Pipe_DisableGlobal() respectively.
 * In [Arch_Interrupt_SetPriority](group__ARCH__INTERRUPT.md#function-arch-interrupt-setpriority), lower the value of `priority` higher is the actual interrupt priority.
-    * Valid priority values are from 0 to 255
-* [Arch_Interrupt_SetPriorityMask](group__ARCH__INTERRUPT.md#function-arch-interrupt-setprioritymask) & [Arch_Interrupt_RestorePriorityMask](group__ARCH__INTERRUPT.md#function-arch-interrupt-restoreprioritymask) are not supported.
+    * Valid priority values are from ARCH_PIPE_HIGHEST_PRIORITY (0) to ARCH_PIPE_LOWEST_PRIORITY (255)
 * All interrupts are always edge triggered and [Arch_Interrupt_SetTriggerType](group__ARCH__INTERRUPT.md#function-arch-interrupt-settriggertype) is not supported to change this.
 * [Arch_Interrupt_SetType](group__ARCH__INTERRUPT.md#function-arch-interrupt-settype) is not supported.
 * [Arch_Interrupt_GetIrqNestingCnt](group__ARCH__INTERRUPT.md#function-arch-interrupt-getirqnestingcnt) is not supported.
-* [Arch_Interrupt_GetActiveIrqNum](group__ARCH__INTERRUPT.md#function-arch-interrupt-getactiveirqnum) is not supported.
+* The following APIs should be used only from LINK2 (SROOT_LINK) due to PIPE register access privileges:
+    * [Arch_Interrupt_Init](group__ARCH__INTERRUPT.md#function-arch-interrupt-init)
+    * [Arch_Interrupt_RegisterHandler](group__ARCH__INTERRUPT.md#function-arch-interrupt-registerhandler)
+    * [Arch_Interrupt_UnRegisterHandler](group__ARCH__INTERRUPT.md#function-arch-interrupt-unregisterhandler)
+    * [Arch_Interrupt_SetPriority](group__ARCH__INTERRUPT.md#function-arch-interrupt-setpriority)
+    * [Arch_Interrupt_DisableAll](group__ARCH__INTERRUPT.md#function-arch-interrupt-disableall)
+    * [Arch_Interrupt_EnableAll](group__ARCH__INTERRUPT.md#function-arch-interrupt-enableall)
+* The following APIs should be used only from LINK2 or the configured owner link of the interrupt line:
+    * [Arch_Interrupt_Enable](group__ARCH__INTERRUPT.md#function-arch-interrupt-enable)
+    * [Arch_Interrupt_Disable](group__ARCH__INTERRUPT.md#function-arch-interrupt-disable)
+    * [Arch_Interrupt_Clear](group__ARCH__INTERRUPT.md#function-arch-interrupt-clear)
+    * [Arch_Interrupt_Trigger](group__ARCH__INTERRUPT.md#function-arch-interrupt-trigger)
 
 **R52**,
 
@@ -88,6 +100,7 @@ CPU architecture specific notes,
     * All PPIs except PPIs 6-11 (Interrupt Number 22-27) and 14 (Interrupt Number 30) support both rising edge-triggered and level-sensitive(active-LOW) types
         * PPIs 6-11 and 14 are assigned to core peripherals that have a fixed level-sensitive configuration
     * SGIs are always edge-triggered
+* In [Arch_Interrupt_RegisterHandler](group__ARCH__INTERRUPT.md#function-arch-interrupt-registerhandler), this also routes the SPI to the current core.
 * Following APIs should be used only from a privileged mode. This is due to access restrictions in User mode to read/modify various system registers.
     * [Arch_Interrupt_Init](group__ARCH__INTERRUPT.md#function-arch-interrupt-init)
     * [Arch_Interrupt_SetPriorityMask](group__ARCH__INTERRUPT.md#function-arch-interrupt-setprioritymask)
@@ -113,7 +126,11 @@ CPU architecture specific notes,
     * This is due to NVIC and other system registers usage constraints - Privileged access only.
 * The interrupt number parameter of APIs is compliant to CMSIS NVIC APIs `<IRQn_Type>`, where
     * negative numbers are the exceptions and system handlers
-    * non-negative numbers are the external device peripheral interrupts 
+    * non-negative numbers are the external device peripheral interrupts
+* [Arch_Interrupt_GetActiveIrqNum](group__ARCH__INTERRUPT.md#function-arch-interrupt-getactiveirqnum) returns active IRQ number:
+    * >= 0 for external device peripheral interrupts
+    * < 0 for exceptions and system handlers using CMSIS IRQn_Type convention
+    * [ARCH_INTERRUPT_INVALID_INTR_NUM](group__ARCH__INTERRUPT.md#define-arch-interrupt-invalid-intr-num) if called from thread mode (no active exception) 
 
 ## Types Documentation
 
@@ -395,7 +412,11 @@ Get active IRQ number.
 
 **Return**: Active IRQ number or [ARCH_INTERRUPT_INVALID_INTR_NUM](group__ARCH__INTERRUPT.md#define-arch-interrupt-invalid-intr-num) if no IRQ is active 
 
-**Note**: Some CPUs may not support this / will have access restrictions with the execution mode. Refer CPU specific notes for details.
+**Note**: 
+
+  * Some CPUs may not support this / will have access restrictions with the execution mode. Refer CPU specific notes for details.
+  * Some CPUs return negative number for CPU exceptions, while non-negative numbers are for peripheral interrupts. Refer CPU specific notes for details.
+
 
 
 

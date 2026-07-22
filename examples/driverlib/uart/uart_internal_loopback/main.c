@@ -97,11 +97,11 @@ int main()
 
     if (testResult == true)
     {
-        LOG("Test Passed \r\n");
+        LOG("Example PASS\n");
     }
     else
     {
-        LOG("Test Failed \r\n");
+        LOG("Example FAIL\n");
     }
 
     return 0;

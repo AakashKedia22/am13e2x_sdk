@@ -4,8 +4,8 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.00.00"
- * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.00.00"
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.01.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.01.00"
  */
 
 
@@ -53,7 +53,7 @@ timer1.timerPeriod                 = "50 us";
 timer1.timerMode                   = "DL_TIMER_TIMER_MODE_PERIODIC_UP";
 timer1.interrupts                  = ["DL_TIMER_INTERRUPT_ZERO_EVENT"];
 timer1.registerInterrupt           = true;
-timer1.event1ControllerInterruptEn = ["DL_TIMER_EVENT_ZERO_EVENT"];
+timer1.genEvent0                   = ["DL_TIMER_EVENT_ZERO_EVENT"];
 
 sysctl.useHFCLK     = true;
 sysctl.SYSPLLSource = "DL_SYSCTL_SYSPLL_REF_HFCLK";

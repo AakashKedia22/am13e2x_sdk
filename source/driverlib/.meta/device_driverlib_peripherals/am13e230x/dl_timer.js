@@ -52,21 +52,21 @@ let DL_TIMER_TIMER_MODE = [
     {name: "DL_TIMER_TIMER_MODE_PERIODIC_UP_DOWN", displayName: "Configures Timer in periodic mode in UP/DOWN COUNTING mode"},
 ]
 let DL_TIMER_CAPTURE_MODE = [
-    {name: "DL_TIMER_CAPTURE_MODE_EDGE_TIME", displayName: "Configures Timer in edge time capture mode and timer is configured ! in down counting mode"},
-    {name: "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE", displayName: "Configures Timer in period capture mode and timer is configured ! in down counting mode"},
-    {name: "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH", displayName: "Configures Timer in pulse width capture mode and timer is configured ! in down counting mode"},
-    {name: "DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP", displayName: "Configures Timer in edge time capture mode and timer is configured ! in up counting mode"},
-    {name: "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP", displayName: "Configures Timer in period capture mode and timer is configured ! in up counting mode"},
-    {name: "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP", displayName: "Configures Timer in pulse width capture mode and timer is configured ! in up counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_EDGE_TIME", displayName: "Edge time capture mode, Down counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE", displayName: "Period capture mode, Down counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH", displayName: "Pulse width capture mode, Down counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP", displayName: "Edge time capture mode, Up counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP", displayName: "Period capture mode, Up counting mode"},
+    {name: "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP", displayName: "Pulse width capture mode, Up counting mode"},
 ]
 let DL_TIMER_CAPTURE_COMBINED_MODE = [
-    {name: "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD", displayName: "Configures Timer in pulse width and period mode and timer is configured ! in down counting mode"},
-    {name: "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP", displayName: "Configures Timer in pulse width and period mode and timer is configured ! in up counting mode"},
+    {name: "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD", displayName: "Combined pulse width and period mode, Down counting mode"},
+    {name: "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP", displayName: "Combined pulse width and period mode, Up counting mode"},
 ]
 let DL_TIMER_COMPARE_MODE = [
-    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT", displayName: "Configures Timer in edge count mode and timer is configured ! in down counting mode"},
-    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP", displayName: "Configures Timer in edge count mode and timer is configured ! in up counting mode"},
-    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN", displayName: "Configures Timer in edge count mode and timer is configured ! in up/down counting mode"},
+    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT", displayName: "Edge count mode, Down counting mode"},
+    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP", displayName: "Edge count mode, Up counting mode"},
+    {name: "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN", displayName: "Edge count mode, Up/Down counting mode"},
 ]
 let DL_TIMER_COUNT_MODE = [
     {name: "DL_TIMER_COUNT_MODE_DOWN", displayName: "Timer counts in DOWN mode"},
@@ -84,6 +84,7 @@ let DL_TIMER_INTERM_INT = [
 let DL_TIMER_CAPTURE_EDGE_DETECTION_MODE = [
     {name: "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING", displayName: "Selects rising edge detection"},
     {name: "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING", displayName: "Selects falling edge detection"},
+    {name: "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE", displayName: "Selects both falling and rising edge detection"},
 ]
 let DL_TIMER_COMPARE_EDGE_DETECTION_MODE = [
     {name: "DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING", displayName: "Selects rising edge detection"},
@@ -95,53 +96,18 @@ let DL_TIMER_PWM_MODE = [
     {name: "DL_TIMER_PWM_MODE_EDGE_ALIGN_UP", displayName: "Configured Timer for PWM in edge align mode"},
     {name: "DL_TIMER_PWM_MODE_CENTER_ALIGN", displayName: "Configured Timer for PWM in center align mode"},
 ]
-let DL_TIMER_CROSS_TRIG_SRC = [
-    {name: "DL_TIMER_CROSS_TRIG_SRC_ZERO", displayName: "Use Zero event as cross trigger source"},
-    {name: "DL_TIMER_CROSS_TRIG_SRC_LOAD", displayName: "Use Load event as cross trigger source"},
-    {name: "DL_TIMER_CROSS_TRIG_SRC_CCD0", displayName: "Use Capture Compare Down 0 event as cross trigger source"},
-    {name: "DL_TIMER_CROSS_TRIG_SRC_CCD1", displayName: "Use Capture Compare Down 1 event as cross trigger source"},
-    {name: "DL_TIMER_CROSS_TRIG_SRC_CCU0", displayName: "Use Capture Compare Up 0 event as cross trigger source"},
-    {name: "DL_TIMER_CROSS_TRIG_SRC_CCU1", displayName: "Use Capture Compare Up 1 event as cross trigger source"},
-]
-let DL_TIMER_CROSS_TRIGGER_INPUT = [
-    {name: "DL_TIMER_CROSS_TRIGGER_INPUT_ENABLED", displayName: "Cross Triggering through subscriber ports enabled"},
-    {name: "DL_TIMER_CROSS_TRIGGER_INPUT_DISABLED", displayName: "Cross Triggering through subscriber ports disabled"},
-]
-let DL_TIMER_CROSS_TRIGGER_MODE = [
-    {name: "DL_TIMER_CROSS_TRIGGER_MODE_ENABLED", displayName: "Cross Triggering Enabled"},
-    {name: "DL_TIMER_CROSS_TRIGGER_MODE_DISABLED", displayName: "Cross Triggering Disabled"},
-]
 let DL_TIMER_IIDX = [
     {name: "DL_TIMER_IIDX_ZERO", displayName: "Timer interrupt index for zero interrupt"},
     {name: "DL_TIMER_IIDX_LOAD", displayName: "Timer interrupt index for load interrupt"},
     {name: "DL_TIMER_IIDX_CC0_DN", displayName: "Timer interrupt index for compare 0 down interrupt"},
     {name: "DL_TIMER_IIDX_CC1_DN", displayName: "Timer interrupt index for compare 1 down interrupt"},
-    {name: "DL_TIMER_IIDX_CC2_DN", displayName: "Timer interrupt index for compare 2 down interrupt"},
-    {name: "DL_TIMER_IIDX_CC3_DN", displayName: "Timer interrupt index for compare 3 down interrupt"},
     {name: "DL_TIMER_IIDX_CC0_UP", displayName: "Timer interrupt index for compare 0 up interrupt"},
     {name: "DL_TIMER_IIDX_CC1_UP", displayName: "Timer interrupt index for compare 1 up interrupt"},
-    {name: "DL_TIMER_IIDX_CC2_UP", displayName: "Timer interrupt index for compare 2 up interrupt"},
-    {name: "DL_TIMER_IIDX_CC3_UP", displayName: "Timer interrupt index for compare 3 up interrupt"},
-    {name: "DL_TIMER_IIDX_CC4_DN", displayName: "Timer interrupt index for compare 4 down interrupt"},
-    {name: "DL_TIMER_IIDX_CC5_DN", displayName: "Timer interrupt index for compare 5 down interrupt"},
-    {name: "DL_TIMER_IIDX_CC4_UP", displayName: "Timer interrupt index for compare 4 up interrupt"},
-    {name: "DL_TIMER_IIDX_CC5_UP", displayName: "Timer interrupt index for compare 5 up interrupt"},
-    {name: "DL_TIMER_IIDX_FAULT", displayName: "Timer interrupt index for fault interrupt"},
     {name: "DL_TIMER_IIDX_OVERFLOW", displayName: "Timer interrupt index for timer overflow interrupt"},
-    {name: "DL_TIMER_IIDX_REPEAT_COUNT", displayName: "Timer interrupt index for repeat counter"},
-    {name: "DL_TIMER_IIDX_DIR_CHANGE", displayName: "Timer interrupt index for direction change interrupt"},
-]
-let DL_TIMER_PUBLISHER_INDEX = [
-    {name: "DL_TIMER_PUBLISHER_INDEX_0", displayName: "TIMER Publisher index 0"},
-    {name: "DL_TIMER_PUBLISHER_INDEX_1", displayName: "TIMER Publisher index 1"},
-]
-let DL_TIMER_SUBSCRIBER_INDEX = [
-    {name: "DL_TIMER_SUBSCRIBER_INDEX_0", displayName: "TIMER Subscriber index 0"},
-    {name: "DL_TIMER_SUBSCRIBER_INDEX_1", displayName: "TIMER Subscriber index 1"},
 ]
 let DL_TIMER_EVENT_ROUTE = [
-    {name: "DL_TIMER_EVENT_ROUTE_1", displayName: "TIMER event route 1"},
-    {name: "DL_TIMER_EVENT_ROUTE_2", displayName: "TIMER event route 2"},
+    {name: "DL_TIMER_GEN_EVENT0", displayName: "TIMER GEN_EVENT0"},
+    {name: "DL_TIMER_GEN_EVENT1", displayName: "TIMER GEN_EVENT1"},
 ]
 let DL_TIMER_INPUT_CHAN = [
     {name: "DL_TIMER_INPUT_CHAN_0", displayName: "Selected timer instance channel 0 as input capture channel"},
@@ -171,7 +137,7 @@ let DL_TIMER_COUNT_AFTER_EN = [
 let DL_TIMER_REPEAT_MODE = [
     {name: "DL_TIMER_REPEAT_MODE_DISABLED", displayName: "Does not automatically advance following a zero event"},
     {name: "DL_TIMER_REPEAT_MODE_ENABLED", displayName: "Continues to advance following a zero event"},
-    {name: "DL_TIMER_REPEAT_MODE_ENABLED_DEBUG", displayName: "Continues to advance following a zero event if the debug mode is not in ! effect, or following the release of the debug mode"},
+    {name: "DL_TIMER_REPEAT_MODE_ENABLED_DEBUG", displayName: "Continues to advance following a zero event if the debug mode is not in effect, or following the release of the debug mode"},
 ]
 let DL_TIMER_CC_UPDATE_METHOD = [
     {name: "DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE", displayName: "Value written to the CCACT.SWFRCACT register has immediate effect"},
@@ -232,28 +198,28 @@ let DL_TIMER_CC_MODE = [
 ]
 let DL_TIMER_CC_ZCOND = [
     {name: "DL_TIMER_CC_ZCOND_NONE", displayName: "No event generates zero pulse"},
-    {name: "DL_TIMER_CC_ZCOND_TRIG_RISE", displayName: "Rising edge of CCP or trigger assertion edge generates zero pulse"},
-    {name: "DL_TIMER_CC_ZCOND_TRIG_FALL", displayName: "Falling edge of CCP or trigger or de-assertion edge generates zero pulse"},
-    {name: "DL_TIMER_CC_ZCOND_TRIG_EDGE", displayName: "Either edge of CCP or trigger change (assertion/de-assertion edge) generates zero pulse"},
+    {name: "DL_TIMER_CC_ZCOND_TRIG_RISE", displayName: "Rising edge of CCP generates zero pulse"},
+    {name: "DL_TIMER_CC_ZCOND_TRIG_FALL", displayName: "Falling edge of CCP generates zero pulse"},
+    {name: "DL_TIMER_CC_ZCOND_TRIG_EDGE", displayName: "Either edge of CCP generates zero pulse"},
 ]
 let DL_TIMER_CC_LCOND = [
     {name: "DL_TIMER_CC_LCOND_NONE", displayName: "No event generates load pulse"},
-    {name: "DL_TIMER_CC_LCOND_TRIG_RISE", displayName: "Rising edge of CCP or trigger assertion edge generates load pulse"},
-    {name: "DL_TIMER_CC_LCOND_TRIG_FALL", displayName: "Falling edge of CCP or trigger or de-assertion edge generates load pulse"},
-    {name: "DL_TIMER_CC_LCOND_TRIG_EDGE", displayName: "Either edge of CCP or trigger change (assertion/de-assertion edge) generates load pulse"},
+    {name: "DL_TIMER_CC_LCOND_TRIG_RISE", displayName: "Rising edge of CCP generates load pulse"},
+    {name: "DL_TIMER_CC_LCOND_TRIG_FALL", displayName: "Falling edge of CCP generates load pulse"},
+    {name: "DL_TIMER_CC_LCOND_TRIG_EDGE", displayName: "Either edge of CCP generates load pulse"},
 ]
 let DL_TIMER_CC_ACOND = [
     {name: "DL_TIMER_CC_ACOND_TIMCLK", displayName: "Each TIMCLK generates an advance pulse"},
-    {name: "DL_TIMER_CC_ACOND_TRIG_RISE", displayName: "Rising edge of CCP or trigger assertion edge generates an advance pulse"},
-    {name: "DL_TIMER_CC_ACOND_TRIG_FALL", displayName: "Falling edge of CCP or trigger de-assertion edge generates an advance pulse"},
-    {name: "DL_TIMER_CC_ACOND_TRIG_EDGE", displayName: "Either edge of CCP or trigger change (assertion/de-assertion edge) generates an advance pulse"},
-    {name: "DL_TIMER_CC_ACOND_TRIG_HIGH", displayName: "CCP High or Trigger assertion generates an advance pulse"},
+    {name: "DL_TIMER_CC_ACOND_TRIG_RISE", displayName: "Rising edge of CCP generates an advance pulse"},
+    {name: "DL_TIMER_CC_ACOND_TRIG_FALL", displayName: "Falling edge of CCP generates an advance pulse"},
+    {name: "DL_TIMER_CC_ACOND_TRIG_EDGE", displayName: "Either edge of CCP generates an advance pulse"},
+    {name: "DL_TIMER_CC_ACOND_TRIG_HIGH", displayName: "CCP High generates an advance pulse"},
 ]
 let DL_TIMER_CC_CCOND = [
     {name: "DL_TIMER_CC_CCOND_NOCAPTURE", displayName: "None (never captures)"},
-    {name: "DL_TIMER_CC_CCOND_TRIG_RISE", displayName: "Rising edge of CCP or trigger assertion edge generates a capture pulse"},
-    {name: "DL_TIMER_CC_CCOND_TRIG_FALL", displayName: "Falling edge of CCP or trigger de-assertion edge generates a capture pulse"},
-    {name: "DL_TIMER_CC_CCOND_TRIG_EDGE", displayName: "Either edge of CCP or trigger change (assertion/de-assertion edge) generates a capture pulse"},
+    {name: "DL_TIMER_CC_CCOND_TRIG_RISE", displayName: "Rising edge of CCP generates a capture pulse"},
+    {name: "DL_TIMER_CC_CCOND_TRIG_FALL", displayName: "Falling edge of CCP generates a capture pulse"},
+    {name: "DL_TIMER_CC_CCOND_TRIG_EDGE", displayName: "Either edge of CCP generates a capture pulse"},
 ]
 let DL_TIMER_CC_OCTL_INIT_VAL = [
     {name: "DL_TIMER_CC_OCTL_INIT_VAL_LOW", displayName: "CCP is low while output is disabled"},
@@ -307,11 +273,6 @@ let DL_TIMER_CC_IN_SEL = [
     {name: "DL_TIMER_CC_IN_SEL_CCPX", displayName: "CCP of the corresponding capture compare unit"},
     {name: "DL_TIMER_CC_IN_SEL_CCPX_PAIR", displayName: "Input pair CCPX of the capture compare unit"},
     {name: "DL_TIMER_CC_IN_SEL_CCP0", displayName: "CCP0 of the counter"},
-    {name: "DL_TIMER_CC_IN_SEL_TRIG", displayName: "Trigger"},
-    {name: "DL_TIMER_CC_IN_SEL_CCP_XOR", displayName: "XOR of CCP inputs as input source"},
-    {name: "DL_TIMER_CC_IN_SEL_COMP0", displayName: "Comparator 0 output"},
-    {name: "DL_TIMER_CC_IN_SEL_COMP1", displayName: "Comparator 1 output"},
-    {name: "DL_TIMER_CC_IN_SEL_COMP2", displayName: "Comparator 2 output"},
 ]
 let DL_TIMER_CC_INPUT_FILT_CPV = [
     {name: "DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER", displayName: "Input filter uses a stricter consecutive period count"},
@@ -325,19 +286,19 @@ let DL_TIMER_CC_INPUT_FILT_FP = [
 let DL_TIMER_INTERRUPT = [
     {name: "DL_TIMER_INTERRUPT_ZERO_EVENT", displayName: "Timer zero interrupt"},
     {name: "DL_TIMER_INTERRUPT_LOAD_EVENT", displayName: "Timer load interrupt"},
-    {name: "DL_TIMER_INTERRUPT_CC0_DN_EVENT", displayName: "Timer capture for compare 0 down interrupt"},
-    {name: "DL_TIMER_INTERRUPT_CC1_DN_EVENT", displayName: "Timer capture for compare 1 down interrupt"},
-    {name: "DL_TIMER_INTERRUPT_CC0_UP_EVENT", displayName: "Timer capture for compare 0 up interrupt"},
-    {name: "DL_TIMER_INTERRUPT_CC1_UP_EVENT", displayName: "Timer capture for compare 1 up interrupt"},
+    {name: "DL_TIMER_INTERRUPT_CC0_DN_EVENT", displayName: "Timer capture/compare 0 down interrupt"},
+    {name: "DL_TIMER_INTERRUPT_CC1_DN_EVENT", displayName: "Timer capture/compare 1 down interrupt"},
+    {name: "DL_TIMER_INTERRUPT_CC0_UP_EVENT", displayName: "Timer capture/compare 0 up interrupt"},
+    {name: "DL_TIMER_INTERRUPT_CC1_UP_EVENT", displayName: "Timer capture/compare 1 up interrupt"},
     {name: "DL_TIMER_INTERRUPT_OVERFLOW_EVENT", displayName: "Timer over flow interrupt"},
 ]
 let DL_TIMER_EVENT = [
     {name: "DL_TIMER_EVENT_ZERO_EVENT", displayName: "Timer zero event"},
     {name: "DL_TIMER_EVENT_LOAD_EVENT", displayName: "Timer load event"},
-    {name: "DL_TIMER_EVENT_CC0_DN_EVENT", displayName: "Timer capture for compare 0 down event"},
-    {name: "DL_TIMER_EVENT_CC1_DN_EVENT", displayName: "Timer capture for compare 1 down event"},
-    {name: "DL_TIMER_EVENT_CC0_UP_EVENT", displayName: "Timer capture for compare 0 up event"},
-    {name: "DL_TIMER_EVENT_CC1_UP_EVENT", displayName: "Timer capture for compare 1 up event"},
+    {name: "DL_TIMER_EVENT_CC0_DN_EVENT", displayName: "Timer capture/compare 0 down event"},
+    {name: "DL_TIMER_EVENT_CC1_DN_EVENT", displayName: "Timer capture/compare 1 down event"},
+    {name: "DL_TIMER_EVENT_CC0_UP_EVENT", displayName: "Timer capture/compare 0 up event"},
+    {name: "DL_TIMER_EVENT_CC1_UP_EVENT", displayName: "Timer capture/compare 1 up event"},
     {name: "DL_TIMER_EVENT_OVERFLOW_EVENT", displayName: "Timer over flow event"},
 ]
 let DL_TIMER_CCP0_DIS_OUT_ADV = [
@@ -364,12 +325,7 @@ module.exports = {
     DL_TIMER_CAPTURE_EDGE_DETECTION_MODE,
     DL_TIMER_COMPARE_EDGE_DETECTION_MODE,
     DL_TIMER_PWM_MODE,
-    DL_TIMER_CROSS_TRIG_SRC,
-    DL_TIMER_CROSS_TRIGGER_INPUT,
-    DL_TIMER_CROSS_TRIGGER_MODE,
     DL_TIMER_IIDX,
-    DL_TIMER_PUBLISHER_INDEX,
-    DL_TIMER_SUBSCRIBER_INDEX,
     DL_TIMER_EVENT_ROUTE,
     DL_TIMER_INPUT_CHAN,
     DL_TIMER_DEBUG_RES,

@@ -96,7 +96,7 @@
         },
         .positionCompareConfig = {
             .enablePositionCompare = `inst.enablePositionCompare`,
-            .positionCompare = `inst.positionCompare`,
+            .positionCompareValue = `inst.positionCompare`,
             .shadowLoadConfig = `inst.shadowLoadConfig`,
             .syncOutConfig = `inst.syncOutConfig`,
             .syncOutPolarity = false,

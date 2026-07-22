@@ -3,7 +3,7 @@
 
 /* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
 
-`common.getTag("LICENSE_TAG")`
+`common.getTag("LICENSE_TAG", "2024")`
 
 /*
  *  ======== SYSCFG_DL_init ========

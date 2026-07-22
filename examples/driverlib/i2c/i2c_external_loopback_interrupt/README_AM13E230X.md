@@ -28,7 +28,16 @@ Key features demonstrated:
 
 ## External Connections
 
-| Controller (UC2) | Target (UC1) |
+AM13x SOM connections:
+
+| Controller (UC2)               | Target (UC1)              |
+|--------------------------------|---------------------------|
+| SDA (PA22) (HSECDOCK-85)       | SDA (PC19) (HSECDOCK-99)  |
+| SCL (PA23) (HSECDOCK-88)       | SCL (PC20) (HSECDOCK-107) |
+
+AM13x LP Connections:
+
+| Controller (UC2) | Target (UC4) |
 |------------------|--------------|
-| SDA (PA22)       | SDA (PA10)   |
-| SCL (PA23)       | SCL (PA9)    |
+| SDA (PA22)       | SDA (PA9)    |
+| SCL (PA23)       | SCL (PA10)   |

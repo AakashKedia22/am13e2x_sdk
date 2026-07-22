@@ -60,6 +60,9 @@
 #define portNVIC_SYSTICK_CURRENT_VALUE_REG (*((volatile uint32_t *)0xe000e018))
 #define portNVIC_SYSTICK_COUNT_FLAG_BIT    (1UL << 16UL)
 
+/* SysTick current value register is a 24-bit counter; mask upper reserved bits to sanitize HW register reads */
+#define PORT_SYSTICK_CURRENT_VALUE_MASK (0x00FFFFFFU)
+
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
 /* ========================================================================== */
@@ -118,7 +121,7 @@ uint64_t ullPortGetRunTimeCounterValue(void)
     {
         /* Read the current tick count and SysTick count value */
         tick1         = xTaskGetTickCountFromISR();
-        sysTickCount1 = portNVIC_SYSTICK_CURRENT_VALUE_REG;
+        sysTickCount1 = portNVIC_SYSTICK_CURRENT_VALUE_REG & PORT_SYSTICK_CURRENT_VALUE_MASK;
 
         /*
          * Check if the SysTick has overflowed.
@@ -133,7 +136,7 @@ uint64_t ullPortGetRunTimeCounterValue(void)
         isSysTickOverflow = (portNVIC_SYSTICK_CTRL_REG & portNVIC_SYSTICK_COUNT_FLAG_BIT) != 0;
 
         /* Read the timer count and SysTick count value again for consistency */
-        sysTickCount2 = portNVIC_SYSTICK_CURRENT_VALUE_REG;
+        sysTickCount2 = portNVIC_SYSTICK_CURRENT_VALUE_REG & PORT_SYSTICK_CURRENT_VALUE_MASK;
         tick2         = xTaskGetTickCountFromISR();
     } while ((tick1 != tick2) || (sysTickCount1 < sysTickCount2));
 

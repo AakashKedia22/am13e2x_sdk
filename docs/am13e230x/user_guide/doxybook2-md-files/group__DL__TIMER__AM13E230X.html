@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -80,12 +83,14 @@
 <li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPI__AM13E230X.html">Driverlib EPI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E230X.html">Driverlib FLASHCTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E230X.html">Driverlib FRI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E230X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E230X.html">Driverlib GSC API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
@@ -171,16 +176,10 @@
 <td><p><strong><a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureMode</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>struct</p></td>
-<td><p><strong><a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureTriggerMode</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>struct</p></td>
 <td><p><strong><a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCaptureCombinedMode</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>struct</p></td>
-<td><p><strong><a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCompareMode</span></a>.</p></td>
-</tr>
 <tr class="row-even"><td><p>struct</p></td>
-<td><p><strong><a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCompareTriggerMode</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initCompareMode</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>struct</p></td>
 <td><p><strong><a class="reference internal" href="structDL__Timer__PWMConfig.html"><span class="std std-doc">DL_Timer_PWMConfig</span></a></strong> <br>Configuration struct for <a class="reference internal" href="#"><span class="xref myst">DL_Timer_initPWMMode</span></a>.</p></td>
@@ -234,7 +233,7 @@
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-interm-int"><span class="std std-ref">DL_TIMER_INTERM_INT</span></a></strong> { DL_TIMER_INTERM_INT_ENABLED = GPTIMER_CCCTL_01_COC_COMPARE, DL_TIMER_INTERM_INT_DISABLED = GPTIMER_CCCTL_01_COC_CAPTURE}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_INTERM_INT</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-capture-edge-detection-mode"><span class="std std-ref">DL_TIMER_CAPTURE_EDGE_DETECTION_MODE</span></a></strong> { DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CAPTURE_EDGE_DETECTION_MODE</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-timer-capture-edge-detection-mode"><span class="std std-ref">DL_TIMER_CAPTURE_EDGE_DETECTION_MODE</span></a></strong> { DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL, DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE = GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CAPTURE_EDGE_DETECTION_MODE</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-compare-edge-detection-mode"><span class="std std-ref">DL_TIMER_COMPARE_EDGE_DETECTION_MODE</span></a></strong> { DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING = GPTIMER_CCCTL_01_ACOND_CC_TRIG_RISE, DL_TIMER_COMPARE_EDGE_DETECTION_MODE_FALLING = GPTIMER_CCCTL_01_ACOND_CC_TRIG_FALL, DL_TIMER_COMPARE_EDGE_DETECTION_MODE_EDGE = GPTIMER_CCCTL_01_ACOND_CC_TRIG_EDGE}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_COMPARE_EDGE_DETECTION_MODE</span></a>.</p></td>
@@ -243,66 +242,51 @@
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-pwm-mode"><span class="std std-ref">DL_TIMER_PWM_MODE</span></a></strong> { DL_TIMER_PWM_MODE_EDGE_ALIGN = GPTIMER_CTRCTL_CM_DOWN, DL_TIMER_PWM_MODE_EDGE_ALIGN_UP = GPTIMER_CTRCTL_CM_UP, DL_TIMER_PWM_MODE_CENTER_ALIGN = GPTIMER_CTRCTL_CM_UP_DOWN}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_PWM_MODE</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a></strong> { DL_TIMER_CROSS_TRIG_SRC_ZERO = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_Z, DL_TIMER_CROSS_TRIG_SRC_LOAD = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_L, DL_TIMER_CROSS_TRIG_SRC_CCD0 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD0, DL_TIMER_CROSS_TRIG_SRC_CCD1 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD1, DL_TIMER_CROSS_TRIG_SRC_CCU0 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU0, DL_TIMER_CROSS_TRIG_SRC_CCU1 = GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIG_SRC</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-timer-iidx"><span class="std std-ref">DL_TIMER_IIDX</span></a></strong> { DL_TIMER_IIDX_ZERO = GPTIMER_CPU_INT_IIDX_STAT_Z, DL_TIMER_IIDX_LOAD = GPTIMER_CPU_INT_IIDX_STAT_L, DL_TIMER_IIDX_CC0_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD0, DL_TIMER_IIDX_CC1_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD1, DL_TIMER_IIDX_CC0_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU0, DL_TIMER_IIDX_CC1_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU1, DL_TIMER_IIDX_OVERFLOW = GPTIMER_CPU_INT_IIDX_STAT_TOV}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_IIDX</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a></strong> { DL_TIMER_CROSS_TRIGGER_INPUT_ENABLED = GPTIMER_CTTRIGCTL_EVTCTEN_ENABLE, DL_TIMER_CROSS_TRIGGER_INPUT_DISABLED = GPTIMER_CTTRIGCTL_EVTCTEN_DISABLED}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIGGER_INPUT</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a></strong> { DL_TIMER_GEN_EVENT0 = 0, DL_TIMER_GEN_EVENT1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_EVENT_ROUTE</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a></strong> { DL_TIMER_CROSS_TRIGGER_MODE_ENABLED = GPTIMER_CTTRIGCTL_CTEN_ENABLE, DL_TIMER_CROSS_TRIGGER_MODE_DISABLED = GPTIMER_CTTRIGCTL_CTEN_DISABLED}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIGGER_MODE</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-iidx"><span class="std std-ref">DL_TIMER_IIDX</span></a></strong> { DL_TIMER_IIDX_ZERO = GPTIMER_CPU_INT_IIDX_STAT_Z, DL_TIMER_IIDX_LOAD = GPTIMER_CPU_INT_IIDX_STAT_L, DL_TIMER_IIDX_CC0_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD0, DL_TIMER_IIDX_CC1_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD1, DL_TIMER_IIDX_CC2_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD2, DL_TIMER_IIDX_CC3_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD3, DL_TIMER_IIDX_CC0_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU0, DL_TIMER_IIDX_CC1_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU1, DL_TIMER_IIDX_CC2_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU2, DL_TIMER_IIDX_CC3_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU3, DL_TIMER_IIDX_CC4_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD4, DL_TIMER_IIDX_CC5_DN = GPTIMER_CPU_INT_IIDX_STAT_CCD5, DL_TIMER_IIDX_CC4_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU4, DL_TIMER_IIDX_CC5_UP = GPTIMER_CPU_INT_IIDX_STAT_CCU5, DL_TIMER_IIDX_FAULT = GPTIMER_CPU_INT_IIDX_STAT_F, DL_TIMER_IIDX_OVERFLOW = GPTIMER_CPU_INT_IIDX_STAT_TOV, DL_TIMER_IIDX_REPEAT_COUNT = GPTIMER_CPU_INT_IIDX_STAT_REPC, DL_TIMER_IIDX_DIR_CHANGE = GPTIMER_CPU_INT_IIDX_STAT_DC}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_IIDX</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-publisher-index"><span class="std std-ref">DL_TIMER_PUBLISHER_INDEX</span></a></strong> { DL_TIMER_PUBLISHER_INDEX_0 = 0, DL_TIMER_PUBLISHER_INDEX_1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_PUBLISHER_INDEX</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-subscriber-index"><span class="std std-ref">DL_TIMER_SUBSCRIBER_INDEX</span></a></strong> { DL_TIMER_SUBSCRIBER_INDEX_0 = 0, DL_TIMER_SUBSCRIBER_INDEX_1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SUBSCRIBER_INDEX</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a></strong> { DL_TIMER_EVENT_ROUTE_1 = 0, DL_TIMER_EVENT_ROUTE_2 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_EVENT_ROUTE</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-input-chan"><span class="std std-ref">DL_TIMER_INPUT_CHAN</span></a></strong> { DL_TIMER_INPUT_CHAN_0, DL_TIMER_INPUT_CHAN_1}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_INPUT_CHAN</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-debug-res"><span class="std std-ref">DL_TIMER_DEBUG_RES</span></a></strong> { DL_TIMER_DEBUG_RES_RESUME = GPTIMER_CTRCTL_DRB_RESUME, DL_TIMER_DEBUG_RES_CVAE_ACTION = GPTIMER_CTRCTL_DRB_CVAE_ACTION}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_DEBUG_RES</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-czc"><span class="std std-ref">DL_TIMER_CZC</span></a></strong> { DL_TIMER_CZC_CCCTL0_ZCOND = GPTIMER_CTRCTL_CZC_CCCTL0_ZCOND, DL_TIMER_CZC_CCCTL1_ZCOND = GPTIMER_CTRCTL_CZC_CCCTL1_ZCOND}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CZC</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-cac"><span class="std std-ref">DL_TIMER_CAC</span></a></strong> { DL_TIMER_CAC_CCCTL0_ACOND = GPTIMER_CTRCTL_CAC_CCCTL0_ACOND, DL_TIMER_CAC_CCCTL1_ACOND = GPTIMER_CTRCTL_CAC_CCCTL1_ACOND}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CAC</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-clc"><span class="std std-ref">DL_TIMER_CLC</span></a></strong> { DL_TIMER_CLC_CCCTL0_LCOND = GPTIMER_CTRCTL_CLC_CCCTL0_LCOND, DL_TIMER_CLC_CCCTL1_LCOND = GPTIMER_CTRCTL_CLC_CCCTL1_LCOND}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CLC</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-count-after-en"><span class="std std-ref">DL_TIMER_COUNT_AFTER_EN</span></a></strong> { DL_TIMER_COUNT_AFTER_EN_LOAD_VAL = GPTIMER_CTRCTL_CVAE_LDVAL, DL_TIMER_COUNT_AFTER_EN_NO_CHANGE = GPTIMER_CTRCTL_CVAE_NOCHANGE, DL_TIMER_COUNT_AFTER_EN_ZERO = GPTIMER_CTRCTL_CVAE_ZEROVAL}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_COUNT_AFTER_EN</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-repeat-mode"><span class="std std-ref">DL_TIMER_REPEAT_MODE</span></a></strong> { DL_TIMER_REPEAT_MODE_DISABLED = GPTIMER_CTRCTL_REPEAT_REPEAT_0, DL_TIMER_REPEAT_MODE_ENABLED = GPTIMER_CTRCTL_REPEAT_REPEAT_1, DL_TIMER_REPEAT_MODE_ENABLED_DEBUG = GPTIMER_CTRCTL_REPEAT_REPEAT_3}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_REPEAT_MODE</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-cc-update-method"><span class="std std-ref">DL_TIMER_CC_UPDATE_METHOD</span></a></strong> { DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE = (GPTIMER_CCCTL_01_CCUPD_IMMEDIATELY), DL_TIMER_CC_UPDATE_METHOD_ZERO_EVT = (GPTIMER_CCCTL_01_CCUPD_ZERO_EVT), DL_TIMER_CC_UPDATE_METHOD_COMP_DN_EVT = (GPTIMER_CCCTL_01_CCUPD_COMPARE_DOWN_EVT), DL_TIMER_CC_UPDATE_METHOD_COMP_UP_EVT = (GPTIMER_CCCTL_01_CCUPD_COMPARE_UP_EVT), DL_TIMER_CC_UPDATE_METHOD_ZERO_OR_LOAD_EVT = (GPTIMER_CCCTL_01_CCUPD_ZERO_LOAD_EVT), DL_TIMER_CC_UPDATE_METHOD_ZERO_RC_EVT = (GPTIMER_CCCTL_01_CCUPD_ZERO_RC_ZERO_EVT), DL_TIMER_CC_UPDATE_METHOD_TRIG_EVT = (GPTIMER_CCCTL_01_CCUPD_TRIG)}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CC_UPDATE_METHOD</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-sec-comp-down-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_EVT</span></a></strong> { DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC0 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD0), DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC1 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD1), DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC2 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD2), DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC3 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD3), DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC4 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD4), DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC5 = (GPTIMER_CCCTL_01_CC2SELD_SEL_CCD5)}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SEC_COMP_DOWN_EVT</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-sec-comp-up-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_EVT</span></a></strong> { DL_TIMER_SEC_COMP_UP_EVT_SEL_CC0 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU0), DL_TIMER_SEC_COMP_UP_EVT_SEL_CC1 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU1), DL_TIMER_SEC_COMP_UP_EVT_SEL_CC2 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU2), DL_TIMER_SEC_COMP_UP_EVT_SEL_CC3 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU3), DL_TIMER_SEC_COMP_UP_EVT_SEL_CC4 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU4), DL_TIMER_SEC_COMP_UP_EVT_SEL_CC5 = (GPTIMER_CCCTL_01_CC2SELU_SEL_CCU5)}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SEC_COMP_UP_EVT</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-sec-comp-up-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_ACT_SEL</span></a></strong> { DL_TIMER_SEC_COMP_UP_ACT_SEL_DISABLE = GPTIMER_CCACT_01_CC2UACT_DISABLED, DL_TIMER_SEC_COMP_UP_ACT_SEL_HIGH = GPTIMER_CCACT_01_CC2UACT_CCP_HIGH, DL_TIMER_SEC_COMP_UP_ACT_SEL_LOW = GPTIMER_CCACT_01_CC2UACT_CCP_LOW, DL_TIMER_SEC_COMP_UP_ACT_SEL_TOGGLE = GPTIMER_CCACT_01_CC2UACT_CCP_TOGGLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SEC_COMP_UP_ACT_SEL</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-sec-comp-down-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_ACT_SEL</span></a></strong> { DL_TIMER_SEC_COMP_DOWN_ACT_SEL_DISABLE = GPTIMER_CCACT_01_CC2DACT_DISABLED, DL_TIMER_SEC_COMP_DOWN_ACT_SEL_HIGH = GPTIMER_CCACT_01_CC2DACT_CCP_HIGH, DL_TIMER_SEC_COMP_DOWN_ACT_SEL_LOW = GPTIMER_CCACT_01_CC2DACT_CCP_LOW, DL_TIMER_SEC_COMP_DOWN_ACT_SEL_TOGGLE = GPTIMER_CCACT_01_CC2DACT_CCP_TOGGLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SEC_COMP_DOWN_ACT_SEL</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>enum</p></td>
+<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-force-out"><span class="std std-ref">DL_TIMER_FORCE_OUT</span></a></strong> { DL_TIMER_FORCE_OUT_DISABLED = (GPTIMER_CCACT_01_SWFRCACT_DISABLED), DL_TIMER_FORCE_OUT_HIGH = (GPTIMER_CCACT_01_SWFRCACT_CCP_HIGH), DL_TIMER_FORCE_OUT_LOW = (GPTIMER_CCACT_01_SWFRCACT_CCP_LOW)}<br><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_FORCE_OUT</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>enum</p></td>
+<tr class="row-even"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-timer-core-halt"><span class="std std-ref">DL_TIMER_CORE_HALT</span></a></strong> { DL_TIMER_CORE_HALT_IMMEDIATE = (GPTIMER_PDBGCTL_FREE_STOP</p></td>
 </tr>
 </tbody>
@@ -357,94 +341,64 @@
 <td><p><strong><a class="reference internal" href="#function-dl-timer-isclockenabled"><span class="std std-ref">DL_Timer_isClockEnabled</span></a></strong>(GPTIMER_Regs * gptimer)<br>Returns if timer clock is disabled.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-configcrosstrigger"><span class="std std-ref">DL_Timer_configCrossTrigger</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a> ctSource, <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a> enInTrigCond, <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a> enCrossTrig)<br>Configure Cross Timer Trigger.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-configcrosstriggersrc"><span class="std std-ref">DL_Timer_configCrossTriggerSrc</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a> ctSource)<br>Configure Cross Timer Trigger source.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-configcrosstriggerinputcond"><span class="std std-ref">DL_Timer_configCrossTriggerInputCond</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a> enInTrigCond)<br>Enables/DIsables Input Trigger condition for Cross Timer Trigger.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-configcrosstriggerenable"><span class="std std-ref">DL_Timer_configCrossTriggerEnable</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a> enCrossTrig)<br>Enable/Disable Cross Timer Trigger.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-getcrosstriggerconfig"><span class="std std-ref">DL_Timer_getCrossTriggerConfig</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get Cross Timer Trigger configuration.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-getcrosstriggersrc"><span class="std std-ref">DL_Timer_getCrossTriggerSrc</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get Cross Timer Trigger source.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-getcrosstriggerinputcond"><span class="std std-ref">DL_Timer_getCrossTriggerInputCond</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get Input Trigger condition for Cross Timer Trigger.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-getcrosstriggerenable"><span class="std std-ref">DL_Timer_getCrossTriggerEnable</span></a></strong>(GPTIMER_Regs * gptimer)<br>Checks if Cross Timer Trigger is enabled or disabled.</p></td>
-</tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-generatecrosstrigger"><span class="std std-ref">DL_Timer_generateCrossTrigger</span></a></strong>(GPTIMER_Regs * gptimer)<br>Generates a synchronized trigger condition across all trigger enabled Timer instances.</p></td>
-</tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enableshadowfeatures"><span class="std std-ref">DL_Timer_enableShadowFeatures</span></a></strong>(GPTIMER_Regs * gptimer)<br>Enable shadow to activate load of buffered registers and register fields.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disableshadowfeatures"><span class="std std-ref">DL_Timer_disableShadowFeatures</span></a></strong>(GPTIMER_Regs * gptimer)<br>Disable shadow to activate load of buffered registers and register fields.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setloadvalue"><span class="std std-ref">DL_Timer_setLoadValue</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t value)<br>Sets timer LOAD register value.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getloadvalue"><span class="std std-ref">DL_Timer_getLoadValue</span></a></strong>(GPTIMER_Regs * gptimer)<br>Gets the timer LOAD register value.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-gettimercount"><span class="std std-ref">DL_Timer_getTimerCount</span></a></strong>(GPTIMER_Regs * gptimer)<br>Gets the current counter value of the timer.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-settimercount"><span class="std std-ref">DL_Timer_setTimerCount</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t value)<br>Set timer counter value.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setdebugreleasebehavior"><span class="std std-ref">DL_Timer_setDebugReleaseBehavior</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-debug-res"><span class="std std-ref">DL_TIMER_DEBUG_RES</span></a> debResB)<br>Configures timer behavior during debug release/exit.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-debug-res"><span class="std std-ref">DL_TIMER_DEBUG_RES</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-debug-res"><span class="std std-ref">DL_TIMER_DEBUG_RES</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getdebugreleasebehavior"><span class="std std-ref">DL_Timer_getDebugReleaseBehavior</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer resume behavior after relase/exit of debug mode.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcountercontrol"><span class="std std-ref">DL_Timer_setCounterControl</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-czc"><span class="std std-ref">DL_TIMER_CZC</span></a> zeroCtl, <a class="reference internal" href="#enum-dl-timer-cac"><span class="std std-ref">DL_TIMER_CAC</span></a> advCtl, <a class="reference internal" href="#enum-dl-timer-clc"><span class="std std-ref">DL_TIMER_CLC</span></a> loadCtl)<br>Configure timer counter control operation.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-czc"><span class="std std-ref">DL_TIMER_CZC</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-czc"><span class="std std-ref">DL_TIMER_CZC</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcounterzerocontrol"><span class="std std-ref">DL_Timer_getCounterZeroControl</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer counter zero control operation.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-cac"><span class="std std-ref">DL_TIMER_CAC</span></a></p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-cac"><span class="std std-ref">DL_TIMER_CAC</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcounteradvancecontrol"><span class="std std-ref">DL_Timer_getCounterAdvanceControl</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer counter advance control operation.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-clc"><span class="std std-ref">DL_TIMER_CLC</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-clc"><span class="std std-ref">DL_TIMER_CLC</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcounterloadcontrol"><span class="std std-ref">DL_Timer_getCounterLoadControl</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer counter load control operation.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcountermode"><span class="std std-ref">DL_Timer_setCounterMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-count-mode"><span class="std std-ref">DL_TIMER_COUNT_MODE</span></a> countMode)<br>Configure timer counter couting mode.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-count-mode"><span class="std std-ref">DL_TIMER_COUNT_MODE</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-count-mode"><span class="std std-ref">DL_TIMER_COUNT_MODE</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcountermode"><span class="std std-ref">DL_Timer_getCounterMode</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer counter couting mode.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcountervalueafterenable"><span class="std std-ref">DL_Timer_setCounterValueAfterEnable</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-count-after-en"><span class="std std-ref">DL_TIMER_COUNT_AFTER_EN</span></a> cvae)<br>Configures counter value after enable.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-count-after-en"><span class="std std-ref">DL_TIMER_COUNT_AFTER_EN</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-count-after-en"><span class="std std-ref">DL_TIMER_COUNT_AFTER_EN</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcountervalueafterenable"><span class="std std-ref">DL_Timer_getCounterValueAfterEnable</span></a></strong>(GPTIMER_Regs * gptimer)<br>Returns counter value after enable cofiguration.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcounterrepeatmode"><span class="std std-ref">DL_Timer_setCounterRepeatMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-repeat-mode"><span class="std std-ref">DL_TIMER_REPEAT_MODE</span></a> repeatMode)<br>Configure timer repeat counter mode.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-repeat-mode"><span class="std std-ref">DL_TIMER_REPEAT_MODE</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-repeat-mode"><span class="std std-ref">DL_TIMER_REPEAT_MODE</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcounterrepeatmode"><span class="std std-ref">DL_Timer_getCounterRepeatMode</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer repeat counter mode.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-inittimermode"><span class="std std-ref">DL_Timer_initTimerMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__TimerConfig.html"><span class="std std-doc">DL_Timer_TimerConfig</span></a> * config)<br>Configure timer in one shot or periodic timer mode Initializes all the common configurable options for the TIMx peripheral when used in Timer mode. Any other custom configuration can be done after calling this API.</p></td>
 </tr>
-<tr class="row-odd"><td><p>void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-initcapturemode"><span class="std std-ref">DL_Timer_initCaptureMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a> * config)<br>Configure timer in edge count, period capture, edge time or pulse-width capture mode Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.</p></td>
-</tr>
 <tr class="row-even"><td><p>void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-initcapturetriggermode"><span class="std std-ref">DL_Timer_initCaptureTriggerMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a> * config)<br>Configure timer in edge count, period capture, edge time or pulse-width capture mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-timer-initcapturemode"><span class="std std-ref">DL_Timer_initCaptureMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a> * config)<br>Configure timer in edge count, period capture, edge time or pulse-width capture mode Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.</p></td>
 </tr>
 <tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-initcapturecombinedmode"><span class="std std-ref">DL_Timer_initCaptureCombinedMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CaptureCombinedConfig.html"><span class="std std-doc">DL_Timer_CaptureCombinedConfig</span></a> * config)<br>Configure timer in combined pulse-width and period capture Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.</p></td>
@@ -453,162 +407,159 @@
 <td><p><strong><a class="reference internal" href="#function-dl-timer-initcomparemode"><span class="std std-ref">DL_Timer_initCompareMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a> * config)<br>Configure timer in edge count compare mode Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API.</p></td>
 </tr>
 <tr class="row-odd"><td><p>void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-timer-initcomparetriggermode"><span class="std std-ref">DL_Timer_initCompareTriggerMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a> * config)<br>Configure timer in edge count compare mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API.</p></td>
-</tr>
-<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-initpwmmode"><span class="std std-ref">DL_Timer_initPWMMode</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="structDL__Timer__PWMConfig.html"><span class="std std-doc">DL_Timer_PWMConfig</span></a> * config)<br>Configure timer in Pulse Width Modulation Mode Initializes all the common configurable options for the TIMx peripheral when used in PWM mode. Any other custom configuration can be done after calling this API.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-resetcountermode"><span class="std std-ref">DL_Timer_resetCounterMode</span></a></strong>(GPTIMER_Regs * gptimer)<br>Reset register controlling counter operation.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecomparevalue"><span class="std std-ref">DL_Timer_setCaptureCompareValue</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t value, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets Timer Capture Compare Value.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecomparevalue"><span class="std std-ref">DL_Timer_getCaptureCompareValue</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Get Timer Capture Compare value.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecomparectl"><span class="std std-ref">DL_Timer_setCaptureCompareCtl</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t ccMode, uint32_t ccCondMask, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets Capture Compare Control configuration.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecomparectl"><span class="std std-ref">DL_Timer_getCaptureCompareCtl</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets Capture Compare Control configuration.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setsecondcompsrcdn"><span class="std std-ref">DL_Timer_setSecondCompSrcDn</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-sec-comp-down-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_EVT</span></a> secCompDn, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Configures source for second capture compare down event.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-down-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_EVT</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-down-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_EVT</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getsecondcompsrcdn"><span class="std std-ref">DL_Timer_getSecondCompSrcDn</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets source for second capture compare down event.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setsecondcompsrcup"><span class="std std-ref">DL_Timer_setSecondCompSrcUp</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-sec-comp-up-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_EVT</span></a> secCompUp, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Configures source for second capture compare up event.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-up-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_EVT</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-up-evt"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_EVT</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getsecondcompsrcup"><span class="std std-ref">DL_Timer_getSecondCompSrcUp</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets source for second capture compare down event.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enablesuppressionofcompevent"><span class="std std-ref">DL_Timer_enableSuppressionOfCompEvent</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Enables suppression of compare event if repeat counter is not equal to zero.</p></td>
 </tr>
-<tr class="row-odd"><td><p>void</p></td>
+<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disablesuppressionofcompevent"><span class="std std-ref">DL_Timer_disableSuppressionOfCompEvent</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Disables suppression of compare event if repeat counter is not equal to zero.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcaptcompupdatemethod"><span class="std std-ref">DL_Timer_setCaptCompUpdateMethod</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-update-method"><span class="std std-ref">DL_TIMER_CC_UPDATE_METHOD</span></a> ccUpdtMode, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Configures capture compare shadow register update method.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#enum-dl-timer-cc-update-method"><span class="std std-ref">DL_TIMER_CC_UPDATE_METHOD</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#enum-dl-timer-cc-update-method"><span class="std std-ref">DL_TIMER_CC_UPDATE_METHOD</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcaptcompupdatemethod"><span class="std std-ref">DL_Timer_getCaptCompUpdateMethod</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets capture compare shadow register update method.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecompareoutctl"><span class="std std-ref">DL_Timer_setCaptureCompareOutCtl</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t ccpIV, uint32_t ccpOInv, uint32_t ccpO, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets Capture Compare Output Control.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecompareoutctl"><span class="std std-ref">DL_Timer_getCaptureCompareOutCtl</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets Capture Compare Output Control.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecompareaction"><span class="std std-ref">DL_Timer_setCaptureCompareAction</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t actionsMask, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets actions of the signal generator.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecompareaction"><span class="std std-ref">DL_Timer_getCaptureCompareAction</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets actions of the signal generator.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setsecondcompactiondn"><span class="std std-ref">DL_Timer_setSecondCompActionDn</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-sec-comp-down-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_ACT_SEL</span></a> secCompDnAct, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Set second comparator down counting timer channel output action.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-down-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_ACT_SEL</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-down-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_DOWN_ACT_SEL</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getsecondcompactiondn"><span class="std std-ref">DL_Timer_getSecondCompActionDn</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets second comparator down counting timer channel output action.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setsecondcompactionup"><span class="std std-ref">DL_Timer_setSecondCompActionUp</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-sec-comp-up-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_ACT_SEL</span></a> secCompUpAct, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets second comparator up counting timer channel output action.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-up-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_ACT_SEL</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#enum-dl-timer-sec-comp-up-act-sel"><span class="std std-ref">DL_TIMER_SEC_COMP_UP_ACT_SEL</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getsecondcompactionup"><span class="std std-ref">DL_Timer_getSecondCompActionUp</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets second comparator up counting timer channel output action.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecompareinput"><span class="std std-ref">DL_Timer_setCaptureCompareInput</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t inv, uint32_t isel, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets Capture Compare Input.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecompareinput"><span class="std std-ref">DL_Timer_getCaptureCompareInput</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets Capture Compare Input.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcapturecompareinputfilter"><span class="std std-ref">DL_Timer_setCaptureCompareInputFilter</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t cpv, uint32_t fp, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Sets Capture Compare Input Filter.</p></td>
 </tr>
-<tr class="row-odd"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p>uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcapturecompareinputfilter"><span class="std std-ref">DL_Timer_getCaptureCompareInputFilter</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Gets Capture Compare Input Filter.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enablecapturecompareinputfilter"><span class="std std-ref">DL_Timer_enableCaptureCompareInputFilter</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Enables the capture compare input filter.</p></td>
 </tr>
-<tr class="row-odd"><td><p>void</p></td>
+<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disablecapturecompareinputfilter"><span class="std std-ref">DL_Timer_disableCaptureCompareInputFilter</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Disables the capture compare input filter.</p></td>
 </tr>
-<tr class="row-even"><td><p>bool</p></td>
+<tr class="row-odd"><td><p>bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-iscapturecompareinputfilterenabled"><span class="std std-ref">DL_Timer_isCaptureCompareInputFilterEnabled</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-cc-index"><span class="std std-ref">DL_TIMER_CC_INDEX</span></a> ccIndex)<br>Checks if the capture compare input filter is enabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setexternaltriggerevent"><span class="std std-ref">DL_Timer_setExternalTriggerEvent</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-ext-trig-sel"><span class="std std-ref">DL_TIMER_EXT_TRIG_SEL</span></a> trigSel)<br>Set External Trigger Event.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-ext-trig-sel"><span class="std std-ref">DL_TIMER_EXT_TRIG_SEL</span></a></p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-ext-trig-sel"><span class="std std-ref">DL_TIMER_EXT_TRIG_SEL</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getexternaltriggerevent"><span class="std std-ref">DL_Timer_getExternalTriggerEvent</span></a></strong>(GPTIMER_Regs * gptimer)<br>Gets External Trigger Event.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enableexternaltrigger"><span class="std std-ref">DL_Timer_enableExternalTrigger</span></a></strong>(GPTIMER_Regs * gptimer)<br>Enables external trigger.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disableexternaltrigger"><span class="std std-ref">DL_Timer_disableExternalTrigger</span></a></strong>(GPTIMER_Regs * gptimer)<br>Disables external trigger.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-isexternaltriggerenabled"><span class="std std-ref">DL_Timer_isExternalTriggerEnabled</span></a></strong>(GPTIMER_Regs * gptimer)<br>Checks if external trigger is enabled.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-startcounter"><span class="std std-ref">DL_Timer_startCounter</span></a></strong>(GPTIMER_Regs * gptimer)<br>Starts Timer Counter.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-stopcounter"><span class="std std-ref">DL_Timer_stopCounter</span></a></strong>(GPTIMER_Regs * gptimer)<br>Stops Timer Counter.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-isrunning"><span class="std std-ref">DL_Timer_isRunning</span></a></strong>(GPTIMER_Regs * gptimer)<br>Check if timer is actively running.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enableinterrupt"><span class="std std-ref">DL_Timer_enableInterrupt</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Enable timer interrupts.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disableinterrupt"><span class="std std-ref">DL_Timer_disableInterrupt</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Disable timer interrupts.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getenabledinterrupts"><span class="std std-ref">DL_Timer_getEnabledInterrupts</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Check which timer interrupts are enabled.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getenabledinterruptstatus"><span class="std std-ref">DL_Timer_getEnabledInterruptStatus</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Check interrupt flag of enabled timer interrupts.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getrawinterruptstatus"><span class="std std-ref">DL_Timer_getRawInterruptStatus</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Check interrupt flag of any timer interrupt.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-iidx"><span class="std std-ref">DL_TIMER_IIDX</span></a></p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-iidx"><span class="std std-ref">DL_TIMER_IIDX</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getpendinginterrupt"><span class="std std-ref">DL_Timer_getPendingInterrupt</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get highest priority pending timer interrupt.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-clearinterruptstatus"><span class="std std-ref">DL_Timer_clearInterruptStatus</span></a></strong>(GPTIMER_Regs * gptimer, uint32_t interruptMask)<br>Clear pending timer interrupts.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-enableevent"><span class="std std-ref">DL_Timer_enableEvent</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Enable timer event.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-disableevent"><span class="std std-ref">DL_Timer_disableEvent</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Disable timer event.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getenabledevents"><span class="std std-ref">DL_Timer_getEnabledEvents</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Check which timer events are enabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getenabledeventstatus"><span class="std std-ref">DL_Timer_getEnabledEventStatus</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Check event flag of enabled timer event.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getraweventsstatus"><span class="std std-ref">DL_Timer_getRawEventsStatus</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Check interrupt flag of any timer event.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-cleareventsstatus"><span class="std std-ref">DL_Timer_clearEventsStatus</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-event-route"><span class="std std-ref">DL_TIMER_EVENT_ROUTE</span></a> index, uint32_t eventMask)<br>Clear pending timer events.</p></td>
 </tr>
-<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-setcorehaltbehavior"><span class="std std-ref">DL_Timer_setCoreHaltBehavior</span></a></strong>(GPTIMER_Regs * gptimer, <a class="reference internal" href="#enum-dl-timer-core-halt"><span class="std std-ref">DL_TIMER_CORE_HALT</span></a> haltMode)<br>Configures timer behavior when the core is halted.</p></td>
 </tr>
-<tr class="row-odd"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-core-halt"><span class="std std-ref">DL_TIMER_CORE_HALT</span></a></p></td>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-timer-core-halt"><span class="std std-ref">DL_TIMER_CORE_HALT</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-timer-getcorehaltbehavior"><span class="std std-ref">DL_Timer_getCoreHaltBehavior</span></a></strong>(GPTIMER_Regs * gptimer)<br>Get timer behavior when the core is halted.</p></td>
 </tr>
 </tbody>
@@ -645,52 +596,52 @@
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-none"><span class="std std-ref">DL_TIMER_CC_ZCOND_NONE</span></a></strong> <br>No event generates zero pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-rise"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP or trigger assertion edge generates zero pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-rise"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP generates zero pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-fall"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP or trigger or de-assertion edge generates zero pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-fall"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP generates zero pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-edge"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates zero pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-zcond-trig-edge"><span class="std std-ref">DL_TIMER_CC_ZCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP generates zero pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-none"><span class="std std-ref">DL_TIMER_CC_LCOND_NONE</span></a></strong> <br>No event generates load pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-rise"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP or trigger assertion edge generates load pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-rise"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP generates load pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-fall"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP or trigger or de-assertion edge generates load pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-fall"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP generates load pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-edge"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates load pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-lcond-trig-edge"><span class="std std-ref">DL_TIMER_CC_LCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP generates load pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-timclk"><span class="std std-ref">DL_TIMER_CC_ACOND_TIMCLK</span></a></strong> <br>Each TIMCLK generates an advance pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-rise"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP or trigger assertion edge generates an advance pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-rise"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP generates an advance pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-fall"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP or trigger de-assertion edge generates an advance pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-fall"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP generates an advance pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-edge"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates an advance pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-edge"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP generates an advance pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-high"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_HIGH</span></a></strong> <br>CCP High or Trigger assertion generates an advance pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-acond-trig-high"><span class="std std-ref">DL_TIMER_CC_ACOND_TRIG_HIGH</span></a></strong> <br>CCP High generates an advance pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-nocapture"><span class="std std-ref">DL_TIMER_CC_CCOND_NOCAPTURE</span></a></strong> <br>None (never captures)</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-rise"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP or trigger assertion edge generates a capture pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-rise"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_RISE</span></a></strong> <br>Rising edge of CCP generates a capture pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-fall"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP or trigger de-assertion edge generates a capture pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-fall"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_FALL</span></a></strong> <br>Falling edge of CCP generates a capture pulse.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-edge"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP or trigger change (assertion/de-assertion edge) generates a capture pulse.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-ccond-trig-edge"><span class="std std-ref">DL_TIMER_CC_CCOND_TRIG_EDGE</span></a></strong> <br>Either edge of CCP generates a capture pulse.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-octl-init-val-low"><span class="std std-ref">DL_TIMER_CC_OCTL_INIT_VAL_LOW</span></a></strong> <br>CCP is low while output is disabled.</p></td>
@@ -798,87 +749,72 @@
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-ccp0"><span class="std std-ref">DL_TIMER_CC_IN_SEL_CCP0</span></a></strong> <br>CCP0 of the counter.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-trig"><span class="std std-ref">DL_TIMER_CC_IN_SEL_TRIG</span></a></strong> <br>Trigger.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-ccp-xor"><span class="std std-ref">DL_TIMER_CC_IN_SEL_CCP_XOR</span></a></strong> <br>XOR of CCP inputs as input source.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-comp0"><span class="std std-ref">DL_TIMER_CC_IN_SEL_COMP0</span></a></strong> <br>Comparator 0 output.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-comp1"><span class="std std-ref">DL_TIMER_CC_IN_SEL_COMP1</span></a></strong> <br>Comparator 1 output.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-cc-in-sel-comp2"><span class="std std-ref">DL_TIMER_CC_IN_SEL_COMP2</span></a></strong> <br>Comparator 2 output.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-input-filt-cpv-consec-per"><span class="std std-ref">DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER</span></a></strong> <br>Input filter uses a stricter consecutive period count.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-input-filt-cpv-voting"><span class="std std-ref">DL_TIMER_CC_INPUT_FILT_CPV_VOTING</span></a></strong> <br>Input filter uses majority voting.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-input-filt-fp-per-3"><span class="std std-ref">DL_TIMER_CC_INPUT_FILT_FP_PER_3</span></a></strong> <br>Sample period for the input filter is set to 3 TIMCLK.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-input-filt-fp-per-5"><span class="std std-ref">DL_TIMER_CC_INPUT_FILT_FP_PER_5</span></a></strong> <br>Sample period for the input filter is set to 5 TIMCLK.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-cc-input-filt-fp-per-8"><span class="std std-ref">DL_TIMER_CC_INPUT_FILT_FP_PER_8</span></a></strong> <br>Sample period for the input filter is set to 8 TIMCLK.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-zero-event"><span class="std std-ref">DL_TIMER_INTERRUPT_ZERO_EVENT</span></a></strong> <br>Timer zero interrupt.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-load-event"><span class="std std-ref">DL_TIMER_INTERRUPT_LOAD_EVENT</span></a></strong> <br>Timer load interrupt.</p></td>
 </tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc0-dn-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC0_DN_EVENT</span></a></strong> <br>Timer capture/compare 0 down interrupt.</p></td>
+</tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc0-dn-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC0_DN_EVENT</span></a></strong> <br>Timer capture for compare 0 down interrupt.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc1-dn-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC1_DN_EVENT</span></a></strong> <br>Timer capture/compare 1 down interrupt.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc1-dn-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC1_DN_EVENT</span></a></strong> <br>Timer capture for compare 1 down interrupt.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc0-up-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC0_UP_EVENT</span></a></strong> <br>Timer capture/compare 0 up interrupt.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc0-up-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC0_UP_EVENT</span></a></strong> <br>Timer capture for compare 0 up interrupt.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc1-up-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC1_UP_EVENT</span></a></strong> <br>Timer capture/compare 1 up interrupt.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-cc1-up-event"><span class="std std-ref">DL_TIMER_INTERRUPT_CC1_UP_EVENT</span></a></strong> <br>Timer capture for compare 1 up interrupt.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-interrupt-overflow-event"><span class="std std-ref">DL_TIMER_INTERRUPT_OVERFLOW_EVENT</span></a></strong> <br>Timer over flow interrupt.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-event-zero-event"><span class="std std-ref">DL_TIMER_EVENT_ZERO_EVENT</span></a></strong> <br>Timer zero event.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-event-load-event"><span class="std std-ref">DL_TIMER_EVENT_LOAD_EVENT</span></a></strong> <br>Timer load event.</p></td>
 </tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc0-dn-event"><span class="std std-ref">DL_TIMER_EVENT_CC0_DN_EVENT</span></a></strong> <br>Timer capture/compare 0 down event.</p></td>
+</tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc0-dn-event"><span class="std std-ref">DL_TIMER_EVENT_CC0_DN_EVENT</span></a></strong> <br>Timer capture for compare 0 down event.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc1-dn-event"><span class="std std-ref">DL_TIMER_EVENT_CC1_DN_EVENT</span></a></strong> <br>Timer capture/compare 1 down event.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc1-dn-event"><span class="std std-ref">DL_TIMER_EVENT_CC1_DN_EVENT</span></a></strong> <br>Timer capture for compare 1 down event.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc0-up-event"><span class="std std-ref">DL_TIMER_EVENT_CC0_UP_EVENT</span></a></strong> <br>Timer capture/compare 0 up event.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc0-up-event"><span class="std std-ref">DL_TIMER_EVENT_CC0_UP_EVENT</span></a></strong> <br>Timer capture for compare 0 up event.</p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc1-up-event"><span class="std std-ref">DL_TIMER_EVENT_CC1_UP_EVENT</span></a></strong> <br>Timer capture/compare 1 up event.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-dl-timer-event-cc1-up-event"><span class="std std-ref">DL_TIMER_EVENT_CC1_UP_EVENT</span></a></strong> <br>Timer capture for compare 1 up event.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-event-overflow-event"><span class="std std-ref">DL_TIMER_EVENT_OVERFLOW_EVENT</span></a></strong> <br>Timer over flow event.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-ccp0-dis-out-adv-force-low"><span class="std std-ref">DL_TIMER_CCP0_DIS_OUT_ADV_FORCE_LOW</span></a></strong> <br>CCP0 output is forced low when timer is disabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-ccp0-dis-out-adv-set-by-octl"><span class="std std-ref">DL_TIMER_CCP0_DIS_OUT_ADV_SET_BY_OCTL</span></a></strong> <br>CCP0 output is set by the OCTL when timer is disabled.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-ccp1-dis-out-adv-force-low"><span class="std std-ref">DL_TIMER_CCP1_DIS_OUT_ADV_FORCE_LOW</span></a></strong> <br>CCP1 output is forced low when timer is disabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-dl-timer-ccp1-dis-out-adv-set-by-octl"><span class="std std-ref">DL_TIMER_CCP1_DIS_OUT_ADV_SET_BY_OCTL</span></a></strong> <br>CCP1 output is set by the OCTL when timer is disabled.</p></td>
 </tr>
 </tbody>
@@ -1142,27 +1078,27 @@
 <tbody>
 <tr class="row-even"><td><p>DL_TIMER_CAPTURE_MODE_EDGE_TIME</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in edge time capture mode and timer is configured ! in down counting mode</p></td>
+<td><p>Edge time capture mode, Down counting mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in period capture mode and timer is configured ! in down counting mode</p></td>
+<td><p>Period capture mode, Down counting mode</p></td>
 </tr>
 <tr class="row-even"><td><p>DL_TIMER_CAPTURE_MODE_PULSE_WIDTH</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in pulse width capture mode and timer is configured ! in down counting mode</p></td>
+<td><p>Pulse width capture mode, Down counting mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in edge time capture mode and timer is configured ! in up counting mode</p></td>
+<td><p>Edge time capture mode, Up counting mode</p></td>
 </tr>
 <tr class="row-even"><td><p>DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in period capture mode and timer is configured ! in up counting mode</p></td>
+<td><p>Period capture mode, Up counting mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in pulse width capture mode and timer is configured ! in up counting mode</p></td>
+<td><p>Pulse width capture mode, Up counting mode</p></td>
 </tr>
 </tbody>
 </table>
@@ -1180,11 +1116,11 @@
 <tbody>
 <tr class="row-even"><td><p>DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in pulse width and period mode and timer is configured ! in down counting mode</p></td>
+<td><p>Combined pulse width and period mode, Down counting mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in pulse width and period mode and timer is configured ! in up counting mode</p></td>
+<td><p>Combined pulse width and period mode, Up counting mode</p></td>
 </tr>
 </tbody>
 </table>
@@ -1202,15 +1138,15 @@
 <tbody>
 <tr class="row-even"><td><p>DL_TIMER_COMPARE_MODE_EDGE_COUNT</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in edge count mode and timer is configured ! in down counting mode</p></td>
+<td><p>Edge count mode, Down counting mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in edge count mode and timer is configured ! in up counting mode</p></td>
+<td><p>Edge count mode, Up counting mode</p></td>
 </tr>
 <tr class="row-even"><td><p>DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN</p></td>
 <td><p></p></td>
-<td><p>Configures Timer in edge count mode and timer is configured ! in up/down counting mode</p></td>
+<td><p>Edge count mode, Up/Down counting mode</p></td>
 </tr>
 </tbody>
 </table>
@@ -1304,6 +1240,10 @@
 <td><p>GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL</p></td>
 <td><p>Selects falling edge detection</p></td>
 </tr>
+<tr class="row-even"><td><p>DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE</p></td>
+<td><p>GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE</p></td>
+<td><p>Selects both falling and rising edge detection</p></td>
+</tr>
 </tbody>
 </table>
 <p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CAPTURE_EDGE_DETECTION_MODE</span></a>.</p>
@@ -1360,88 +1300,6 @@
 </table>
 <p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_PWM_MODE</span></a>.</p>
 </section>
-<section id="enum-dl-timer-cross-trig-src">
-<h3>enum DL_TIMER_CROSS_TRIG_SRC<a class="headerlink" href="#enum-dl-timer-cross-trig-src" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_TIMER_CROSS_TRIG_SRC_ZERO</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_Z</p></td>
-<td><p>Use Zero event as cross trigger source</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_CROSS_TRIG_SRC_LOAD</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_L</p></td>
-<td><p>Use Load event as cross trigger source</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_CROSS_TRIG_SRC_CCD0</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD0</p></td>
-<td><p>Use Capture Compare Down 0 event as cross trigger source.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_CROSS_TRIG_SRC_CCD1</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCD1</p></td>
-<td><p>Use Capture Compare Down 1 event as cross trigger source.</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_CROSS_TRIG_SRC_CCU0</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU0</p></td>
-<td><p>Use Capture Compare Up 0 event as cross trigger source.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_CROSS_TRIG_SRC_CCU1</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTTRIGSEL_CCU1</p></td>
-<td><p>Use Capture Compare Up 1 event as cross trigger source.</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIG_SRC</span></a>.</p>
-</section>
-<section id="enum-dl-timer-cross-trigger-input">
-<h3>enum DL_TIMER_CROSS_TRIGGER_INPUT<a class="headerlink" href="#enum-dl-timer-cross-trigger-input" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_TIMER_CROSS_TRIGGER_INPUT_ENABLED</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTEN_ENABLE</p></td>
-<td><p>Cross Triggering through subscriber ports enabled</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_CROSS_TRIGGER_INPUT_DISABLED</p></td>
-<td><p>GPTIMER_CTTRIGCTL_EVTCTEN_DISABLED</p></td>
-<td><p>Cross Triggering through subscriber ports disabled</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIGGER_INPUT</span></a>.</p>
-</section>
-<section id="enum-dl-timer-cross-trigger-mode">
-<h3>enum DL_TIMER_CROSS_TRIGGER_MODE<a class="headerlink" href="#enum-dl-timer-cross-trigger-mode" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_TIMER_CROSS_TRIGGER_MODE_ENABLED</p></td>
-<td><p>GPTIMER_CTTRIGCTL_CTEN_ENABLE</p></td>
-<td><p>Cross Triggering Enabled</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_CROSS_TRIGGER_MODE_DISABLED</p></td>
-<td><p>GPTIMER_CTTRIGCTL_CTEN_DISABLED</p></td>
-<td><p>Cross Triggering Disabled</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_CROSS_TRIGGER_MODE</span></a>.</p>
-</section>
 <section id="enum-dl-timer-iidx">
 <h3>enum DL_TIMER_IIDX<a class="headerlink" href="#enum-dl-timer-iidx" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -1468,14 +1326,6 @@
 <td><p>GPTIMER_CPU_INT_IIDX_STAT_CCD1</p></td>
 <td><p>Timer interrupt index for compare 1 down interrupt</p></td>
 </tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_CC2_DN</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCD2</p></td>
-<td><p>Timer interrupt index for compare 2 down interrupt</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_CC3_DN</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCD3</p></td>
-<td><p>Timer interrupt index for compare 3 down interrupt</p></td>
-</tr>
 <tr class="row-even"><td><p>DL_TIMER_IIDX_CC0_UP</p></td>
 <td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU0</p></td>
 <td><p>Timer interrupt index for compare 0 up interrupt</p></td>
@@ -1484,93 +1334,13 @@
 <td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU1</p></td>
 <td><p>Timer interrupt index for compare 1 up interrupt</p></td>
 </tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_CC2_UP</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU2</p></td>
-<td><p>Timer interrupt index for compare 2 up interrupt</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_CC3_UP</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU3</p></td>
-<td><p>Timer interrupt index for compare 3 up interrupt</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_CC4_DN</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCD4</p></td>
-<td><p>Timer interrupt index for compare 4 down interrupt</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_CC5_DN</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCD5</p></td>
-<td><p>Timer interrupt index for compare 5 down interrupt</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_CC4_UP</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU4</p></td>
-<td><p>Timer interrupt index for compare 4 up interrupt</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_CC5_UP</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_CCU5</p></td>
-<td><p>Timer interrupt index for compare 5 up interrupt</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_FAULT</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_F</p></td>
-<td><p>Timer interrupt index for fault interrupt</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_OVERFLOW</p></td>
+<tr class="row-even"><td><p>DL_TIMER_IIDX_OVERFLOW</p></td>
 <td><p>GPTIMER_CPU_INT_IIDX_STAT_TOV</p></td>
 <td><p>Timer interrupt index for timer overflow interrupt</p></td>
-</tr>
-<tr class="row-even"><td><p>DL_TIMER_IIDX_REPEAT_COUNT</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_REPC</p></td>
-<td><p>Timer interrupt index for repeat counter</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_IIDX_DIR_CHANGE</p></td>
-<td><p>GPTIMER_CPU_INT_IIDX_STAT_DC</p></td>
-<td><p>Timer interrupt index for direction change interrupt</p></td>
 </tr>
 </tbody>
 </table>
 <p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_IIDX</span></a>.</p>
-</section>
-<section id="enum-dl-timer-publisher-index">
-<h3>enum DL_TIMER_PUBLISHER_INDEX<a class="headerlink" href="#enum-dl-timer-publisher-index" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_TIMER_PUBLISHER_INDEX_0</p></td>
-<td><p>0</p></td>
-<td><p>TIMER Publisher index 0</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_PUBLISHER_INDEX_1</p></td>
-<td><p>1</p></td>
-<td><p>TIMER Publisher index 1</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_PUBLISHER_INDEX</span></a>.</p>
-</section>
-<section id="enum-dl-timer-subscriber-index">
-<h3>enum DL_TIMER_SUBSCRIBER_INDEX<a class="headerlink" href="#enum-dl-timer-subscriber-index" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_TIMER_SUBSCRIBER_INDEX_0</p></td>
-<td><p>0</p></td>
-<td><p>TIMER Subscriber index 0</p></td>
-</tr>
-<tr class="row-odd"><td><p>DL_TIMER_SUBSCRIBER_INDEX_1</p></td>
-<td><p>1</p></td>
-<td><p>TIMER Subscriber index 1</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_TIMER_SUBSCRIBER_INDEX</span></a>.</p>
 </section>
 <section id="enum-dl-timer-event-route">
 <h3>enum DL_TIMER_EVENT_ROUTE<a class="headerlink" href="#enum-dl-timer-event-route" title="Link to this heading"></a></h3>
@@ -1582,13 +1352,13 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>DL_TIMER_EVENT_ROUTE_1</p></td>
+<tr class="row-even"><td><p>DL_TIMER_GEN_EVENT0</p></td>
 <td><p>0</p></td>
-<td><p>TIMER event route 1</p></td>
+<td><p>TIMER GEN_EVENT0</p></td>
 </tr>
-<tr class="row-odd"><td><p>DL_TIMER_EVENT_ROUTE_2</p></td>
+<tr class="row-odd"><td><p>DL_TIMER_GEN_EVENT1</p></td>
 <td><p>1</p></td>
-<td><p>TIMER event route 2</p></td>
+<td><p>TIMER GEN_EVENT1</p></td>
 </tr>
 </tbody>
 </table>
@@ -1750,7 +1520,7 @@
 </tr>
 <tr class="row-even"><td><p>DL_TIMER_REPEAT_MODE_ENABLED_DEBUG</p></td>
 <td><p>GPTIMER_CTRCTL_REPEAT_REPEAT_3</p></td>
-<td><p>Continues to advance following a zero event if the debug mode is not in ! effect, or following the release of the debug mode</p></td>
+<td><p>Continues to advance following a zero event if the debug mode is not in effect, or following the release of the debug mode</p></td>
 </tr>
 </tbody>
 </table>
@@ -2184,139 +1954,6 @@
 <li><p>false if clock is disabled</p></li>
 </ul>
 </section>
-<section id="function-dl-timer-configcrosstrigger">
-<h3>function DL_Timer_configCrossTrigger<a class="headerlink" href="#function-dl-timer-configcrosstrigger" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_configCrossTrigger</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIG_SRC</span> <span class="n">ctSource</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIGGER_INPUT</span> <span class="n">enInTrigCond</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIGGER_MODE</span> <span class="n">enCrossTrig</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Configure Cross Timer Trigger.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>ctSource</strong> Selects cross trigger source. <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a></p></li>
-<li><p><strong>enInTrigCond</strong> Cofigures Input Trigger Conditions to the Timer module as a condition for Cross Triggers * <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a></p></li>
-<li><p><strong>enCrossTrig</strong> Configures Timer Cross trigger <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a></p></li>
-</ul>
-</section>
-<section id="function-dl-timer-configcrosstriggersrc">
-<h3>function DL_Timer_configCrossTriggerSrc<a class="headerlink" href="#function-dl-timer-configcrosstriggersrc" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_configCrossTriggerSrc</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIG_SRC</span> <span class="n">ctSource</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Configure Cross Timer Trigger source.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>ctSource</strong> Selects cross trigger source. <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a></p></li>
-</ul>
-</section>
-<section id="function-dl-timer-configcrosstriggerinputcond">
-<h3>function DL_Timer_configCrossTriggerInputCond<a class="headerlink" href="#function-dl-timer-configcrosstriggerinputcond" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_configCrossTriggerInputCond</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIGGER_INPUT</span> <span class="n">enInTrigCond</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Enables/DIsables Input Trigger condition for Cross Timer Trigger.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>enInTrigCond</strong> Cofigures Input Trigger Conditions to the Timer module as a condition for Cross Triggers <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a></p></li>
-</ul>
-</section>
-<section id="function-dl-timer-configcrosstriggerenable">
-<h3>function DL_Timer_configCrossTriggerEnable<a class="headerlink" href="#function-dl-timer-configcrosstriggerenable" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_configCrossTriggerEnable</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_TIMER_CROSS_TRIGGER_MODE</span> <span class="n">enCrossTrig</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Enable/Disable Cross Timer Trigger.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>enCrossTrig</strong> Configures Timer Cross trigger <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a></p></li>
-</ul>
-</section>
-<section id="function-dl-timer-getcrosstriggerconfig">
-<h3>function DL_Timer_getCrossTriggerConfig<a class="headerlink" href="#function-dl-timer-getcrosstriggerconfig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_Timer_getCrossTriggerConfig</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Get Cross Timer Trigger configuration.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-</ul>
-<p><strong>Return</strong>: Bitwise OR of <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a>, <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a>, <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a>,</p>
-</section>
-<section id="function-dl-timer-getcrosstriggersrc">
-<h3>function DL_Timer_getCrossTriggerSrc<a class="headerlink" href="#function-dl-timer-getcrosstriggersrc" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">DL_TIMER_CROSS_TRIG_SRC</span> <span class="n">DL_Timer_getCrossTriggerSrc</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Get Cross Timer Trigger source.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-</ul>
-<p><strong>Return</strong>: One of <a class="reference internal" href="#enum-dl-timer-cross-trig-src"><span class="std std-ref">DL_TIMER_CROSS_TRIG_SRC</span></a></p>
-</section>
-<section id="function-dl-timer-getcrosstriggerinputcond">
-<h3>function DL_Timer_getCrossTriggerInputCond<a class="headerlink" href="#function-dl-timer-getcrosstriggerinputcond" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">DL_TIMER_CROSS_TRIGGER_INPUT</span> <span class="n">DL_Timer_getCrossTriggerInputCond</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Get Input Trigger condition for Cross Timer Trigger.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-</ul>
-<p><strong>Return</strong>: One of <a class="reference internal" href="#enum-dl-timer-cross-trigger-input"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_INPUT</span></a></p>
-</section>
-<section id="function-dl-timer-getcrosstriggerenable">
-<h3>function DL_Timer_getCrossTriggerEnable<a class="headerlink" href="#function-dl-timer-getcrosstriggerenable" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">DL_TIMER_CROSS_TRIGGER_MODE</span> <span class="n">DL_Timer_getCrossTriggerEnable</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Checks if Cross Timer Trigger is enabled or disabled.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-</ul>
-<p><strong>Return</strong>: One of <a class="reference internal" href="#enum-dl-timer-cross-trigger-mode"><span class="std std-ref">DL_TIMER_CROSS_TRIGGER_MODE</span></a></p>
-</section>
-<section id="function-dl-timer-generatecrosstrigger">
-<h3>function DL_Timer_generateCrossTrigger<a class="headerlink" href="#function-dl-timer-generatecrosstrigger" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_generateCrossTrigger</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Generates a synchronized trigger condition across all trigger enabled Timer instances.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-</ul>
-</section>
 <section id="function-dl-timer-enableshadowfeatures">
 <h3>function DL_Timer_enableShadowFeatures<a class="headerlink" href="#function-dl-timer-enableshadowfeatures" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_Timer_enableShadowFeatures</span><span class="p">(</span>
@@ -2612,21 +2249,6 @@
 <li><p><strong>config</strong> Pointer to the mode configuration struct <a class="reference internal" href="structDL__Timer__CaptureConfig.html"><span class="std std-doc">DL_Timer_CaptureConfig</span></a>.</p></li>
 </ul>
 </section>
-<section id="function-dl-timer-initcapturetriggermode">
-<h3>function DL_Timer_initCaptureTriggerMode<a class="headerlink" href="#function-dl-timer-initcapturetriggermode" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_Timer_initCaptureTriggerMode</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_Timer_CaptureTriggerConfig</span> <span class="o">*</span> <span class="n">config</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Configure timer in edge count, period capture, edge time or pulse-width capture mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Capture mode. Any other custom configuration can be done after calling this API.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>config</strong> Pointer to the mode configuration struct <a class="reference internal" href="structDL__Timer__CaptureTriggerConfig.html"><span class="std std-doc">DL_Timer_CaptureTriggerConfig</span></a>.</p></li>
-</ul>
-</section>
 <section id="function-dl-timer-initcapturecombinedmode">
 <h3>function DL_Timer_initCaptureCombinedMode<a class="headerlink" href="#function-dl-timer-initcapturecombinedmode" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_Timer_initCaptureCombinedMode</span><span class="p">(</span>
@@ -2655,21 +2277,6 @@
 <ul class="simple">
 <li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
 <li><p><strong>config</strong> Pointer to the mode configuration struct <a class="reference internal" href="structDL__Timer__CompareConfig.html"><span class="std std-doc">DL_Timer_CompareConfig</span></a>.</p></li>
-</ul>
-</section>
-<section id="function-dl-timer-initcomparetriggermode">
-<h3>function DL_Timer_initCompareTriggerMode<a class="headerlink" href="#function-dl-timer-initcomparetriggermode" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">DL_Timer_initCompareTriggerMode</span><span class="p">(</span>
-    <span class="n">GPTIMER_Regs</span> <span class="o">*</span> <span class="n">gptimer</span><span class="p">,</span>
-    <span class="n">DL_Timer_CompareTriggerConfig</span> <span class="o">*</span> <span class="n">config</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>Configure timer in edge count compare mode using the trigger as input source Initializes all the common configurable options for the TIMx peripheral when used in Compare mode. Any other custom configuration can be done after calling this API.</p>
-<p><strong>Parameters</strong>:</p>
-<ul class="simple">
-<li><p><strong>gptimer</strong> Pointer to the register overlay for the peripheral</p></li>
-<li><p><strong>config</strong> Pointer to the mode configuration struct <a class="reference internal" href="structDL__Timer__CompareTriggerConfig.html"><span class="std std-doc">DL_Timer_CompareTriggerConfig</span></a>.</p></li>
 </ul>
 </section>
 <section id="function-dl-timer-initpwmmode">
@@ -3606,21 +3213,21 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ZCOND_TRIG_RISE (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_RISE)</span>
 </pre></div>
 </div>
-<p>Rising edge of CCP or trigger assertion edge generates zero pulse.</p>
+<p>Rising edge of CCP generates zero pulse.</p>
 </section>
 <section id="define-dl-timer-cc-zcond-trig-fall">
 <h3>define DL_TIMER_CC_ZCOND_TRIG_FALL<a class="headerlink" href="#define-dl-timer-cc-zcond-trig-fall" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ZCOND_TRIG_FALL (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_FALL)</span>
 </pre></div>
 </div>
-<p>Falling edge of CCP or trigger or de-assertion edge generates zero pulse.</p>
+<p>Falling edge of CCP generates zero pulse.</p>
 </section>
 <section id="define-dl-timer-cc-zcond-trig-edge">
 <h3>define DL_TIMER_CC_ZCOND_TRIG_EDGE<a class="headerlink" href="#define-dl-timer-cc-zcond-trig-edge" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ZCOND_TRIG_EDGE (GPTIMER_CCCTL_01_ZCOND_CC_TRIG_EDGE)</span>
 </pre></div>
 </div>
-<p>Either edge of CCP or trigger change (assertion/de-assertion edge) generates zero pulse.</p>
+<p>Either edge of CCP generates zero pulse.</p>
 </section>
 <section id="define-dl-timer-cc-lcond-none">
 <h3>define DL_TIMER_CC_LCOND_NONE<a class="headerlink" href="#define-dl-timer-cc-lcond-none" title="Link to this heading"></a></h3>
@@ -3634,21 +3241,21 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_LCOND_TRIG_RISE (GPTIMER_CCCTL_01_LCOND_CC_TRIG_RISE)</span>
 </pre></div>
 </div>
-<p>Rising edge of CCP or trigger assertion edge generates load pulse.</p>
+<p>Rising edge of CCP generates load pulse.</p>
 </section>
 <section id="define-dl-timer-cc-lcond-trig-fall">
 <h3>define DL_TIMER_CC_LCOND_TRIG_FALL<a class="headerlink" href="#define-dl-timer-cc-lcond-trig-fall" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_LCOND_TRIG_FALL (GPTIMER_CCCTL_01_LCOND_CC_TRIG_FALL)</span>
 </pre></div>
 </div>
-<p>Falling edge of CCP or trigger or de-assertion edge generates load pulse.</p>
+<p>Falling edge of CCP generates load pulse.</p>
 </section>
 <section id="define-dl-timer-cc-lcond-trig-edge">
 <h3>define DL_TIMER_CC_LCOND_TRIG_EDGE<a class="headerlink" href="#define-dl-timer-cc-lcond-trig-edge" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_LCOND_TRIG_EDGE (GPTIMER_CCCTL_01_LCOND_CC_TRIG_EDGE)</span>
 </pre></div>
 </div>
-<p>Either edge of CCP or trigger change (assertion/de-assertion edge) generates load pulse.</p>
+<p>Either edge of CCP generates load pulse.</p>
 </section>
 <section id="define-dl-timer-cc-acond-timclk">
 <h3>define DL_TIMER_CC_ACOND_TIMCLK<a class="headerlink" href="#define-dl-timer-cc-acond-timclk" title="Link to this heading"></a></h3>
@@ -3662,28 +3269,28 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ACOND_TRIG_RISE (GPTIMER_CCCTL_01_ACOND_CC_TRIG_RISE)</span>
 </pre></div>
 </div>
-<p>Rising edge of CCP or trigger assertion edge generates an advance pulse.</p>
+<p>Rising edge of CCP generates an advance pulse.</p>
 </section>
 <section id="define-dl-timer-cc-acond-trig-fall">
 <h3>define DL_TIMER_CC_ACOND_TRIG_FALL<a class="headerlink" href="#define-dl-timer-cc-acond-trig-fall" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ACOND_TRIG_FALL (GPTIMER_CCCTL_01_ACOND_CC_TRIG_FALL)</span>
 </pre></div>
 </div>
-<p>Falling edge of CCP or trigger de-assertion edge generates an advance pulse.</p>
+<p>Falling edge of CCP generates an advance pulse.</p>
 </section>
 <section id="define-dl-timer-cc-acond-trig-edge">
 <h3>define DL_TIMER_CC_ACOND_TRIG_EDGE<a class="headerlink" href="#define-dl-timer-cc-acond-trig-edge" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ACOND_TRIG_EDGE (GPTIMER_CCCTL_01_ACOND_CC_TRIG_EDGE)</span>
 </pre></div>
 </div>
-<p>Either edge of CCP or trigger change (assertion/de-assertion edge) generates an advance pulse.</p>
+<p>Either edge of CCP generates an advance pulse.</p>
 </section>
 <section id="define-dl-timer-cc-acond-trig-high">
 <h3>define DL_TIMER_CC_ACOND_TRIG_HIGH<a class="headerlink" href="#define-dl-timer-cc-acond-trig-high" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_ACOND_TRIG_HIGH (GPTIMER_CCCTL_01_ACOND_CC_TRIG_HIGH)</span>
 </pre></div>
 </div>
-<p>CCP High or Trigger assertion generates an advance pulse.</p>
+<p>CCP High generates an advance pulse.</p>
 </section>
 <section id="define-dl-timer-cc-ccond-nocapture">
 <h3>define DL_TIMER_CC_CCOND_NOCAPTURE<a class="headerlink" href="#define-dl-timer-cc-ccond-nocapture" title="Link to this heading"></a></h3>
@@ -3697,21 +3304,21 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_CCOND_TRIG_RISE (GPTIMER_CCCTL_01_CCOND_CC_TRIG_RISE)</span>
 </pre></div>
 </div>
-<p>Rising edge of CCP or trigger assertion edge generates a capture pulse.</p>
+<p>Rising edge of CCP generates a capture pulse.</p>
 </section>
 <section id="define-dl-timer-cc-ccond-trig-fall">
 <h3>define DL_TIMER_CC_CCOND_TRIG_FALL<a class="headerlink" href="#define-dl-timer-cc-ccond-trig-fall" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_CCOND_TRIG_FALL (GPTIMER_CCCTL_01_CCOND_CC_TRIG_FALL)</span>
 </pre></div>
 </div>
-<p>Falling edge of CCP or trigger de-assertion edge generates a capture pulse.</p>
+<p>Falling edge of CCP generates a capture pulse.</p>
 </section>
 <section id="define-dl-timer-cc-ccond-trig-edge">
 <h3>define DL_TIMER_CC_CCOND_TRIG_EDGE<a class="headerlink" href="#define-dl-timer-cc-ccond-trig-edge" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_CCOND_TRIG_EDGE (GPTIMER_CCCTL_01_CCOND_CC_TRIG_EDGE)</span>
 </pre></div>
 </div>
-<p>Either edge of CCP or trigger change (assertion/de-assertion edge) generates a capture pulse.</p>
+<p>Either edge of CCP generates a capture pulse.</p>
 </section>
 <section id="define-dl-timer-cc-octl-init-val-low">
 <h3>define DL_TIMER_CC_OCTL_INIT_VAL_LOW<a class="headerlink" href="#define-dl-timer-cc-octl-init-val-low" title="Link to this heading"></a></h3>
@@ -3958,41 +3565,6 @@
 </div>
 <p>CCP0 of the counter.</p>
 </section>
-<section id="define-dl-timer-cc-in-sel-trig">
-<h3>define DL_TIMER_CC_IN_SEL_TRIG<a class="headerlink" href="#define-dl-timer-cc-in-sel-trig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_IN_SEL_TRIG (GPTIMER_IFCTL_01_ISEL_TRIG_INPUT)</span>
-</pre></div>
-</div>
-<p>Trigger.</p>
-</section>
-<section id="define-dl-timer-cc-in-sel-ccp-xor">
-<h3>define DL_TIMER_CC_IN_SEL_CCP_XOR<a class="headerlink" href="#define-dl-timer-cc-in-sel-ccp-xor" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_IN_SEL_CCP_XOR (GPTIMER_IFCTL_01_ISEL_CCP_XOR)</span>
-</pre></div>
-</div>
-<p>XOR of CCP inputs as input source.</p>
-</section>
-<section id="define-dl-timer-cc-in-sel-comp0">
-<h3>define DL_TIMER_CC_IN_SEL_COMP0<a class="headerlink" href="#define-dl-timer-cc-in-sel-comp0" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_IN_SEL_COMP0 (GPTIMER_IFCTL_01_ISEL_CCP_COMP0)</span>
-</pre></div>
-</div>
-<p>Comparator 0 output.</p>
-</section>
-<section id="define-dl-timer-cc-in-sel-comp1">
-<h3>define DL_TIMER_CC_IN_SEL_COMP1<a class="headerlink" href="#define-dl-timer-cc-in-sel-comp1" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_IN_SEL_COMP1 (GPTIMER_IFCTL_01_ISEL_CCP_COMP1)</span>
-</pre></div>
-</div>
-<p>Comparator 1 output.</p>
-</section>
-<section id="define-dl-timer-cc-in-sel-comp2">
-<h3>define DL_TIMER_CC_IN_SEL_COMP2<a class="headerlink" href="#define-dl-timer-cc-in-sel-comp2" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_IN_SEL_COMP2 (GPTIMER_IFCTL_01_ISEL_CCP_COMP2)</span>
-</pre></div>
-</div>
-<p>Comparator 2 output.</p>
-</section>
 <section id="define-dl-timer-cc-input-filt-cpv-consec-per">
 <h3>define DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER<a class="headerlink" href="#define-dl-timer-cc-input-filt-cpv-consec-per" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER (GPTIMER_IFCTL_01_CPV_CONSECUTIVE)</span>
@@ -4047,28 +3619,28 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_INTERRUPT_CC0_DN_EVENT (GPTIMER_CPU_INT_IMASK_CCD0_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 0 down interrupt.</p>
+<p>Timer capture/compare 0 down interrupt.</p>
 </section>
 <section id="define-dl-timer-interrupt-cc1-dn-event">
 <h3>define DL_TIMER_INTERRUPT_CC1_DN_EVENT<a class="headerlink" href="#define-dl-timer-interrupt-cc1-dn-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_INTERRUPT_CC1_DN_EVENT (GPTIMER_CPU_INT_IMASK_CCD1_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 1 down interrupt.</p>
+<p>Timer capture/compare 1 down interrupt.</p>
 </section>
 <section id="define-dl-timer-interrupt-cc0-up-event">
 <h3>define DL_TIMER_INTERRUPT_CC0_UP_EVENT<a class="headerlink" href="#define-dl-timer-interrupt-cc0-up-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_INTERRUPT_CC0_UP_EVENT (GPTIMER_CPU_INT_IMASK_CCU0_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 0 up interrupt.</p>
+<p>Timer capture/compare 0 up interrupt.</p>
 </section>
 <section id="define-dl-timer-interrupt-cc1-up-event">
 <h3>define DL_TIMER_INTERRUPT_CC1_UP_EVENT<a class="headerlink" href="#define-dl-timer-interrupt-cc1-up-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_INTERRUPT_CC1_UP_EVENT (GPTIMER_CPU_INT_IMASK_CCU1_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 1 up interrupt.</p>
+<p>Timer capture/compare 1 up interrupt.</p>
 </section>
 <section id="define-dl-timer-interrupt-overflow-event">
 <h3>define DL_TIMER_INTERRUPT_OVERFLOW_EVENT<a class="headerlink" href="#define-dl-timer-interrupt-overflow-event" title="Link to this heading"></a></h3>
@@ -4096,28 +3668,28 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_EVENT_CC0_DN_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCD0_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 0 down event.</p>
+<p>Timer capture/compare 0 down event.</p>
 </section>
 <section id="define-dl-timer-event-cc1-dn-event">
 <h3>define DL_TIMER_EVENT_CC1_DN_EVENT<a class="headerlink" href="#define-dl-timer-event-cc1-dn-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_EVENT_CC1_DN_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCD1_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 1 down event.</p>
+<p>Timer capture/compare 1 down event.</p>
 </section>
 <section id="define-dl-timer-event-cc0-up-event">
 <h3>define DL_TIMER_EVENT_CC0_UP_EVENT<a class="headerlink" href="#define-dl-timer-event-cc0-up-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_EVENT_CC0_UP_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCU0_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 0 up event.</p>
+<p>Timer capture/compare 0 up event.</p>
 </section>
 <section id="define-dl-timer-event-cc1-up-event">
 <h3>define DL_TIMER_EVENT_CC1_UP_EVENT<a class="headerlink" href="#define-dl-timer-event-cc1-up-event" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_TIMER_EVENT_CC1_UP_EVENT (GPTIMER_GEN_EVENT0_IMASK_CCU1_SET)</span>
 </pre></div>
 </div>
-<p>Timer capture for compare 1 up event.</p>
+<p>Timer capture/compare 1 up event.</p>
 </section>
 <section id="define-dl-timer-event-overflow-event">
 <h3>define DL_TIMER_EVENT_OVERFLOW_EVENT<a class="headerlink" href="#define-dl-timer-event-overflow-event" title="Link to this heading"></a></h3>

@@ -85,9 +85,10 @@ let config = [
     {
         name        : "independentNameMode",
         displayName : "Independent Name Mode",
-        description : 'Select the application name of the channel for this SOC and do not append the ADC instance name.',
-        longDescription : 'When this option is checked, the #define generated for this SOC name will not include the ADC instance name prepend. Instead it will be a unique name. ' +
-                            'Also it will trigger the generation of a new #define for the BASE of this SOC following the format "SOCx Name"_BASE ',
+        description : 'Select the application name of the SEQ and do not append the ADC instance name.',
+        longDescription : 'When this option is checked, the #define generated for this SEQ name will not include the ADC instance name prepend. Instead it will be a unique name. ' +
+                            'The following additional #defines are also generated: ' +
+                            '"SEQx Name"_ADC_INST, "SEQx Name"_ADC_BASE, "SEQx Name"_ADC_RESULT_INST, "SEQx Name"_ADC_RESULT_BASE ',
         default     : false,
     },
     {
@@ -159,9 +160,25 @@ let config = [
         options     : adc_options.DL_ADC_SAMPLE_CAP_RESET_SELECT
     },
     {
-        name        : "sampleWindow",
-        displayName : "Sample Window [SYSCLK Counts]",
-        description : "Select the sample window (1-1472) for this Sequencer",
+        name            : "sampleWindow",
+        displayName     : "Sample Window [SYSCLK Counts]",
+        description     : "Number of SYSCLK cycles to hold the input signal before conversion. See tooltip for valid values).",
+        longDescription :
+`The sample window specifies how many SYSCLK (MCLK) cycles the ADC holds the input signal
+for sampling before conversion begins. Longer windows improve accuracy for high-impedance
+sources at the cost of throughput.
+
+Valid values are drawn from four discrete ranges based on the hardware encoding:
+
+| Range | Step | Example values |
+|-------|------|----------------|
+| 1 - 64 | 1 | 1, 2, 3, … 64 |
+| 66 - 192 | 2 | 66, 68, 70, … 192 |
+| 196 - 448 | 4 | 196, 200, 204, … 448 |
+| 464 - 1472 | 16 | 464, 480, 496, … 1472 |
+
+If a value outside these ranges is entered, the validator will report the nearest valid value.
+The **Sample Window Time** field shows the resulting sampling duration at the current MCLK frequency.`,
         default     : 15,
     },
     {
@@ -259,7 +276,9 @@ function validate(inst, validation)
           })
 
         validation.logError(
-            "Sample Window is not valid. Use " + closest + " instead.", inst, "sampleWindow"
+            "Sample Window is not valid. Use " + closest + " instead.\n" +
+            "Valid ranges: 1-64 (step 1), 66-192 (step 2), 196-448 (step 4), 464-1472 (step 16).",
+            inst, "sampleWindow"
         )
     }
 }

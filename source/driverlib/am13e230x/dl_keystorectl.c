@@ -33,113 +33,59 @@
 
 #include <dl_keystorectl.h>
 
-static void    DL_KEYSTORECTL_loadData(volatile uint32_t *pDest, uint32_t *pSrc, uint8_t len);
 static uint8_t DL_KEYSTORECTL_getWordsFromSize(DL_KEYSTORECTL_KEY_SIZE keySize);
 
-void DL_KEYSTORECTL_loadKey(KEYSTORECTL_Regs *keystorectl, uint32_t *key)
+void DL_KEYSTORECTL_loadKey(KEYSTORECTL_Regs *keystorectl, uint32_t *key, DL_KEYSTORECTL_KEY_SIZE keySize)
 {
-    DL_KEYSTORECTL_KEY_SIZE keySize;
-    uint8_t                 numWords;
-    volatile uint32_t      *destPtr = (volatile uint32_t *)&keystorectl->KEYIN;
-    uint32_t               *srcPtr  = (uint32_t *)key;
+    volatile uint32_t *destPtr  = (volatile uint32_t *)&keystorectl->KEYIN;
+    uint8_t            numWords = DL_KEYSTORECTL_getWordsFromSize(keySize);
+    uint32_t          *pTemp    = key;
+    uint8_t            i;
 
-    keySize  = DL_KEYSTORECTL_getDestinationKeySize(keystorectl);
-    numWords = DL_KEYSTORECTL_getWordsFromSize(keySize);
-
-    DL_KEYSTORECTL_loadData(destPtr, srcPtr, numWords);
+    for (i = 0U; i < numWords; i++)
+    {
+        *destPtr = *pTemp++;
+    }
 }
 
 DL_KEYSTORECTL_STATUS DL_KEYSTORECTL_writeKey(KEYSTORECTL_Regs *keystorectl, DL_KEYSTORECTL_KeyWrConfig *keyWrConfig)
 {
-    DL_KEYSTORECTL_STATUS status = DL_KEYSTORECTL_STATUS_VALID;
-    uint32_t              validSlot;
-    uint8_t               numWords;
-    volatile uint32_t    *destPtr = (volatile uint32_t *)&keystorectl->KEYIN;
+    DL_KEYSTORECTL_STATUS status;
 
-    /* 1. Confirm valid status on the KEYSTORECTL */
+    /* 1. Configure the key write: set size and slot in KEYWR */
+    DL_Common_updateReg(&keystorectl->KEYWR, ((uint32_t)keyWrConfig->keySize), KEYSTORECTL_KEYWR_KEYSZSEL_MASK);
+    DL_Common_updateReg(&keystorectl->KEYWR, ((uint32_t)keyWrConfig->keySlot), KEYSTORECTL_KEYWR_KEYSLOTSEL_MASK);
+
+    /* 2. Confirm a valid write configuration before loading key data */
     status = DL_KEYSTORECTL_getStatus(keystorectl);
 
-    /* 2. Configure the key write by writing size and slot */
+    /* 3. Write key data to the KEYIN input buffer */
     if (status == DL_KEYSTORECTL_STATUS_VALID)
     {
-        DL_Common_updateReg(&keystorectl->KEYWR, (((uint32_t)keyWrConfig->keySize) | ((uint32_t)keyWrConfig->keySlot)),
-                            (KEYSTORECTL_KEYWR_KEYSZSEL_MASK | KEYSTORECTL_KEYWR_KEYSLOTSEL_MASK));
-
-        /* 3. Confirm a valid write configuration */
+        DL_KEYSTORECTL_loadKey(keystorectl, keyWrConfig->key, keyWrConfig->keySize);
         status = DL_KEYSTORECTL_getStatus(keystorectl);
-    }
-
-    /* 4. Write key to the input buffer*/
-    if (status == DL_KEYSTORECTL_STATUS_VALID)
-    {
-        numWords = DL_KEYSTORECTL_getWordsFromSize(keyWrConfig->keySize);
-
-        DL_KEYSTORECTL_loadData(destPtr, keyWrConfig->key, numWords);
-
-        /* 5. Loop until status is back to valid (no longer busy) */
-        status = DL_KEYSTORECTL_getStatus(keystorectl);
-        while (status == DL_KEYSTORECTL_STATUS_BUSY_RX)
-        {
-            status = DL_KEYSTORECTL_getStatus(keystorectl);
-        }
-    }
-
-    /* 6. Confirm key slots were successfully written */
-    if (status == DL_KEYSTORECTL_STATUS_VALID)
-    {
-        validSlot = (keyWrConfig->keySlot & DL_KEYSTORECTL_getValidKeySlots(keystorectl));
-        if (validSlot != keyWrConfig->keySlot)
-        {
-            status = DL_KEYSTORECTL_STATUS_WRITE_FAILED;
-        }
     }
 
     return status;
+}
+
+bool DL_KEYSTORECTL_validSlot(KEYSTORECTL_Regs *keystorectl, const DL_KEYSTORECTL_KeyWrConfig *keyWrConfig)
+{
+    uint32_t validSlot = (keyWrConfig->keySlot & DL_KEYSTORECTL_getValidKeySlots(keystorectl));
+
+    return (validSlot == keyWrConfig->keySlot);
 }
 
 DL_KEYSTORECTL_STATUS DL_KEYSTORECTL_transferKey(KEYSTORECTL_Regs *keystorectl, DL_KEYSTORECTL_Config *config)
 {
-    DL_KEYSTORECTL_STATUS status = DL_KEYSTORECTL_STATUS_VALID;
+    /* Configure the read transfer: write size, crypto destination, and slot.
+     * Writing keySlot to KEYRD triggers the hardware key transfer immediately.
+     */
+    DL_Common_updateReg(&keystorectl->KEYRD, ((uint32_t)config->keySize), KEYSTORECTL_KEYRD_KEYSZSEL_MASK);
+    DL_Common_updateReg(&keystorectl->KEYRD, ((uint32_t)config->cryptoSel), KEYSTORECTL_KEYRD_CRYPTOSEL_MASK);
+    DL_Common_updateReg(&keystorectl->KEYRD, ((uint32_t)config->keySlot), KEYSTORECTL_KEYRD_KEYSLOTSEL_MASK);
 
-    /* 1. Confirm valid status on the KEYSTORECTL */
-    status = DL_KEYSTORECTL_getStatus(keystorectl);
-
-    /* 2. Configure the read transfer by writing size, slot, and recipient */
-    if (status == DL_KEYSTORECTL_STATUS_VALID)
-    {
-        DL_Common_updateReg(
-            &keystorectl->KEYRD,
-            (((uint32_t)config->keySize) | ((uint32_t)config->cryptoSel) | ((uint32_t)config->keySlot)),
-            (KEYSTORECTL_KEYRD_KEYSZSEL_MASK | KEYSTORECTL_KEYRD_CRYPTOSEL_MASK | KEYSTORECTL_KEYRD_KEYSLOTSEL_MASK));
-
-        /* 3. Confirm a valid status and transfer configuration */
-        status = DL_KEYSTORECTL_getStatus(keystorectl);
-    }
-
-    /* 4. Loop until status is back to valid */
-    if (status == DL_KEYSTORECTL_STATUS_VALID)
-    {
-        status = DL_KEYSTORECTL_getStatus(keystorectl);
-        while (status == DL_KEYSTORECTL_STATUS_BUSY_TX)
-        {
-            status = DL_KEYSTORECTL_getStatus(keystorectl);
-        }
-    }
-
-    return status;
-}
-
-static void DL_KEYSTORECTL_loadData(volatile uint32_t *pDest, uint32_t *pSrc, uint8_t len)
-{
-    uint8_t   i;
-    uint32_t *pTemp;
-
-    pTemp = pSrc;
-
-    for (i = 0; i < len; i++)
-    {
-        *pDest = *pTemp++;
-    }
+    return DL_KEYSTORECTL_getStatus(keystorectl);
 }
 
 static uint8_t DL_KEYSTORECTL_getWordsFromSize(DL_KEYSTORECTL_KEY_SIZE keySize)

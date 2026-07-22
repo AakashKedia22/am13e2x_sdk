@@ -53,3 +53,7 @@ Validation:
 Analog signal input to ADC pin
 
 - Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 21 (PA16) to Analog signal from an external source

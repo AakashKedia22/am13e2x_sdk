@@ -22,6 +22,7 @@
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/DSP/Include</path>
         <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
@@ -94,7 +95,7 @@
     </customBuildTools>
 
     <files>
-        <path reference="$PROJ_DIR$/cmsis_dsp_fft_bin_example_f32.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/cmsis/cmsis_dsp_fft/cmsis_dsp_fft_bin_example_f32.c</path>
+        <path copyTo="$PROJ_DIR$/cmsis_dsp_fft_bin_example_f32.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/cmsis/cmsis_dsp_fft/cmsis_dsp_fft_bin_example_f32.c</path>
 
 
         <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/cmsis/cmsis_dsp_fft/am13e230x_lp/m33_nortos/example.syscfg</path>

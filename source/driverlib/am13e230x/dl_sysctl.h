@@ -844,12 +844,17 @@ typedef enum
 /** @brief DL_SYSCTL_VREF_MODE */
 typedef enum
 {
-    /** @brief External VREF*/
-    DL_SYSCTL_VREF_EXTERNAL       = 0x001,
-    /** @brief Internal 3.3V VREF*/
-    DL_SYSCTL_VREF_INTERNAL_3_3_V = 0x000,
-    /** @brief Internal 2.5V VREF*/
-    DL_SYSCTL_VREF_INTERNAL_2_5_V = 0x100
+    /** @brief External VREF, full-scale (2.5V/3.3V range, no ADC scaling). Apply 2.5V or 3.3V to VREFHI; whatever
+     * voltage applied will be used as reference. */
+    DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE = 0x101,
+    /** @brief External VREF, half-scale (3.3V range, ADC scales 2x). Apply 1.65V to VREFHI. */
+    DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE = 0x001,
+    /** @brief Internal VREF, 3.3V range (1.65V generated, ADC scales 2x). Internal reference voltage of 1.65V gets
+     * generated. */
+    DL_SYSCTL_VREF_INTERNAL_3_3_V      = 0x000,
+    /** @brief Internal VREF, 2.5V range (2.5V generated, no ADC scaling). Internal reference voltage of 2.5V gets
+     * generated. */
+    DL_SYSCTL_VREF_INTERNAL_2_5_V      = 0x100
 } DL_SYSCTL_VREF_MODE;
 
 /**
@@ -1014,6 +1019,36 @@ __STATIC_INLINE void DL_SYSCTL_setPowerPolicySTANDBY0(void)
     SYSCTL->SOCLOCK.PMODECFG  = SYSCTL_PMODECFG_DSLEEP_STANDBY;
     SCB->SCR                 |= SCB_SCR_SLEEPDEEP_Msk;
     SYSCTL->SOCLOCK.MCLKCFG  &= ~(SYSCTL_MCLKCFG_STOPCLKSTBY_MASK);
+}
+
+/**
+ *  @brief  Checks if INITDONE has been issued by the CSC
+ *
+ *  @return Whether INITDONE has been issued or not
+ *
+ *  @retval  true  If INITDONE has been issued
+ *  @retval  false If INITDONE has not been issued
+ */
+__STATIC_INLINE bool DL_SYSCTL_isINITDONEIssued(void)
+{
+    return ((SYSCTL->SECCFG.SECSTATUS & SYSCTL_SECSTATUS_INITDONE_YES) == SYSCTL_SECSTATUS_INITDONE_YES);
+}
+
+/**
+ *  @brief  Indicate that INIT is done
+ *
+ *  After INITDONE is issued, the security configuration is locked and enforced.
+ *  A SYSRST will occur, restarting startup code execution, and the main
+ *  application is launched.
+ *
+ *  There is no hardware support to enforce a timeout if INITDONE is not issued
+ *  in a reasonable period of time. It is recommended that the CSC use a
+ *  watchdog to ensure that INITDONE is issued in a timely manner.
+ */
+
+__STATIC_INLINE void DL_SYSCTL_issueINITDONE(void)
+{
+    SYSCTL->SECCFG.INITDONE |= (SYSCTL_INITDONE_PASS_TRUE | SYSCTL_INITDONE_KEY_VALUE);
 }
 
 /**

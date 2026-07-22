@@ -160,9 +160,9 @@ let DL_ADC_TRIGGER = [
     {name: "DL_ADC_TRIGGER_PWM4_SOCB", displayName: "ADC TRIGGER PWM4 SOCB"},
     {name: "DL_ADC_TRIGGER_PWM4_SOCC", displayName: "ADC TRIGGER PWM4 SOCC"},
     {name: "DL_ADC_TRIGGER_PWM4_SOCD", displayName: "ADC TRIGGER PWM4 SOCD"},
-    {name: "DL_ADC_TRIGGER_ADC0_SEQ1", displayName: "ADC TRIGGER ADC0 SEQ1"},
-    {name: "DL_ADC_TRIGGER_ADC1_SEQ1", displayName: "ADC TRIGGER ADC1 SEQ1"},
-    {name: "DL_ADC_TRIGGER_ADC2_SEQ1", displayName: "ADC TRIGGER ADC2 SEQ1"},
+    {name: "DL_ADC_TRIGGER_ADC0_INT1", displayName: "ADC TRIGGER ADC0 INT1"},
+    {name: "DL_ADC_TRIGGER_ADC1_INT1", displayName: "ADC TRIGGER ADC1 INT1"},
+    {name: "DL_ADC_TRIGGER_ADC2_INT1", displayName: "ADC TRIGGER ADC2 INT1"},
 ]
 let DL_ADC_SAMPLE_CAP_RESET_SELECT = [
     {name: "DL_ADC_SAMPLE_CAP_RESET_SELECT_VREFLO", displayName: "Sample Capacitor reset to Vreflo"},

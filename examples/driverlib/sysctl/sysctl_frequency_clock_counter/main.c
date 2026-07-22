@@ -90,11 +90,11 @@ int main(void)
 
     if ((fccVal <= EXPECTED_FCC_VAL_MAX) && (fccVal >= EXPECTED_FCC_VAL_MIN))
     {
-        LOG("Test Passed \r\n");
+        LOG("Example PASS\r\n");
     }
     else
     {
-        LOG("Test Failed \r\n");
+        LOG("Example FAIL\r\n");
     }
 
     return 0;

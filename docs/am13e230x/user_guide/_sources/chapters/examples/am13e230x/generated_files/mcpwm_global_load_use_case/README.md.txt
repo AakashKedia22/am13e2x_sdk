@@ -16,6 +16,7 @@ across multiple PWM channels as follows:
 - MCPWM_1 : Global Load is configured
 
 <img src="./images/block_diagram.svg" alt="Block diagram" width="100%">
+Block diagram (pins applicable for LaunchPad)
 
 Validation:
 
@@ -84,3 +85,14 @@ Probe the following pins on boosterpack,
 - MCPWM4_2B - pin 9  PA2
 - MCPWM4_3A - pin 33 PB2
 - MCPWM4_3B - pin 34 PA25
+
+### AM13E230X SOM
+
+- Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 30 (PA8)  (MCPWM4_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 34 (PA9)  (MCPWM4_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 53 (PB2)  (MCPWM4_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 71 (PA25) (MCPWM4_3B) to Scope/Logic analyzer

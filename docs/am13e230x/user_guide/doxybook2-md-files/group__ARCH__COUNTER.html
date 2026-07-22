@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a><ul class="current">
@@ -143,8 +146,14 @@
 <tr class="row-odd"><td><p>uint64_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-arch-counter-read64"><span class="std std-ref">Arch_Counter_Read64</span></a></strong>(void )<br>Read the 64-bit current cycle counter value.</p></td>
 </tr>
-<tr class="row-even"><td><p>uint32_t</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__COMPILER__TYPES.html#define-local-inline"><span class="std std-ref">LOCAL_INLINE</span></a> uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-arch-counter-calcdiff32"><span class="std std-ref">Arch_Counter_CalcDiff32</span></a></strong>(uint32_t startCycles, uint32_t endCycles)<br>Calculate the difference between two counter values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__COMPILER__TYPES.html#define-local-inline"><span class="std std-ref">LOCAL_INLINE</span></a> uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-counter-usectocycles"><span class="std std-ref">Arch_Counter_UsecToCycles</span></a></strong>(uint32_t usec)<br>Convert microseconds to CPU cycles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__COMPILER__TYPES.html#define-local-inline"><span class="std std-ref">LOCAL_INLINE</span></a> uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-counter-msectocycles"><span class="std std-ref">Arch_Counter_MsecToCycles</span></a></strong>(uint32_t msec)<br>Convert milliseconds to CPU cycles.</p></td>
 </tr>
 </tbody>
 </table>
@@ -183,13 +192,11 @@
 </div>
 <p><strong>CPU architecture specific notes,</strong></p>
 <ul class="simple">
-<li><p><strong>C29</strong>,</p>
+<li><p><em>C29</em>,</p>
 <ul>
-<li><p>Not Supported.</p>
-<ul>
-<li><p>Usage of the APIs will cause linking errors.</p></li>
-</ul>
-</li>
+<li><p>Uses Embedded Real-time Analysis and Diagnostic (ERAD) - System Event Counter (SEC).</p></li>
+<li><p><a class="reference internal" href="#function-arch-counter-init"><span class="std std-ref">Arch_Counter_Init</span></a> claims SEC unit ownership and enables the cycle counter in free-running mode.</p></li>
+<li><p><a class="reference internal" href="#function-arch-counter-read64"><span class="std std-ref">Arch_Counter_Read64</span></a> is not supported.</p></li>
 </ul>
 </li>
 <li><p><strong>R52</strong>,</p>
@@ -270,7 +277,7 @@
 </section>
 <section id="function-arch-counter-calcdiff32">
 <h3>function Arch_Counter_CalcDiff32<a class="headerlink" href="#function-arch-counter-calcdiff32" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">inline</span> <span class="n">uint32_t</span> <span class="n">Arch_Counter_CalcDiff32</span><span class="p">(</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LOCAL_INLINE</span> <span class="n">uint32_t</span> <span class="n">Arch_Counter_CalcDiff32</span><span class="p">(</span>
     <span class="n">uint32_t</span> <span class="n">startCycles</span><span class="p">,</span>
     <span class="n">uint32_t</span> <span class="n">endCycles</span>
 <span class="p">)</span>
@@ -284,6 +291,36 @@
 </ul>
 <p><strong>Return</strong>: Difference between start and end counter values</p>
 <p>This computes difference between two counter values, handling counter rollover.</p>
+</section>
+<section id="function-arch-counter-usectocycles">
+<h3>function Arch_Counter_UsecToCycles<a class="headerlink" href="#function-arch-counter-usectocycles" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LOCAL_INLINE</span> <span class="n">uint32_t</span> <span class="n">Arch_Counter_UsecToCycles</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">usec</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Convert microseconds to CPU cycles.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>usec</strong> Time value in microseconds</p></li>
+</ul>
+<p><strong>Return</strong>: Number of CPU cycles equivalent to the given microseconds. Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined.</p>
+<p>This function converts a time value in microseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.</p>
+</section>
+<section id="function-arch-counter-msectocycles">
+<h3>function Arch_Counter_MsecToCycles<a class="headerlink" href="#function-arch-counter-msectocycles" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LOCAL_INLINE</span> <span class="n">uint32_t</span> <span class="n">Arch_Counter_MsecToCycles</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">msec</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Convert milliseconds to CPU cycles.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>msec</strong> Time value in milliseconds</p></li>
+</ul>
+<p><strong>Return</strong>: Number of CPU cycles equivalent to the given milliseconds. Returns 0 if ARCH_CPU_CFG_FREQ_HZ is not defined.</p>
+<p>This function converts a time value in milliseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch_cpu_cfg.h.</p>
 </section>
 </section>
 </section>

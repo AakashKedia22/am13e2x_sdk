@@ -41,14 +41,24 @@ let common = system.getScript("/common");
 let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
 let timerConfigOptions = system.getScript("/driverlib/device_driverlib_peripherals/"+common.getSocName()+"/dl_timer.js");
 
+let {
+  clockConfig,
+  interruptConfig,
+  genEventConfig,
+  isHighResolutionCapable,
+  getScaledPeriod,
+  getTimerClockFreq,
+  getTimerCountBitRes
+} = system.getScript("timerCommon.js");
+
 const EmptyTimerProfile = {
     timerClkDiv: "DL_TIMER_CLOCK_DIVIDE_1",
     timerClkPrescale: 1,
     timerPeriod: 0,
     timerStartTimer: false,
     interrupts: [],
-    event1ControllerInterruptEn: [],
-    event2ControllerInterruptEn: [],
+    genEvent0: [],
+    genEvent1: [],
 };
 
 const TimerProfiles = [
@@ -57,7 +67,6 @@ const TimerProfiles = [
         timerClkPrescale    : 1,
         // Period = 9
         timerPeriod         : 10,
-        triggerSelect       : "base",
         edgeDetection       : "DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING",
         ccIndex             : 0,
         inputInvMode        : false,
@@ -115,7 +124,6 @@ The Quick Profile Options are:
     * Configures timer in edge count mode to detect 10 rising edges
     * Using BUSCLK/1/1
     * Number of edges to detect set to 10
-    * Compare trigger configuration set to external pin
     * Edge detection mode set to rising
     * Input channel set to compare channel 0
     * Channel 0 compare down event interrupt enabled
@@ -144,89 +152,7 @@ The Quick Profile Options are:
                 description: "",
                 longDescription: "Configures Timer clock source, divider and prescaler",
                 collapsed: false,
-                config: [
-                    {
-                        name        : "timerClkDiv",
-                        displayName : 'Timer Clock Divider',
-                        description : 'Timer Clock Divider',
-                        hidden      : false,
-                        default     : "DL_TIMER_CLOCK_DIVIDE_1",
-                        options     : timerConfigOptions.DL_TIMER_CLOCK_DIVIDE,
-                        onChange    : onChangeSetCustomProfile
-                    },
-                    {
-                        name        : "timerClockSourceCalculated",
-                        displayName : "Calculated Timer Clock Source",
-                        description : 'Calculated Timer Clock Source in Hz',
-                        hidden      : false,
-                        getValue    : (inst) => getTimerClockSourceFreq(inst),
-                        default     : 0
-                    },
-                    {
-                        name        : "timerClkPrescale",
-                        displayName : 'Timer Clock Prescaler',
-                        description : 'Timer Clock Prescaler',
-                        hidden      : false,
-                        isInteger   : true,
-                        default     : 1,
-                        range       : [1, 256],
-                        onChange    : onChangeSetCustomProfile
-                    },
-                    {
-                        name: "GROUP_CLOCK_CAL",
-                        displayName: "Calculated Timer Clock Values",
-                        description: "",
-                        collapsed: false,
-                        config:
-                        [
-                            {
-                                name: "timerClockFreqNum",
-                                displayName : 'Timer Clock Frequency',
-                                description : 'Timer Clock Frequency',
-                                hidden: true,
-                                default: 0,
-                                getValue: getTimerClockFreq,
-                            },
-                            {
-                                name: "timerClockFreqStr",
-                                displayName : 'Timer Clock Frequency',
-                                description : 'Timer Clock Frequency',
-                                longDescription:
-`
-This is the clock frequency that is seen by the timer count register. It is after the input clock has been
-divided and prescaled.\n
-Timer Clock Frequency calculation: timerClkFreq = (timerClkSrc / (timerClkDiv \* timerClkPrescale))\n
-ex.\n
-Timer clock sourced by BUSCLK running at 32000000 Hz\n
-Timer clock source divider set to 2\n
-Timer clock prescale set to 4\n
-        timerClkFreq = (timerClkSrc / (timerClkDivRatio * timerClkPrescale))\n
-        4000000 Hz = 16000000 Hz / (2 * 4)\n
-`,
-                                readOnly: true,
-                                hidden: false,
-                                default: "0 Hz",
-                                getValue: getTimerClockFreqStr,
-                            },
-                            {
-                                name: "timerPeriodRangeStr",
-                                displayName : 'Timer Period Range And Resolution',
-                                description : 'Range and Resolution of currently selected Timer instance',
-                                longDescription: 'Take into account if selected Timer instance has a 16-bit or 32-bit counter.',
-                                readOnly: true,
-                                hidden: false,
-                                default: "0 Hz",
-                                getValue: getTimerResolutionStr,
-                            },
-                        ]
-                    },
-                    {
-                        name: "timerClockFreq",
-                        hidden: true,
-                        default: 0,
-                        getValue: getTimerClockFreq,
-                    },
-                ]
+                config: clockConfig
             },
             {
                 name        : "timerPeriod",
@@ -255,35 +181,6 @@ Timer clock prescale set to 4\n
                 longDescription: "",
                 collapsed: false,
                 config: [
-                    {
-                        name        : "triggerSelect",
-                        displayName : "Compare Trigger Configuration",
-                        description : '',
-                        longDescription: `
-The Capture Mode Options are:
-* **External Pin:**  Configure timer in edge count using a timer input channel
-as input source.
-* **Event Trigger:** Configure timer in edge count using a trigger from EVENT as input source.
-                        `,
-                        hidden      : false,
-                        default     : "base",
-                        options     : [
-                            {name: "base", displayName: "External Pin"},
-                            {name: "Trigger", displayName: "Event Trigger"},
-                        ],
-                        onChange    : (inst,ui) =>
-                        {
-                            ui.edgeDetection.hidden = (inst.triggerSelect != "base");
-                            /* Trigger Capture does not support input channel or filtering */
-                            ui.ccIndex.hidden     = (inst.triggerSelect == "Trigger");
-                            ui.inputInvMode.hidden     = (inst.triggerSelect == "Trigger");
-                            ui.inputFilter.hidden = (inst.triggerSelect == "Trigger");
-                            ui.filteringMode.hidden = (inst.triggerSelect == "Trigger" || !inst.inputFilter);
-                            ui.filterPeriod.hidden = (inst.triggerSelect == "Trigger" || !inst.inputFilter);
-
-                            onChangeSetCustomProfile(inst,ui);
-                        }
-                    },
                     {
                         name        : "inputFilter",
                         displayName : "Enable Input Glitch Filtering",
@@ -356,8 +253,8 @@ the period defined by \"Filter Period\" before it is passed to the filter output
                         displayName : "Input Channel",
                         description : 'Selects timer input channel used for compare mode',
                         hidden      : false,
-                        default: 0,
-                        options: ccIndexOptions,
+                        default     : 0,
+                        options     : ccIndexOptions,
                         onChange    : onChangeSetCustomProfile,
                     },
                     // DL_TIMER_CC_INPUT_INV inputInvMode
@@ -373,56 +270,8 @@ the period defined by \"Filter Period\" before it is passed to the filter output
             },
         ]
     },
-    {
-        name: "interruptsConfig",
-        displayName: "Interrupts Configuration",
-        collapsed: true,
-        config: [
-            {
-                name: "interrupts",
-                displayName: "Enable Interrupts",
-                description: "Specifies which interrupts are to be enabled",
-                longDescription: `Specifies the timer interrupts will be triggered`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_INTERRUPT,
-                minSelections: 0,
-                onChange: onChangeInterrupts,
-            },
-            {
-                name        : "registerInterrupt",
-                displayName : "Register Interrupt In The Core",
-                default     : false
-            }
-        ]
-    },
-    {
-        name: "eventConfig",
-        displayName: "Event Configuration",
-        longDescription: `Specifies the Timer Events that are to trigger an Event Condition and where the events are to be published`,
-        collapsed: true,
-        config: [
-            {
-                name: "event1ControllerInterruptEn",
-                displayName: "Event 1 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 1 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 1 condition`,
-                hidden: true,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                minSelections: 0
-            },
-            {
-                name: "event2ControllerInterruptEn",
-                displayName: "Event 2 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 2 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 2 condition`,
-                hidden: true,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                minSelections: 0
-            }
-        ]
-    },
+    interruptConfig,
+    genEventConfig
 ]
 
 /* Add Pinmux Peripheral Configuration group */
@@ -455,77 +304,6 @@ function onChangeInterrupts(inst,ui)
     onChangeSetCustomProfile(inst, ui);
 }
 
-/************************* General functions **********************************/
-function getTimerClockSourceFreq(inst) {
-
-    let timerClockFreq = common.getBUSCLKFreq("TIMER");
-
-    timerClockFreq = timerClockFreq / inst.timerClkDiv.slice(-1);
-
-    return timerClockFreq;
-}
-
-function getTimerClockFreq(inst,ui)
-{
-    let timerClkFreq = common.getBUSCLKFreq("TIMER");;
-    let timerDivider = inst.timerClkDiv.slice(-1);
-    let timerPrescaler;
-
-    if(isHighResolutionCapable(inst)){
-        timerPrescaler = 1;
-    }else{
-        timerPrescaler = (inst.timerClkPrescale);
-    }
-
-    timerClkFreq = (timerClkFreq / (timerDivider * timerPrescaler));
-
-    return timerClkFreq;
-
-}
-
-function getTimerCountBitRes(inst,ui)
-{
-    let bitRes;
-
-    if(isHighResolutionCapable(inst))
-    {
-        bitRes = 32;
-    }else{
-        bitRes = 16;
-    }
-
-    return bitRes;
-}
-
-function isHighResolutionCapable(inst)
-{
-    try{
-        return (inst.peripheral.$solution.peripheralName.match("TIMG12") !==  null);
-    }catch (e) {
-        return false
-    }
-}
-
-function getTimerClockFreqStr(inst,ui)
-{
-    let freq = getTimerClockFreq(inst,ui);
-    let freqStr = common.getUnitPrefix(freq);
-
-    return freqStr.str + "Hz";
-}
-
-function getTimerResolutionStr(inst,ui)
-{
-    let resolution;
-    let timerFreq;
-
-    timerFreq = getTimerClockFreq(inst,ui);
-
-    resolution  = common.getUnitPrefix( 1 / timerFreq);
-
-    let str = "resolution of " + resolution.str + "s";
-    return str;
-}
 
 function moduleInstances(inst)
 {
@@ -549,9 +327,7 @@ function moduleInstances(inst)
         )
     }
 
-    if(inst.triggerSelect != "Trigger"){
-        timerConfig[inst.ccIndex] = true;
-    }
+    timerConfig[inst.ccIndex] = true;
 
     /* CCP0 */
     common.pushGPIOConfigInstAlt(inst, components,   timerConfig[0],    "ccp0Pin",
@@ -612,16 +388,61 @@ function pinmuxRequirements(inst)
         name: "peripheral",
         displayName: "Compare Timer Peripheral",
         interfaceName: "TIMER",
-        resources: allResources,
+        resources: [],
         signalTypes: {
             ccp0Pin: ["CCP0"],
             ccp1Pin: ["CCP1"],
         },
     };
 
+    timer.resources.push(allResources[inst.ccIndex]);
+
     return ([timer]);
 }
 
+function updateDotDataBase(mod, dataBase) {
+    for(let inst of mod.$instances) {
+        let timerName   = inst.peripheral.$solution.peripheralName
+        let syscfgName  = inst.$name
+        let counterName = timerName + "_CTR"
+        let timerMode   = "UP"
+        let period      = inst.timerPeriod
+
+        // Counter block, INT and GEN_EVENT blocks
+        dataBase.addSignal(counterName, timerMode + " Counter,\nPeriod = " + period)
+        if(inst.interrupts.length > 0) {
+            let intName   = timerName + "_INT"
+            let intEvents = inst.interrupts.map(x => x.replace("DL_TIMER_INTERRUPT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addInterrupt(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+        if(inst.genEvent0.length > 0) {
+            let intName = timerName + "_GEN_EVENT0"
+            let intEvents = inst.genEvent0.map(x => x.replace("DL_TIMER_EVENT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addSignal(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+        if(inst.genEvent1.length > 0) {
+            let intName = timerName + "_GEN_EVENT1"
+            let intEvents = inst.genEvent1.map(x => x.replace("DL_TIMER_EVENT_","").replace("_EVENT","")).join(' | ')
+
+            dataBase.addSignal(intName)
+            dataBase.addConnection(counterName, intName, intEvents)
+        }
+
+        // CC blocks
+        let ccIndex  = inst.ccIndex
+        let ccName   = timerName + "_CC" + ccIndex
+        let invert   = inst.InputInvMode
+        let gpioName = inst.peripheral["ccp" + ccIndex + "Pin"].$solution.devicePinName
+        let edge     = inst.edgeDetection.replace("DL_TIMER_COMPARE_EDGE_DETECTION_MODE_", "").toLowerCase()
+
+        dataBase.addGPIO(gpioName)
+        dataBase.addConnection(gpioName, counterName, "Advance on " + edge)
+    }
+}
 /*
  *  ===================== Timer Compare MODULE ===========================
  *  Define the Timer Compare properties and methods
@@ -650,7 +471,8 @@ let timer_compare_module = {
         Function: true,
     },
 
-    moduleInstances
+    moduleInstances,
+    updateDotDataBase
 };
 
 exports = timer_compare_module;

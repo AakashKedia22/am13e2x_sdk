@@ -129,6 +129,8 @@ const int32_t classes[2] = {0, 1};
 
 int32_t main(void)
 {
+    uint8_t errors = 0;
+
     /* Array of input data */
     float32_t in[VECTOR_DIMENSION];
 
@@ -162,6 +164,10 @@ int32_t main(void)
 
     /* Result should be 0 : First class */
     LOG("Result = %d\n", result);
+    if (result != 0)
+    {
+        errors++;
+    }
 
     /*
       This input vector is corresponding to a point inside the second class.
@@ -173,6 +179,18 @@ int32_t main(void)
 
     /* Result should be 1 : Second class */
     LOG("Result = %d\n", result);
+    if (result != 1)
+    {
+        errors++;
+    }
 
+    if (errors == 0)
+    {
+        LOG("Example PASS\n");
+    }
+    else
+    {
+        LOG("Example FAIL\n");
+    }
     return 0;
 }

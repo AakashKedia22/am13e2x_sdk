@@ -1,23 +1,23 @@
 # Advanced command line based build and debug
 
 This section is useful for developers who want to use command line based build and
-project less debug using CCS. If you are using CCS or other IDE projects you can skip this
-section
+project less debug using CCS. If you are using CCS projects or other IDE projects you can skip this
+section.
 
-This page assumes you have read thru and setup your environment for command line build
+This page assumes you have read through and setup your environment for command line build
 as mentioned in [](./sdk_build_cli.md)
 
 ## Clean all libraries and examples
 
 :::{important}
-Make sure to do `make clean` when switching between library only and library+example builds
+Make sure to do `make clean` when switching between library only build and library+example builds
 :::
 
 :::{tip}
-When in doubt, if files are being generated as expected use this option to clean everything and build from scratch.
+When in doubt, if files are not being generated as expected, do `make clean` to clean everything and build from scratch.
 :::
 
-Do below
+Do below to clean all generated files
 
 ```bash
 make clean
@@ -25,7 +25,7 @@ make clean
 
 ## Build libraries and examples
 
-Do below to build libraries and examples. If libraries or examples were previously built this does a incremental build
+Do below to build libraries and examples. If libraries or examples were previously built this does an incremental build
 
 ```bash
 make all
@@ -51,13 +51,15 @@ make all
 
 - Now you can cd to `T:\mcu_sdk` and build the SDK
 
-:::{note}
-This mapping is not persistent across reboot and hence need to be performed again after reboot.
-:::
+**NOTE:** This mapping is not persistent across reboot and hence need to be performed again after reboot.
 
 :::
 
 :::{group-tab} Linux
+Not applicable
+:::
+
+:::{group-tab} MacOS
 Not applicable
 :::
 ::::
@@ -70,16 +72,16 @@ Do below to see a brief `help` about all the build options
 make help
 ```
 
-Some build options are described below, Feel free to explore options not listed below.
+Some build options are described below, feel free to explore options not listed below.
 
 ## Granular builds
 
-`make all` will build all selected toolchains, and all profiles.
-`debug` profile has optimization disabled for easier debug.
-`release` profile has optimization enabled for performance optimized production use,
+- `make all` will build all selected toolchains, and all profiles.
+  - `debug` profile has optimization disabled for easier debug.
+  - `release` profile has optimization enabled for performance optimized production use,
 
-During development its convenient to be able to build only what one is working on at that moment rather than
-building everything. This section has some tips to do granular builds to save your build time
+- During development it's convenient to be able to build only what one is working on at that moment rather than
+  building everything. This section has some tips to do granular builds to save your build time
 
 ### Build for only specific toolchains
 
@@ -99,10 +101,10 @@ For release profile do
 make release
 ```
 
-### Build specific libaries or examples
+### Build specific libraries or examples
 
 - Do below to list all `cmake` example (and library) targets. These can be used to only build
-  specific examples (or libraries). Note, this will also build any dependant libraries as needed.
+  specific examples (or libraries). Note, this will also build any dependent libraries as needed.
 
     ```bash
     make showtargets
@@ -113,14 +115,14 @@ make release
 - Copy paste the line of interest, from above output, and execute it on the command prompt
 
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g to build hello world for TI tool chain and `debug` profile do
+e.g to build empty example for TI tool chain and `debug` profile do
 
 ```bash
-cmake --build  build/am13e230x/m33_ti_arm_clang_debug --target ex_hello_world.elf
+cmake --build  build/am13e230x/m33_ti_arm_clang_debug --target ex_empty_lp.elf
 ```
 ````
 
-## Launching SysConfig from GUI from command line for an example
+## Launching SysConfig GUI from command line for an example
 
 For examples that use sysconfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
 or modify.
@@ -159,36 +161,78 @@ build/{device}/{cpu}_{toolchain}_{profile}/examples/{example_type}/{example_name
 ```
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/hello_world/am13e230x_lp/m33_nortos/ex_hello_world.elf`
+e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nortos/ex_empty_lp.elf`
 ```
 
-You can load and run these binaries using CCS project-less debug.
-For other IDEs, refer to your IDE user guide for help with project less debug.
+You can load and run these binaries using CCS projectless debug.
+For other IDEs, refer to your IDE user guide for help with projectless debug.
 
-Brief steps to setup a project less debug session in CCS IDE are mentioned below
+Brief steps to setup a projectless debug session in CCS IDE are mentioned below
 
-### One time CCS setup of target configuration for project less debug
+### One time CCS setup of target configuration for projectless debug
 
 - Goto `Toolbar > View > Open View ...`. Type `target configurations`
 - Locate the `Target Configuration` view in CCS
 - Click on `+` to do a `New Target Configuration`
+
+    ```{image} ./images/setup_target_ccxml_1.png
+    :alt: Create New Target Configuration (1)
+    :width: 100%
+    :align: center
+    ```
+
 - Give it a name, e.g {{TI_SDK_DEVICE_UPPERCASE}}
 - Select your device or board and emulator of interest,
   e.g {{TI_SDK_DEVICE_UPPERCASE}} as device and `XDS110` as emulator.
 - Save the configuration, `Ctrl-S` or `Toolbar > File > Save`
+
+    ```{image} ./images/setup_target_ccxml_2.png
+    :alt: Create New Target Configuration (2)
+    :width: 100%
+    :align: center
+    ```
+
 - You will see a file named "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml" in your `Target Configurations` view
 
-### Everytime you want to launch a project less debug session in CCS
+### Everytime you want to launch a projectless debug session in CCS
 
 - Open `Target Configurations` view and `right-click` on "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml"
-  and click `Start Project less debug`
+  and click `Start Projectless debug`
+
+    ```{image} ./images/projectless_debug_1.png
+    :alt: Launch Projectless Debug
+    :width: 100%
+    :align: center
+    ```
+
 - Assuming your debug probe and board are connected to the PC, you should see debug session
   started with CPUs for the selected device {{TI_SDK_DEVICE_UPPERCASE}} listed in `Threads` view.
 - `Right-click` on the CPU of interest, typically the CPU for which the example is built and click `Connect Target`.
   - This should change the CPU state as `HALTED`
+
+    ```{image} ./images/projectless_debug_2.png
+    :alt: Connect To Core
+    :width: 100%
+    :align: center
+    ```
+
 - Now you can load the example binaries (`.elf` or `.out`) by doing `Toolbar > Run > Load > Load Program`. Select the `.elf`
   file for the example of interest, using the path mentioned above
-- Once the program is loaded successfully, you will see the program execution is haled at `main()`
+
+    ```{image} ./images/projectless_debug_3.png
+    :alt: Load Program
+    :width: 100%
+    :align: center
+    ```
+
+- Once the program is loaded successfully, you will see the program execution is halted at `main()`
+
+    ```{image} ./images/projectless_debug_4.png
+    :alt: Run Program
+    :width: 100%
+    :align: center
+    ```
+
 - You can now run or debug using various CCS debug options
 
 ### To reload and run again after modifying your example

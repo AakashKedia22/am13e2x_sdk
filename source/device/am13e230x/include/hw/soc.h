@@ -80,6 +80,7 @@
 #include <hw_dma.h>
 #include <hw_eam.h>
 #include <hw_ecap.h>
+#include <hw_epi.h>
 #include <hw_eqep.h>
 #include <hw_fri.h>
 #include <hw_gpio.h>

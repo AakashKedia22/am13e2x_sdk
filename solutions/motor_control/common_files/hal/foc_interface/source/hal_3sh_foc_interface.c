@@ -391,6 +391,11 @@ uint8_t HAL_3S_CompOffsetCalStep(const HAL_FOC_Config_t *configHandle, HAL_FOC_D
 
     if (allDone != 0U)
     {
+        /* Calibration complete — reprogram OC limits using calibrated offsets,
+         * then clear any comparator faults that tripped during the sweep. */
+        HAL_3S_setCompIlimConfig(*dataHandle->pOverCurLimA, configHandle, dataHandle);
+        HAL_3S_ClearCompStatus(&configHandle->cmpCfg);
+        HAL_3S_FOC_clearMtrFaultStatus(configHandle);
         retVal = 1U;
     }
     else

@@ -29,7 +29,7 @@ struct I2c_Hal_TargetInstanceType;
 
 I2C Target instance. 
 
-This maintain state of the I2C instance in controller mode. Application should not dereference and read/write fields in this structure. 
+This maintain state of the I2C instance in target mode. Application should not dereference and read/write fields in this structure. 
 
 ## Public Attributes Documentation
 

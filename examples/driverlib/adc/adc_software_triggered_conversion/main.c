@@ -203,7 +203,7 @@ int main()
         }
     }
 
-    /* Pass/Fail test – any zero value (or timeout) means failure. */
+    /* Pass/Fail test – any out-of-range value (or timeout) means failure. */
     if (App_Status.conversionDone)
     {
         uint32_t j;

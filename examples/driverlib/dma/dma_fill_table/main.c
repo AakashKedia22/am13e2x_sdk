@@ -33,6 +33,7 @@
 /* SDK includes */
 #include "device.h"
 #include "log.h"
+#include <stdbool.h>
 
 /* Syscfg includes */
 #include "ti_sdk_dl_config.h"
@@ -101,14 +102,28 @@ int main()
     DL_DMA_disableChannel(DMACH_0_DMA_INST, DMACH_0_CHANNEL_ID);
 
     /* verify */
-    ASSERT(timeout > 0);
-
-    for (uint32_t i = 0; i < APP_ARRAY_LEN_WORD32; i++)
+    bool testPassed = false;
+    if (timeout > 0)
     {
-        ASSERT(APP_FILL_PATTERN == App_DestArr[i]);
+        testPassed = true;
+        for (uint32_t i = 0; i < APP_ARRAY_LEN_WORD32; i++)
+        {
+            if (App_DestArr[i] != APP_FILL_PATTERN)
+            {
+                testPassed = false;
+                break;
+            }
+        }
     }
 
-    LOG("All test passed!\r\n");
+    if (testPassed)
+    {
+        LOG("\r\n [SUMMARY] Example PASS !");
+    }
+    else
+    {
+        LOG("\r\n [SUMMARY] Example FAIL !");
+    }
 
     return 0;
 }

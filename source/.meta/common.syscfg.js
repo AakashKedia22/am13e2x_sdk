@@ -3,7 +3,7 @@ const tags = {
     "AUTO_GENERATED_FILE_HEADER": "This file is AUTO GENERATED, DO NOT EDIT manually",
     "LICENSE_TAG": `
 /*
- * Copyright (c) 2024, Texas Instruments Incorporated
+ * Copyright (c) {{YEAR}}, Texas Instruments Incorporated
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -35,8 +35,12 @@ const tags = {
  */`
 }
 
-function getTag(tag) {
-    return tags[tag]
+function getTag(tag, year) {
+    let value = tags[tag]
+    if (tag === "LICENSE_TAG") {
+        return value.replace("{{YEAR}}", year)
+    }
+    return value
 }
 
 function getSocName() {

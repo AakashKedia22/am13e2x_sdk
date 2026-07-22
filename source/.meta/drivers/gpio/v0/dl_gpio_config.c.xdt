@@ -107,7 +107,6 @@ function portGroupDetermine(pinstances, group, port) {
 %           initIOMux = "DL_GPIO_initDigitalInputFeatures("+ ioMuxName +
 %               ",\n\t\t DL_GPIO_INVERSION_" + pinst.invert +
 %               ", DL_GPIO_RESISTOR_" + pinst.internalResistor +
-%               ",\n\t\t DL_GPIO_HYSTERESIS_DISABLE" +
 %               ", DL_GPIO_WAKEUP_" + pinst.wakeupLogic + ");";
 %           }
 %       }
@@ -160,7 +159,8 @@ function portGroupDetermine(pinstances, group, port) {
 %       let portName = portGroupDetermine(pinstances, pinGroups[port].Ins[0].$ownedBy , port);
 %       let filterArgs = "";
 %       let polarityArgs = "";
-%       let eventArgs = "";
+%       let lowerEventArgs = "";
+%       let upperEventArgs = "";
 %       let interruptArgs = "";
 %       let fastWakeArgs = "";
 %       for(let pinst of pinGroups[port].Ins) {
@@ -190,7 +190,10 @@ function portGroupDetermine(pinstances, group, port) {
 %                             "(" + pin_num + ") |\n\t\t";
 %           }
 %           if(pinst.eventInterruptEn) {
-%               eventArgs += "DL_GPIO_PIN" + "(" + pin_num + ") |\n\t\t";
+%               if(pin_num < 16)
+%                   lowerEventArgs += "DL_GPIO_PIN" + "(" + pin_num + ") |\n\t\t";
+%               else
+%                   upperEventArgs += "DL_GPIO_PIN" + "(" + pin_num + ") |\n\t\t";
 %           }
 %           if(pinst.interruptEn){
 %               interruptArgs +=  "DL_GPIO_PIN" + "(" + pin_num + ") |\n\t\t";
@@ -213,9 +216,13 @@ function portGroupDetermine(pinstances, group, port) {
     DL_GPIO_clearInterruptStatus(`portName`, `interruptArgs`);
     DL_GPIO_enableInterrupt(`portName`, `interruptArgs`);
 %       }
-%       if(eventArgs !== ""){
-%           eventArgs = eventArgs.slice(0, -5);
-    DL_GPIO_enableEvents(`portName`, `eventArgs`);
+%       if(lowerEventArgs !== ""){
+%           lowerEventArgs = lowerEventArgs.slice(0, -5);
+    DL_GPIO_enableEvents(`portName`, GPIO_GEN_EVENT0, `lowerEventArgs`);
+%       }
+%       if(upperEventArgs !== ""){
+%           upperEventArgs = upperEventArgs.slice(0, -5);
+    DL_GPIO_enableEvents(`portName`, GPIO_GEN_EVENT1, `upperEventArgs`);
 %       }
 %   } // if pinGroups[port].Ins.length
 % } // for port in pinGroups

@@ -78,13 +78,13 @@ var config = [
     {
         name        : "asyncEnable",
         displayName : "Asynch OR Latch",
-        description : 'Asynchronous high comparator output should be fed into an OR gate with the latched digital filter output before it is made available for CTRIPH or CTRIPOUTH.',
+        description : 'Asynchronous comparator output is fed into an OR gate with the latched digital filter output before being made available as the CTRIP/CTRIPOUT signal.',
         default     : false
     },
     {
         name        : "latchReset",
         displayName : "Reset Output Latch On MCPWMSYNCPER",
-        description : 'Enables reset of HIGH comparator digital filter output latch on MCPWMSYNCPER',
+        description : 'Enables reset of the comparator digital filter output latch on MCPWMSYNCPER',
         default     : false
     },
 ]

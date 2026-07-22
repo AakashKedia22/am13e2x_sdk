@@ -77,12 +77,18 @@ set(CMAKE_ASM_FLAGS
 
 # ~~~
 # Linker Flags
-#
 # ~~~
 set(CMAKE_EXE_LINKER_FLAGS
     "--warnings_are_errors --silent --semihosting --redirect __write=__write_buffered --entry=__iar_program_start --vfe"
     CACHE STRING "IAR Linker Flags" FORCE)
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} --diag_suppress=Li065")
+
+# ~~~
+# Archiver Flags
+# ~~~
+set(CMAKE_STATIC_LINKER_FLAGS
+    "--fake_time"
+    CACHE INTERNAL "IAR Archive flags")
 
 # ---------------------------------------------------------------------------------------
 # Set debug/release build configuration Options

@@ -322,6 +322,10 @@ static inline void HAL_writePWMData(const HAL_PWM_Config_t *handle, HAL_PWMData_
         {
             pPWMData->cmpValue[pwmCnt] = pPWMData->minCMPValue;
         }
+        if (pPWMData->cmpValue[pwmCnt] > (handle->pwmPeriod - pPWMData->minCMPValue))
+        {
+            pPWMData->cmpValue[pwmCnt] = handle->pwmPeriod - pPWMData->minCMPValue;
+        }
     }
     DL_MCPWM_setCounterCompareShadowValue((MCPWM_Regs *)handle->pwmHandle, DL_MCPWM_COUNTER_COMPARE_1A,
                                           pPWMData->cmpValue[0]);
@@ -564,24 +568,6 @@ static inline void HAL_setOffsetTrigger(const HAL_PWM_Config_t *handle)
 //! \param[in] noisewindow  The adc Sampling window
 void HAL_setTriggerParams(HAL_PWMData_t *pPWMData, const float32_t systemFreq_MHz, const float32_t deadband_us,
                           const float32_t noiseWindow_us, const float32_t adcSample_us);
-
-/* Writes bytes to UART in non-blocking mode, returns when FIFO is full */
-static inline void SCI_writeBytesNonBlocking(DL_UNICOMM_Inst_Regs *base, uint8_t *data, uint16_t *idx, uint16_t len)
-{
-    while (*idx < len)
-    {
-        if (!DL_UART_isTXFIFOFull(base))
-        {
-            /* Only lower 8 bits are sent */
-            DL_UART_transmitData(base, data[*idx]);
-            (*idx)++;
-        }
-        else
-        {
-            break; /* no room; finish next ISR tick */
-        }
-    }
-}
 
 /* Reads the timer count */
 static inline uint32_t HAL_readTimerCnt(HAL_Handle handle, const uint16_t timerNumber)

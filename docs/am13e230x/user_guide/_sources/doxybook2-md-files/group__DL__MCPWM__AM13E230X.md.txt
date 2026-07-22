@@ -100,7 +100,7 @@
 | __STATIC_INLINE void | **[DL_MCPWM_enableGlobalLoadOneShotMode](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-enablegloballoadoneshotmode)**(MCPWM_Regs * mcpwm)<br>Enable One shot global shadow to active load.  |
 | __STATIC_INLINE void | **[DL_MCPWM_disableGlobalLoadOneShotMode](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-disablegloballoadoneshotmode)**(MCPWM_Regs * mcpwm)<br>Enable continuous global shadow to active load.  |
 | __STATIC_INLINE void | **[DL_MCPWM_setGlobalLoadOneShotLatch](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-setgloballoadoneshotlatch)**(MCPWM_Regs * mcpwm)<br>Set One shot global shadow to active load pulse.  |
-| __STATIC_INLINE void | **[DL_MCPWM_clearGlobalLoadOneShotLatch](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-cleargloballoadoneshotlatch)**(MCPWM_Regs * mcpwm)<br>Clears One shot global shadow to active load pulse.  |
+| __STATIC_INLINE void | **[DL_MCPWM_clearGlobalLoadOneShotLatch](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-cleargloballoadoneshotlatch)**(MCPWM_Regs * mcpwm)<br>Clears the one shot global shadow to active load latch.  |
 | __STATIC_INLINE bool | **[DL_MCPWM_getGlobalLoadOneShotLatchStatus](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-getgloballoadoneshotlatchstatus)**(MCPWM_Regs * mcpwm)<br>Get One shot global shadow to active load pulse Status.  |
 | __STATIC_INLINE void | **[DL_MCPWM_forceGlobalLoadOneShotEvent](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-forcegloballoadoneshotevent)**(MCPWM_Regs * mcpwm)<br>Force a software One shot global shadow to active load pulse.  |
 | __STATIC_INLINE void | **[DL_MCPWM_setDeadBandOutputSwapMode](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-setdeadbandoutputswapmode)**(MCPWM_Regs * mcpwm, [DL_MCPWM_DEADBAND_OUTPUT](group__DL__MCPWM__AM13E230X.md#enum-dl-mcpwm-deadband-output) output, bool enableSwapMode)<br>Sets Dead Band signal output swap mode.  |
@@ -1394,14 +1394,14 @@ __STATIC_INLINE void DL_MCPWM_clearGlobalLoadOneShotLatch(
 )
 ```
 
-Clears One shot global shadow to active load pulse. 
+Clears the one shot global shadow to active load latch. 
 
 **Parameters**: 
 
   * **mcpwm** Pointer to the register overlay for the peripheral. 
 
 
-This function sets a one time global shadow to active load pulse. The pulse propagates to generate a load signal if any of the events set by [DL_MCPWM_setGlobalLoadTrigger()](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-setgloballoadtrigger) occur.
+This function clears the global load one shot latch. Use [DL_MCPWM_setGlobalLoadOneShotLatch](group__DL__MCPWM__AM13E230X.md#function-dl-mcpwm-setgloballoadoneshotlatch) to arm the latch.
 
 
 ### function DL_MCPWM_getGlobalLoadOneShotLatchStatus

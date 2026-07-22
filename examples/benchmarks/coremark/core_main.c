@@ -116,7 +116,9 @@ main(int argc, char *argv[])
     core_results results[MULTITHREAD];
 
 #if __ti_major__ < 5
-    ee_printf("Compile with TI ARM CLANG 5.1.0 to see improved results. Refer SDK Release notes.\n");
+    ee_printf(
+        "Compile with TI ARM CLANG > 5.0.0 to see improved results. Refer CCS Getting started guide in SDK "
+        "documentation for compiler update.\n");
 #endif
 
 #if (MEM_METHOD == MEM_STACK)

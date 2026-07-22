@@ -14,12 +14,14 @@
 | **[Driverlib CRCP API](group__DL__CRCP__AM13E230X.md)**  |
 | **[Driverlib DMA API](group__DL__DMA__AM13E230X.md)**  |
 | **[Driverlib ECAP API](group__DL__ECAP__AM13E230X.md)**  |
+| **[Driverlib EPI API](group__DL__EPI__AM13E230X.md)**  |
 | **[Driverlib EQEP API](group__DL__EQEP__AM13E230X.md)**  |
 | **[Driverlib FACTORYREGION API](group__DL__FACTORYREGION__AM13E230X.md)**  |
 | **[Driverlib FLASH API](group__DL__FLASH__AM13E230X.md)**  |
 | **[Driverlib FLASHCTL API](group__DL__FLASHCTL__AM13E230X.md)**  |
 | **[Driverlib FRI API](group__DL__FRI__AM13E230X.md)**  |
 | **[Driverlib GPIO API](group__DL__GPIO__AM13E230X.md)**  |
+| **[Driverlib GSC API](group__DL__GSC__AM13E230X.md)**  |
 | **[Driverlib KEYSTORECTL API](group__DL__KEYSTORECTL__AM13E230X.md)**  |
 | **[Driverlib MCAN API](group__DL__MCAN__AM13E230X.md)**  |
 | **[Driverlib MCPWM API](group__DL__MCPWM__AM13E230X.md)**  |
@@ -50,12 +52,14 @@ group__DL__CORE__AM13E230X.md
 group__DL__CRCP__AM13E230X.md
 group__DL__DMA__AM13E230X.md
 group__DL__ECAP__AM13E230X.md
+group__DL__EPI__AM13E230X.md
 group__DL__EQEP__AM13E230X.md
 group__DL__FACTORYREGION__AM13E230X.md
 group__DL__FLASH__AM13E230X.md
 group__DL__FLASHCTL__AM13E230X.md
 group__DL__FRI__AM13E230X.md
 group__DL__GPIO__AM13E230X.md
+group__DL__GSC__AM13E230X.md
 group__DL__KEYSTORECTL__AM13E230X.md
 group__DL__MCAN__AM13E230X.md
 group__DL__MCPWM__AM13E230X.md

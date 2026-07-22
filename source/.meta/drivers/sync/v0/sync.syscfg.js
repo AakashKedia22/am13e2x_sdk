@@ -41,7 +41,22 @@ let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let xbar_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_xbar.js`);
 
 /* Intro splash on GUI */
-let longDescription = ""
+let longDescription =
+`The Sync module configures the Sync hardware block, which routes synchronisation and trigger \
+signals between peripherals. It manages three independent signal paths:
+
+- **External Sync Output (EXTSYNCOUT):** Selects a single PWM or ECAP sync-out pulse to drive the \
+EXTSYNCOUT path, allowing the device to act as a sync source for external devices via the Output XBAR.
+- **External ADCSOCA:** Selects one or more trigger signals that are OR-combined to generate the event ADCSOCA.
+- **External ADCSOCB:** Selects one or more trigger signals that are OR-combined to generate the event ADCSOCB.
+
+**Note:** EXTSYNCOUT, ADCSOCA, and ADCSOCB are internal signals only. They are not directly available \
+on a device pin from this module. To observe or use these signals externally, the Output XBAR must be \
+configured to select the signal as a source and map it to a GPIO pin. These signals are also available \
+as source inputs to the PWM XBAR, where they can be routed to Trip Zone inputs of the MCPWM peripheral.
+
+The read-only *XBARs Connected* and *Pins Connected* fields reflect which XBAR channels and \
+GPIO pins are currently routing each sync signal downstream.`
 
 
 function getConnectedXBARs(name)
@@ -92,31 +107,35 @@ function getConnectedPins(name)
 let config = [
     {
         name        : "ExtSyncOut_Config_Group",
-        displayName : "EXTSYNCOUT Configuration",
+        displayName : "External Sync Output (EXTSYNCOUT) Configuration",
         collapsed   : false,
         config      : [
             {
-                name        : "extSyncOutsource",
-                displayName : "Source Signal",
-                default     : xbar_options.DL_XBAR_SyncOutSource[0].name,
-                options     : xbar_options.DL_XBAR_SyncOutSource.map(x=> ({name:x.name, displayName: x.name.replace("DL_XBAR_SYNCOUT_","")+"SYNCOUT"}))
+                name            : "extSyncOutsource",
+                displayName     : "Source Signal",
+                longDescription : "Selects the signal that drives the External Sync Output (EXTSYNCOUT). The chosen source is routed directly to the EXTSYNCOUT path; only one source can be active at a time.",
+                default         : xbar_options.DL_XBAR_SyncOutSource[0].name,
+                options         : xbar_options.DL_XBAR_SyncOutSource.map(x=> ({name: x.name, displayName: x.name.replace("DL_XBAR_SYNCOUT_","") + "SYNCOUT"}))
             },
             {
-                name        : "extSyncOutXbarsUsed",
-                displayName : "XBARs Connected",
-                default     : "",
-                getValue    : (inst) => {return getConnectedXBARs("EXTSYNCOUT")}
+                name            : "extSyncOutXbarsUsed",
+                displayName     : "XBARs Connected",
+                longDescription : "Read-only. Lists the Output XBAR channels currently forwarding the EXTSYNCOUT signal to a GPIO pin. Populated automatically when an Output XBAR instance selects EXTSYNCOUT as a source. Shows 'None' if no XBAR channel is routing this signal.",
+                default         : "",
+                getValue        : (inst) => {return getConnectedXBARs("EXTSYNCOUT")}
             },
             {
-                name        : "extSyncOutPinsUsed",
-                displayName : "Pins Connected",
-                default     : "",
-                getValue    : (inst) => {return getConnectedPins("EXTSYNCOUT")}
+                name            : "extSyncOutPinsUsed",
+                displayName     : "Pins Connected",
+                longDescription : "Read-only. Lists the GPIO pins currently outputting the EXTSYNCOUT signal via the Output XBAR. Populated automatically from Output XBAR instances that select EXTSYNCOUT as a source. Shows 'None' if no pin is connected.",
+                default         : "",
+                getValue        : (inst) => {return getConnectedPins("EXTSYNCOUT")}
             },
             {
-                name        : "extSyncOutLock",
-                displayName : "Lock Configuration",
-                default     : false
+                name            : "extSyncOutLock",
+                displayName     : "Lock Ext Sync Out Configuration",
+                longDescription : "When enabled, locks the External Sync Output configuration registers, preventing further software changes until the next reset.",
+                default         : false
             }
         ]
     },
@@ -131,23 +150,26 @@ let config = [
                 collapsed   : false,
                 config      : [
                     {
-                        name        : "adcSocASources",
-                        displayName : "Source Signals",
-                        default     : [],
-                        minSelections: 0,
-                        options     : xbar_options.DL_XBAR_ADCSOCOUT.map(x=> ({name:x.name, displayName: x.name.replace("DL_XBAR_ADCSOCOUT_","") + "_SOCA"}))
+                        name            : "adcSocASources",
+                        displayName     : "Source Signals",
+                        longDescription : "Selects one or more trigger signals that are OR-combined to generate the ADCSOCA signal. Multiple signals can be selected simultaneously; the pulse is asserted when any selected signal is active.",
+                        default         : [],
+                        minSelections   : 0,
+                        options         : xbar_options.DL_XBAR_ADCSOCOUT.map(x=> ({name: x.name, displayName: x.name.replace("DL_XBAR_ADCSOCOUT_","") + "_SOCA"}))
                     },
                     {
-                        name        : "adcSocAXbarsUsed",
-                        displayName : "XBARs Connected",
-                        default     : "",
-                        getValue    : (inst) => {return getConnectedXBARs("ADCSOCA")}
+                        name            : "adcSocAXbarsUsed",
+                        displayName     : "XBARs Connected",
+                        longDescription : "Read-only. Lists the Output XBAR channels currently forwarding the ADCSOCA signal. Shows 'None' if no XBAR channel is routing this signal.",
+                        default         : "",
+                        getValue        : (inst) => {return getConnectedXBARs("ADCSOCA")}
                     },
                     {
-                        name        : "adcSocAPinsUsed",
-                        displayName : "Pins Connected",
-                        default     : "",
-                        getValue    : (inst) => {return getConnectedPins("ADCSOCA")}
+                        name            : "adcSocAPinsUsed",
+                        displayName     : "Pins Connected",
+                        longDescription : "Read-only. Lists the GPIO pins currently outputting the ADCSOCA signal via the Output XBAR. Shows 'None' if no pin is connected.",
+                        default         : "",
+                        getValue        : (inst) => {return getConnectedPins("ADCSOCA")}
                     },
                 ]
             },
@@ -157,30 +179,34 @@ let config = [
                 collapsed   : false,
                 config      : [
                     {
-                        name        : "adcSocBSources",
-                        displayName : "Source Signals",
-                        default     : [],
-                        minSelections: 0,
-                        options     : xbar_options.DL_XBAR_ADCSOCOUT.map(x=> ({name:x.name, displayName: x.name.replace("DL_XBAR_ADCSOCOUT_","") + "_SOCB"}))
+                        name            : "adcSocBSources",
+                        displayName     : "Source Signals",
+                        longDescription : "Selects one or more trigger signals that are OR-combined to generate the ADCSOCB signal. Multiple signals can be selected simultaneously; the pulse is asserted when any selected signal is active.",
+                        default         : [],
+                        minSelections   : 0,
+                        options         : xbar_options.DL_XBAR_ADCSOCOUT.map(x=> ({name: x.name, displayName: x.name.replace("DL_XBAR_ADCSOCOUT_","") + "_SOCB"}))
                     },
                     {
-                        name        : "adcSocBXbarsUsed",
-                        displayName : "XBARs Connected",
-                        default     : "",
-                        getValue    : (inst) => {return getConnectedXBARs("ADCSOCB")}
+                        name            : "adcSocBXbarsUsed",
+                        displayName     : "XBARs Connected",
+                        longDescription : "Read-only. Lists the Output XBAR channels currently forwarding the ADCSOCB signal. Shows 'None' if no XBAR channel is routing this signal.",
+                        default         : "",
+                        getValue        : (inst) => {return getConnectedXBARs("ADCSOCB")}
                     },
                     {
-                        name        : "adcSocBPinsUsed",
-                        displayName : "Pins Connected",
-                        default     : "",
-                        getValue    : (inst) => {return getConnectedPins("ADCSOCB")}
+                        name            : "adcSocBPinsUsed",
+                        displayName     : "Pins Connected",
+                        longDescription : "Read-only. Lists the GPIO pins currently outputting the ADCSOCB signal via the Output XBAR. Shows 'None' if no pin is connected.",
+                        default         : "",
+                        getValue        : (inst) => {return getConnectedPins("ADCSOCB")}
                     }
                 ]
             },
             {
-                name        : "adcSocLock",
-                displayName : "Lock Configuration",
-                default     : false
+                name            : "adcSocLock",
+                displayName     : "Lock ADC SOC Configuration",
+                longDescription : "When enabled, locks the ADC SOC (both SOC-A and SOC-B) configuration registers, preventing further software changes until the next reset.",
+                default         : false
             }
         ]
     }

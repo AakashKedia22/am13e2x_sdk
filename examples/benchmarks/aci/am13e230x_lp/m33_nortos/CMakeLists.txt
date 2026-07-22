@@ -1,6 +1,8 @@
-set(TARGET ex_aci)
-
 set(TI_SDK_CONFIG ti_sdk_cfg_default)
+
+set(TARGET ex_aci_lp)
+
+get_target_property(LINKER_SCRIPT ${TI_SDK_CONFIG} LINKER_SCRIPT_DEFAULT)
 
 add_executable(${TARGET})
 
@@ -22,7 +24,5 @@ target_link_libraries(${TARGET} PRIVATE driverlib_${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PRIVATE utils_nortos_${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PRIVATE fastrts)
 target_link_libraries(${TARGET} PRIVATE ${TI_SDK_DEVICE})
-
-get_target_property(LINKER_SCRIPT ${TI_SDK_CONFIG} LINKER_SCRIPT_DEFAULT)
 
 ti_sdk_set_linker_script_and_map_file(${TARGET} ${LINKER_SCRIPT})

@@ -54,17 +54,20 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
@@ -80,12 +83,14 @@
 <li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E230X.html">Driverlib CRCP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E230X.html">Driverlib DMA API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E230X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPI__AM13E230X.html">Driverlib EPI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E230X.html">Driverlib EQEP API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E230X.html">Driverlib FACTORYREGION API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E230X.html">Driverlib FLASH API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E230X.html">Driverlib FLASHCTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E230X.html">Driverlib FRI API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E230X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E230X.html">Driverlib GSC API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E230X.html">Driverlib KEYSTORECTL API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E230X.html">Driverlib MCAN API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E230X.html">Driverlib MCPWM API</a></li>
@@ -623,6 +628,24 @@
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-uart-getrawdmatransmiteventstatus"><span class="std std-ref">DL_UART_getRawDMATransmitEventStatus</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Check interrupt flag of any UART interrupt for DMA transmit event.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-enableflushrxfifo"><span class="std std-ref">DL_UART_enableFlushRxFifo</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Initiate a flush (clear) of the RX FIFO.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-disableflushrxfifo"><span class="std std-ref">DL_UART_disableFlushRxFifo</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Deassert the RX FIFO flush request.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-enableflushtxfifo"><span class="std std-ref">DL_UART_enableFlushTxFifo</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Initiate a flush (clear) of the TX FIFO.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-disableflushtxfifo"><span class="std std-ref">DL_UART_disableFlushTxFifo</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Deassert the TX FIFO flush request.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-isrxfifocleardone"><span class="std std-ref">DL_UART_isRxFifoClearDone</span></a></strong>(const <a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Check if the RX FIFO hardware clear has completed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-uart-istxfifocleardone"><span class="std std-ref">DL_UART_isTxFifoClearDone</span></a></strong>(const <a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Check if the TX FIFO hardware clear has completed.</p></td>
 </tr>
 <tr class="row-even"><td><p>bool</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-uart-saveconfiguration"><span class="std std-ref">DL_UART_saveConfiguration</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm, <a class="reference internal" href="structDL__UART__backupConfig.html"><span class="std std-doc">DL_UART_backupConfig</span></a> * ptr)<br>Save UART configuration before entering a power loss state.</p></td>
@@ -4078,6 +4101,132 @@
 <p><strong>Return</strong>: The requested UART interrupt status</p>
 <p>Checks if any of the UART interrupts for DMA transmit event are pending. Interrupts do not have to be previously enabled. This API checks the DMA_TRIG_TX register, which is the event publisher used for triggering the DMA to do a transmit data transfer.</p>
 </section>
+<section id="function-dl-uart-enableflushrxfifo">
+<h3>function DL_UART_enableFlushRxFifo<a class="headerlink" href="#function-dl-uart-enableflushrxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_UART_enableFlushRxFifo</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initiate a flush (clear) of the RX FIFO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-isrxfifocleardone"><span class="std std-ref">DL_UART_isRxFifoClearDone</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-disableflushrxfifo"><span class="std std-ref">DL_UART_disableFlushRxFifo</span></a></p></li>
+</ul>
+<p>Sets the RXCLR bit in the IFLS register to trigger a hardware clear of the RX FIFO. Poll <a class="reference internal" href="#function-dl-uart-isrxfifocleardone"><span class="std std-ref">DL_UART_isRxFifoClearDone</span></a> to check when the clear has completed, then call <a class="reference internal" href="#function-dl-uart-disableflushrxfifo"><span class="std std-ref">DL_UART_disableFlushRxFifo</span></a> to deassert the clear request.</p>
+</section>
+<section id="function-dl-uart-disableflushrxfifo">
+<h3>function DL_UART_disableFlushRxFifo<a class="headerlink" href="#function-dl-uart-disableflushrxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_UART_disableFlushRxFifo</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Deassert the RX FIFO flush request.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-enableflushrxfifo"><span class="std std-ref">DL_UART_enableFlushRxFifo</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-isrxfifocleardone"><span class="std std-ref">DL_UART_isRxFifoClearDone</span></a></p></li>
+</ul>
+<p>Clears the RXCLR bit in the IFLS register after the RX FIFO clear has completed.</p>
+</section>
+<section id="function-dl-uart-enableflushtxfifo">
+<h3>function DL_UART_enableFlushTxFifo<a class="headerlink" href="#function-dl-uart-enableflushtxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_UART_enableFlushTxFifo</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initiate a flush (clear) of the TX FIFO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-istxfifocleardone"><span class="std std-ref">DL_UART_isTxFifoClearDone</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-disableflushtxfifo"><span class="std std-ref">DL_UART_disableFlushTxFifo</span></a></p></li>
+</ul>
+<p>Sets the TXCLR bit in the IFLS register to trigger a hardware clear of the TX FIFO. Poll <a class="reference internal" href="#function-dl-uart-istxfifocleardone"><span class="std std-ref">DL_UART_isTxFifoClearDone</span></a> to check when the clear has completed, then call <a class="reference internal" href="#function-dl-uart-disableflushtxfifo"><span class="std std-ref">DL_UART_disableFlushTxFifo</span></a> to deassert the clear request.</p>
+</section>
+<section id="function-dl-uart-disableflushtxfifo">
+<h3>function DL_UART_disableFlushTxFifo<a class="headerlink" href="#function-dl-uart-disableflushtxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_UART_disableFlushTxFifo</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Deassert the TX FIFO flush request.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-enableflushtxfifo"><span class="std std-ref">DL_UART_enableFlushTxFifo</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-istxfifocleardone"><span class="std std-ref">DL_UART_isTxFifoClearDone</span></a></p></li>
+</ul>
+<p>Clears the TXCLR bit in the IFLS register after the TX FIFO clear has completed.</p>
+</section>
+<section id="function-dl-uart-isrxfifocleardone">
+<h3>function DL_UART_isRxFifoClearDone<a class="headerlink" href="#function-dl-uart-isrxfifocleardone" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_UART_isRxFifoClearDone</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check if the RX FIFO hardware clear has completed.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>true</strong> RX FIFO clear is complete</p></li>
+<li><p><strong>false</strong> RX FIFO clear is still in progress</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-enableflushrxfifo"><span class="std std-ref">DL_UART_enableFlushRxFifo</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-disableflushrxfifo"><span class="std std-ref">DL_UART_disableFlushRxFifo</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: Whether the RX FIFO clear is complete</p>
+<p>Reads the RXCLR status bit in the STAT register. This bit is set by hardware once the RX FIFO clear initiated by <a class="reference internal" href="#function-dl-uart-enableflushrxfifo"><span class="std std-ref">DL_UART_enableFlushRxFifo</span></a> is complete.</p>
+</section>
+<section id="function-dl-uart-istxfifocleardone">
+<h3>function DL_UART_isTxFifoClearDone<a class="headerlink" href="#function-dl-uart-istxfifocleardone" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_UART_isTxFifoClearDone</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check if the TX FIFO hardware clear has completed.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>true</strong> TX FIFO clear is complete</p></li>
+<li><p><strong>false</strong> TX FIFO clear is still in progress</p></li>
+</ul>
+<p><strong>See</strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-dl-uart-enableflushtxfifo"><span class="std std-ref">DL_UART_enableFlushTxFifo</span></a></p></li>
+<li><p><a class="reference internal" href="#function-dl-uart-disableflushtxfifo"><span class="std std-ref">DL_UART_disableFlushTxFifo</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: Whether the TX FIFO clear is complete</p>
+<p>Reads the TXCLR status bit in the STAT register. This bit is set by hardware once the TX FIFO clear initiated by <a class="reference internal" href="#function-dl-uart-enableflushtxfifo"><span class="std std-ref">DL_UART_enableFlushTxFifo</span></a> is complete.</p>
+</section>
 <section id="function-dl-uart-saveconfiguration">
 <h3>function DL_UART_saveConfiguration<a class="headerlink" href="#function-dl-uart-saveconfiguration" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">bool</span> <span class="n">DL_UART_saveConfiguration</span><span class="p">(</span>
@@ -4096,7 +4245,6 @@
 <ul class="simple">
 <li><p><strong>FALSE</strong> if a configuration already exists in ptr (will not be overwritten). TRUE if a configuration was successfully saved</p></li>
 </ul>
-<p>Some MSPM0G peripherals residing in PD1 domain do not retain register contents when entering STOP or STANDBY modes. Please refer to the datasheet for the full list of peripheral instances that exhibit this behavior.</p>
 </section>
 <section id="function-dl-uart-restoreconfiguration">
 <h3>function DL_UART_restoreConfiguration<a class="headerlink" href="#function-dl-uart-restoreconfiguration" title="Link to this heading"></a></h3>
@@ -4116,7 +4264,6 @@
 <ul class="simple">
 <li><p><strong>FALSE</strong> if a configuration does not exist in ptr (will not be loaded). TRUE if a configuration successfully loaded</p></li>
 </ul>
-<p>Some MSPM0G peripherals residing in PD1 domain do not retain register contents when entering STOP or STANDBY modes. Please refer to the datasheet for the full list of peripheral instances that exhibit this behavior.</p>
 </section>
 </section>
 <section id="macros-documentation">

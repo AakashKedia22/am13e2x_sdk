@@ -49,6 +49,23 @@ Use `dl_flashctl.h` only when you need fine-grained control that the high-level
 APIs do not provide.
 ```
 
+```{warning}
+**Flash semaphore must be managed explicitly when using FlashCTL APIs.**
+
+- The flash semaphore **must be acquired** before the first FlashCTL API call and
+  **released** at the end of the flash code sequence.
+- The higher-level `dl_flash.h` APIs **internally acquire and release** the flash
+  semaphore on every call.
+- **FlashCTL only:** When exclusively using `dl_flashctl.h` APIs, acquire the flash
+  semaphore once at the start of the flash code sequence and release it at the end of
+  the flash code sequence.
+- **Intermixing `dl_flash.h` and `dl_flashctl.h`:** Each `dl_flash.h` API call
+  internally releases the flash semaphore upon return. When a `dl_flashctl.h` call
+  follows a `dl_flash.h` call, the flash semaphore **must be re-acquired** before the
+  `dl_flashctl.h` call. This rule applies at every point in the code sequence where a
+  `dl_flashctl.h` call is preceded by a `dl_flash.h` call.
+```
+
 ---
 
 ### When to use

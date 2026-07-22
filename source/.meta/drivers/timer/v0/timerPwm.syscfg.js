@@ -41,6 +41,18 @@ let common = system.getScript("/common");
 let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
 let timerConfigOptions = system.getScript("/driverlib/device_driverlib_peripherals/"+common.getSocName()+"/dl_timer.js");
 
+
+let {
+  clockConfig,
+  interruptConfig,
+  genEventConfig,
+  isHighResolutionCapable,
+  getScaledPeriod,
+  getTimerClockFreq,
+  getTimerCountBitRes
+} = system.getScript("timerCommon.js");
+
+
 /* This is a frequency changed exception dependent on if the
    frequency is changed when deadband is enabled, changing rise and fall delays */
 let gClkFrequencyChanged = false;
@@ -65,8 +77,8 @@ const EmptyPWMProfile = {
     ccIndex: [0,1],
     timerStartTimer: false,
     interrupts: [],
-    event1ControllerInterruptEn: [],
-    event2ControllerInterruptEn: [],
+    genEvent0: [],
+    genEvent1: [],
     dutyArgs: "[0,0]"
 };
 
@@ -176,103 +188,7 @@ The Quick Profile Options are:
                 description: "",
                 longDescription: "Configures Timer clock source, divider and prescaler",
                 collapsed: false,
-                config: [
-                    {
-                        name: "inputClock_Freq",
-                        hidden: true,
-                        default: 0,
-                        getValue: (inst) => {
-                            return common.getBUSCLKFreq("TIMER");
-                        }
-                    },
-                    {
-                        name: "clockDivider",
-                        displayName: "Timer Clock Divider",
-                        description: "Selects the timer module clock divide ratio",
-                        longDescription: `The clock divider reduces the timer clock frequency by a factor of 1 (none) to 8.
-                        \nClock Frequency = Input Clock Frequency / ( divider * (prescale))`,
-                        default: "DL_TIMER_CLOCK_DIVIDE_1",
-                        options: timerConfigOptions.DL_TIMER_CLOCK_DIVIDE,
-                        onChange: onChangeCLK
-                    },
-                    {
-                        name        : "timerClockSourceCalculated",
-                        displayName : "Calculated Timer Clock Source",
-                        description : 'Calculated Timer Clock Source in Hz',
-                        hidden      : false,
-                        getValue    : (inst) => getTimerClockSourceFreq(inst),
-                        default     : 0
-                    },
-                    {
-                        name: "clockPrescale",
-                        displayName: "Timer Clock Prescale",
-                        description: "Selects the timer module clock prescaler. Valid Range: 1-256",
-                        longDescription: `The clock prescale reduces the timer clock frequency by a factor of 1 (none) to 256.
-                        Valid Range: 1 - 256
-                        \nClock Frequency = Input Clock Frequency / ( divider * (prescale))`,
-                        default: 1,
-                        isInteger: true,
-                        range: [1, 256],
-                        onChange: onChangeCLK
-                    },
-                    {
-                        name: "GROUP_CLOCK_CAL",
-                        displayName: "Calculated Timer Clock Values",
-                        description: "",
-                        collapsed: false,
-                        config:
-                        [
-                            {
-                                name: "timerClk_Freq",
-                                displayName: "Calculated Clock Frequency (Hz)",
-                                description: "Clock Frequency at which the timer will be decremented/incremented",
-                                longDescription:
-`
-This is the clock frequency that is seen by the timer count register. It is after the input clock has been
-divided and prescaled.\n
-Timer Clock Frequency calculation: timerClkFreq = (timerClkSrc / (timerClkDiv \* timerClkPrescale))\n
-ex.\n
-Timer clock sourced by BUSCLK running at 32000000 Hz\n
-Timer clock source divider set to 2\n
-Timer clock prescale set to 4\n
-        timerClkFreq = (timerClkSrc / (timerClkDivRatio * timerClkPrescale))\n
-        4000000 Hz = 16000000 Hz / (2 * 4)\n
-`,
-                                default: 0,
-                                getValue: (inst) => {
-                                    // in the case of TIMG12, prescale should be 1
-                                    return inst.inputClock_Freq / (inst.clockDivider.slice(-1) * (inst.clockPrescale));
-                                }
-                            },
-                            {
-                                name: "timerClk_Info",
-                                displayName: "Timer Clock Information",
-                                default: "1 Hz to 100 KHz w/ resolution of 0.1ms",
-                                description: "Information Concerning Current Timer Range and Resolution for Timer Count",
-                                longDescription: `Calculated information about the possible frequencies and resolution possible for the Timer Count with the
-                                given PWM alignment mode and clock frequency`,
-                                getValue: (inst) => {
-                                    let increment = common.getUnitPrefix(1 / inst.timerClk_Freq); // in us
-                                    let timerFreq = common.getUnitPrefix(inst.timerClk_Freq / 2);
-                                    let maxCount = (1<<16);
-                                    if(inst.peripheral.$solution !== undefined) {
-                                        if(inst.peripheral.$solution.peripheralName.match(/TIMG12\d/)) {
-                                            maxCount = (4294967295);
-                                        }
-                                    }
-                                    let minFreq;
-                                    if(inst.pwmMode == "EDGE_ALIGN") {
-                                        minFreq = common.getUnitPrefix(inst.timerClk_Freq / maxCount);
-                                    } else {
-                                        minFreq = common.getUnitPrefix(inst.timerClk_Freq / ((maxCount - 1) * 2));
-                                    }
-                                    let str = minFreq.str + "Hz to " + timerFreq.str + "Hz w/ resolution of " + increment.str + "s";
-                                    return str;
-                                }
-                            },
-                        ],
-                    },
-                ],
+                config: clockConfig
             },
             {
                 name: "timerCount",
@@ -341,12 +257,6 @@ Timer clock prescale set to 4\n
                             { name: "EDGE_ALIGN_UP", displayName: "Edge-aligned Up Counting" },
                             { name: "CENTER_ALIGN", displayName: "Center-aligned" },
                         ],
-                        /*
-                         * counterZero should only be selectable for center
-                         * aligned PWM.
-                         * counterLoad should only be selectable for edge aligned
-                         * PWM.
-                         */
                         onChange: (inst, ui) => {
                             updateGUI_PWMMode(inst, ui);
                             onChangeResetProfile(inst, ui);
@@ -386,84 +296,8 @@ Timer clock prescale set to 4\n
             },
         ],
     },
-    {
-        name: "interruptsConfig",
-        displayName: "Interrupts Configuration",
-        longDescription: `If interrupts are to be used by this module, this configures which interrupts are set for the timer`,
-        collapsed: true,
-        config: [
-            {
-                name: "interrupts",
-                displayName: "Enable Interrupts",
-                description: "Specifies which interrupts are to be set",
-                longDescription: `Specifies the timer events that are to trigger an interrupt`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_INTERRUPT,
-                minSelections: 0,
-                onChange: (inst, ui) => {
-                    onChangeResetProfile(inst, ui);
-                }
-            },
-            {
-                name        : "registerInterrupt",
-                displayName : "Register Interrupt In The Core",
-                default     : false
-            }
-        ]
-    },
-    {
-        name: "eventConfig",
-        displayName: "Event Configuration",
-        longDescription: `Specifies the Timer Events that are to trigger an Event Condition and where the events are to be published`,
-        collapsed: true,
-        config: [
-            {
-                name: "event1ControllerInterruptEn",
-                displayName: "Event 1 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 1 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 1 condition`,
-                default: [],
-                minSelections: 0,
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                onChange: onChangeResetProfile
-            },
-            {
-                name: "event2ControllerInterruptEn",
-                displayName: "Event 2 Enable Controller Interrupts",
-                description: "Determines the Timer Events that will trigger an Event 2 condition",
-                longDescription: `Selects all possible timer Events that will create an Event 2 condition`,
-                default: [],
-                options: timerConfigOptions.DL_TIMER_EVENT,
-                minSelections: 0,
-                onChange: onChangeResetProfile
-            },
-            {
-                name: "counterZero",
-                displayName: "Zero Counter On A Published Event",
-                description: "Specifies whether the counter should be zeroed on a published event",
-                longDescription: `For synchronizing center-aligned PWM
-                signals. When selected, a published event causes
-                center-aligned PWM signals to synchronize.`,
-                hidden: true,
-                default: false,
-            },
-            {
-                name: "counterLoad",
-                displayName: "Load Counter On A Published Event",
-                description: "Specifies whether the counter should be reloaded on a published event",
-                longDescription: `For synchronizing edge-aligned PWM
-                signals. When selected, a published event causes
-                edge-aligned PWM signals to synchronize.`,
-                /*
-                 * Note, this is assuming that the default PWM mode upon
-                 * module instantiation is edge aligned. If the default
-                 * changes, the hidden value should be changed.
-                 */
-                hidden: false,
-                default: false,
-            },
-        ]
-    },
+    interruptConfig,
+    genEventConfig,
     {
         /* used by onChangePWMProfile to pass a value to CCValue */
         name: "dutyArgs",
@@ -500,8 +334,7 @@ function updateGUI_Profile(inst, ui) {
 }
 
 function updateGUI_PWMMode(inst, ui){
-    ui.counterZero.hidden = !(inst.pwmMode == "CENTER_ALIGN");
-    ui.counterLoad.hidden = !((inst.pwmMode == "EDGE_ALIGN") || (inst.pwmMode == "EDGE_ALIGN_UP"));
+
 }
 
 /************************* Basic onChange functions *******************************/

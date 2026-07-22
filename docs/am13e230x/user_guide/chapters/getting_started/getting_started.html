@@ -54,7 +54,7 @@
   </form>
 </div>
   <div class="version">
-    26.00.00
+    26.01.00
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -65,21 +65,30 @@
 <li class="toctree-l2"><a class="reference internal" href="#getting-started-steps">Getting Started Steps</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="sdk_setup.html">Download, Install and Setup SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ccs_setup.html">Download, Install and Setup CCS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="iar_setup.html">Download, Install and Setup IAR</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ccs_build.html">Import, Build and Load Examples in CCS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="iar_build.html">Import, Build and Load Examples in IAR</a></li>
 <li class="toctree-l3"><a class="reference internal" href="sdk_build_cli.html">Regenerate libraries using command line</a></li>
 <li class="toctree-l3"><a class="reference internal" href="sdk_build_cli_advanced.html">Advanced command line based build and debug</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ccs_debug_tips.html">CCS Debug Tips</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iar_setup.html">Download, Install and Setup IAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iar_build.html">Import, Build and Load Examples in IAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gcc_setup.html">Download, Install and Setup GCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keil_setup.html">Download, Install and Setup Keil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keil_build.html">Import, Build and Load Keil examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-information-tips-faqs">Additional information, tips, FAQs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ccs_debug_tips_am13e230x.html">CCS Debug Tips (AM13E230X)</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom_am13e230x.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../solutions/am13e230x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
 </ul>
 
@@ -117,17 +126,20 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>SDK</p></td>
-<td><p>Software Development Kit</p></td>
-</tr>
-<tr class="row-odd"><td><p>IDE</p></td>
-<td><p>Integrated Development Environment</p></td>
-</tr>
 <tr class="row-even"><td><p>CCS</p></td>
 <td><p>Code Composer Studio</p></td>
 </tr>
 <tr class="row-odd"><td><p>ELF</p></td>
 <td><p>Executable and Linkable Format</p></td>
+</tr>
+<tr class="row-even"><td><p>GCC</p></td>
+<td><p>GNU Compiler Collection</p></td>
+</tr>
+<tr class="row-odd"><td><p>IDE</p></td>
+<td><p>Integrated Development Environment</p></td>
+</tr>
+<tr class="row-even"><td><p>SDK</p></td>
+<td><p>Software Development Kit</p></td>
 </tr>
 </tbody>
 </table>
@@ -137,12 +149,23 @@
 <p>On successful completion of below steps, you would have achieved the following</p>
 <ul class="simple">
 <li><p>All tools needed for development are installed</p></li>
-<li><p>CCS IDE setup needed for development is verified</p></li>
+<li><p>CCS IDE setup needed for development is verified</p>
+<ul>
 <li><p>One SDK example has been built and run using CCS</p></li>
 </ul>
+</li>
+</ul>
 <ul class="simple">
-<li><p>IAR IDE setup needed for development is verified</p></li>
+<li><p>IAR IDE setup needed for development is verified</p>
+<ul>
 <li><p>One SDK example has been built and run using IAR</p></li>
+</ul>
+</li>
+<li><p>GCC toolchain setup needed for development is verified</p>
+<ul>
+<li><p>One SDK example has been built and run using GCC</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="getting-started-steps">
@@ -154,6 +177,8 @@
 </ul>
 <ul class="simple">
 <li><p>IAR IDE, see <a class="reference internal" href="iar_setup.html"><span class="std std-doc">Download, Install and Setup IAR</span></a></p></li>
+<li><p>GCC, see <a class="reference internal" href="gcc_setup.html"><span class="std std-doc">Download, Install and Setup GCC</span></a></p></li>
+<li><p>Keil, see <a class="reference internal" href="keil_setup.html"><span class="std std-doc">Download, Install and Setup Keil</span></a></p></li>
 </ul>
 <p><strong>Step 3:</strong> Build, load and run SDK examples,</p>
 <ul class="simple">
@@ -161,6 +186,8 @@
 </ul>
 <ul class="simple">
 <li><p>IAR IDE, see <a class="reference internal" href="iar_build.html"><span class="std std-doc">Import, Build and Load Examples in IAR</span></a></p></li>
+<li><p>GCC, see <a class="reference internal" href="sdk_build_cli_advanced.html"><span class="std std-doc">Advanced command line based build and debug</span></a></p></li>
+<li><p>Keil, see <a class="reference internal" href="keil_build.html"><span class="std std-doc">Import, Build and Load Keil examples</span></a></p></li>
 </ul>
 <p><strong>Step 4: Regenerate SDK libraries [OPTIONAL]</strong></p>
 <ul class="simple">
@@ -171,6 +198,16 @@
 <ul class="simple">
 <li><p>This is needed only if you want to build from command line and use IDE only as a debugger</p></li>
 <li><p>See <a class="reference internal" href="sdk_build_cli_advanced.html"><span class="std std-doc">Advanced command line based build and debug</span></a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="additional-information-tips-faqs">
+<h2>Additional information, tips, FAQs<a class="headerlink" href="#additional-information-tips-faqs" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="ccs_debug_tips_am13e230x.html"><span class="doc std std-doc">CCS Debug Tips (AM13E230X)</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>

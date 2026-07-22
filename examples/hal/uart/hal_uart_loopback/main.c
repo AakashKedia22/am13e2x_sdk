@@ -96,29 +96,71 @@ int main(void)
 
     SYSCFG_DL_init();
 
-    apiStatus = App_Uart_Init(&App_Uart_TxInstance, &App_Uart_RxInstance);
-    LOG_ASSERT(APP_UART_FNX_PASS == apiStatus, "UART Config fail\r\n");
+    bool overallPass = true;
+    do
+    {
+        apiStatus = App_Uart_Init(&App_Uart_TxInstance, &App_Uart_RxInstance);
+        if (APP_UART_FNX_PASS != apiStatus)
+        {
+            LOG("UART Config fail\r\n");
+            overallPass = false;
+            break;
+        }
 
-    apiStatus = App_Uart_SendString(&App_Uart_TxInstance, txString, strlen(txString) + 1);
-    LOG_ASSERT(APP_UART_FNX_PASS == apiStatus, "UART Tx fail\r\n");
+        apiStatus = App_Uart_SendString(&App_Uart_TxInstance, txString, strlen(txString) + 1);
+        if (APP_UART_FNX_PASS != apiStatus)
+        {
+            LOG("UART Tx fail\r\n");
+            overallPass = false;
+            break;
+        }
 
-    apiStatus = App_Uart_ReadString(&App_Uart_RxInstance, rxString, strlen(txString) + 1);
-    LOG_ASSERT(APP_UART_FNX_PASS == apiStatus, "UART Rx fail\r\n");
+        apiStatus = App_Uart_ReadString(&App_Uart_RxInstance, rxString, strlen(txString) + 1);
+        if (APP_UART_FNX_PASS != apiStatus)
+        {
+            LOG("UART Rx fail\r\n");
+            overallPass = false;
+            break;
+        }
 
-    apiStatus = App_Uart_DeInit(&App_Uart_TxInstance, &App_Uart_RxInstance);
-    LOG_ASSERT(APP_UART_FNX_PASS == apiStatus, "UART Deinit fail\r\n");
+        apiStatus = App_Uart_DeInit(&App_Uart_TxInstance, &App_Uart_RxInstance);
+        if (APP_UART_FNX_PASS != apiStatus)
+        {
+            LOG("UART Deinit fail\r\n");
+            overallPass = false;
+            break;
+        }
 
-    /*
-        in case complete string is not recieved completely
-        then in case to make strcmp correctly work add
-        NULL character anyway.
-    */
-    rxString[strlen(txString)] = '\0';
+        /*
+            in case complete string is not recieved completely
+            then in case to make strcmp correctly work add
+            NULL character anyway.
+        */
+        rxString[strlen(txString)] = '\0';
 
-    LOG_ASSERT(0 == App_Uart_RxError, "Rx Error\r\n");
-    LOG_ASSERT(0 == strcmp(rxString, txString), "Mismatch in RX and TX data \r\n")
+        if (0 != App_Uart_RxError)
+        {
+            LOG("Rx Error\r\n");
+            overallPass = false;
+            break;
+        }
 
-    LOG("All Test Passed.\r\n");
+        if (0 != strcmp(rxString, txString))
+        {
+            LOG("Mismatch in RX and TX data \r\n");
+            overallPass = false;
+            break;
+        }
+    } while (0);
+
+    if (overallPass)
+    {
+        LOG("\r\n [SUMMARY] Example PASS !");
+    }
+    else
+    {
+        LOG("\r\n [SUMMARY] Example FAIL !");
+    }
 
     return 0;
 }

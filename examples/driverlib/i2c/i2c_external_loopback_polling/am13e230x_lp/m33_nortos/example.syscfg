@@ -4,8 +4,8 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.00.00"
- * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.00.00"
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.01.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.01.00"
  */
 
 
@@ -47,9 +47,9 @@ i2c2.basicEnableTarget                 = true;
 i2c2.basicTargetAddress                = 0x3C;
 i2c2.advTargetRXFIFOTRIG               = "1_2_FULL";
 i2c2.advTargetTXFIFOTRIG               = "1_2_EMPTY";
-i2c2.peripheral.$assign                = "UC1";
-i2c2.peripheral.sdaPin.$assign         = "PA10";
-i2c2.peripheral.sclPin.$assign         = "PA9";
+i2c2.peripheral.$assign                = "UC4";
+i2c2.peripheral.sdaPin.$assign         = "PA9";
+i2c2.peripheral.sclPin.$assign         = "PA10";
 i2c2.sdaPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig2";
 i2c2.sdaPinConfig.hideOutputInversion  = scripting.forceWrite(false);
 i2c2.sdaPinConfig.onlyInternalResistor = scripting.forceWrite(false);
