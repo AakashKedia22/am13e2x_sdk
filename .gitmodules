@@ -5,6 +5,7 @@
 [submodule "source/third_party/tf-psa-crypto"]
 	path = source/third_party/tf-psa-crypto
 	url = https://github.com/AakashKedia22/TF-PSA-Crypto.git
+	branch = am13e2x-enablement
 [submodule "source/third_party/libspdm"]
 	path = source/third_party/libspdm
 	url = https://github.com/AakashKedia22/libspdm.git
