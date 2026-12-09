@@ -22,14 +22,21 @@ set(TI_SDK_INCLUDE_MATHLIB_FASTRTS ON)
 set(TI_SDK_INCLUDE_REALTIMELIB ON)
 set(TI_SDK_INCLUDE_SOLUTION_MOTOR_CONTROL ON)
 
-# SPDM crypto stack, layers 1-2: the two candidate crypto libraries
-# (submodules, AakashKedia22 forks). Each defaults OFF so a stock SDK build
-# is unaffected.
+# SPDM crypto stack. Three separately-buildable layers, each defaulting OFF
+# so a stock SDK build is unaffected.
+#   tfpsa_crypto   TF-PSA-Crypto library  (submodule, AakashKedia22 fork)
+#   wolfssl_crypto wolfSSL/wolfCrypt      (submodule, AakashKedia22 fork)
+#   spdm_crypto    libspdm cryptolib shim over exactly one of the above
+# The shim requires SPDM_CRYPTO_BACKEND in its own CMakeLists to name an
+# enabled layer; both may be ON so the backend can be switched per build.
 if(NOT DEFINED TI_SDK_INCLUDE_TFPSA_CRYPTO)
     set(TI_SDK_INCLUDE_TFPSA_CRYPTO OFF)
 endif()
 if(NOT DEFINED TI_SDK_INCLUDE_WOLFSSL_CRYPTO)
     set(TI_SDK_INCLUDE_WOLFSSL_CRYPTO OFF)
+endif()
+if(NOT DEFINED TI_SDK_INCLUDE_SPDM_CRYPTO)
+    set(TI_SDK_INCLUDE_SPDM_CRYPTO OFF)
 endif()
 # Disable template build for KW builds
 if(TI_SDK_KW_BUILD STREQUAL "ON")

@@ -29,9 +29,15 @@ CMAKE_LOG_LEVEL?=NOTICE
 
 # Valid values: ON, OFF
 #
-# SPDM crypto stack, layers 1-2: the candidate crypto libraries (submodules).
+# SPDM crypto stack. Three independently buildable layers:
+#   TI_SDK_INCLUDE_TFPSA_CRYPTO   TF-PSA-Crypto library (submodule)
+#   TI_SDK_INCLUDE_WOLFSSL_CRYPTO wolfSSL/wolfCrypt library (submodule)
+#   TI_SDK_INCLUDE_SPDM_CRYPTO    libspdm cryptolib shim over one backend
+# SPDM_CRYPTO_BACKEND picks which backend the shim links: wolfssl | tfpsa
 TI_SDK_INCLUDE_TFPSA_CRYPTO?=OFF
 TI_SDK_INCLUDE_WOLFSSL_CRYPTO?=OFF
+TI_SDK_INCLUDE_SPDM_CRYPTO?=OFF
+SPDM_CRYPTO_BACKEND?=wolfssl
 
 # Valid values: OFF, ON
 TI_SDK_KW_BUILD?=OFF
