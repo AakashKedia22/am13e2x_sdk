@@ -105,6 +105,37 @@ static inline bool spdm_der_spki_payload(const uint8_t *der, size_t der_len,
     return true;
 }
 
+/* Extract the AlgorithmIdentifier OID content bytes from a SubjectPublicKeyInfo.
+ *
+ * SPKI ::= SEQUENCE { AlgorithmIdentifier, BIT STRING }
+ * AlgorithmIdentifier ::= SEQUENCE { OID, params }
+ *
+ * Needed because SLH-DSA public keys are only 32/48/64 bytes: that identifies
+ * 128/192/256 but not the S/F or SHA2/SHAKE variant, so the OID is the only
+ * unambiguous source for the parameter set. */
+static inline bool spdm_der_spki_algo_oid(const uint8_t *der, size_t der_len,
+                                          const uint8_t **oid, size_t *oid_len)
+{
+    spdm_der_tlv spki, alg, oidtlv;
+
+    if (oid == NULL || oid_len == NULL) {
+        return false;
+    }
+    if (!spdm_der_read(der, der_len, &spki) || spki.tag != SPDM_DER_SEQUENCE) {
+        return false;
+    }
+    if (!spdm_der_read(spki.val, spki.len, &alg) ||
+        alg.tag != SPDM_DER_SEQUENCE) {
+        return false;
+    }
+    if (!spdm_der_read(alg.val, alg.len, &oidtlv) || oidtlv.tag != 0x06) {
+        return false;
+    }
+    *oid     = oidtlv.val;
+    *oid_len = oidtlv.len;
+    return true;
+}
+
 /* Read exactly two INTEGERs (RSA modulus and exponent) from an
  * RSAPublicKey SEQUENCE payload. */
 static inline bool spdm_der_rsa_pub(const uint8_t *payload, size_t payload_len,

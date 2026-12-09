@@ -33,6 +33,7 @@ add_library(${TARGET} STATIC
     ${TP_DIR}/wolfcrypt/src/ecc.c
     ${TP_DIR}/wolfcrypt/src/rsa.c
     ${TP_DIR}/wolfcrypt/src/wc_mldsa.c
+    ${TP_DIR}/wolfcrypt/src/wc_slhdsa.c
     ${TP_DIR}/wolfcrypt/src/random.c
     ${TP_DIR}/wolfcrypt/src/wolfentropy.c
     ${TP_DIR}/wolfcrypt/src/hash.c

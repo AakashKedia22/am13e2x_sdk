@@ -8,3 +8,4 @@
 [submodule "source/third_party/libspdm"]
 	path = source/third_party/libspdm
 	url = https://github.com/AakashKedia22/libspdm.git
+	branch = am13e2x-enablement

@@ -53,8 +53,8 @@
 #define SPDM_CRYPTO_HAS_ECDSA_P256 LIBSPDM_ECDSA_P256_SUPPORT
 #define SPDM_CRYPTO_HAS_ECDSA_P384 LIBSPDM_ECDSA_P384_SUPPORT
 #define SPDM_CRYPTO_HAS_RSA2048    LIBSPDM_RSA_SSA_2048_SUPPORT
-#define SPDM_CRYPTO_HAS_MLDSA      LIBSPDM_MLDSA_SUPPORT
-#define SPDM_CRYPTO_HAS_SLHDSA     LIBSPDM_SLHDSA_SUPPORT
+#define SPDM_CRYPTO_HAS_MLDSA      LIBSPDM_ML_DSA_SUPPORT
+#define SPDM_CRYPTO_HAS_SLHDSA     LIBSPDM_SLH_DSA_SUPPORT
 
 /* FN-DSA is off in both backends for flash reasons; wolfSSL gates it behind
  * WOLFSSL_FALCON_VERIFY_ONLY which this profile does not set. */
@@ -62,8 +62,11 @@
 
 /* ---- backend-specific caveats --------------------------------------- */
 #if defined(SPDM_CRYPTO_BACKEND_TFPSA)
-    /* TF-PSA-Crypto 1.3.0 ships no SLH-DSA implementation, so it must not be
-     * advertised even if libspdm were configured for it. */
+    /* TF-PSA-Crypto 1.3.0 ships no PQC implementation at all: there is no
+     * PSA_ALG_ML_DSA or PSA_ALG_SLH_DSA, so neither family may be
+     * advertised regardless of how libspdm is configured. */
+    #undef  SPDM_CRYPTO_HAS_MLDSA
+    #define SPDM_CRYPTO_HAS_MLDSA 0
     #undef  SPDM_CRYPTO_HAS_SLHDSA
     #define SPDM_CRYPTO_HAS_SLHDSA 0
 #endif
