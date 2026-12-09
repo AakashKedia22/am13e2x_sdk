@@ -21,6 +21,12 @@ set(TI_SDK_INCLUDE_HAL ON)
 set(TI_SDK_INCLUDE_MATHLIB_FASTRTS ON)
 set(TI_SDK_INCLUDE_REALTIMELIB ON)
 set(TI_SDK_INCLUDE_SOLUTION_MOTOR_CONTROL ON)
+
+# SPDM crypto stack, layer 1: TF-PSA-Crypto library (submodule, AakashKedia22
+# fork). Defaults OFF so a stock SDK build is unaffected.
+if(NOT DEFINED TI_SDK_INCLUDE_TFPSA_CRYPTO)
+    set(TI_SDK_INCLUDE_TFPSA_CRYPTO OFF)
+endif()
 # Disable template build for KW builds
 if(TI_SDK_KW_BUILD STREQUAL "ON")
     set(TI_SDK_INCLUDE_TEMPLATES OFF)

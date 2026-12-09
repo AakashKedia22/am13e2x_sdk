@@ -27,6 +27,11 @@ CMAKE_LOG_LEVEL?=NOTICE
 # Variables below are only for TI internal use, do not modify
 #
 
+# Valid values: ON, OFF
+#
+# SPDM crypto stack, layer 1: TF-PSA-Crypto library (submodule).
+TI_SDK_INCLUDE_TFPSA_CRYPTO?=OFF
+
 # Valid values: OFF, ON
 TI_SDK_KW_BUILD?=OFF
 
